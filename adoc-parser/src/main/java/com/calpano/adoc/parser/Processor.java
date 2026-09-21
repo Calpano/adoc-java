@@ -200,8 +200,12 @@ public final class Processor {
 
             if (body != null) {
                 // Single-line form: the content is inside the brackets and there is no endif.
+                // What comes out of the brackets is ordinary content and has to be processed like
+                // any other: `ifndef::imagesdir[:imagesdir: .]` declares an attribute, and passing
+                // it straight to the output would leave an attribute entry in the graph that the
+                // processing phase is supposed to have applied and removed.
                 if (keep) {
-                    out.addAll(foreign(Asciidoc.parse(substitute(body) + "\n").blocks()));
+                    out.addAll(blocks(foreign(Asciidoc.parse(substitute(body) + "\n").blocks()), origin));
                 }
                 return start + 1;
             }

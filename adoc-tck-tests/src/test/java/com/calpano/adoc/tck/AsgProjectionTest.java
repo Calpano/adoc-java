@@ -152,4 +152,55 @@ class AsgProjectionTest {
                 .isInstanceOf(UnsupportedAsgNodeException.class)
                 .hasMessageContaining("conditional");
     }
+
+    @Test
+    @DisplayName("every description-list marker carries its term, ;; included")
+    void everyDlistMarkerCarriesItsTerm() {
+        // Found by the corpus sweep against the normative schema: dlistItem requires at least one
+        // term, and a ;; item had none, because the term was split off by looking for "::". Five
+        // real documents produced a graph no conforming consumer would accept.
+        for (String marker : new String[] {"::", ";;", ":::", "::::"}) {
+            JsonNode item = AsgProjection.document(
+                            Asciidoc.parse("term" + marker + " definition\n"), true)
+                    .at("/blocks/0/items/0");
+            assertThat(item.get("name").asText()).isEqualTo("dlistItem");
+            assertThat(item.get("terms"))
+                    .as("the term of a %s item", marker)
+                    .isNotEmpty();
+            assertThat(item.at("/terms/0/0/value").asText()).isEqualTo("term");
+        }
+    }
+
+    @Test
+    @DisplayName("a section title inside a delimited block is paragraph text, not a section")
+    void noSectionsInsideDelimitedBlocks() {
+        // "Sections are only permitted inside the document block and other section blocks; they're
+        // not permitted inside any other types of blocks." -- spec/.../block-content-model.adoc
+        // "The section title line is interpreted as paragraph text if it's found inside of a
+        // non-section block unless it is marked as a discrete heading."
+        //   -- docs/.../sections/pages/titles-and-levels.adoc
+        // Found by the corpus sweep: we used to rebuild sections inside every delimited block, and
+        // the schema rejects a section there.
+        JsonNode inside =
+                AsgProjection.document(Asciidoc.parse("====\n== Title\n\nbody\n====\n"), true)
+                        .at("/blocks/0/blocks/0");
+        assertThat(inside.get("name").asText()).isEqualTo("paragraph");
+        assertThat(inside.at("/inlines/0/value").asText())
+                .as("the line is paragraph text as written, marker included")
+                .isEqualTo("== Title");
+
+        JsonNode discrete =
+                AsgProjection.document(
+                                Asciidoc.parse("====\n[discrete]\n== Title\n====\n"), true)
+                        .at("/blocks/0/blocks/0");
+        assertThat(discrete.get("name").asText())
+                .as("a discrete heading stays a heading; that is what marking it discrete is for")
+                .isEqualTo("heading");
+
+        JsonNode top = AsgProjection.document(Asciidoc.parse("== Title\n\nbody\n"), true)
+                .at("/blocks/0");
+        assertThat(top.get("name").asText())
+                .as("at document level it is still a section")
+                .isEqualTo("section");
+    }
 }

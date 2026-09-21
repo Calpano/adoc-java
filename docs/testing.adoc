@@ -1,0 +1,197 @@
+= How this implementation is tested
+:url-issues: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/issues
+:toc: macro
+
+The official TCK is thirteen tests. Passing all thirteen is necessary and nowhere near
+sufficient, so this page is about the other layers -- what each one can prove, and what it
+cannot.
+
+toc::[]
+
+[#layers]
+== The layers, weakest claim first
+
+[cols="1,2,2",options="header"]
+|===
+| Layer
+| What it proves
+| What it cannot
+
+| `RoundTripTest`, `InlineParserTest`, `ProcessorTest`, `HtmlConverterTest`
+| That the cases somebody wrote down behave as they wrote them.
+| Anything about a case nobody thought of.
+
+| `HtmlGoldenTest`
+| That HTML output changes only deliberately -- the diff is the review.
+| That the output is *right*. A golden file records what we do, not what is correct.
+
+| `TckFixtureTest` + `run-tck.sh`
+| Conformance, on thirteen documents, against the normative expected graphs.
+| Anything about tables, dlists, admonitions, includes, conditionals, xrefs, macros or
+  passthroughs: the TCK has no fixture for any of them.
+
+| `AsgSchemaTest`
+| That each node shape we emit satisfies the *normative* `asg/schema.json` -- far more than the
+  fixtures pin down.
+| That real combinations of those shapes do.
+
+| `CorpusTest`
+| That seven invariants hold over every `.adoc` file in a corpus, real documents included.
+| What any of them *mean*. No expected output is involved.
+
+| `GeneratedDocumentTest`
+| That the same invariants survive combinations nobody would write.
+| Same: properties only, never meaning.
+
+| `LocationSpecTest`
+| That locations follow the rules {url-issues}/48[issue #48] states in prose.
+| Rules the issue has not settled.
+
+| `UpstreamEdgeCaseTest`
+| That behaviour on *undecided* questions does not drift by accident.
+| That the behaviour is correct -- by construction, nobody knows yet.
+|===
+
+[#corpus]
+== The corpus sweep
+
+`CorpusTest` walks every `.adoc` file under a root and asserts, per file:
+
+. `render(parse(s)) == s`, byte for byte;
+. parsing and rendering again changes nothing more (idempotence);
+. the ASG projection either produces a graph or refuses with an `UnsupportedAsgNodeException`
+  that says why -- never a `NullPointerException`, an index error or a stack overflow;
+. every graph produced validates against the normative schema;
+. `asg(parse(s))` equals `asg(parse(render(parse(s))))` -- the *meaning* survives a re-render,
+  not just the bytes;
+. every location is 1-based, does not run backwards and does not point past the source;
+. the HTML converter never throws, because unlike the ASG it is ours and may refuse nothing.
+
+The default root is this repository, which includes the specification's own 347 pages. That run
+is part of `mvn verify` and takes about three seconds.
+
+.Point it at a bigger corpus
+[source,bash]
+----
+mvn -pl adoc-tck-tests -am test -Dtest=CorpusTest -Dsurefire.failIfNoSpecifiedTests=false \
+    -Dcorpus.root=/path/to/a/pile/of/adoc
+----
+
+A sweep over 2,700 real documents across forty projects found:
+
+* *round-trip: every file.* All but one byte-exact; that one differed only in line endings, which
+  is the documented CRLF normalisation.
+* *no crashes.* Every ASG refusal was the deliberate `UnsupportedAsgNodeException`, never a null
+  pointer or an index error.
+* *four real defects*, each now fixed with a regression test:
++
+[cols="2,3,1",options="header"]
+|===
+| Defect | What was wrong | Documents
+
+| An attribute entry inlined by a single-line conditional
+| `ifndef::imagesdir[:imagesdir: .]` handed its body straight to the output, so the entry was
+  never applied and never removed. The single-line form now processes its body like any other
+  content.
+| 100
+
+| A `;;` description list had no terms
+| The term was split off by looking for `::`, so a `;;` item got none -- and `dlistItem` requires
+  at least one. Every `;;` list we emitted was invalid. It now splits on the item's own marker.
+| 3
+
+| Sections inside delimited blocks
+| We rebuilt the section tree inside every delimited block. The spec is explicit that a section
+  title line in a non-section block is *paragraph text* (see <<spec>>), and the schema has no
+  place for a section there.
+| 2
+
+| Block attribute names the schema cannot express
+| A bare URL in brackets on its own line parses as an attribute list, giving a name like
+  `https://…?page`, outside the schema's `^(?:[a-zA-Z_][a-zA-Z0-9_-]*\|\$[1-9][0-9]*)$`. It is
+  now refused rather than emitted invalid.
+| 1
+|===
+
+* *1,044 deliberate refusals, all upstream gaps*: 1,037 documents contain a table, for which the
+  draft schema defines no shape at all, and six use a block macro outside the schema's
+  `[toc, audio, image, video]` -- `plantuml::`, `chart::`, `stem::` and three domain-specific
+  ones. `stem::` appears in the specification's own documentation, which suggests the enum is the
+  thing that is wrong.
+
+The first three defects were invisible to every other layer: the TCK has no `;;` list, no section
+inside a block and no conditional, and the hand-written schema corpus only ever tested shapes
+somebody had already thought to write down.
+
+[#spec]
+=== The two sentences that settled the nested-section question
+
+Both are in the copy under `upstream/`, which is the point of committing it:
+
+[quote,spec/modules/ROOT/pages/block-content-model.adoc]
+Sections are only permitted inside the document block and other section blocks; they're not
+permitted inside any other types of blocks.
+
+[quote,docs/modules/sections/pages/titles-and-levels.adoc]
+The section title line is interpreted as paragraph text if it's found inside of a non-section
+block unless it is marked as a discrete heading.
+
+[#validator]
+== A caveat about the schema validator
+
+Validating a graph against `asg/schema.json` is not reliably fast. On some real documents
+`json-schema-validator` enters work that does not finish in any useful time -- a thread dump
+lands thousands of frames deep in `JsonNodePath.getNameCount` -- and it does not check for
+interruption, so the work cannot be cancelled.
+
+`CorpusTest` therefore gives each validation a budget (`-Dcorpus.schema.budget.ms`, five seconds
+by default) on a daemon thread it abandons when the budget runs out. Abandoning a few documents
+is a fact about the library; abandoning many would mean the check had quietly stopped checking,
+so past `-Dcorpus.schema.maxAbandoned` documents the run fails instead.
+
+This affects testing only. Nothing we ship validates against the schema at run time.
+
+[#upstream]
+== Edge cases the specification has not settled
+
+Recorded as characterisation tests in `UpstreamEdgeCaseTest`, each naming its issue. These must
+never be read as conformance claims: when an issue closes, the test either becomes a real
+assertion or has to change, and that diff is where the argument belongs.
+
+[cols="1,3",options="header"]
+|===
+| Issue
+| Question
+
+| {url-issues}/38[#38]
+| Does a non-indented line interrupt an indented (literal) block, or continue it?
+
+| {url-issues}/40[#40]
+| How are document attributes represented in the ASG? The proposal is a value record with
+  `value`, a `source` of `external`/`header`/`body`/`intrinsic`, and `writable` -- because
+  "where and how the attribute was declared (set or unset) matters too". Today we apply a body
+  attribute and drop the node, which that decision would change.
+
+| {url-issues}/41[#41]
+| What exactly does a backslash attribute continuation mean? The issue says it "has never been
+  very well defined beyond a basic example".
+
+| {url-issues}/48[#48]
+| How are location ranges reported? Largely settled in the issue text and implemented in
+  `LocationSpecTest`; the `file` property for included content is not.
+
+| {url-issues}/66[#66]
+| Are tables parsed before inlines? Asciidoctor says yes, so a pipe inside backticks still splits
+  a cell -- which the issue calls "unintuitive, and arises solely from the parsing order". The
+  spec is silent.
+|===
+
+[#claims]
+== What we may claim
+
+The asciidoc-kmp author asked the `asciidoc-lang-dev` list in July 2026 how a project should word
+TCK compatibility and what it should report; the message
+(link:https://www.eclipse.org/lists/asciidoc-lang-dev/msg00194.html[msg00194]) has no answer yet.
+Until there is one, we report the same things they proposed to: the TCK commit tested
+(`adoc-tck-tests/official-tck/tck-commit.txt`), the pass count, and the features we do not
+support -- and we do not describe any of it as certification.

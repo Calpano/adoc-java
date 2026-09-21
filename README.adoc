@@ -35,6 +35,21 @@ Not yet: `tag=` and `lines=` on an include, locations for included content
 (the schema's `location[].file`), tables in the ASG — the schema has no shape for
 them — a normalising formatter, and the `adoc-cli` module.
 
+How all of that is tested -- and what each layer can and cannot prove -- is in
+xref:docs/testing.adoc[docs/testing.adoc]. Briefly: the official TCK is thirteen tests, so most
+of the assurance comes from elsewhere. A corpus sweep asserts seven invariants over every
+`.adoc` file it can find (round-trip, idempotence, schema conformance, meaning preserved across
+a re-render, honest locations, deliberate refusals, HTML never throwing); a property-based
+generator asserts the same over documents nobody wrote; and the questions the specification has
+not settled are recorded as characterisation tests naming their upstream issue.
+
+.Run the corpus sweep over any pile of AsciiDoc
+[source,console]
+----
+$ mvn -pl adoc-tck-tests -am test -Dtest=CorpusTest \
+      -Dsurefire.failIfNoSpecifiedTests=false -Dcorpus.root=/path/to/docs
+----
+
 The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
 (dogfooding the format we intend to parse).
 

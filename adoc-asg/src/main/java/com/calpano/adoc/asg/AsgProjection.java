@@ -205,6 +205,54 @@ public final class AsgProjection {
         };
     }
 
+    /**
+     * The contents of a block that is not a section and may not contain one.
+     *
+     * <p>Two sentences of the specification, both in the copy under {@code upstream/}:
+     *
+     * <blockquote>
+     *
+     * "Sections are only permitted inside the document block and other section blocks; they're not
+     * permitted inside any other types of blocks." -- {@code spec/.../block-content-model.adoc}
+     *
+     * <p>"The section title line is interpreted as paragraph text if it's found inside of a
+     * non-section block unless it is marked as a discrete heading." --
+     * {@code docs/.../sections/pages/titles-and-levels.adoc}
+     *
+     * </blockquote>
+     *
+     * <p>So a heading line in here is neither a section nor a heading node: it is a paragraph
+     * whose text is the line as written, marker included. A discrete heading stays a heading,
+     * which is the whole point of marking it discrete. The model is untouched either way, so the
+     * document still round-trips to the same bytes.
+     */
+    private ArrayNode withoutSections(List<Block> blocks) {
+        ArrayNode out = JSON.arrayNode();
+        for (Block block : blocks) {
+            JsonNode node =
+                    block instanceof Block.Heading heading
+                                    && !heading.isDiscrete()
+                                    && heading.level() > 0
+                            ? headingAsParagraph(heading)
+                            : block(block);
+            if (node != null) {
+                out.add(node);
+            }
+        }
+        return out;
+    }
+
+    private ObjectNode headingAsParagraph(Block.Heading heading) {
+        ObjectNode node = JSON.objectNode();
+        node.put("name", "paragraph");
+        node.put("type", "block");
+        String text = heading.marker() + heading.spaceAfterMarker() + heading.titleRaw();
+        node.set("inlines", inlineText(text, textSpan(heading.span(), text)));
+        metadata(node, heading.meta());
+        location(node, heading.span());
+        return node;
+    }
+
     private ObjectNode paragraph(Block.Paragraph paragraph) {
         ObjectNode node = JSON.objectNode();
         node.put("name", "paragraph");
@@ -247,7 +295,7 @@ public final class AsgProjection {
         if (kind.isVerbatim()) {
             node.set("inlines", inlineText(String.join("\n", block.rawLines()), block.contentSpan()));
         } else {
-            ArrayNode blocks = sectionise(block.blocks(), 1);
+            ArrayNode blocks = withoutSections(block.blocks());
             if (!blocks.isEmpty()) {
                 node.set("blocks", blocks);
             }
@@ -361,6 +409,16 @@ public final class AsgProjection {
         return out;
     }
 
+    /**
+     * What the schema admits as a block attribute name: {@code blockMetadata.attributes} declares
+     * {@code additionalProperties: false} and this pattern, so a name outside it cannot be
+     * represented at all. Bracketed text that is not really an attribute list -- a bare URL on its
+     * own line, say -- produces one, and emitting it would produce a graph no conforming consumer
+     * accepts. Refusing says so out loud instead.
+     */
+    private static final java.util.regex.Pattern ATTRIBUTE_NAME =
+            java.util.regex.Pattern.compile("^(?:[a-zA-Z_][a-zA-Z0-9_-]*|\\$[1-9][0-9]*)$");
+
     private void metadata(ObjectNode node, BlockMeta meta) {
         String title = meta.title();
         if (title != null) {
@@ -384,7 +442,17 @@ public final class AsgProjection {
                 attributes.put("id", id);
             }
             if (attrs != null) {
-                attrs.named().forEach(attributes::put);
+                attrs.named()
+                        .forEach(
+                                (name, value) -> {
+                                    if (!ATTRIBUTE_NAME.matcher(name).matches()) {
+                                        throw unsupported(
+                                                "block attribute named '" + name + "'",
+                                                "the schema admits only names matching "
+                                                        + ATTRIBUTE_NAME.pattern());
+                                    }
+                                    attributes.put(name, value);
+                                });
             }
             metadata.set("attributes", attributes);
         }
