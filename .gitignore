@@ -4,4 +4,15 @@
 !/upstream/README.adoc
 
 # Maven
-/target/
+target/
+*.class
+*.jar
+dependency-reduced-pom.xml
+
+# The official TCK is synced by scripts/sync-tck.sh, never committed.
+adoc-tck-tests/official-tck/repository/
+
+# IDEs
+.idea/
+*.iml
+.vscode/

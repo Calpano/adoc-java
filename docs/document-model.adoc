@@ -1,0 +1,182 @@
+= Internal document model: lossless round-trip
+:toc: macro
+
+*Requirement.* One internal model that we can (a) obtain by parsing, (b) create
+and edit programmatically, and (c) generate back to `.adoc` syntax — remembering,
+for every structure that AsciiDoc can spell in more than one way, *which spelling
+the source used*, so that unedited regions splice back byte-for-byte.
+
+toc::[]
+
+== Why the ASG is not enough
+
+The xref:asg.adoc[ASG] is a *resolved, semantic* graph. It is deliberately lossy:
+
+* it drops comments, and applies `include::` and `ifdef` rather than recording them;
+* it substitutes attribute references instead of keeping `{attr}`;
+* it has no place for blank lines, indentation, or trailing whitespace;
+* it normalises several distinct spellings onto one node shape.
+
+So the ASG cannot be our editing model. It is a *projection* of it:
+
+[source]
+----
+                    ┌─ generate() ──────────► .adoc  (lossless)
+source .adoc ──parse──► DocumentModel ──┤
+                    └─ AsgView.of() ───────► ASG JSON (lossy, for the TCK)
+----
+
+The model is a *superset* of the ASG. This also resolves a tension noted in
+xref:asg.adoc#extension-nodes[extension nodes]: constructs the official schema
+refuses (comments, includes, conditionals, footnotes, tables) are exactly the
+ones we must *keep* for round-tripping. They live in the model and are resolved
+away only in the ASG projection.
+
+[#deviations]
+== Inventory: same structure, different syntax
+
+This is the set of "deviations" we must memorise. *[inferred — compiled from the
+grammar rule inventory, the lab's unmapped-syntax list, and AsciiDoc practice.]*
+
+.Inline
+[cols="2,3"]
+|===
+|Structure |Spellings
+
+|strong / emphasis / monospace
+|constrained `+*b*+` vs unconstrained `+**b**+` (the ASG keeps this as `form`, so here we are lucky)
+|cross reference |`+<<id>>+`, `+<<id,text>>+`, `+xref:id[]+`, `+xref:id[text]+`
+|link |`+https://x[label]+` (bare/auto) vs `+link:https://x[label]+`
+|attribute reference |`+{name}+` kept raw vs its substituted value
+|passthrough |`+pass:[…]+`, `+++…+++`, `` `+…+` ``
+|character replacement |`(C)` vs `&#169;` vs the literal character
+|hard line break |trailing `+` vs `+[%hardbreaks]+` on the block
+|===
+
+.Blocks
+[cols="2,3"]
+|===
+|Structure |Spellings
+
+|section title |`+== Title+` vs the two-line underlined form
+|delimiter length |`+----+` vs `+------+` — *variable-length delimiters are an explicit SDR topic*; the run length is meaningful for nesting and must be preserved
+|listing |`+----+` delimited vs `+[listing]+` on a paragraph
+|literal |indented block vs `+....+` delimited
+|admonition |`+NOTE: text+` (paragraph form) vs `+[NOTE]+` + `+====+` (delimited form)
+|unordered list |marker `+*+` vs `+-+`; nesting by repeating (`+**+`) vs alternating characters
+|ordered list |`+.+`, `+..+`, `+1.+`, `+a.+`, explicit `+[arabic]+`/`+[loweralpha]+`
+|list continuation |`+` lines, and the indentation used for attached blocks
+|anchor / id |`+[[anchor]]+` vs `+[#anchor]+` vs `+[id="anchor"]+`
+|===
+
+.Attribute lists
+[cols="2,3"]
+|===
+|Structure |Spellings
+
+|id, role, option |shorthand `+[#id.role%opt]+` vs named `+[id="id",role="role",opts="opt"]+`
+|value quoting |`+foo=bar+` vs `+foo="bar"+` vs `+foo='bar'+`
+|ordering and spacing |`+[a, b]+` vs `+[a,b]+`; positional-before-named ordering
+|multiple roles |`+.a.b+` vs `+role="a b"+`
+|===
+
+.Document-level and trivia
+[cols="2,3"]
+|===
+|Structure |Spellings
+
+|attribute entry |`+:name: value+`, `+:name!:+` vs `+:!name:+`, multiline continuation with `\`
+|comments |`+//+` line vs `+////+` block — invisible in the ASG, mandatory to keep
+|blank lines |one vs several between blocks
+|trailing whitespace, final newline |invisible, and must survive
+|include |the `+include::+` directive vs its expanded content
+|===
+
+== Design
+
+*[inferred — this is our proposal, not spec.]*
+
+=== Three things on every node
+
+[source,java]
+----
+// Semantic payload: what the ASG would show.
+// Syntax: how it was actually written (or how it should be written).
+// Span:   where it came from in the original buffer, or ABSENT if synthesised.
+sealed interface Node permits Block, Inline {
+    Syntax syntax();
+    Optional<SourceSpan> span();
+}
+----
+
+`Syntax` is a per-node-kind record carrying exactly the deviations from
+<<deviations>> that apply to that kind — e.g.
+
+[source,java]
+----
+record ListingSyntax(int delimiterRun, String indent, int blankLinesBefore) implements Syntax {}
+record SpanSyntax(Form form) implements Syntax {}                 // constrained | unconstrained
+record AttrListSyntax(List<AttrRendering> order, Shorthand shorthand) implements Syntax {}
+----
+
+Trivia (blank lines, indentation, trailing spaces) attaches to the node that
+*follows* it, so inserting a node does not orphan the whitespace around it.
+
+=== Generation: splice, do not re-render
+
+The round-trip guarantee comes from *not regenerating what was not edited*:
+
+. The model keeps a reference to the original source buffer.
+. Every parsed node holds its exact `SourceSpan`.
+. `generate()` walks the tree. For a *clean* node (same identity as parsed, all
+  descendants clean) it copies `source[span]` verbatim. For a *dirty* or
+  *synthesised* node it renders from `Syntax` + content.
+
+With an immutable tree and wither-style edits, "clean" is just reference
+identity against the parsed tree — no explicit dirty flags to keep in sync, and
+structural sharing makes an edit O(depth).
+
+Synthesised nodes have no span, so they render from `Syntax`; when the caller did
+not specify one, a configurable `SyntaxStyle` policy supplies defaults (which
+list marker, shorthand or named attributes, delimiter length).
+
+=== Attribute references and includes
+
+Non-destructive resolution: a node keeps *both* the raw `{name}` reference and
+its resolved value. `generate()` emits the raw form; `AsgView` emits the
+resolved one. Same for `include::` — the model keeps the directive *and*, once
+resolved, the included subtree, marked as "not originating from this buffer" so
+generation re-emits the directive rather than its expansion.
+
+== The properties we test
+
+*[inferred]* These are the acceptance criteria, and they are cheap to
+property-test:
+
+[horizontal]
+Round-trip:: `generate(parse(s)) == s`, byte for byte *modulo line endings*
+(CRLF is normalised on read and the dominant ending re-emitted), for every file
+in the TCK corpus and our own. This is the headline test and it should run on every commit.
+Idempotence:: `generate(parse(generate(parse(s)))) == generate(parse(s))`.
+Locality of splice:: after editing node `N`, `generate()` differs from the
+original only inside `N`'s span (plus any enclosing delimiter that had to grow).
+Semantic invariance:: a pure syntax change (shorthand -> named attributes)
+leaves `AsgView` unchanged; an edit that changes content changes it.
+Normalisation:: `generate(normalise(parse(s)))` produces the canonical spelling
+of every construct — useful as a formatter, and a good way to enumerate the
+deviation table above and prove we cover it.
+
+== Consequence for the parser
+
+Two rules fall out, and they shape the parser from day one:
+
+. *Never discard input.* Everything between the start and end of a node is
+  either a child node or recorded trivia. A parser that skips whitespace
+  silently cannot round-trip.
+. *Spans are exact and non-overlapping.* This is the same requirement the ASG's
+  `location` field imposes (xref:asg.adoc#locations[1-based, end-inclusive]), so
+  the two requirements reinforce each other — we need precise positions anyway,
+  and here they also pay for the splice.
+
+The one place they differ: the ASG wants *positions*, the splice wants
+*half-open byte offsets into the buffer*. Store offsets, derive line/col.

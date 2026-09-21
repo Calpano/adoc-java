@@ -1,0 +1,99 @@
+= AsciiDoc Java Implementation — Working Area
+:toc: macro
+:toclevels: 2
+
+Working area for a modern, Maven-built, pure-Java implementation of the
+AsciiDoc Language, targeting the Eclipse Foundation specification and its TCK.
+
+toc::[]
+
+== Status
+
+Milestones *M0–M2 are done and M3 is partly done*; see xref:plan.adoc[the plan].
+`mvn verify` is green: 80 tests, one skipped (the official TCK is not synced —
+`gitlab.eclipse.org` is blocked from this environment).
+
+What works today:
+
+* parse `.adoc` into a lossless, span-annotated document model
+* `render(parse(s)) == s`, byte for byte, over a corpus that includes this
+  project's own `.adoc` files
+* splice-based editing: replacing one block rewrites only that block
+* an ASG projection, and a TCK adapter jar that speaks the harness's wire protocol
+* a first-cut HTML converter
+
+Not yet: the inline parser (M4), so a block's principal text is still one text
+node; source locations are implemented but off by default (M5); the processing
+phase — includes, conditionals, attribute substitution (M6).
+
+The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
+(dogfooding the format we intend to parse).
+
+== Build
+
+[source,console]
+----
+$ mvn verify                 # build and test everything
+$ ./scripts/sync-tck.sh      # clone the official TCK (needs gitlab.eclipse.org)
+$ ./run-tck.sh               # run the official harness; the source of truth
+----
+
+Published modules target Java 25. The build lowers the release level
+automatically on an older JDK so tests still run, but a release build must use 25.
+
+== Modules
+
+[cols="1,3"]
+|===
+|Module |Responsibility
+
+|`adoc-model` |The lossless document model: nodes, spans, concrete syntax. Zero dependencies.
+|`adoc-parser` |Scannerless recursive-descent parser. Never discards input.
+|`adoc-generator` |Model to `.adoc`, by splicing or by rendering.
+|`adoc-asg` |Projection onto the official ASG. The only code allowed to drop information.
+|`adoc-html` |Model to HTML. Nothing depends on it.
+|`adoc-tck-adapter` |The CLI the TCK harness spawns.
+|`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
+|===
+
+== Contents
+
+[cols="1,3"]
+|===
+|Page |What it covers
+
+|xref:docs/eclipse-projects.adoc[Eclipse projects]
+|Working group, top-level project, `asciidoc-lang`, `asciidoc-tck`, governance, licensing
+
+|xref:docs/spec-status.adoc[Specification status]
+|Goals, milestones, specification decision records, PEG grammar choice
+
+|xref:docs/asg.adoc[ASG]
+|The Abstract Semantic Graph — node shapes, fields, location rules, worked examples
+
+|xref:docs/tck.adoc[TCK]
+|Fixture format, adapter wire protocol, harness mechanics, conformance gate
+
+|xref:docs/grammar.adoc[Grammar]
+|The four-layer PEG grammar from the parsing lab, rule inventory, unmapped syntax
+
+|xref:docs/document-model.adoc[Internal document model]
+|Lossless round-trip: parse -> edit -> generate, memorising syntactic deviations
+
+|xref:docs/prior-art.adoc[Prior art]
+|Existing JVM and non-JVM implementations, and where the gap is
+
+|xref:docs/open-questions.adoc[Open questions]
+|What we could not verify, and what we need network access for
+|===
+
+== The plan
+
+xref:plan.adoc[plan.adoc] — architecture, module layout, technology choices,
+milestones and risks.
+
+== Next step
+
+Scaffold the Maven project — milestone M0 in xref:plan.adoc[the plan].
+The design decisions are settled; see
+xref:docs/open-questions.adoc#decisions[Decisions taken].

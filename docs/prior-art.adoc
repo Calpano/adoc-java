@@ -1,0 +1,94 @@
+= Prior art
+:toc: macro
+
+toc::[]
+
+== On the JVM
+
+[cols="1,1,1,2"]
+|===
+|Project |Language |License |Assessment
+
+|https://github.com/asciidoctor/asciidoctorj[AsciidoctorJ]
+|Java + JRuby
+|Apache-2.0
+|The de-facto JVM option. Wraps Asciidoctor (Ruby) via JRuby — so it ships a
+Ruby runtime, is slow to start, hostile to GraalVM native image, and is *pre-spec*
+by construction. Not ASG-native.
+
+|[[asciidoc-kmp]]https://github.com/markup-poets/asciidoc-kmp[markup-poets/asciidoc-kmp]
+|Kotlin Multiplatform (JVM/Android/iOS/Linux/Wasm)
+|Apache-2.0
+|*The closest thing to what we want, and the most useful reference.* Explicitly
+ASG-native, zero-dependency core parser, targets the official TCK via the real
+Node harness, publishes JVM artifacts to Maven Central under `org.markup-poet`.
+Java toolchain pinned to 17.
+
+|https://github.com/asciidocj/asciidocj[asciidocj]
+|Java
+|—
+|Pure Java, but predates the specification entirely and is effectively dormant.
+Not a conformance target.
+|===
+
+*[inferred]* The gap is real: *there is no pure-Java, spec-and-TCK-oriented
+AsciiDoc parser.* `asciidoc-kmp` occupies the JVM-capable niche but is Kotlin
+Multiplatform, which brings the Kotlin stdlib and a Gradle/KMP build — a poor
+fit for a Maven-first, plain-Java consumer.
+
+== Elsewhere (useful as references)
+
+[cols="1,1,2"]
+|===
+|Project |Language |Why it is interesting
+
+|https://github.com/opendevise/asciidoc-parsing-lab[asciidoc-parsing-lab]
+|JS (peggy)
+|*The grammar itself.* See xref:grammar.adoc[Grammar]. By the spec leads.
+
+|https://github.com/delfanbaum/asciidocr[asciidocr]
+|Rust
+|ASG-native, has a TCK adapter, native DOCX output. Good write-ups of the
+parsing approach.
+
+|https://github.com/jaredh159/asciidork[asciidork]
+|Rust
+|Parser + backends, strong on performance.
+
+|https://github.com/scouten/asciidoc-parser[scouten/asciidoc-parser], https://github.com/ypfaff/asciidoc-parser[ypfaff/asciidoc-parser]
+|Rust
+|Further semantic-parser attempts.
+
+|https://github.com/webmaven/asciidoctrine[asciidoctrine]
+|Python
+|Tracks the ASG schema; its issue tracker is a decent log of schema gaps
+(discrete headings, block macros).
+
+|https://github.com/asciidoctor/asciidoctor.js[Asciidoctor.js]
+|JS (Opal-compiled Ruby)
+|Reference *behaviour*, not reference architecture.
+|===
+
+== What we should copy from asciidoc-kmp
+
+*[verified — from its README, CLAUDE.md and source]* Its structure is a
+well-tested answer to exactly our problem:
+
+* *Module split*: `parser` (zero deps) / `asg` (official JSON serialisation) /
+  `tck-adapter` (CLI) / `tck-testing` (sync + replay + reporting) /
+  `document-processing` (includes, attributes, conditionals, TOC, xrefs) /
+  `html-renderer`.
+* *One model end to end.* Parse, process and render all operate on the ASG.
+  No separate AST-then-ASG conversion.
+* *Fail loudly.* The ASG serialiser throws on any node the official schema does
+  not define, instead of emitting a placeholder. That turns spec gaps into
+  visible errors.
+* *Two-speed testing.* The official Node harness is the conformance source of
+  truth; a fast local fixture replay is the inner loop.
+* *Pinned TCK.* The upstream TCK is synced by script into a gitignored clone,
+  with the commit hash checked in.
+* Property-based tests alongside example-based ones.
+
+*[inferred]* What we would do differently: Maven instead of Gradle/KMP, plain
+Java (records + sealed interfaces + pattern matching) instead of Kotlin, and no
+Wasm plugin engine.

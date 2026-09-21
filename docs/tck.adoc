@@ -1,0 +1,177 @@
+= The Technology Compatibility Kit
+:url-tck-repo: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-tck
+:toc: macro
+
+*Being testable by the official TCK is a hard requirement for our
+implementation.* This page is the contract we have to satisfy.
+
+toc::[]
+
+== How the TCK works
+
+[source]
+----
+                        (Node.js, >= 20)
+  TCK harness  --spawn--> our adapter (a CLI process)
+       |                      |
+       |  stdin:  {"contents": "...", "path": "...", "type": "block"|"inline"}
+       |  stdout: the ASG as JSON, and NOTHING else
+       |
+       +-- structural compare against {test}-output.json
+----
+
+*[verified]* The harness spawns the adapter *once per test*, writes a single
+JSON request object to its stdin, and reads the ASG JSON from its stdout.
+
+=== The adapter request
+
+[source,json]
+----
+{ "contents": "= Title\n\nA paragraph.\n", "path": "…/foo-input.adoc", "type": "block" }
+----
+
+[cols="1,1,3"]
+|===
+|Field |Type |Meaning
+
+|`contents` |string |the AsciiDoc source to parse
+|`path` |string, optional |the source path, for include resolution and diagnostics
+|`type` |string |`inline` -> parse as inline content and return a bare *array*; anything else -> parse a whole document and return a `document` node
+|===
+
+*[verified — this matches the harness's `harness/lib/adapter-manager.js`
+(`AdapterCliManager`), per an implementation that runs the official harness.]*
+
+=== The adapter response
+
+* An ASG JSON document on stdout.
+* *stdout must contain ONLY the ASG JSON.* All logging, warnings and diagnostics
+  go to stderr. A stray `println` fails the test. *[verified]*
+
+=== Configuration
+
+*[secondary]* The adapter path is currently passed to the harness via an
+*environment variable*; there is an open issue to move to command-line
+arguments. Expect this to change.
+
+== Fixture format
+
+*[verified]* Each test case is a *pair of files* in a category directory:
+
+[source]
+----
+tests/
+├── block/
+│   ├── paragraph/
+│   │   ├── single-line-input.adoc
+│   │   ├── single-line-output.json
+│   │   ├── multiple-lines-input.adoc
+│   │   └── multiple-lines-output.json
+│   ├── section/ …
+│   ├── list/ …
+│   ├── listing/ …
+│   ├── header/ …
+│   ├── document/ …
+│   └── sidebar/ …
+└── inline/
+    ├── no-markup/ …
+    └── span/
+        ├── strong/
+        │   ├── constrained-single-char-input.adoc
+        │   └── constrained-single-char-output.json
+        ├── emphasis/ …
+        └── monospace/ …
+----
+
+* The *directory path is the test category*; the filename stem is the test name.
+* Discovery: scan `tests/` recursively for `*-input.adoc`, strip the suffix,
+  pair with the sibling `*-output.json`.
+* Some tests additionally carry a `*-config.json`. *[verified in the parsing lab,
+  which uses the same layout — described there as "a blueprint of the tests that
+  will be included in the AsciiDoc TCK".]*
+
+== Comparison rules
+
+*[verified]*
+
+. *Compare structurally, never by string equality* — fixture key order varies.
+. Node structure must match exactly: same nesting, same `name` and `type`.
+. Whitespace inside `value` must match exactly, including `\n`.
+. Optional fields may be omitted when not applicable.
+. Locations are compared *only if* our output carries them at all
+  (see xref:asg.adoc#locations[Locations]).
+
+== What we must build
+
+*[inferred — this is our design, not the spec's]*
+
+[cols="1,3"]
+|===
+|Module |Responsibility
+
+|`asciidoc-parser`
+|source text -> our internal ASG model. Zero runtime dependencies.
+
+|`asciidoc-asg`
+|our model -> official ASG JSON. A near-identity mapping; it should *fail loudly*
+on any node that has no official serialisation rather than emit a placeholder.
+
+|`asciidoc-tck-adapter`
+|a shaded/`jlink`-able CLI jar: read stdin -> parse -> print ASG JSON to stdout.
+Nothing else on stdout, ever.
+|===
+
+=== Adapter sketch
+
+[source,java]
+----
+public static void main(String[] args) throws Exception {
+    var request = Json.parse(System.in);            // {contents, path, type}
+    var out = new PrintStream(System.out, false, UTF_8);
+    try {
+        var asg = "inline".equals(request.type())
+                ? Asciidoc.parseInline(request.contents())   // -> List<Inline>
+                : Asciidoc.parseDocument(request.contents()); // -> Document
+        out.print(AsgJson.serialize(asg, emitLocations()));
+        out.flush();
+    } catch (Exception e) {
+        e.printStackTrace(System.err);              // stderr only
+        System.exit(1);
+    }
+}
+----
+
+Practical notes:
+
+* JVM startup is per-test. With a few hundred tests, a plain `java -jar` adapter
+  costs a few minutes. Mitigations: AppCDS, a `jlink` image, or a GraalVM native
+  image for the adapter module. Worth measuring before optimising.
+* Set stdout to UTF-8 explicitly. Do not rely on the platform default.
+* Gate location emission behind an env var (`TCK_ADAPTER_LOCATIONS`) so we can
+  run structurally-only while positions are still being built out. That env-var
+  name is the convention an existing implementation uses; it is *our* switch, not
+  the harness's.
+
+=== Consuming the TCK
+
+*[inferred, following xref:prior-art.adoc#asciidoc-kmp[asciidoc-kmp]'s approach]*
+
+Do *not* vendor the TCK into our tree (see
+xref:eclipse-projects.adoc[licensing]). Instead:
+
+* a `sync-tck.sh` script clones `{url-tck-repo}[asciidoc-tck]` into a gitignored
+  directory and records the commit hash in a checked-in file, so conformance
+  numbers are reproducible and the upstream bump is an explicit, reviewable
+  change;
+* the official Node harness run is the *source of truth* for conformance;
+* a fast JUnit-based fixture replay over the same `*-input.adoc` /
+  `*-output.json` pairs is the inner development loop.
+
+Conformance gate: *a parser change must never reduce the official pass count.*
+
+== Blocker in this environment
+
+`gitlab.eclipse.org` is blocked by the sandbox egress policy, so we cannot clone
+the TCK, count its tests, or run the harness from here. Everything above was
+reconstructed from implementations that do run it. See
+xref:open-questions.adoc[Open questions].
