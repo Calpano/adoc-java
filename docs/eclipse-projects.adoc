@@ -69,10 +69,12 @@ EPL-2.0-licensed `asciidoc-parsing-lab` README]*
 with building a separately-licensed Java implementation, but if we vendor
 spec-derived artefacts (the ASG JSON schema, TCK fixtures, the PEG grammars)
 into our source tree, those files carry EPL-2.0 and must keep their notices.
-The cleanest route is to consume the TCK as a *synced external checkout* rather
-than a vendored copy — which is exactly what
-xref:prior-art.adoc#asciidoc-kmp[asciidoc-kmp] does with a `sync-official-tck.sh`
-script and a gitignored clone directory. Trademark use also means we should not
+We first planned to consume the TCK as a *synced external checkout* rather than a
+vendored copy — which is what xref:prior-art.adoc#asciidoc-kmp[asciidoc-kmp] does with
+a `sync-official-tck.sh` script and a gitignored clone directory. It is committed
+instead, under xref:../upstream/README.adoc[`upstream/`], because the environments this
+is built in cannot all reach `gitlab.eclipse.org`; the files keep their own licence and
+notices, which is what EPL-2.0 asks of us. Trademark use also means we should not
 name the artifact "AsciiDoc something" without checking the WG's trademark policy.
 
 == Origin

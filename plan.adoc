@@ -19,7 +19,7 @@ Settled 2026-09-21. These are inputs to everything below, not proposals.
 |Parser technique |*Hand-written scannerless recursive descent* |PEG-ordered-choice semantics, memoised. No codegen.
 |Round-trip strictness |*Byte-exact modulo line endings* |CRLF normalised to LF on read; the document's dominant ending is re-emitted.
 |Repository |*Its own repository, `Calpano/adoc-java`* |Merged there from the `main2` branch of `Calpano/tripletext`, where the work started.
-|Network |*Unblock `gitlab.eclipse.org`* |Required from M3 on. See xref:docs/open-questions.adoc#blocker[the blocker] — not yet in effect.
+|Network |*Commit the primary sources* |`gitlab.eclipse.org` is blocked from some environments, so the spec and the TCK are committed under xref:upstream/README.adoc[`upstream/`] at pinned commits. Only `run-tck.sh` still needs the network, for `npm ci`.
 |===
 
 == Goals
@@ -207,11 +207,15 @@ broken files.
 
 The mechanics are in xref:docs/tck.adoc[the TCK page]. The plan:
 
-. `scripts/sync-tck.sh` clones `asciidoc-tck` into a gitignored directory and
-  writes the commit hash to a *checked-in* `tck-commit.txt`, so conformance
-  numbers are reproducible and upstream bumps are reviewable.
+. `scripts/sync-tck.sh` stages the committed `upstream/asciidoc-tck` into a
+  gitignored directory and writes the commit hash to a *checked-in*
+  `tck-commit.txt`, so conformance numbers are reproducible and upstream bumps —
+  made with `scripts/vendor-upstream.sh` — are reviewable.
 . `adoc-tck-adapter` builds a shaded jar; a wrapper script is what the harness
   spawns.
+. The gate lives in `adoc-tck-tests/official-tck/known-failures.txt`: known gaps are
+  skipped, anything else that fails breaks the build, and a fixture that starts passing
+  must be removed from the file — so the pass count only ever goes up.
 . Two speeds:
 +
 [horizontal]
@@ -283,16 +287,17 @@ sample corpus and this project's own `.adoc` files.
 |ASG projection + TCK adapter
 |*Partly done.* The projection and the adapter jar exist and are tested against
 the node shapes the TCK documents, including the documented paragraph fixture
-with exact locations. Outstanding: running the real harness, which needs
-`gitlab.eclipse.org`.
+with exact locations. The official fixtures now replay in-process: *10 of 13 pass*, and
+the three that do not are all locations (M5). Outstanding: running the real harness,
+whose `npm ci` needs `registry.npmjs.org`.
 
 |*M4* ✔
 |Inline parser
 |*Done.* Spans (constrained and unconstrained, six variants), cross references in both
 spellings, inline macros and bare URLs, escapes, passthroughs, attribute references, hard line
 breaks. Parsed for paragraphs, headings, list and dlist items and block titles; projected to
-`span` and `ref` nodes, rendered by the HTML converter. Measuring it against the `inline/` TCK
-categories still needs the harness.
+`span` and `ref` nodes, rendered by the HTML converter. Both `inline/` TCK fixtures pass in
+the in-process replay; the official harness run is still outstanding.
 
 |*M5*
 |Locations on
@@ -309,8 +314,10 @@ count does not drop.
 |`adoc-html` renders the model; golden-file tests over the corpus.
 |===
 
-M0–M2 do not need network access. *M3 onward requires `gitlab.eclipse.org` to be
-reachable* — see xref:docs/open-questions.adoc#blocker[the blocker].
+Nothing up to and including M3 needs network access: the spec and the TCK are
+committed under xref:upstream/README.adoc[`upstream/`]. The official harness run
+(`run-tck.sh`) needs `registry.npmjs.org` for its `npm ci` — see
+xref:docs/open-questions.adoc#blocker[the network note].
 
 == Risks
 

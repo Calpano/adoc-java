@@ -10,8 +10,11 @@ toc::[]
 == Status
 
 Milestones *M0–M2 and M4 are done, M3 is partly done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 140 tests, one skipped (the official TCK is not synced —
-`gitlab.eclipse.org` is blocked from this environment).
+`mvn verify` is green: 890 tests, 3 skipped. The spec and the official TCK are committed
+under xref:upstream/README.adoc[`upstream/`], so nothing here needs `gitlab.eclipse.org`
+at build time. The 3 skips are the official TCK fixtures we do not pass yet — *10 of the
+13 pass* — listed in `adoc-tck-tests/official-tck/known-failures.txt`, which is a ratchet:
+a fixture that starts passing must be removed from it, so the count cannot drop.
 
 What works today:
 
@@ -35,7 +38,7 @@ The research notes live in <<docs/index.adoc#,`docs/`>> and are written in Ascii
 [source,console]
 ----
 $ mvn verify                 # build and test everything
-$ ./scripts/sync-tck.sh      # clone the official TCK (needs gitlab.eclipse.org)
+$ ./scripts/sync-tck.sh      # stage the official TCK (from upstream/, no network)
 $ ./run-tck.sh               # run the official harness; the source of truth
 ----
 
@@ -96,6 +99,5 @@ milestones and risks.
 == Next step
 
 Milestone M5 — turn locations on by default and verify the end-column-inclusive
-conversion against the harness. That, and everything else still outstanding in
-M3, needs `gitlab.eclipse.org`; see
-xref:docs/open-questions.adoc#blocker[the blocker].
+conversion. The three remaining TCK gaps are all locations, so M5 is what moves the
+pass count from 10 to 13.

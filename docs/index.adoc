@@ -14,9 +14,11 @@ Every claim is tagged with its confidence:
 *[secondary]*:: reported by a search engine summary of a primary source we could not fetch directly. Trustworthy enough to plan on, but re-check before it becomes normative in our code.
 *[inferred]*:: our own reading of the evidence. Not a fact about the spec.
 
-The main primary source, `gitlab.eclipse.org`, is *unreachable from this
-environment* (blocked by the sandbox egress policy). See
-xref:open-questions.adoc[Open questions] for what that cost us and how to fix it.
+These notes were written while `gitlab.eclipse.org` — the main primary source — was
+unreachable, which is what the *[secondary]* tags are about. The spec and the TCK are
+now committed under xref:../upstream/README.adoc[`upstream/`] and can be read directly;
+claims tagged *[secondary]* have not all been re-checked against them. See
+xref:open-questions.adoc[Open questions].
 
 == Pages
 

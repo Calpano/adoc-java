@@ -156,22 +156,34 @@ Practical notes:
 
 *[inferred, following xref:prior-art.adoc#asciidoc-kmp[asciidoc-kmp]'s approach]*
 
-Do *not* vendor the TCK into our tree (see
-xref:eclipse-projects.adoc[licensing]). Instead:
+The original plan was to keep the TCK out of our tree entirely and clone it on
+demand. We keep the pinning, but the copy is committed, because the environments
+this is built in cannot all reach `gitlab.eclipse.org` (see
+xref:../upstream/README.adoc[`upstream/`]; on licensing see
+xref:eclipse-projects.adoc[licensing]).
 
-* a `sync-tck.sh` script clones `{url-tck-repo}[asciidoc-tck]` into a gitignored
-  directory and records the commit hash in a checked-in file, so conformance
-  numbers are reproducible and the upstream bump is an explicit, reviewable
-  change;
+* `scripts/vendor-upstream.sh` fetches `{url-tck-repo}[asciidoc-tck]` at a pinned
+  commit into `upstream/asciidoc-tck`, recording the hash in
+  `upstream/pinned-commits.txt`, and `scripts/sync-tck.sh` stages that copy into the
+  gitignored `adoc-tck-tests/official-tck/repository` the harness reads — so
+  conformance numbers are reproducible and the upstream bump is an explicit,
+  reviewable change;
 * the official Node harness run is the *source of truth* for conformance;
 * a fast JUnit-based fixture replay over the same `*-input.adoc` /
   `*-output.json` pairs is the inner development loop.
 
-Conformance gate: *a parser change must never reduce the official pass count.*
+Conformance gate: *a parser change must never reduce the official pass count.* It is
+implemented in the fixture replay as `official-tck/known-failures.txt`: a fixture listed
+there may fail and is reported as skipped, a fixture not listed there may not fail, and a
+listed fixture that starts passing fails the build until it is removed. Today 10 of the 13
+fixtures pass; the three that do not are all locations (M5) — a container's location stops
+at its title instead of spanning its children, and verbatim content carries none at all.
 
-== Blocker in this environment
+== The TCK is here now
 
-`gitlab.eclipse.org` is blocked by the sandbox egress policy, so we cannot clone
-the TCK, count its tests, or run the harness from here. Everything above was
-reconstructed from implementations that do run it. See
-xref:open-questions.adoc[Open questions].
+Everything above was reconstructed from implementations that run the TCK, while
+`gitlab.eclipse.org` was blocked. The TCK itself is now committed at
+`upstream/asciidoc-tck` (13 `*-input.adoc` tests at the pinned commit) and
+`scripts/sync-tck.sh` stages it with no network. What still needs the network is
+`run-tck.sh`: the official harness is a Node project, so its `npm ci` needs
+`registry.npmjs.org`. See xref:open-questions.adoc[Open questions].

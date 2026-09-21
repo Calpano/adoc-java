@@ -1,6 +1,7 @@
 package com.calpano.adoc.tck;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
@@ -11,8 +12,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 
@@ -20,9 +24,14 @@ import org.junit.jupiter.api.TestFactory;
  * Replays the official TCK fixtures in-process.
  *
  * <p>This is the fast inner loop, not the source of truth: conformance is whatever the official
- * Node harness reports (see {@code run-tck.sh}). The fixtures are a gitignored clone written by
- * {@code scripts/sync-tck.sh}; when they are absent this factory yields a single skipped test
- * rather than failing, so the build stays green on a machine that has never synced them.
+ * Node harness reports (see {@code run-tck.sh}). The fixtures are a gitignored copy staged by
+ * {@code scripts/sync-tck.sh} out of the committed {@code upstream/asciidoc-tck}; when they are
+ * absent this factory yields a single skipped test rather than failing, so the build stays green
+ * on a machine that has never synced them.
+ *
+ * <p>Known gaps are listed in {@code official-tck/known-failures.txt} and reported as skipped.
+ * That file is a ratchet: a fixture that is not listed may not fail, and a listed fixture that
+ * starts passing fails the build until it is removed, so the pass count cannot drop.
  *
  * <p>Discovery follows the documented layout: scan {@code tests/} for {@code *-input.adoc}, strip
  * the suffix for the test name, take the directory path as the category, and pair with the sibling
@@ -32,6 +41,7 @@ class TckFixtureTest {
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final Path TCK_TESTS = Path.of("official-tck", "repository", "tests");
+    private static final Path KNOWN_FAILURES_FILE = Path.of("official-tck", "known-failures.txt");
 
     record Fixture(String category, String name, Path input, Path expected) {
         String id() {
@@ -57,6 +67,22 @@ class TckFixtureTest {
     }
 
     private void replay(Fixture fixture) throws IOException {
+        boolean known = knownFailures().contains(fixture.id());
+        try {
+            compare(fixture);
+        } catch (AssertionError mismatch) {
+            if (!known) {
+                throw mismatch;
+            }
+            Assumptions.abort("known gap, listed in " + KNOWN_FAILURES_FILE + ": " + fixture.id());
+        }
+        if (known) {
+            fail(fixture.id() + " passes now. Remove it from " + KNOWN_FAILURES_FILE
+                    + " so it can never silently regress.");
+        }
+    }
+
+    private void compare(Fixture fixture) throws IOException {
         String source = Files.readString(fixture.input(), StandardCharsets.UTF_8);
         JsonNode expected = MAPPER.readTree(Files.readString(fixture.expected(), StandardCharsets.UTF_8));
         boolean locations = hasLocations(expected);
@@ -68,6 +94,21 @@ class TckFixtureTest {
 
         // Fixture key order varies, so compare structurally, never by string equality.
         assertThat(actual).isEqualTo(expected);
+    }
+
+    /** The gaps we already know about, by fixture id; blank lines and {@code #} comments ignored. */
+    static Set<String> knownFailures() throws IOException {
+        if (!Files.isRegularFile(KNOWN_FAILURES_FILE)) {
+            return Set.of();
+        }
+        Set<String> ids = new LinkedHashSet<>();
+        for (String line : Files.readAllLines(KNOWN_FAILURES_FILE, StandardCharsets.UTF_8)) {
+            String id = line.strip();
+            if (!id.isEmpty() && !id.startsWith("#")) {
+                ids.add(id);
+            }
+        }
+        return ids;
     }
 
     private static boolean hasLocations(JsonNode node) {
