@@ -1,0 +1,108 @@
+= Specification status and roadmap
+:url-outline: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/blob/main/spec/outline.adoc
+:url-release-plan: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/blob/main/process/release-plan.adoc
+:url-kickoff: https://www.eclipse.org/lists/asciidoc-lang-dev/msg00001.html
+
+== Scope of the specification
+
+*[secondary]* The AsciiDoc Language Specification describes:
+
+* the syntax and grammar
+* the Abstract Semantic Graph (ASG)
+* Document Object Model (DOM) interfaces
+* the referencing system
+* designated extension points
+* processing phases
+* required integrations and behaviours
+
+*[secondary]* The compatibility target for the first stable version is "the
+AsciiDoc Language as described by Asciidoctor 2.0.x, as best as possible" — to
+minimise impact on existing documents — *without propagating deprecations*.
+
+== The five founding goals
+
+*[verified — from the {url-kickoff}[kickoff post]]*
+
+. Formally define AsciiDoc syntax using a grammar notation.
+. Stay compatible with documents that Asciidoctor processes today, while
+  clarifying ambiguous syntax.
+. Specify well-designed DOM and processor APIs, in pseudo-code with concrete
+  examples.
+. Focus the initial specification on the parsing and processing framework
+  rather than on mandatory output formats.
+. Possibly introduce a recursive-descent inline parser, to escape the
+  limitations of regex-based substitution.
+
+Goal 4 is the one that matters most for scoping our work: *the spec is about
+source text -> ASG, not about HTML*. HTML output is ours to design.
+
+Goal 5 is notable because Asciidoctor's inline handling is a fixed pipeline of
+regex substitutions; the spec direction is a real parser.
+
+== Milestones
+
+*[secondary — from a search summary of the {url-release-plan}[release plan]; unverified]*
+
+[cols="1,3"]
+|===
+|Milestone |Content
+
+|0.1.0
+|Finalised specification outline.
+
+|0.2.0
+|Specification Decision Records (SDRs) covering variable-length delimiters,
+parsing rules, block styles, the choice of grammar formalism, and formalisation
+of inline syntax.
+|===
+
+CAUTION: We could not reach the release plan or `spec/outline.adoc` directly, so
+the milestone list above is second-hand and possibly stale. There is no
+confirmed 1.0. Treat "which milestone is current" as an
+xref:open-questions.adoc[open question].
+
+== Grammar formalism: PEG
+
+*[secondary, corroborated]* The project selected *PEG* (Parsing Expression
+Grammar) as the formalism, not ABNF/EBNF. This is corroborated by the
+xref:grammar.adoc[parsing lab], whose grammars are written for the `peggy`
+parser generator and whose README states it is "primarily focused on exploring a
+PEG grammar for AsciiDoc".
+
+=== Why this matters for a Java implementation
+
+*[inferred]* PEG semantics are prescriptive, not incidental:
+
+* *Ordered choice* — `a / b` tries `a` first and only then `b`. There is no
+  ambiguity and no longest-match rule. A hand-written recursive-descent parser
+  reproduces this naturally; a table-driven LL/LR generator does not.
+* *Unlimited lookahead* with syntactic predicates (`&`, `!`). AsciiDoc needs
+  this constantly — "is this line a delimiter?", "is this `*` a list marker or
+  bold?".
+* *No separate lexer.* PEG is scannerless. Tokenising AsciiDoc up front is a
+  known dead end because the meaning of `*`, `_`, `.`, `|` is contextual.
+
+So the natural Java shapes are: a hand-written scannerless recursive-descent
+parser with a packrat-style memo table, or a PEG generator
+(`parboiled`/`Rats!`/`canopy`-style). A hand-written parser keeps error
+recovery and source locations under our control, which the ASG demands.
+
+== Processing phases
+
+*[inferred from the ASG and TCK evidence]* The pipeline the spec implies:
+
+[source]
+----
+source text
+  -> preprocessor   (include::, ifdef/ifndef/ifeval, line-level)
+  -> block parse    (document, sections, blocks, list structure)
+  -> inline parse   (spans, refs, macros, within block principal text)
+  -> ASG            (resolved: attributes, xrefs, includes applied)
+  -> converter      (out of scope for the spec's first version)
+----
+
+The TCK exercises the *ASG* stage. The distinction the ASG draws between
+"official schema nodes" and "must be resolved before serialising" nodes
+(comments, conditionals, includes, footnotes, callouts, citations) tells us
+which constructs the spec expects to be *gone* by the time the graph is final.
+See xref:asg.adoc#extension-nodes[extension nodes].

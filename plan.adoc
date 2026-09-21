@@ -1,0 +1,335 @@
+= Architecture and implementation plan
+:toc: macro
+:toclevels: 3
+
+toc::[]
+
+== Decisions
+
+Settled 2026-09-21. These are inputs to everything below, not proposals.
+
+[cols="1,2,3"]
+|===
+|Topic |Decision |Consequence
+
+|Java baseline |*Java 25 (LTS)* |Records, sealed interfaces, pattern matching for `switch`, module import declarations. Consumers must be on 25.
+|Coordinates |*`com.calpano.adoc` : `adoc-*`* |Sidesteps the Eclipse "AsciiDoc(R)" trademark while staying searchable.
+|Dependencies |*Jackson where useful* |Jackson in `adoc-asg` and the adapter. Core model and parser stay dependency-free.
+|v1 scope |*ASG conformance + round-trip + HTML converter* |An `adoc-html` module ships in v1.
+|Parser technique |*Hand-written scannerless recursive descent* |PEG-ordered-choice semantics, memoised. No codegen.
+|Round-trip strictness |*Byte-exact modulo line endings* |CRLF normalised to LF on read; the document's dominant ending is re-emitted.
+|Repository |*`main2` stays an orphan branch* |Own line of history. Never merges into `main`.
+|Network |*Unblock `gitlab.eclipse.org`* |Required from M3 on. See xref:docs/open-questions.adoc#blocker[the blocker] — not yet in effect.
+|===
+
+== Goals
+
+. *Pure Java.* No JRuby, no Kotlin stdlib, no Ruby runtime. Maven-built, Java 25.
+. *TCK-testable.* A CLI adapter the official Eclipse AsciiDoc TCK harness can
+  drive, emitting official ASG JSON. Conformance is measured, tracked and never
+  allowed to regress.
+. *Lossless round-trip.* `generate(parse(s)) == s`, byte for byte, modulo line
+  endings. Syntactic choices are memorised so that editing one node leaves the
+  rest of the file untouched.
+. *Programmatic authoring.* Build and edit documents in code, then generate
+  idiomatic `.adoc`.
+. *HTML output.* A converter from the model to HTML.
+
+=== Non-goals for v1
+
+PDF and DocBook output; an extension/plugin runtime; Asciidoctor API
+compatibility; a TripleText bridge.
+
+== The central design idea
+
+One model, three exits.
+
+[source]
+----
+                           ┌── generate() ─────────► .adoc   (lossless, splicing)
+.adoc ──parse()──► DocumentModel ──┼── AsgView.of() ───────► ASG JSON (resolved, for the TCK)
+   ▲                       └── HtmlConverter ──────► HTML
+   │                               │
+   └──── edit programmatically ────┘
+----
+
+`DocumentModel` is a *superset* of the xref:docs/asg.adoc[ASG]: it additionally
+retains comments, `include::` directives, conditionals, raw attribute
+references, whitespace, and the concrete spelling of every construct that
+AsciiDoc can write more than one way. The ASG is a lossy *projection* of it,
+produced on demand for conformance testing.
+
+This is the one structural decision everything else follows from. Details and
+the deviation inventory: xref:docs/document-model.adoc[Internal document model].
+
+== Module layout
+
+A Maven multi-module build rooted at `main2/`, groupId `com.calpano.adoc`.
+
+[cols="1,1,3"]
+|===
+|Module |Runtime deps |Responsibility
+
+|`adoc-model`
+|none
+|The document model: sealed `Block`/`Inline` hierarchies as records, `SourceSpan`,
+per-node `Syntax` records, trivia, immutable tree with wither-style edits and a
+builder DSL. The public API.
+
+|`adoc-parser`
+|`adoc-model`
+|Four-layer scannerless recursive-descent parser: preprocessor, block, inline,
+attrlist. Produces a fully span-annotated model. Never discards input.
+
+|`adoc-generator`
+|`adoc-model`
+|Model -> `.adoc`. Splices verbatim source for clean subtrees; renders from
+`Syntax` for dirty or synthesised ones. Also hosts the normalising formatter.
+
+|`adoc-asg`
+|`adoc-model`, Jackson
+|Model -> official ASG JSON. Resolution passes (attributes, includes,
+conditionals, xrefs). *Fails loudly* on any node with no official serialisation.
+
+|`adoc-html`
+|`adoc-model`
+|Model -> HTML. Deliberately downstream of everything else, so churn here cannot
+destabilise the parser.
+
+|`adoc-tck-adapter`
+|`adoc-parser`, `adoc-asg`, Jackson
+|The CLI the TCK harness spawns. stdin JSON in, ASG JSON on stdout, nothing else
+on stdout. Shaded jar; later a native image.
+
+|`adoc-tck-tests`
+|test scope
+|TCK sync script + pinned commit, JUnit fixture replay, conformance report.
+
+|`adoc-cli`
+|later
+|Developer CLI: parse, format, dump ASG, dump model, convert to HTML.
+|===
+
+Rationale for splitting `model` from `parser`: consumers who only build
+documents programmatically should not pull in the parser, and the generator must
+not be able to depend on parser internals.
+
+`adoc-model`, `adoc-parser`, `adoc-generator` and `adoc-html` stay
+dependency-free; Jackson enters only where JSON genuinely is the domain.
+
+== Technology choices
+
+[cols="1,2,3"]
+|===
+|Area |Choice |Why
+
+|Language
+|Java 25, `--release 25`
+|Sealed interfaces plus pattern matching for `switch` give exhaustive,
+compiler-checked traversal of the node hierarchy — the single biggest
+ergonomics win available to a tree-walking codebase.
+
+|Build
+|Maven 3.9+, multi-module
+|`maven-toolchains-plugin` pins the JDK; `maven-enforcer-plugin` keeps the
+dependency budget honest (banned transitives on the core modules).
+
+|JSON
+|Jackson (`jackson-databind`)
+|In `adoc-asg` and the adapter only. Its `JsonNode` equality is exactly the
+structural comparison the TCK needs, which also makes it the right tool in tests.
+
+|Parser technique
+|Hand-written scannerless recursive descent, PEG-ordered choice, memoised
+|AsciiDoc is context-sensitive at the character level; a separate lexer cannot
+work. We need exact control of spans and error recovery for the splice.
+See xref:docs/grammar.adoc[Grammar].
+
+|Testing
+|JUnit 5, AssertJ, jqwik (property-based), Jackson (structural JSON compare)
+|The round-trip and idempotence guarantees are property-shaped; TCK comparison
+is structural-JSON-shaped.
+
+|Formatting / static analysis
+|Spotless + google-java-format; Error Prone + NullAway
+|Cheap, and NullAway pays off in a tree-walking codebase.
+
+|Benchmarks
+|JMH, in a non-published module
+|Parser throughput and adapter startup are both things we will want to defend.
+|===
+
+== Parser architecture
+
+Mirrors the four grammars of the
+xref:docs/grammar.adoc[AsciiDoc Parsing Lab], because that split is a real
+design decision and not an accident:
+
+[source]
+----
+  source text  ──►  LineEndings.normalise()   (CRLF -> LF; dominant ending recorded)
+      │
+      ▼
+  ┌─────────────────┐   line-level: include::, ifdef/ifndef/ifeval, attribute
+  │  Preprocessor   │   entries. Records directives; does NOT destroy them.
+  └────────┬────────┘
+           ▼
+  ┌─────────────────┐   document header, sections, delimited blocks, lists,
+  │  BlockParser    │   dlists, block metadata. Calls AttrListParser for [...].
+  └────────┬────────┘
+           ▼
+  ┌─────────────────┐   spans (constrained/unconstrained), refs, macros,
+  │  InlineParser   │   passthroughs, escapes. Runs on block principal text.
+  └────────┬────────┘
+           ▼
+   DocumentModel  (every node span-annotated, no input discarded)
+----
+
+Three invariants the parser must hold from the first commit, because retrofitting
+them is expensive:
+
+. *Nothing is discarded.* Every byte is inside a node's span or in recorded trivia.
+. *Spans are exact, non-overlapping, half-open offsets* into the normalised
+  buffer. Line/column is derived — the ASG needs 1-based, end-*inclusive*
+  line/col, so convert at the edge.
+. *Syntax choices are captured at the point of decision*, not reconstructed later.
+
+Line endings are normalised once, before parsing; the document records its
+dominant ending and the generator re-applies it. Spans therefore always index
+the normalised buffer, which removes a whole class of off-by-one bugs.
+
+Error handling: no exceptions for malformed input. The parser produces a model
+plus a diagnostics list, and falls back to "this is a paragraph" — matching
+AsciiDoc's forgiving nature and keeping the round-trip guarantee intact even for
+broken files.
+
+== TCK integration
+
+The mechanics are in xref:docs/tck.adoc[the TCK page]. The plan:
+
+. `scripts/sync-tck.sh` clones `asciidoc-tck` into a gitignored directory and
+  writes the commit hash to a *checked-in* `tck-commit.txt`, so conformance
+  numbers are reproducible and upstream bumps are reviewable.
+. `adoc-tck-adapter` builds a shaded jar; a wrapper script is what the harness
+  spawns.
+. Two speeds:
++
+[horizontal]
+Inner loop:: a JUnit parameterised test replays the same
+`*-input.adoc` / `*-output.json` pairs in-process. Fast, debuggable.
+Source of truth:: the real Node harness, run via `./run-tck.sh` and in CI.
+. `TCK_LOCATIONS=false` (default, initially) omits `location` keys entirely, so
+  the harness compares structurally while our positions mature. Flip to `true`
+  as a milestone.
+. *The gate: a change may never reduce the official pass count.* CI publishes
+  the count and fails on a decrease.
+
+== Testing strategy
+
+[cols="1,3"]
+|===
+|Layer |What it proves
+
+|TCK replay (in-process)
+|ASG conformance, fast.
+
+|Official TCK harness (CI)
+|ASG conformance, for real.
+
+|Round-trip property
+|`generate(parse(s)) == s` (modulo line endings) over the TCK corpus, our own
+corpus, and *this repository's own `.adoc` files*. Cheap, brutal, catches everything.
+
+|Idempotence property
+|`generate(parse(generate(parse(s))))` is stable.
+
+|Splice locality
+|After editing node `N`, output differs from the original only within `N`'s span.
+
+|Semantic invariance
+|A pure syntax change (shorthand -> named attributes) leaves `AsgView` byte-identical.
+
+|Generative (jqwik)
+|Build random models, generate, re-parse, compare models. Finds the cases nobody
+writes fixtures for.
+
+|Golden-file tests
+|`normalise()` output and HTML output are stable; the formatter covers every row
+of the deviation table.
+|===
+
+== Milestones
+
+[cols="1,2,3"]
+|===
+|# |Deliverable |Exit criterion
+
+|*M0* ✔
+|Maven skeleton
+|*Done.* Parent POM, seven modules, GitHub Actions running `mvn verify` on JDK 25.
+
+|*M1* ✔
+|Model + generator
+|*Done.* A document built in code renders to `.adoc`; syntactic choices live on
+the nodes that make them.
+
+|*M2* ✔
+|Block parser + round-trip
+|*Done.* Paragraphs, sections, delimited blocks (including tables), lists,
+dlists, attrlists, comments, breaks, macros. `render(parse(s)) == s` over the
+sample corpus and this project's own `.adoc` files.
+
+|*M3* ◐
+|ASG projection + TCK adapter
+|*Partly done.* The projection and the adapter jar exist and are tested against
+the node shapes the TCK documents, including the documented paragraph fixture
+with exact locations. Outstanding: running the real harness, which needs
+`gitlab.eclipse.org`.
+
+|*M4*
+|Inline parser
+|Spans (constrained/unconstrained), refs, macros, escapes, passthroughs.
+Pass count up; `inline/` TCK categories green.
+
+|*M5*
+|Locations on
+|`TCK_LOCATIONS=true` by default; end-column-inclusive conversion verified; pass
+count does not drop.
+
+|*M6*
+|Processing phase
+|`include::`, conditionals, attribute substitution, xref resolution — as a
+*non-destructive* pass, so round-trip still holds.
+
+|*M7*
+|HTML converter
+|`adoc-html` renders the model; golden-file tests over the corpus.
+|===
+
+M0–M2 do not need network access. *M3 onward requires `gitlab.eclipse.org` to be
+reachable* — see xref:docs/open-questions.adoc#blocker[the blocker].
+
+== Risks
+
+[cols="1,3"]
+|===
+|Risk |Mitigation
+
+|The spec is a moving target; our ASG shape is reconstructed, not normative
+|Fetch `asg/schema.json` as soon as the network allows and diff it against our
+serialiser. Keep the serialiser a thin, single-file mapping so the diff is cheap.
+
+|Round-trip and ASG conformance pull in opposite directions
+|They do not conflict if the model is a strict superset and the ASG is a
+projection. Enforce it: `AsgView` is the *only* code allowed to drop information.
+
+|JVM startup cost, one process per TCK test
+|Measure first. AppCDS, then `jlink`, then GraalVM native image if needed.
+
+|HTML output churn destabilises the parser
+|`adoc-html` depends only on `adoc-model` and nothing depends on it. It cannot
+force a model change without that being an explicit, visible decision.
+
+|Java 25 baseline narrows adoption
+|Accepted deliberately. Revisit only if a real consumer is blocked.
+|===

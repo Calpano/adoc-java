@@ -1,0 +1,136 @@
+= The Abstract Semantic Graph (ASG)
+:url-schema: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/blob/main/asg/schema.json
+
+The ASG is the specification's document model and *the thing the TCK compares*.
+It is defined by `asg/schema.json` in the `asciidoc-lang` repository, as a JSON
+Schema. *[secondary — we could not fetch the file; the shape below is
+reconstructed from two independent implementations that target it.]*
+
+"Semantic" rather than "syntax" graph: it is the *resolved* state, after
+attributes are substituted, cross-references resolved and includes applied.
+
+== Node model
+
+Every node is an object with at least `name` and `type`.
+
+[cols="1,1,1,3"]
+|===
+|Field |Type |Required |Meaning
+
+|`name` |string |yes |`document`, `paragraph`, `section`, `list`, `listItem`, `dlist`, `dlistItem`, `listing`, `sidebar`, `break`, `heading`, `span`, `ref`, `text`, ...
+|`type` |string |yes |`block`, `inline`, or `string`
+|`blocks` |array |no |child *block* nodes
+|`inlines` |array |no |child *inline* nodes
+|`value` |string |no |the text, for `type: "string"` nodes
+|`variant` |string |no |sub-kind: for spans `strong`/`emphasis`/`monospace`/`mark`/`subscript`/`superscript`; for lists `ordered`/`unordered`; for breaks `thematic`/`page`
+|`form` |string |no |for spans `constrained` (`*b*`) / `unconstrained` (`**b**`); for blocks `delimited` / `macro` / (paragraph, implied)
+|`marker` |string |no |list and dlist item marker, verbatim from source
+|`delimiter` |string |no |the actual delimiter line for delimited blocks
+|`target` |string |no |macro / ref target
+|`level` |int |no |section and heading level
+|`title` |array |no |inline nodes — section titles and block titles
+|`header` |object |no |document header (`title` inlines + location)
+|`attributes` |object |no |document attributes (on `document`) or node attributes
+|`metadata` |object |no |block metadata: `attributes`, `roles`, `options`
+|`location` |array |no |`[start, end]`, see <<locations>>
+|===
+
+The critical design property: *`name` / `variant` / `form` are fields, not
+distinct node classes.* New syntax is mostly parser work, not new node types.
+*[verified — stated explicitly in asciidoc-kmp's architecture docs, and visible
+in its schema-faithful serialiser.]*
+
+[#locations]
+== Locations
+
+[source,json]
+----
+"location": [ { "line": 1, "col": 1 }, { "line": 1, "col": 43 } ]
+----
+
+* Lines and columns are *1-based*.
+* *The end column is INCLUSIVE* — the last column the node occupies, not one
+  past it. *[verified]* This is called out as "the single most common source of
+  off-by-one mismatches against the harness".
+* If output contains *no* `location` keys at all, the TCK harness compares with
+  locations stripped. That is an intentional escape hatch for implementations
+  whose positions are incomplete. *[verified]*
+
+*[inferred]* Design implication for us: carry a `(line, col)` pair on every
+node from day one, and make location emission a *flag* on the serialiser so we
+can turn it off while the parser matures and still pass structural tests.
+
+== Worked examples
+
+.`document` with one paragraph
+[source,json]
+----
+{
+  "name": "document",
+  "type": "block",
+  "blocks": [
+    {
+      "name": "paragraph",
+      "type": "block",
+      "inlines": [
+        { "name": "text", "type": "string",
+          "value": "A paragraph that consists of a single line.",
+          "location": [{"line":1,"col":1},{"line":1,"col":43}] }
+      ],
+      "location": [{"line":1,"col":1},{"line":1,"col":43}]
+    }
+  ],
+  "location": [{"line":1,"col":1},{"line":1,"col":43}]
+}
+----
+
+.Inline-only result for `*s*` — a bare ARRAY, not a document
+[source,json]
+----
+[
+  { "name": "span", "type": "inline", "variant": "strong", "form": "constrained",
+    "inlines": [
+      { "name": "text", "type": "string", "value": "s",
+        "location": [{"line":1,"col":2},{"line":1,"col":2}] }
+    ],
+    "location": [{"line":1,"col":1},{"line":1,"col":3}] }
+]
+----
+
+== Rules that are easy to get wrong
+
+*[verified]*
+
+. *Multi-line plain text is ONE text node* whose `value` contains the embedded
+  `\n` — not one node per source line.
+. *Inline fixtures return a bare array* of inline nodes, not a `document`.
+. Lists use `variant` + `marker`; items are `listItem` nodes carrying
+  `principal` (the item's own inline content) plus optional `blocks` (attached
+  blocks).
+. Description lists are `dlist` / `dlistItem`, where `terms` is an *array of
+  arrays* of inline nodes (one inline sequence per term).
+. `attributes` is required on `document` — as a possibly-empty object — *when a
+  header exists*.
+. Block metadata is nested: `metadata.attributes` (with `style` and `id` folded
+  in), `metadata.roles`, `metadata.options`.
+
+[#extension-nodes]
+== What is deliberately NOT in the schema
+
+*[verified — an ASG-native implementation refuses to serialise these]*
+
+These constructs must be *resolved away* by the processing phase (or by an
+extension) before the graph is serialised:
+
+* comments (block and line)
+* `include::` directives
+* conditional blocks (`ifdef`/`ifndef`/`ifeval`)
+* attribute references
+* footnotes, citations, bibliography entries
+* callouts
+* raw/pre-rendered output
+* generic inline macros — *the official ASG has no generic macro node*
+* *tables* — as of the draft schema there is no table shape at all
+
+This is the single most useful piece of scoping information we have: it tells us
+what the ASG stage owes the TCK, and what belongs in a pre-ASG processing pass.

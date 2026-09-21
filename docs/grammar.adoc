@@ -1,0 +1,153 @@
+= The PEG grammar
+:url-lab: https://github.com/opendevise/asciidoc-parsing-lab
+:url-peggy: https://peggyjs.org/documentation.html
+
+== The parsing lab
+
+*[verified — cloned and read]* {url-lab}[`opendevise/asciidoc-parsing-lab`] is
+Dan Allen and Sarah White's incubator for the formal grammar. Its README states
+the grammars "will be contributed to the AsciiDoc Language Specification and
+TCK". It is EPL-2.0, mirrors the TCK's data-driven `-input.adoc` /
+`-output.json` test layout, and is generated with {url-peggy}[peggy].
+
+It is explicitly *"highly experimental and incomplete… not a standalone AsciiDoc
+processor"* — but it is the closest thing to a normative grammar that we can
+actually read.
+
+== Four grammars, not one
+
+*[verified]* The syntax is split across four PEG grammars:
+
+[cols="1,1,3"]
+|===
+|Grammar |Lines |Role
+
+|`asciidoc-preprocessor.pegjs` |239 |line-level pass: `include::`, `ifdef`/`ifndef`, conditional lines, attribute entries, enough block structure to know where conditionals may appear
+|`asciidoc-block.pegjs` |580 |the document/block grammar: header, sections, blocks, lists, dlists, metadata
+|`asciidoc-inline.pegjs` |201 |spans, macros, xref shorthands, constrained/unconstrained forms, escaping
+|`asciidoc-attrlist.pegjs` |162 |the `[...]` attribute list, including shorthand (`#id`, `.role`, `%option`) and quoted values
+|===
+
+*[inferred]* This layering is itself a design decision we should copy: the
+attrlist grammar is reusable wherever `[...]` appears, and inline parsing runs
+on already-delimited block principal text rather than on the whole document.
+
+The README notes the preprocessor is "woefully incomplete" and that the block
+grammar was sorted out first — with an open question of whether the two will be
+folded together.
+
+== Rule inventory
+
+Useful as a checklist of what the grammar currently covers.
+
+.`asciidoc-block.pegjs`
+[source]
+----
+document header doctitle author_info_line author_info_item author_name
+attribute_entry attribute_name attribute_value body compound_block_contents
+section_block block attached_block attributes block_metadata
+block_attribute_line block_title_line section_or_discrete_heading
+discrete_heading heading paragraph indented listing_delimiter_line
+listing_contents listing literal_delimiter_line literal_contents literal
+example_delimiter_line example sidebar_delimiter_line sidebar list list_marker
+list_item_principal list_item_principal_interrupting_line list_continuation
+list_item dlist dlist_term dlist_term_for_current_item dlist_item image
+remainder any_block_delimiter_line line indented_line attrlist space lf eof
+eol offset
+----
+
+.`asciidoc-inline.pegjs`
+[source]
+----
+root node span code emphasis strong open macro
+unconstrained_{code,emphasis,strong,open}[_other]
+constrained_{code,emphasis,strong,open}[_other]
+xref_shorthand saved_passthrough url_macro macro_target attrlist_other
+other_left other_right escaped alpha_d not_mark_or_space
+constrained_left_mark[_in_code|_in_emphasis|_in_strong|_in_open]
+colon space any offset
+----
+
+.`asciidoc-attrlist.pegjs`
+[source]
+----
+block_attrlist block_attrlist_with_shorthands block_shorthand_attrs
+block_anchor block_style block_shorthand_attr block_attrs block_attr
+block_attr_name idname block_attr_val
+double_quoted_attr_val single_quoted_attr_val unquoted_attr_val offset
+----
+
+.`asciidoc-preprocessor.pegjs`
+[source]
+----
+document body block heading listing listing_delimiter_line literal
+literal_delimiter_line example example_delimiter_line sidebar
+sidebar_delimiter_line any_block_delimiter_line paragraph list list_marker
+list_item attached_block attribute_entry conditional_lines pp_conditional_pair
+pp pp_directive pp_include pp_conditional_short pp_conditional attribute_name
+attribute_names attribute_value line space lf eof eol offset
+----
+
+Three things jump out *[inferred]*:
+
+* Every grammar defines an `offset` rule — *source positions are a first-class
+  grammar concern*, not an afterthought. Matches the ASG's location requirement.
+* `constrained_left_mark_in_code` / `_in_emphasis` / `_in_strong` / `_in_open`:
+  the constrained-span rules are *context-sensitive on the enclosing span*.
+  A naive regex substitution pass cannot express this; a recursive-descent
+  parser threading an "enclosing mark" parameter can.
+* `saved_passthrough` confirms passthroughs are stashed and restored around
+  inline parsing, as in Asciidoctor.
+
+== Known-unmapped syntax
+
+*[verified — the lab's own list]* Not yet mapped, or not fully:
+
+open block; quote/verse block; pass/stem block; thematic and page breaks;
+intrinsic document attributes; attribute entry with multiline value; attribute
+entry with value enclosed in pass macro; revision info line; *tables*; `ifeval`
+directive; variable-length delimiter lines and block nesting in the
+preprocessor; line and block comments; inline replacements; backslash escaping
+for blocks; thorough backslash escaping for inlines; `lines`/`tags`/`leveloffset`
+attributes on `include::`; the `optional` option on `include::`; automatic ID
+generation for headings; anchor on dlist term; anchor on list item; inline
+double and single quotes; inline image macro; inline footnote macro; inline UI
+macros (`btn`, `kbd`, `menu`); inline xref macro; inline index term macro and
+shorthands; block video and audio macros; block `toc` macro; callouts in
+verbatim blocks; Unicode `Alpha` property when matching letters.
+
+*[inferred]* Note the overlap with xref:asg.adoc#extension-nodes[what the ASG
+schema does not define] — tables, comments, conditionals, footnotes, callouts.
+These are genuinely unsettled in the spec, not merely unimplemented. We should
+*not* invent ASG shapes for them; we should model them as our own pre-ASG nodes
+and refuse to serialise them, exactly as an existing implementation does.
+
+== Implementation approach for Java
+
+*[inferred]* Options, with a recommendation:
+
+[cols="1,2,2"]
+|===
+|Approach |Pro |Con
+
+|Hand-written scannerless recursive descent
+|Full control of locations and error recovery; direct PEG-ordered-choice
+semantics; no build-time codegen; easiest to debug
+|We write the backtracking and memoisation ourselves
+
+|A PEG generator on the JVM (parboiled2-style, Rats!, canopy)
+|Grammar stays close to the lab's `.pegjs`
+|Java-side PEG generators are mostly unmaintained; codegen in the build; worse
+error messages and location control
+
+|ANTLR4
+|Alive, excellent tooling
+|ALL(*) is not PEG; AsciiDoc's contextual delimiters fight a separate lexer.
+Poor fit.
+|===
+
+*Recommendation: hand-written recursive descent*, with the lab's four-grammar
+split as the module structure, and the `.pegjs` files kept as a reference to
+diff against. This also matches goal 5 of the spec (a real recursive-descent
+inline parser) and is what the two most spec-faithful implementations
+(asciidoc-kmp, asciidocr) both do.

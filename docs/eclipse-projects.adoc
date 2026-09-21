@@ -1,0 +1,84 @@
+= Eclipse projects and governance
+:url-wg-charter: https://www.eclipse.org/org/working-groups/asciidoc/charter/
+:url-tlp: https://projects.eclipse.org/projects/asciidoc
+:url-lang-pmi: https://projects.eclipse.org/projects/asciidoc.asciidoc-lang
+:url-wg-site: https://asciidoc-wg.eclipse.org/
+:url-lang-repo: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang
+:url-tck-repo: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-tck
+:url-site-repo: https://gitlab.eclipse.org/eclipse-wg/asciidoc-wg/asciidoc.org
+:url-kickoff: https://www.eclipse.org/lists/asciidoc-lang-dev/msg00001.html
+
+== The shape of it
+
+[source]
+----
+AsciiDoc Working Group  (eclipse-wg/asciidoc-wg)   <- funding, charter, asciidoc.org
+└── AsciiDoc Top-Level Project  (asciidoc)          <- projects.eclipse.org/projects/asciidoc
+    └── AsciiDoc Language  (asciidoc.asciidoc-lang) <- the spec project
+        ├── asciidoc-lang  repo   -> spec, docs, ASG schema
+        └── asciidoc-tck   repo   -> conformance kit
+----
+
+*[secondary]* The AsciiDoc Top-Level Project hosts projects at the Eclipse
+Foundation that are either initiated by the AsciiDoc Working Group or that
+pertain to the AsciiDoc language and are sanctioned by that working group.
+
+== Projects
+
+[cols="1,2,2"]
+|===
+|Name |Repository |Purpose
+
+|AsciiDoc Language
+|{url-lang-repo}[`eclipse/asciidoc-lang/asciidoc-lang`]
+|The specification, the language documentation, and `asg/schema.json`.
+
+|AsciiDoc TCK
+|{url-tck-repo}[`eclipse/asciidoc-lang/asciidoc-tck`]
+|Technology Compatibility Kit — verifies an AsciiDoc processor against the spec.
+
+|asciidoc.org
+|{url-site-repo}[`eclipse-wg/asciidoc-wg/asciidoc.org`]
+|Working-group website content.
+|===
+
+Note that the TCK is a *separate repository* from the spec, but is administered
+by the same `asciidoc-lang` project. *[secondary]*
+
+== Governance
+
+[horizontal]
+Process:: Eclipse Foundation Specification Process (EFSP). *[secondary]* The EFSP
+requires implementation-driven development: something must implement a feature
+before the specification adopts it. *[verified — stated in the kickoff post]*
+Hosting:: Eclipse Foundation's own GitLab instance (`gitlab.eclipse.org`), not
+GitHub. Issues and merge requests live there. *[verified]*
+Mailing list:: `asciidoc-lang-dev`, archived at {url-kickoff}[eclipse.org/lists/asciidoc-lang-dev]. *[verified]*
+
+== Licensing and trademarks
+
+[horizontal]
+Spec and code:: Eclipse Public License v2.0 (EPL-2.0). *[secondary]*
+Trademarks:: "AsciiDoc(R)" and "AsciiDoc Language(TM)" are trademarks of the
+Eclipse Foundation, Inc. *[verified — the trademark notice appears verbatim in the
+EPL-2.0-licensed `asciidoc-parsing-lab` README]*
+
+=== What this means for us
+
+*[inferred]* EPL-2.0 is a weak-copyleft, file-level licence. It is compatible
+with building a separately-licensed Java implementation, but if we vendor
+spec-derived artefacts (the ASG JSON schema, TCK fixtures, the PEG grammars)
+into our source tree, those files carry EPL-2.0 and must keep their notices.
+The cleanest route is to consume the TCK as a *synced external checkout* rather
+than a vendored copy — which is exactly what
+xref:prior-art.adoc#asciidoc-kmp[asciidoc-kmp] does with a `sync-official-tck.sh`
+script and a gitignored clone directory. Trademark use also means we should not
+name the artifact "AsciiDoc something" without checking the WG's trademark policy.
+
+== Origin
+
+*[verified]* From the project kickoff post by Dan Allen: the initiative seeks to
+"create an official, verifiable grammar for the AsciiDoc syntax and nomenclature"
+to prevent fragmentation across implementations, while deliberately avoiding
+over-specification of output formats. The initial contribution to the repository
+was derived from Asciidoctor's user-facing documentation.
