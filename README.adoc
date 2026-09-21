@@ -9,10 +9,52 @@ toc::[]
 
 == Status
 
-Phase 0 — *knowledge collection*. No code yet.
+Milestones *M0–M2 are done and M3 is partly done*; see xref:plan.adoc[the plan].
+`mvn verify` is green: 80 tests, one skipped (the official TCK is not synced —
+`gitlab.eclipse.org` is blocked from this environment).
+
+What works today:
+
+* parse `.adoc` into a lossless, span-annotated document model
+* `render(parse(s)) == s`, byte for byte, over a corpus that includes this
+  project's own `.adoc` files
+* splice-based editing: replacing one block rewrites only that block
+* an ASG projection, and a TCK adapter jar that speaks the harness's wire protocol
+* a first-cut HTML converter
+
+Not yet: the inline parser (M4), so a block's principal text is still one text
+node; source locations are implemented but off by default (M5); the processing
+phase — includes, conditionals, attribute substitution (M6).
 
 The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
 (dogfooding the format we intend to parse).
+
+== Build
+
+[source,console]
+----
+$ mvn verify                 # build and test everything
+$ ./scripts/sync-tck.sh      # clone the official TCK (needs gitlab.eclipse.org)
+$ ./run-tck.sh               # run the official harness; the source of truth
+----
+
+Published modules target Java 25. The build lowers the release level
+automatically on an older JDK so tests still run, but a release build must use 25.
+
+== Modules
+
+[cols="1,3"]
+|===
+|Module |Responsibility
+
+|`adoc-model` |The lossless document model: nodes, spans, concrete syntax. Zero dependencies.
+|`adoc-parser` |Scannerless recursive-descent parser. Never discards input.
+|`adoc-generator` |Model to `.adoc`, by splicing or by rendering.
+|`adoc-asg` |Projection onto the official ASG. The only code allowed to drop information.
+|`adoc-html` |Model to HTML. Nothing depends on it.
+|`adoc-tck-adapter` |The CLI the TCK harness spawns.
+|`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
+|===
 
 == Contents
 

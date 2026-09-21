@@ -1,0 +1,11 @@
+target/
+*.class
+*.jar
+
+# The official TCK is synced by scripts/sync-tck.sh, never committed.
+adoc-tck-tests/official-tck/repository/
+
+.idea/
+*.iml
+.vscode/
+dependency-reduced-pom.xml

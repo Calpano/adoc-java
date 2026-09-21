@@ -1,0 +1,388 @@
+package com.calpano.adoc.parser;
+
+import com.calpano.adoc.model.Attachment;
+import com.calpano.adoc.model.AttrList;
+import com.calpano.adoc.model.Block;
+import com.calpano.adoc.model.BlockMeta;
+import com.calpano.adoc.model.BreakKind;
+import com.calpano.adoc.model.DListItem;
+import com.calpano.adoc.model.DelimiterKind;
+import com.calpano.adoc.model.Document;
+import com.calpano.adoc.model.ListItem;
+import com.calpano.adoc.model.ListKind;
+import com.calpano.adoc.model.MetaLine;
+import com.calpano.adoc.model.Source;
+import com.calpano.adoc.model.SourceSpan;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.regex.Matcher;
+
+/**
+ * The block-level parser.
+ *
+ * <p>Scannerless and context-sensitive: the meaning of a line depends on where it is read, so
+ * there is no token stream and the dispatch order in {@link #parseBlock} is load-bearing. It
+ * resolves the ambiguities the way PEG ordered choice does — delimiters before list markers,
+ * because {@code ****} is a sidebar and {@code * } is a bullet.
+ *
+ * <p>The parser never discards input. Every byte ends up in a block, in a metadata line, or in a
+ * recorded gap, which is what makes {@code render(parse(s)).equals(s)} hold.
+ */
+public final class BlockParser {
+
+    private final LineReader reader;
+    private final Source source;
+
+    private BlockParser(Source source) {
+        this.source = source;
+        this.reader = new LineReader(source.text());
+    }
+
+    public static Document parse(String raw, String origin) {
+        Source source = Source.of(raw, origin);
+        BlockParser parser = new BlockParser(source);
+        Blocks blocks = parser.parseBlocks(null);
+        return new Document(blocks.blocks(), blocks.trailingGap(), source.endsWithNewline(), source);
+    }
+
+    public static Document parse(String raw) {
+        return parse(raw, "<memory>");
+    }
+
+    /** A run of blocks plus the whitespace that followed them. */
+    private record Blocks(List<Block> blocks, String trailingGap) {}
+
+    /**
+     * Parses blocks until {@code stop} matches the next significant line, or until end of input.
+     * The gap preceding the stopping line is returned rather than consumed into a block.
+     */
+    private Blocks parseBlocks(Predicate<Line> stop) {
+        List<Block> blocks = new ArrayList<>();
+        while (true) {
+            String gap = reader.consumeBlankLines();
+            if (reader.atEnd() || (stop != null && stop.test(reader.peek()))) {
+                return new Blocks(blocks, gap);
+            }
+            blocks.add(parseBlock(consumeMeta(gap)));
+        }
+    }
+
+    /**
+     * Consumes the contiguous metadata lines that belong to the next block.
+     *
+     * <p>If the run is followed by a blank line or end of input it was not metadata after all, so
+     * the reader is rewound and the lines are parsed as ordinary content.
+     */
+    private BlockMeta consumeMeta(String gapBefore) {
+        int mark = reader.mark();
+        List<MetaLine> lines = new ArrayList<>();
+        while (!reader.atEnd()) {
+            Line line = reader.peek();
+            MetaLine parsed = metaLine(line);
+            if (parsed == null) {
+                break;
+            }
+            lines.add(parsed);
+            reader.next();
+        }
+        if (lines.isEmpty()) {
+            return BlockMeta.gap(gapBefore);
+        }
+        if (reader.atEnd() || reader.peek().isBlank()) {
+            reader.reset(mark);
+            return BlockMeta.gap(gapBefore);
+        }
+        return new BlockMeta(gapBefore, lines);
+    }
+
+    private MetaLine metaLine(Line line) {
+        SourceSpan span = new SourceSpan(line.start(), line.end());
+        Matcher anchor = Syntax.ANCHOR_LINE.matcher(line.text());
+        if (anchor.matches()) {
+            String[] parts = anchor.group(1).split(",", 2);
+            return new MetaLine.AnchorLine(
+                    line.text(), parts[0].trim(), parts.length > 1 ? parts[1].trim() : null, span);
+        }
+        if (Syntax.delimiterKind(line) == null) {
+            Matcher attrs = Syntax.ATTR_LINE.matcher(line.text());
+            if (attrs.matches()) {
+                return new MetaLine.AttrLine(
+                        line.text(), AttrList.parse(attrs.group(1)), span);
+            }
+        }
+        Matcher title = Syntax.TITLE_LINE.matcher(line.text());
+        if (title.matches() && Syntax.delimiterKind(line) == null) {
+            return new MetaLine.TitleLine(line.text(), title.group(1), span);
+        }
+        return null;
+    }
+
+    /** Dispatches on the current line. Order matters; see the class comment. */
+    private Block parseBlock(BlockMeta meta) {
+        if (reader.atEnd()) {
+            int at = reader.offset();
+            return new Block.Paragraph(meta, List.of(), new SourceSpan(at, at));
+        }
+        Line line = reader.peek();
+
+        DelimiterKind delimiter = Syntax.delimiterKind(line);
+        if (delimiter != null) {
+            return parseDelimited(meta, delimiter);
+        }
+        Matcher heading = Syntax.HEADING.matcher(line.text());
+        if (heading.matches()) {
+            reader.next();
+            return new Block.Heading(
+                    meta,
+                    heading.group(1).length() - 1,
+                    heading.group(1),
+                    heading.group(2),
+                    heading.group(3),
+                    new SourceSpan(line.start(), line.end()));
+        }
+        if (Syntax.THEMATIC_BREAK.matcher(line.text()).matches()) {
+            reader.next();
+            return new Block.Break(
+                    meta, BreakKind.THEMATIC, line.text(), new SourceSpan(line.start(), line.end()));
+        }
+        if (Syntax.PAGE_BREAK.matcher(line.text()).matches()) {
+            reader.next();
+            return new Block.Break(
+                    meta, BreakKind.PAGE, line.text(), new SourceSpan(line.start(), line.end()));
+        }
+        Matcher entry = Syntax.ATTRIBUTE_ENTRY.matcher(line.text());
+        if (entry.matches()) {
+            reader.next();
+            boolean unset = !entry.group(1).isEmpty() || !entry.group(3).isEmpty();
+            return new Block.AttributeEntry(
+                    meta,
+                    line.text(),
+                    entry.group(2),
+                    entry.group(4).stripLeading(),
+                    unset,
+                    new SourceSpan(line.start(), line.end()));
+        }
+        if (Syntax.isLineComment(line)) {
+            reader.next();
+            return new Block.LineComment(meta, line.text(), new SourceSpan(line.start(), line.end()));
+        }
+        Matcher macro = Syntax.BLOCK_MACRO.matcher(line.text());
+        if (macro.matches()) {
+            reader.next();
+            return new Block.Macro(
+                    meta,
+                    line.text(),
+                    macro.group(1),
+                    macro.group(2),
+                    AttrList.parse(macro.group(3)),
+                    new SourceSpan(line.start(), line.end()));
+        }
+        Syntax.ListMarker marker = Syntax.listMarker(line);
+        if (marker != null) {
+            return parseList(meta, marker);
+        }
+        if (Syntax.dlistMarker(line) != null) {
+            return parseDList(meta);
+        }
+        return parseParagraph(meta);
+    }
+
+    private Block parseParagraph(BlockMeta meta) {
+        int start = reader.peek().start();
+        List<String> lines = new ArrayList<>();
+        while (!reader.atEnd()) {
+            Line line = reader.peek();
+            if (line.isBlank()) {
+                break;
+            }
+            if (!lines.isEmpty() && interruptsParagraph(line)) {
+                break;
+            }
+            lines.add(reader.next().text());
+        }
+        return new Block.Paragraph(meta, lines, new SourceSpan(start, reader.offset()));
+    }
+
+    private boolean interruptsParagraph(Line line) {
+        return Syntax.delimiterKind(line) != null
+                || Syntax.HEADING.matcher(line.text()).matches()
+                || Syntax.THEMATIC_BREAK.matcher(line.text()).matches()
+                || Syntax.PAGE_BREAK.matcher(line.text()).matches()
+                || Syntax.ATTRIBUTE_ENTRY.matcher(line.text()).matches()
+                || Syntax.BLOCK_MACRO.matcher(line.text()).matches()
+                || Syntax.isLineComment(line)
+                || Syntax.listMarker(line) != null
+                || Syntax.dlistMarker(line) != null;
+    }
+
+    private Block parseDelimited(BlockMeta meta, DelimiterKind kind) {
+        Line open = reader.next();
+        String token = open.text().strip();
+        Predicate<Line> closes = line -> line.text().strip().equals(token);
+
+        List<String> rawLines = new ArrayList<>();
+        List<Block> blocks = List.of();
+        String innerTrailingGap = "";
+
+        if (kind.isVerbatim()) {
+            while (!reader.atEnd() && !closes.test(reader.peek())) {
+                rawLines.add(reader.next().text());
+            }
+        } else {
+            Blocks inner = parseBlocks(closes);
+            blocks = inner.blocks();
+            innerTrailingGap = inner.trailingGap();
+        }
+
+        String closeDelimiter = null;
+        if (!reader.atEnd() && closes.test(reader.peek())) {
+            closeDelimiter = reader.next().text();
+        }
+        return new Block.Delimited(
+                meta,
+                kind,
+                open.text(),
+                closeDelimiter,
+                rawLines,
+                blocks,
+                innerTrailingGap,
+                new SourceSpan(open.start(), reader.offset()));
+    }
+
+    private Block parseList(BlockMeta meta, Syntax.ListMarker first) {
+        return parseListAt(
+                meta,
+                first.kind(),
+                Syntax.markerKey(first.marker()),
+                Syntax.markerDepth(first.marker()),
+                "");
+    }
+
+    private Block.ListBlock parseListAt(
+            BlockMeta meta, ListKind kind, String key, int depth, String firstGap) {
+        int start = reader.peek().start();
+        List<ListItem> items = new ArrayList<>();
+        String gap = firstGap;
+        while (!reader.atEnd()) {
+            Syntax.ListMarker marker = Syntax.listMarker(reader.peek());
+            if (marker == null || !Syntax.markerKey(marker.marker()).equals(key)) {
+                break;
+            }
+            items.add(parseListItem(gap, marker, depth));
+            int mark = reader.mark();
+            String next = reader.consumeBlankLines();
+            Syntax.ListMarker following = reader.atEnd() ? null : Syntax.listMarker(reader.peek());
+            if (following != null && Syntax.markerKey(following.marker()).equals(key)) {
+                gap = next;
+            } else {
+                reader.reset(mark);
+                break;
+            }
+        }
+        return new Block.ListBlock(meta, kind, items, new SourceSpan(start, reader.offset()));
+    }
+
+    private ListItem parseListItem(String gapBefore, Syntax.ListMarker marker, int depth) {
+        int start = reader.peek().start();
+        List<String> lines = new ArrayList<>();
+        lines.add(reader.next().text());
+        while (!reader.atEnd()) {
+            Line line = reader.peek();
+            if (line.isBlank() || Syntax.isContinuation(line) || interruptsParagraph(line)) {
+                break;
+            }
+            lines.add(reader.next().text());
+        }
+        List<Attachment> attachments = parseAttachments(depth);
+        return new ListItem(
+                gapBefore,
+                marker.indent(),
+                marker.marker(),
+                marker.spaceAfter(),
+                lines,
+                attachments,
+                new SourceSpan(start, reader.offset()));
+    }
+
+    /**
+     * Blocks attached to a list item: those introduced by a {@code +} continuation line, and
+     * nested lists whose marker is deeper than {@code depth}.
+     */
+    private List<Attachment> parseAttachments(int depth) {
+        List<Attachment> attachments = new ArrayList<>();
+        while (true) {
+            int mark = reader.mark();
+            String gap = reader.consumeBlankLines();
+            if (reader.atEnd()) {
+                reader.reset(mark);
+                return attachments;
+            }
+            Line line = reader.peek();
+            if (Syntax.isContinuation(line)) {
+                String continuation = reader.next().text();
+                String innerGap = reader.consumeBlankLines();
+                attachments.add(
+                        new Attachment(gap, continuation, parseBlock(consumeMeta(innerGap))));
+                continue;
+            }
+            Syntax.ListMarker nested = Syntax.listMarker(line);
+            if (nested != null && Syntax.markerDepth(nested.marker()) > depth) {
+                attachments.add(
+                        Attachment.nested(
+                                gap,
+                                parseListAt(
+                                        BlockMeta.NONE,
+                                        nested.kind(),
+                                        Syntax.markerKey(nested.marker()),
+                                        Syntax.markerDepth(nested.marker()),
+                                        "")));
+                continue;
+            }
+            reader.reset(mark);
+            return attachments;
+        }
+    }
+
+    private Block parseDList(BlockMeta meta) {
+        int start = reader.peek().start();
+        String key = Syntax.dlistMarker(reader.peek());
+        List<DListItem> items = new ArrayList<>();
+        String gap = "";
+        while (!reader.atEnd()) {
+            String marker = Syntax.dlistMarker(reader.peek());
+            if (marker == null || !marker.equals(key)) {
+                break;
+            }
+            items.add(parseDListItem(gap, marker));
+            int mark = reader.mark();
+            String next = reader.consumeBlankLines();
+            String following = reader.atEnd() ? null : Syntax.dlistMarker(reader.peek());
+            if (key.equals(following)) {
+                gap = next;
+            } else {
+                reader.reset(mark);
+                break;
+            }
+        }
+        return new Block.DList(meta, items, new SourceSpan(start, reader.offset()));
+    }
+
+    private DListItem parseDListItem(String gapBefore, String marker) {
+        Line first = reader.peek();
+        int start = first.start();
+        String indent = first.text().substring(0, first.text().length() - first.text().stripLeading().length());
+        List<String> lines = new ArrayList<>();
+        lines.add(reader.next().text());
+        while (!reader.atEnd()) {
+            Line line = reader.peek();
+            if (line.isBlank() || Syntax.isContinuation(line) || interruptsParagraph(line)) {
+                break;
+            }
+            lines.add(reader.next().text());
+        }
+        List<Attachment> attachments = parseAttachments(0);
+        return new DListItem(
+                gapBefore, indent, marker, lines, attachments, new SourceSpan(start, reader.offset()));
+    }
+}

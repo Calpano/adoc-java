@@ -62,5 +62,11 @@ Settled 2026-09-21. Rationale and consequences are in xref:../plan.adoc#decision
   lands one.
 * *Trademark policy.* `adoc-*` avoids the issue, but check the WG policy before
   the first publish to Maven Central regardless.
+* *JDK 25 availability.* The decision is a Java 25 baseline, but no JDK 25 is
+  installable from this environment either (`api.adoptium.net` and
+  `download.java.net` are blocked too). The build compiles at release 25 by
+  default and drops to 21 on an older JDK via the `jdk-below-25` profile, so
+  local tests run; CI installs a real 25. Remove the profile once every
+  developer machine has 25.
 * *Adapter startup budget.* Whether plain `java -jar` is fast enough across the
   full TCK, or we need AppCDS / `jlink` / native image. Measure at M3.

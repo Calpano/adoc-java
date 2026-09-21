@@ -264,24 +264,27 @@ of the deviation table.
 |===
 |# |Deliverable |Exit criterion
 
-|*M0*
+|*M0* ✔
 |Maven skeleton
-|Parent POM, modules, Java 25 toolchain, Spotless, CI running `mvn verify` on a
-green empty build.
+|*Done.* Parent POM, seven modules, GitHub Actions running `mvn verify` on JDK 25.
 
-|*M1*
-|Model + generator, no parser
-|Build a document programmatically, generate `.adoc`, assert golden output.
-Deviation table encoded as `Syntax` records.
+|*M1* ✔
+|Model + generator
+|*Done.* A document built in code renders to `.adoc`; syntactic choices live on
+the nodes that make them.
 
-|*M2*
+|*M2* ✔
 |Block parser + round-trip
-|Paragraphs, sections, delimited blocks, lists, dlists, attrlists.
-`generate(parse(s)) == s` on a hand-written corpus.
+|*Done.* Paragraphs, sections, delimited blocks (including tables), lists,
+dlists, attrlists, comments, breaks, macros. `render(parse(s)) == s` over the
+sample corpus and this project's own `.adoc` files.
 
-|*M3*
+|*M3* ◐
 |ASG projection + TCK adapter
-|Adapter runs under the official harness. First published pass count. Locations off.
+|*Partly done.* The projection and the adapter jar exist and are tested against
+the node shapes the TCK documents, including the documented paragraph fixture
+with exact locations. Outstanding: running the real harness, which needs
+`gitlab.eclipse.org`.
 
 |*M4*
 |Inline parser
