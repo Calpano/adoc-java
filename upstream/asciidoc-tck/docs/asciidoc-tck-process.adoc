@@ -1,0 +1,14 @@
+= AsciiDoc TCK Process 1.0 (draft)
+
+Specification Projects under the Eclipse Foundation Specification Process MUST produce a Technology Compatibility Kit (TCK) that delivers on the promise of enabling multiple compatible implementations.
+
+This document defines:
+
+- Process for challenging tests and how these challenges are resolved
+- Policy on improving TCK tests for released specifications
+- Process for self-certification
+
+== Role and Restrictions
+
+It is the role of the TCK to ensure both compatibility of implementations and portability of applications.
+

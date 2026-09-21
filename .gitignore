@@ -1,7 +1,7 @@
-# The upstream clones: somebody else's repositories, kept for reference and not part of this one.
-# See upstream/README.adoc, which is the only thing in there that is tracked.
-/upstream/*
-!/upstream/README.adoc
+# The upstream clones: somebody else's repositories, vendored here so that an agent or a CI job
+# without access to gitlab.eclipse.org can still read the spec and run the TCK.
+# See upstream/README.adoc. Nothing in there is edited by hand; it is refreshed by
+# scripts/vendor-upstream.sh.
 
 # Maven
 target/

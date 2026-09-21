@@ -19,17 +19,16 @@ jobs:
           java-version: '25'
           cache: maven
 
+      # The TCK is committed under upstream/, so staging it needs no network.
+      - name: Sync official TCK
+        run: ./scripts/sync-tck.sh
+
       - name: Build and test
         run: mvn -B verify
 
-      # The official TCK lives on gitlab.eclipse.org. Once that is reachable from CI, drop
-      # continue-on-error and add the conformance gate: a change may never reduce the pass count.
-      - name: Sync official TCK
-        id: sync
-        continue-on-error: true
-        run: ./scripts/sync-tck.sh
-
+      # The harness is the TCK's own Node project; its npm ci needs registry.npmjs.org.
+      # Once this is green, drop continue-on-error and add the conformance gate: a change
+      # may never reduce the pass count.
       - name: Official TCK harness
-        if: steps.sync.outcome == 'success'
         continue-on-error: true
         run: ./run-tck.sh
