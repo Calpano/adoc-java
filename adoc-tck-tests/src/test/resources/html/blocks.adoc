@@ -1,0 +1,34 @@
+.A listing with a language
+[source,java]
+----
+int answer = 42;
+----
+
+.A literal block
+....
+  kept exactly
+....
+
+[quote]
+____
+A quoted paragraph.
+____
+
+.An example
+====
+Inside the example.
+====
+
+****
+Inside the sidebar.
+
+* with a list
+****
+
+--
+An open block.
+--
+
+++++
+<p>raw passthrough</p>
+++++

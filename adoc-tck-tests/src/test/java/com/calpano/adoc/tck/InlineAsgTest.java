@@ -50,15 +50,52 @@ class InlineAsgTest {
     }
 
     @Test
-    @DisplayName("a cross reference is a ref node carrying its target")
+    @DisplayName("a cross reference is a ref node of variant xref carrying its target")
     void reference() throws Exception {
         assertJsonEquals(
                 inlines("<<id,text>>\n", false),
                 """
                 [
-                  { "name": "ref", "type": "inline", "target": "id",
+                  { "name": "ref", "type": "inline", "variant": "xref", "target": "id",
                     "inlines": [ { "name": "text", "type": "string", "value": "text" } ] }
                 ]
+                """);
+    }
+
+    @Test
+    @DisplayName("a link is the same ref node with the other variant, not a macro")
+    void link() throws Exception {
+        assertJsonEquals(
+                inlines("link:https://example.org[the site]\n", false),
+                """
+                [
+                  { "name": "ref", "type": "inline", "variant": "link",
+                    "target": "https://example.org",
+                    "inlines": [ { "name": "text", "type": "string", "value": "the site" } ] }
+                ]
+                """);
+    }
+
+    @Test
+    @DisplayName("monospace is spelled code, which is the variant the schema names")
+    void monospaceIsCode() throws Exception {
+        assertJsonEquals(
+                inlines("`x`\n", false),
+                """
+                [
+                  { "name": "span", "type": "inline", "variant": "code", "form": "constrained",
+                    "inlines": [ { "name": "text", "type": "string", "value": "x" } ] }
+                ]
+                """);
+    }
+
+    @Test
+    @DisplayName("subscript and superscript have no graph shape, so they read back as written")
+    void subscriptAndSuperscriptStayText() throws Exception {
+        assertJsonEquals(
+                inlines("H~2~O e^x^\n", false),
+                """
+                [ { "name": "text", "type": "string", "value": "H~2~O e^x^" } ]
                 """);
     }
 

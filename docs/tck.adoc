@@ -173,17 +173,27 @@ xref:eclipse-projects.adoc[licensing]).
   `*-output.json` pairs is the inner development loop.
 
 Conformance gate: *a parser change must never reduce the official pass count.* It is
-implemented in the fixture replay as `official-tck/known-failures.txt`: a fixture listed
+implemented twice. In the fixture replay it is `official-tck/known-failures.txt`: a fixture listed
 there may fail and is reported as skipped, a fixture not listed there may not fail, and a
-listed fixture that starts passing fails the build until it is removed. Today 10 of the 13
-fixtures pass; the three that do not are all locations (M5) — a container's location stops
-at its title instead of spanning its children, and verbatim content carries none at all.
+listed fixture that starts passing fails the build until it is removed. In the official run it is
+`run-tck.sh`, which fails unless the harness reports at least one test and no failures.
+
+*Today the file is empty and all 13 fixtures pass, locations included* — in the replay and in the
+official harness alike. The three that used to fail were all locations, and milestone M5 closed
+them.
+
+The fixtures are not the only gate. `AsgSchemaTest` validates what we emit against the *normative*
+`asg/schema.json`, which constrains every node shape rather than the thirteen documents somebody
+has written a fixture for. See xref:asg.adoc[the ASG page].
 
 == The TCK is here now
 
 Everything above was reconstructed from implementations that run the TCK, while
 `gitlab.eclipse.org` was blocked. The TCK itself is now committed at
 `upstream/asciidoc-tck` (13 `*-input.adoc` tests at the pinned commit) and
-`scripts/sync-tck.sh` stages it with no network. What still needs the network is
-`run-tck.sh`: the official harness is a Node project, so its `npm ci` needs
-`registry.npmjs.org`. See xref:open-questions.adoc[Open questions].
+`scripts/sync-tck.sh` stages it with no network.
+
+Neither does the official run: the harness is a plain Node program with no runtime dependencies,
+so `run-tck.sh` invokes `node harness/bin/asciidoc-tck.js cli --adapter-command ...` directly out
+of the staged checkout. The `npm ci` it used to run only fetched the TCK's own dev tooling.
+Conformance is measurable offline, on a machine with Node >= 20 and a JDK.

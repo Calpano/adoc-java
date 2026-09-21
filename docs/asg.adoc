@@ -3,8 +3,10 @@
 
 The ASG is the specification's document model and *the thing the TCK compares*.
 It is defined by `asg/schema.json` in the `asciidoc-lang` repository, as a JSON
-Schema. *[secondary — we could not fetch the file; the shape below is
-reconstructed from two independent implementations that target it.]*
+Schema. *[verified — the file is committed at
+xref:../upstream/asciidoc-lang/asg/schema.json[`upstream/asciidoc-lang/asg/schema.json`] and
+everything below is read off it. `AsgSchemaTest` validates what we emit against it, so a
+deviation is a failing test and not a footnote.]*
 
 "Semantic" rather than "syntax" graph: it is the *resolved* state, after
 attributes are substituted, cross-references resolved and includes applied.
@@ -22,7 +24,7 @@ Every node is an object with at least `name` and `type`.
 |`blocks` |array |no |child *block* nodes
 |`inlines` |array |no |child *inline* nodes
 |`value` |string |no |the text, for `type: "string"` nodes
-|`variant` |string |no |sub-kind: for spans `strong`/`emphasis`/`monospace`/`mark`/`subscript`/`superscript`; for lists `ordered`/`unordered`; for breaks `thematic`/`page`
+|`variant` |string |no |sub-kind: for spans `strong`/`emphasis`/`code`/`mark`; for refs `link`/`xref`; for lists `callout`/`ordered`/`unordered`; for breaks `thematic`/`page`; for admonitions the five kinds
 |`form` |string |no |for spans `constrained` (`*b*`) / `unconstrained` (`**b**`); for blocks `delimited` / `macro` / (paragraph, implied)
 |`marker` |string |no |list and dlist item marker, verbatim from source
 |`delimiter` |string |no |the actual delimiter line for delimited blocks
@@ -56,9 +58,18 @@ in its schema-faithful serialiser.]*
   locations stripped. That is an intentional escape hatch for implementations
   whose positions are incomplete. *[verified]*
 
-*[inferred]* Design implication for us: carry a `(line, col)` pair on every
-node from day one, and make location emission a *flag* on the serialiser so we
-can turn it off while the parser matures and still pass structural tests.
+Design implication for us: carry a `(line, col)` pair on every node from day one, and make
+location emission a *flag* on the serialiser. *[implemented — milestone M5.]* The flag is now on
+by default (`TCK_LOCATIONS=false` still turns it off), and the official harness passes 13 of 13
+with locations compared rather than stripped.
+
+Two rules the fixtures pin down, and which cost us three of those thirteen until M5:
+
+* a *container's location spans its children*, not just its own first line. A section runs from its
+  title to the end of the last block under it; the document header runs from the title to the last
+  attribute entry below it.
+* *verbatim content carries its own location*: the text node inside a listing starts on the line
+  after the opening delimiter and ends at the last character before the closing one.
 
 == Worked examples
 
@@ -128,22 +139,69 @@ projection narrows it:
 |`text` string node
 
 |`Span`
-|`span` with `variant` (`strong`, `emphasis`, `monospace`, `mark`, `subscript`, `superscript`)
-and `form` (`constrained`, `unconstrained`)
+|`span` with `variant` (`strong`, `emphasis`, `code`, `mark`) and `form` (`constrained`,
+`unconstrained`). Our `MONOSPACE` is the schema's `code`.
+
+|`Span` of variant subscript or superscript
+|*no node exists*: `H~2~O` projects to the text `H~2~O`. If such a span wraps something that does
+have a shape, flattening would lose it, and the projection refuses instead of lying.
 
 |`Ref` — `+<<id>>+`, `+<<id,text>>+`, `+xref:id[text]+`
-|`ref` with `target`, and `inlines` when the source gave link text
+|`ref` with `variant: "xref"`, `target` and `inlines` — empty when the source gave no link text
 
-|`Escaped`, `Passthrough`, `LineBreak`, `Macro`, `AttributeRef`
+|`Macro` named `link` or `mailto`, and bare URLs
+|`ref` with `variant: "link"`: a link is the same node as a cross reference, which is why it is
+the one macro that does not project to text
+
+|`Escaped`, `Passthrough`, `LineBreak`, every other `Macro`, `AttributeRef`
 |*no node exists*: each projects to the string it stands for and merges with the neighbouring
 text, so a run of plain text stays a single `text` node
 |===
 
 The last row is a deliberate compromise, and the one place the projection does not throw. An
-attribute reference projects to its raw `{name}` because substituting it is the processing phase's
-job (milestone M6); a generic macro projects to its source spelling. Both are wrong answers we can
-measure, rather than an adapter error the harness cannot compare. Revisit each against
-`asg/schema.json` as soon as xref:open-questions.adoc#blocker[the network allows].
+attribute reference that survives to here projects to its raw `{name}`: substituting it is the
+processing phase's job, and a reference that still has its braces after that pass is one no
+attribute defines. A generic macro projects to its source spelling. Both are wrong answers we can
+measure, rather than an adapter error the harness cannot compare.
+
+[#closed-vocabularies]
+== The closed vocabularies
+
+The schema does not allow an arbitrary `name`. Every one of these lists is an `enum`, which means
+a node outside it is not a node the graph has — so the projection refuses rather than invent one.
+
+[cols="1,3"]
+|===
+|Shape |Names the schema allows
+
+|leaf block (`inlines`)
+|`listing`, `literal`, `paragraph`, `pass`, `stem`, `verse`
+
+|parent block (`blocks`, always `form: "delimited"` with a `delimiter`)
+|`admonition` (which additionally requires a `variant`), `example`, `sidebar`, `open`, `quote`
+
+|block macro (`form: "macro"`)
+|`audio`, `video`, `image`, `toc` — and nothing else, so `whatever::[]` is refused
+
+|inline
+|`span`, `ref`, and the string nodes `text`, `charref`, `raw`
+|===
+
+Two consequences we acted on: a `++++` passthrough block *does* have a shape (`pass`), so the
+projection no longer refuses it; and a block macro we do not recognise is now an error rather than
+a node named after whatever the source said.
+
+[#unset-attributes]
+== One place the sources disagree
+
+`spec/outline.adoc` says a soft-unset document attribute is reported as `false` and a hard-unset
+one as `null`, and the specification's own `asg/test/fixtures/sample-2.json` — which its schema
+test asserts is valid — does exactly that. But `schema.json` allows only a string or `null` for an
+attribute value, so that sample does not validate against it.
+
+We follow the schema, because the schema is what the TCK compares: an unset attribute is left out
+of the `attributes` map entirely. `AsgSchemaTest` pins the disagreement so that we notice when
+upstream resolves it.
 
 [#extension-nodes]
 == What is deliberately NOT in the schema
@@ -151,7 +209,8 @@ measure, rather than an adapter error the harness cannot compare. Revisit each a
 *[verified — an ASG-native implementation refuses to serialise these]*
 
 These constructs must be *resolved away* by the processing phase (or by an
-extension) before the graph is serialised:
+extension) before the graph is serialised — which, as of milestone M6, is what
+`Processor` does with the first four:
 
 * comments (block and line)
 * `include::` directives
@@ -161,6 +220,7 @@ extension) before the graph is serialised:
 * callouts
 * raw/pre-rendered output
 * generic inline macros — *the official ASG has no generic macro node*
+* subscript and superscript spans — the `variant` enum has four values and neither is among them
 * *tables* — as of the draft schema there is no table shape at all
 
 This is the single most useful piece of scoping information we have: it tells us

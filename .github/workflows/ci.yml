@@ -19,6 +19,13 @@ jobs:
           java-version: '25'
           cache: maven
 
+      # The official harness is a Node program; pin the runtime rather than inherit the
+      # runner image's.
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       # The TCK is committed under upstream/, so staging it needs no network.
       - name: Sync official TCK
         run: ./scripts/sync-tck.sh
@@ -26,9 +33,8 @@ jobs:
       - name: Build and test
         run: mvn -B verify
 
-      # The harness is the TCK's own Node project; its npm ci needs registry.npmjs.org.
-      # Once this is green, drop continue-on-error and add the conformance gate: a change
-      # may never reduce the pass count.
+      # The source of truth for conformance, and a hard gate: run-tck.sh fails unless the
+      # harness reports tests and no failures. It needs no network -- the harness is a plain
+      # Node program run out of the copy committed under upstream/.
       - name: Official TCK harness
-        continue-on-error: true
         run: ./run-tck.sh

@@ -227,6 +227,9 @@ public final class BlockParser {
         List<Block> blocks = List.of();
         String innerTrailingGap = "";
 
+        // Where the content starts: after the open delimiter's line ending, which is where the
+        // reader stands right now. Recorded at the point of decision, not reconstructed later.
+        int contentStart = reader.offset();
         if (kind.isVerbatim()) {
             while (!reader.atEnd() && !closes.test(reader.peek())) {
                 rawLines.add(reader.next().text());
@@ -236,6 +239,9 @@ public final class BlockParser {
             blocks = inner.blocks();
             innerTrailingGap = inner.trailingGap();
         }
+        // The blank lines before the close delimiter were consumed as the inner trailing gap; they
+        // are not content, so they are not in the content span.
+        int contentEnd = reader.offset() - innerTrailingGap.length();
 
         String closeDelimiter = null;
         if (!reader.atEnd() && closes.test(reader.peek())) {
@@ -249,6 +255,7 @@ public final class BlockParser {
                 rawLines,
                 blocks,
                 innerTrailingGap,
+                new SourceSpan(contentStart, Math.max(contentStart, contentEnd)),
                 new SourceSpan(open.start(), reader.offset()));
     }
 

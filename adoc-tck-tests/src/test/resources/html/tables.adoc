@@ -1,0 +1,11 @@
+.A table
+[cols="1,2"]
+|===
+|Name |What it is
+
+|`adoc-model`
+|The document model
+
+|`adoc-parser`
+|The parser
+|===
