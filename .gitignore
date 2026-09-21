@@ -1,0 +1,7 @@
+# The upstream clones: somebody else's repositories, kept for reference and not part of this one.
+# See upstream/README.adoc, which is the only thing in there that is tracked.
+/upstream/*
+!/upstream/README.adoc
+
+# Maven
+/target/

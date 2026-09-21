@@ -1,0 +1,72 @@
+= Upstream
+:toc:
+:url-lang: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang
+:url-tck: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-tck
+:url-wg: https://asciidoc-wg.eclipse.org/
+
+Somebody else's work, kept here to read and to test against.
+
+Nothing in the two directories beside this file was written here, and nothing here should be edited.
+They are clones of the Eclipse AsciiDoc Language project, which is what this project is an
+implementation of.
+
+[[what]]
+== What is here
+
+.The clones, and what each is for
+asciidoc-lang:: The specification itself, plus the ASG schema. The prose lives under `spec/modules`,
+and `asg/schema.json` is the machine-readable shape of the abstract semantic graph a conforming
+processor produces.
+asciidoc-tck:: The Technology Compatibility Kit: AsciiDoc inputs under `tests/` with the ASG each
+should parse to, as JSON. What a Java implementation is measured against.
+
+[[where]]
+== Where it came from
+
+.Sources, at the commit cloned
+[cols="1,2,2",options="header"]
+|===
+| Directory
+| Origin
+| Commit
+
+| `asciidoc-lang`
+| link:{url-lang}[gitlab.eclipse.org]
+| `68ed0b22e8d9b919897542d8ae14f03e7dbdd2e4`
+
+| `asciidoc-tck`
+| link:{url-tck}[gitlab.eclipse.org]
+| `cdfada9c2768b164eadf4bc12e9f9c68e6caf68a`
+|===
+
+Both are Eclipse Public License 2.0, and both carry their own licence and notice files.
+The project is run by the link:{url-wg}[AsciiDoc Working Group] under the Eclipse Foundation
+Specification Process.
+
+[[updating]]
+== Updating
+
+Each directory is a full clone with its history, so the ordinary commands work:
+
+[source,bash]
+----
+git -C upstream/asciidoc-lang pull
+git -C upstream/asciidoc-tck pull
+----
+
+The commits above are what was read when this file was written; update them when you pull, so that
+an implementation note referring to "the spec" can be tied to a version of it.
+
+[[not-committed]]
+== Why this is not committed
+
+`.gitignore` keeps both clones out of this repository, and this file is the only thing in `upstream`
+that is tracked.
+
+A clone inside a repository is not a directory of files to git: it becomes a gitlink, which records
+a commit hash and none of the content, so committing it would produce something that looks like the
+spec is here and behaves like an empty folder for anybody who clones this.
+
+The alternative -- stripping each `.git` and committing the files -- would work, and would also
+republish several megabytes of somebody else's licensed material into a private repository for no
+gain over the two commands above.
