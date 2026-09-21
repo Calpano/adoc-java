@@ -7,6 +7,7 @@ import com.calpano.adoc.model.BlockMeta;
 import com.calpano.adoc.model.DListItem;
 import com.calpano.adoc.model.DelimiterKind;
 import com.calpano.adoc.model.Document;
+import com.calpano.adoc.model.Inline;
 import com.calpano.adoc.model.LineIndex;
 import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.Source;
@@ -29,6 +30,13 @@ import java.util.List;
  * <p>Two structural jobs happen here. The model's block list is flat, so sections are rebuilt into
  * a tree from heading levels; and offsets are converted to the 1-based, end-inclusive line/column
  * pairs the ASG reports.
+ *
+ * <p>Inline constructs the schema has no node for are the one place this rule is softened: an
+ * escape, a passthrough, a hard line break, a generic macro and an unresolved attribute reference
+ * project to the string they stand for and merge into the text around them, rather than throwing.
+ * Throwing would turn a document the harness can compare into an adapter error, and the text is
+ * what an unprocessed document genuinely reads as. The blocks the schema refuses — comments,
+ * includes, conditionals, tables — still throw.
  */
 public final class AsgProjection {
 
@@ -55,15 +63,11 @@ public final class AsgProjection {
      * The ASG for the TCK's {@code inline} request type: a bare array of inline nodes, not a
      * document.
      *
-     * <p>Until the inline parser lands (milestone M4) this yields the single text node that
-     * unmarked content produces, which is the correct answer for the {@code inline/no-markup}
-     * fixtures and an honest wrong answer everywhere else.
+     * @param contents the source the nodes were parsed from, needed to convert offsets
+     * @param inlines the parsed nodes, as {@code Asciidoc.inlines(contents)} produces them
      */
-    public static ArrayNode inlines(String contents, boolean emitLocations) {
-        Source source = Source.of(contents);
-        AsgProjection projection = new AsgProjection(source, emitLocations);
-        String value = contents.endsWith("\n") ? contents.substring(0, contents.length() - 1) : contents;
-        return projection.inlineText(value, new SourceSpan(0, Math.max(1, contents.length())));
+    public static ArrayNode inlines(String contents, List<Inline> inlines, boolean emitLocations) {
+        return new AsgProjection(Source.of(contents), emitLocations).inlineNodes(inlines);
     }
 
     private ObjectNode documentNode(Document document) {
@@ -84,7 +88,7 @@ public final class AsgProjection {
             node.set("attributes", attributes);
 
             ObjectNode header = JSON.objectNode();
-            header.set("title", inlineText(title.get().titleRaw(), title.get().span()));
+            header.set("title", title(title.get()));
             location(header, title.get().span());
             node.set("header", header);
 
@@ -133,7 +137,7 @@ public final class AsgProjection {
                 ObjectNode section = JSON.objectNode();
                 section.put("name", "section");
                 section.put("type", "block");
-                section.set("title", inlineText(heading.titleRaw(), heading.span()));
+                section.set("title", title(heading));
                 section.put("level", heading.level());
                 ArrayNode children = sectionise(blocks.subList(i + 1, end), depth + 1);
                 if (!children.isEmpty()) {
@@ -184,7 +188,11 @@ public final class AsgProjection {
         node.put("name", "paragraph");
         node.put("type", "block");
         // Multi-line plain text is ONE text node whose value carries the newlines.
-        node.set("inlines", inlineText(paragraph.text(), textSpan(paragraph.span(), paragraph.text())));
+        node.set(
+                "inlines",
+                paragraph.inlines().isEmpty()
+                        ? inlineText(paragraph.text(), textSpan(paragraph.span(), paragraph.text()))
+                        : inlineNodes(paragraph.inlines()));
         metadata(node, paragraph.meta());
         location(node, paragraph.span());
         return node;
@@ -194,7 +202,7 @@ public final class AsgProjection {
         ObjectNode node = JSON.objectNode();
         node.put("name", "heading");
         node.put("type", "block");
-        node.set("title", inlineText(heading.titleRaw(), heading.span()));
+        node.set("title", title(heading));
         node.put("level", heading.level());
         metadata(node, heading.meta());
         location(node, heading.span());
@@ -242,7 +250,7 @@ public final class AsgProjection {
             itemNode.put("name", "listItem");
             itemNode.put("type", "block");
             itemNode.put("marker", item.marker());
-            itemNode.set("principal", inlineText(item.principal(), null));
+            itemNode.set("principal", principal(item.principalInlines(), item.principal()));
             ArrayNode attached = attachments(item.attachments());
             if (!attached.isEmpty()) {
                 itemNode.set("blocks", attached);
@@ -268,13 +276,17 @@ public final class AsgProjection {
             itemNode.put("type", "block");
             itemNode.put("marker", item.marker());
             ArrayNode terms = JSON.arrayNode();
-            for (String term : item.terms()) {
-                terms.add(inlineText(term, null));
+            List<String> rawTerms = item.terms();
+            for (int i = 0; i < rawTerms.size(); i++) {
+                terms.add(
+                        i < item.termInlines().size()
+                                ? inlineNodes(item.termInlines().get(i))
+                                : inlineText(rawTerms.get(i), null));
             }
             itemNode.set("terms", terms);
-            String principal = item.principal();
-            if (!principal.isEmpty()) {
-                itemNode.set("principal", inlineText(principal, null));
+            String principalText = item.principal();
+            if (!principalText.isEmpty()) {
+                itemNode.set("principal", principal(item.principalInlines(), principalText));
             }
             ArrayNode attached = attachments(item.attachments());
             if (!attached.isEmpty()) {
@@ -328,7 +340,7 @@ public final class AsgProjection {
     private void metadata(ObjectNode node, BlockMeta meta) {
         String title = meta.title();
         if (title != null) {
-            node.set("title", inlineText(title, null));
+            node.set("title", principal(meta.titleInlines(), title));
         }
         AttrList attrs = meta.attrs();
         String id = meta.id();
@@ -363,6 +375,99 @@ public final class AsgProjection {
             metadata.set("options", options);
         }
         node.set("metadata", metadata);
+    }
+
+    private ArrayNode title(Block.Heading heading) {
+        return principal(heading.title(), heading.titleRaw());
+    }
+
+    private ArrayNode principal(List<Inline> inlines, String raw) {
+        return inlines.isEmpty() ? inlineText(raw, null) : inlineNodes(inlines);
+    }
+
+    /**
+     * Projects a list of inline nodes, coalescing adjacent strings.
+     *
+     * <p>The parser keeps escapes, passthroughs and attribute references as their own nodes
+     * because the generator needs them; the ASG has no shape for any of them, so they project to
+     * the string they resolve to and then merge with the text around them. That merge is what
+     * keeps the schema's rule that a run of plain text is a single {@code text} node.
+     */
+    private ArrayNode inlineNodes(List<Inline> inlines) {
+        ArrayNode out = JSON.arrayNode();
+        StringBuilder pending = new StringBuilder();
+        SourceSpan pendingSpan = null;
+        for (Inline inline : inlines) {
+            String string = asString(inline);
+            if (string != null) {
+                pending.append(string);
+                pendingSpan = extend(pendingSpan, inline.span());
+                continue;
+            }
+            flush(out, pending, pendingSpan);
+            pending.setLength(0);
+            pendingSpan = null;
+            out.add(inlineNode(inline));
+        }
+        flush(out, pending, pendingSpan);
+        return out;
+    }
+
+    private void flush(ArrayNode out, StringBuilder pending, SourceSpan span) {
+        if (pending.length() > 0) {
+            out.addAll(inlineText(pending.toString(), span));
+        }
+    }
+
+    private static SourceSpan extend(SourceSpan current, SourceSpan next) {
+        if (next == null) {
+            return current;
+        }
+        return current == null ? next : current.union(next);
+    }
+
+    /** The resolved text of an inline node that the ASG has no node shape for, else {@code null}. */
+    private static String asString(Inline inline) {
+        return switch (inline) {
+            case Inline.Text text -> text.value();
+            case Inline.Escaped escaped -> escaped.value();
+            case Inline.Passthrough passthrough -> passthrough.value();
+            // An unresolved reference stays as written: substituting it is the processing phase's
+            // job (milestone M6), and inventing a value here would be worse than reporting none.
+            case Inline.AttributeRef ref -> ref.raw();
+            case Inline.LineBreak lineBreak -> lineBreak.raw();
+            case Inline.Macro macro -> macro.raw();
+            default -> null;
+        };
+    }
+
+    private ObjectNode inlineNode(Inline inline) {
+        return switch (inline) {
+            case Inline.Span span -> {
+                ObjectNode node = JSON.objectNode();
+                node.put("name", "span");
+                node.put("type", "inline");
+                node.put("variant", span.variant().asgName());
+                node.put("form", span.form().asgName());
+                node.set("inlines", inlineNodes(span.inlines()));
+                location(node, span.span());
+                yield node;
+            }
+            case Inline.Ref ref -> {
+                ObjectNode node = JSON.objectNode();
+                node.put("name", "ref");
+                node.put("type", "inline");
+                node.put("target", ref.target());
+                if (!ref.inlines().isEmpty()) {
+                    node.set("inlines", inlineNodes(ref.inlines()));
+                }
+                location(node, ref.span());
+                yield node;
+            }
+            default ->
+                    throw unsupported(
+                            inline.getClass().getSimpleName(), "it has no inline node shape");
+        };
     }
 
     private ArrayNode inlineText(String value, SourceSpan span) {

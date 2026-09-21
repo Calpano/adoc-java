@@ -41,6 +41,30 @@ class HtmlConverterTest {
     }
 
     @Test
+    @DisplayName("inline markup becomes the matching element")
+    void inlineMarkup() {
+        assertThat(html("A *bold* and _italic_ and `code` word.\n"))
+                .isEqualTo("<p>A <strong>bold</strong> and <em>italic</em> and <code>code</code> word.</p>\n");
+        assertThat(html("H~2~O and x^2^\n")).isEqualTo("<p>H<sub>2</sub>O and x<sup>2</sup></p>\n");
+    }
+
+    @Test
+    @DisplayName("links and cross references become anchors")
+    void anchors() {
+        assertThat(html("See https://example.org[Example] and <<id,that>>.\n"))
+                .isEqualTo(
+                        "<p>See <a href=\"https://example.org\">Example</a>"
+                                + " and <a href=\"#id\">that</a>.</p>\n");
+    }
+
+    @Test
+    @DisplayName("a passthrough is the one thing that is not escaped")
+    void passthrough() {
+        assertThat(html("a +<b>raw</b>+ and <b>escaped</b>\n"))
+                .isEqualTo("<p>a <b>raw</b> and &lt;b&gt;escaped&lt;/b&gt;</p>\n");
+    }
+
+    @Test
     @DisplayName("description lists become dl/dt/dd")
     void descriptionList() {
         assertThat(html("term:: description\n"))

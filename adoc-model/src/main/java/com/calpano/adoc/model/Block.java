@@ -22,14 +22,40 @@ public sealed interface Block extends Node
 
     BlockMeta meta();
 
-    /** A run of contiguous non-blank lines. */
-    record Paragraph(BlockMeta meta, List<String> lines, SourceSpan span) implements Block {
+    /**
+     * A run of contiguous non-blank lines.
+     *
+     * <p>{@code lines} is the verbatim source and stays the carrier for generation;
+     * {@code inlines} is the same text parsed, and is what semantic consumers read. It is empty
+     * for a paragraph built in code, and {@link #text()} is then the whole content.
+     */
+    record Paragraph(BlockMeta meta, List<String> lines, List<Inline> inlines, SourceSpan span)
+            implements Block {
+
         public Paragraph {
             lines = List.copyOf(lines);
+            inlines = List.copyOf(inlines);
+        }
+
+        public Paragraph(BlockMeta meta, List<String> lines, SourceSpan span) {
+            this(meta, lines, List.of(), span);
         }
 
         public String text() {
             return String.join("\n", lines);
+        }
+
+        /** The absolute offset {@link #text()} starts at, or {@code -1} when there is no source. */
+        public int textStart() {
+            return span == null ? -1 : span.start();
+        }
+
+        public Paragraph withInlines(List<Inline> parsed) {
+            return new Paragraph(meta, lines, parsed, span);
+        }
+
+        public Paragraph withMeta(BlockMeta replacement) {
+            return new Paragraph(replacement, lines, inlines, span);
         }
     }
 
@@ -43,11 +69,39 @@ public sealed interface Block extends Node
             String marker,
             String spaceAfterMarker,
             String titleRaw,
+            List<Inline> title,
             SourceSpan span)
             implements Block {
 
+        public Heading {
+            title = List.copyOf(title);
+        }
+
+        public Heading(
+                BlockMeta meta,
+                int level,
+                String marker,
+                String spaceAfterMarker,
+                String titleRaw,
+                SourceSpan span) {
+            this(meta, level, marker, spaceAfterMarker, titleRaw, List.of(), span);
+        }
+
         public boolean isDiscrete() {
             return meta.hasStyle("discrete") || meta.hasStyle("float");
+        }
+
+        /** The absolute offset {@code titleRaw} starts at, or {@code -1} without source. */
+        public int titleStart() {
+            return span == null ? -1 : span.start() + marker.length() + spaceAfterMarker.length();
+        }
+
+        public Heading withTitle(List<Inline> parsed) {
+            return new Heading(meta, level, marker, spaceAfterMarker, titleRaw, parsed, span);
+        }
+
+        public Heading withMeta(BlockMeta replacement) {
+            return new Heading(replacement, level, marker, spaceAfterMarker, titleRaw, title, span);
         }
     }
 
@@ -79,6 +133,18 @@ public sealed interface Block extends Node
         public boolean isTerminated() {
             return closeDelimiter != null;
         }
+
+        public Delimited withBlocks(List<Block> replacement) {
+            return new Delimited(
+                    meta, kind, openDelimiter, closeDelimiter, rawLines, replacement,
+                    innerTrailingGap, span);
+        }
+
+        public Delimited withMeta(BlockMeta replacement) {
+            return new Delimited(
+                    replacement, kind, openDelimiter, closeDelimiter, rawLines, blocks,
+                    innerTrailingGap, span);
+        }
     }
 
     /** An ordered or unordered list. */
@@ -92,6 +158,14 @@ public sealed interface Block extends Node
         public String marker() {
             return items.isEmpty() ? "" : items.get(0).marker();
         }
+
+        public ListBlock withItems(List<ListItem> replacement) {
+            return new ListBlock(meta, kind, replacement, span);
+        }
+
+        public ListBlock withMeta(BlockMeta replacement) {
+            return new ListBlock(replacement, kind, items, span);
+        }
     }
 
     /** A description list. */
@@ -102,6 +176,14 @@ public sealed interface Block extends Node
 
         public String marker() {
             return items.isEmpty() ? "" : items.get(0).marker();
+        }
+
+        public DList withItems(List<DListItem> replacement) {
+            return new DList(meta, replacement, span);
+        }
+
+        public DList withMeta(BlockMeta replacement) {
+            return new DList(replacement, items, span);
         }
     }
 

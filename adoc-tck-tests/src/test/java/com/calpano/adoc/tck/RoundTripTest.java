@@ -78,6 +78,16 @@ class RoundTripTest {
                 "Paragraph one.\n\nParagraph two.\n\n\nParagraph three after two blanks.\n",
                 "Text\n----\nlisting interrupting a paragraph\n----\n",
                 "unterminated\n----\nlisting with no close\n",
+                "A *bold* and _italic_ and `monospaced` word.\n",
+                "un**constrained**ly, and `+a literal+`.\n",
+                "An escape: \\*not bold*.\n",
+                "See https://example.org[Example], link:x[y] and <<ref,text>>.\n",
+                "Attribute {name}, passthrough +++<b>x</b>+++, macro pass:[raw].\n",
+                "A hard break +\nand the next line.\n",
+                "H~2~O, x^2^ and #marked# text.\n",
+                "* A *bold* item\n* xref:target[another]\n",
+                "term:: a _described_ thing\n",
+                ".A *titled* block\n====\nexample\n====\n",
             })
     @DisplayName("render(parse(s)) == s")
     void roundTripsSamples(String source) {

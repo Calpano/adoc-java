@@ -43,7 +43,9 @@ public final class BlockParser {
         Source source = Source.of(raw, origin);
         BlockParser parser = new BlockParser(source);
         Blocks blocks = parser.parseBlocks(null);
-        return new Document(blocks.blocks(), blocks.trailingGap(), source.endsWithNewline(), source);
+        Document document =
+                new Document(blocks.blocks(), blocks.trailingGap(), source.endsWithNewline(), source);
+        return InlinePass.apply(document);
     }
 
     public static Document parse(String raw) {

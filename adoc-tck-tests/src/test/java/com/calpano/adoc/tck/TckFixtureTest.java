@@ -63,7 +63,7 @@ class TckFixtureTest {
 
         JsonNode actual =
                 fixture.isInline()
-                        ? AsgProjection.inlines(source, locations)
+                        ? AsgProjection.inlines(source, Asciidoc.inlines(source), locations)
                         : AsgProjection.document(Asciidoc.parse(source, fixture.input().toString()), locations);
 
         // Fixture key order varies, so compare structurally, never by string equality.

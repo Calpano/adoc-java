@@ -122,6 +122,38 @@ These are genuinely unsettled in the spec, not merely unimplemented. We should
 *not* invent ASG shapes for them; we should model them as our own pre-ASG nodes
 and refuse to serialise them, exactly as an existing implementation does.
 
+[#inline-coverage]
+== What our inline parser covers
+
+*[implemented — milestone M4.]* `InlineParser` follows the inline grammar's ordered choice:
+escapes, then passthroughs, then cross references, attribute references, spans, and macros last.
+
+.Implemented
+[cols="1,3"]
+|===
+|Rule |Syntax
+
+|`span` |`+*strong*+`, `+_emphasis_+`, `+`monospace`+`, `+#mark#+`, `+~sub~+`, `+^sup^+`, each
+constrained and unconstrained (`~`/`^` are unconstrained only)
+|`escaped` |a backslash before any delimiter
+|`saved_passthrough` |`+++…+++`, `++…++`, `+…+`, `pass:[…]`, and `` `+…+` `` as a span around a
+passthrough
+|`xref_shorthand` |`+<<id>>+`, `+<<id,text>>+`, and the `+xref:id[text]+` macro form
+|`macro` / `url_macro` |`+name:target[attrs]+`, a bare URL with an attribute list, and a bare URL
+autolinked — the trailing full stop stays with the sentence
+|attribute reference |`+{name}+`, kept raw for the processing phase
+|hard line break |a line ending in a space and a plus
+|===
+
+.Not implemented, and why
+[horizontal]
+Inline replacements:: `(C)`, `->`, quotes — substitution, so it belongs with the processing phase (M6).
+Footnote, index term, UI macros:: they parse as generic macros today; they need ASG shapes we
+cannot confirm without the schema.
+Nested-mark context:: the parser finds the first valid closing delimiter rather than threading the
+lab's `constrained_left_mark_in_*` parameter. Same answer on everything we have tried; revisit
+against the TCK's `inline/` fixtures.
+
 == Implementation approach for Java
 
 *[inferred]* Options, with a recommendation:

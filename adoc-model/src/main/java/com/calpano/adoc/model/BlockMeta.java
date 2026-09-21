@@ -42,6 +42,16 @@ public record BlockMeta(String gapBefore, List<MetaLine> lines) {
         return null;
     }
 
+    /** The block title parsed into inlines, empty when there is no title or it was not parsed. */
+    public List<Inline> titleInlines() {
+        for (MetaLine line : lines) {
+            if (line instanceof MetaLine.TitleLine t) {
+                return t.inlines();
+            }
+        }
+        return List.of();
+    }
+
     public String id() {
         for (MetaLine line : lines) {
             if (line instanceof MetaLine.AnchorLine a) {
