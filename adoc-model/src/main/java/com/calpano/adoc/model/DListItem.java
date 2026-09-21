@@ -41,14 +41,23 @@ public record DListItem(
     /** The terms, in order, as written. */
     public List<String> terms() {
         return lines.stream()
-                .map(DListItem::termOf)
+                .map(this::termOf)
                 .filter(term -> term != null)
                 .toList();
     }
 
-    private static String termOf(String line) {
-        int marker = line.indexOf("::");
-        return marker < 0 ? null : line.substring(0, marker).trim();
+    /**
+     * The term on one line, or {@code null} for a line that carries no marker and so continues the
+     * previous one.
+     *
+     * <p>Split on this item's own marker rather than on {@code ::}: a description list may be
+     * marked {@code ;;}, and looking for a colon in a {@code ;;} item found nothing, left the item
+     * with no terms at all, and produced a graph the schema rejects -- {@code dlistItem} requires
+     * at least one term.
+     */
+    private String termOf(String line) {
+        int at = line.indexOf(marker);
+        return at < 0 ? null : line.substring(0, at).trim();
     }
 
     /** The absolute offset of each term in {@link #terms()}, or an empty list without source. */

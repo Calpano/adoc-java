@@ -26,6 +26,7 @@ xref:open-questions.adoc[Open questions].
 * xref:spec-status.adoc[Specification status and roadmap]
 * xref:asg.adoc[The Abstract Semantic Graph]
 * xref:tck.adoc[The Technology Compatibility Kit]
+* xref:testing.adoc[How this implementation is tested]
 * xref:grammar.adoc[The PEG grammar]
 * xref:document-model.adoc[Internal document model — lossless round-trip]
 * xref:prior-art.adoc[Prior art]

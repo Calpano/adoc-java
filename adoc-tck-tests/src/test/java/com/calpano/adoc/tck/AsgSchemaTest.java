@@ -178,6 +178,33 @@ class AsgSchemaTest {
         return MAPPER.readTree(Files.readString(sample, StandardCharsets.UTF_8));
     }
 
+    /**
+     * Validates one graph against the normative schema, for callers outside this class.
+     *
+     * <p>{@link CorpusTest} runs it over every document it can parse, which is the same check as
+     * the hand-written corpus above but with combinations nobody thought to write down. The schema
+     * is parsed once and shared, because a corpus run does this thousands of times.
+     */
+    static void assertValid(JsonNode asg, String what) throws IOException {
+        Set<ValidationMessage> errors = sharedSchema().validate(asg);
+        assertThat(errors)
+                .withFailMessage(
+                        () ->
+                                what
+                                        + " does not validate against the normative ASG schema:\n"
+                                        + errors)
+                .isEmpty();
+    }
+
+    private static JsonSchema shared;
+
+    private static synchronized JsonSchema sharedSchema() throws IOException {
+        if (shared == null) {
+            shared = schema();
+        }
+        return shared;
+    }
+
     private static void validate(JsonSchema schema, JsonNode asg) {
         Set<ValidationMessage> errors = schema.validate(asg);
         assertThat(errors)

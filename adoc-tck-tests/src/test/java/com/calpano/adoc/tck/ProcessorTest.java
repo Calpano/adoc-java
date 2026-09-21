@@ -219,4 +219,37 @@ class ProcessorTest {
                 .contains("Widget is here")
                 .contains("Only when the product is named");
     }
+
+    @Test
+    @DisplayName("an attribute entry inlined by a single-line conditional is applied, not left behind")
+    void singleLineConditionalBodyIsProcessed() {
+        // Found by the corpus sweep: 100 real documents open with a line of this shape, and every
+        // one of them was refused by the projection. The single-line form used to hand its body
+        // straight to the output, so the attribute entry inside the brackets was never applied and
+        // never removed -- unlike the identical entry written on a line of its own.
+        Document document = Asciidoc.parse("para\n\nifndef::imagesdir[:imagesdir: .]\n\nmore\n");
+        Processor.Result result = Processor.run(document, Processor.Options.defaults());
+
+        assertThat(result.attributes()).containsEntry("imagesdir", ".");
+        assertThat(AsgProjection.document(result.document(), true).toString())
+                .as("the entry is a processing instruction and has no place in the graph")
+                .doesNotContain("imagesdir");
+    }
+
+    @Test
+    @DisplayName("a conditional body is processed wherever the conditional stands")
+    void singleLineConditionalBodyIsProcessedAnywhere() {
+        for (String source : new String[] {
+            "ifndef::a[:a: 1]\n\npara\n",
+            "para\n\nifndef::a[:a: 1]\n",
+            "= T\n\npara\n\nifndef::a[:a: 1]\n\nmore\n",
+            "= T\nifndef::a[:a: 1]\n\npara\n",
+        }) {
+            Processor.Result result =
+                    Processor.run(Asciidoc.parse(source), Processor.Options.defaults());
+            assertThat(AsgProjection.document(result.document(), true).toString())
+                    .as("no attribute entry survives, wherever it was declared: %s", source)
+                    .doesNotContain("\"name\":\"a\"");
+        }
+    }
 }

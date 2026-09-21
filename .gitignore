@@ -12,6 +12,9 @@ dependency-reduced-pom.xml
 # The official TCK is synced by scripts/sync-tck.sh, never committed.
 adoc-tck-tests/official-tck/repository/
 
+# jqwik records failing property seeds here so a failure can be replayed; it is local state.
+.jqwik-database
+
 # IDEs
 .idea/
 *.iml
