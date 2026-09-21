@@ -19,7 +19,7 @@ Settled 2026-09-21. These are inputs to everything below, not proposals.
 |Parser technique |*Hand-written scannerless recursive descent* |PEG-ordered-choice semantics, memoised. No codegen.
 |Round-trip strictness |*Byte-exact modulo line endings* |CRLF normalised to LF on read; the document's dominant ending is re-emitted.
 |Repository |*Its own repository, `Calpano/adoc-java`* |Merged there from the `main2` branch of `Calpano/tripletext`, where the work started.
-|Network |*Commit the primary sources* |`gitlab.eclipse.org` is blocked from some environments, so the spec and the TCK are committed under xref:upstream/README.adoc[`upstream/`] at pinned commits. Only `run-tck.sh` still needs the network, for `npm ci`.
+|Network |*Commit the primary sources* |`gitlab.eclipse.org` is blocked from some environments, so the spec and the TCK are committed under xref:upstream/README.adoc[`upstream/`] at pinned commits. Nothing in the build or the conformance run needs the network any more: the TCK harness has no runtime dependencies and is invoked with `node` directly.
 |===
 
 == Goals
@@ -283,13 +283,11 @@ the nodes that make them.
 dlists, attrlists, comments, breaks, macros. `render(parse(s)) == s` over the
 sample corpus and this project's own `.adoc` files.
 
-|*M3* ◐
+|*M3* ✔
 |ASG projection + TCK adapter
-|*Partly done.* The projection and the adapter jar exist and are tested against
-the node shapes the TCK documents, including the documented paragraph fixture
-with exact locations. The official fixtures now replay in-process: *10 of 13 pass*, and
-the three that do not are all locations (M5). Outstanding: running the real harness,
-whose `npm ci` needs `registry.npmjs.org`.
+|*Done.* The projection and the adapter jar are validated against the normative
+`asg/schema.json`, not just against the fixtures. The official Node harness runs offline via
+`run-tck.sh` and reports *13 of 13*; `run-tck.sh` is itself the gate and fails on any failure.
 
 |*M4* ✔
 |Inline parser
@@ -299,10 +297,11 @@ breaks. Parsed for paragraphs, headings, list and dlist items and block titles; 
 `span` and `ref` nodes, rendered by the HTML converter. Both `inline/` TCK fixtures pass in
 the in-process replay; the official harness run is still outstanding.
 
-|*M5*
+|*M5* ✔
 |Locations on
-|`TCK_LOCATIONS=true` by default; end-column-inclusive conversion verified; pass
-count does not drop.
+|*Done.* Locations are emitted by default (`TCK_LOCATIONS=false` still turns them off). The
+end-column-inclusive conversion is verified against the fixtures, containers span their children,
+and verbatim content carries its own location. The pass count went from 10 to *13 of 13*.
 
 |*M6*
 |Processing phase
@@ -314,10 +313,9 @@ count does not drop.
 |`adoc-html` renders the model; golden-file tests over the corpus.
 |===
 
-Nothing up to and including M3 needs network access: the spec and the TCK are
-committed under xref:upstream/README.adoc[`upstream/`]. The official harness run
-(`run-tck.sh`) needs `registry.npmjs.org` for its `npm ci` — see
-xref:docs/open-questions.adoc#blocker[the network note].
+Nothing needs network access: the spec and the TCK are committed under
+xref:upstream/README.adoc[`upstream/`], and the official harness runs straight out of that copy
+with `node` — see xref:docs/open-questions.adoc#blocker[the network note].
 
 == Risks
 
@@ -325,9 +323,12 @@ xref:docs/open-questions.adoc#blocker[the network note].
 |===
 |Risk |Mitigation
 
-|The spec is a moving target; our ASG shape is reconstructed, not normative
-|Fetch `asg/schema.json` as soon as the network allows and diff it against our
-serialiser. Keep the serialiser a thin, single-file mapping so the diff is cheap.
+|The spec is a moving target; our ASG shape was reconstructed, not normative
+|*Closed.* `asg/schema.json` is vendored and `AsgSchemaTest` validates our output against it on
+every build, so a divergence is a failing test. Bumping the pin re-runs that check, which is what
+makes an upstream change reviewable. It found four real deviations the fixtures did not: the
+`code` variant, the `ref` variant, the block-macro name enum, and a passthrough block shape we
+were refusing to emit.
 
 |Round-trip and ASG conformance pull in opposite directions
 |They do not conflict if the model is a strict superset and the ASG is a
