@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.Processor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -90,10 +91,21 @@ class TckFixtureTest {
         JsonNode actual =
                 fixture.isInline()
                         ? AsgProjection.inlines(source, Asciidoc.inlines(source), locations)
-                        : AsgProjection.document(Asciidoc.parse(source, fixture.input().toString()), locations);
+                        : AsgProjection.document(resolved(fixture, source), locations);
 
         // Fixture key order varies, so compare structurally, never by string equality.
         assertThat(actual).isEqualTo(expected);
+    }
+
+    /**
+     * Parsed and then processed, exactly as the adapter does it: the graph the TCK compares is the
+     * resolved document, so the replay has to resolve too or it is testing something else.
+     */
+    private static com.calpano.adoc.model.Document resolved(Fixture fixture, String source) {
+        return Processor.run(
+                        Asciidoc.parse(source, fixture.input().toString()),
+                        Processor.Options.defaults())
+                .document();
     }
 
     /** The gaps we already know about, by fixture id; blank lines and {@code #} comments ignored. */

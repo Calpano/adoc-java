@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.IncludeResolver;
+import com.calpano.adoc.parser.Processor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.networknt.schema.JsonSchema;
@@ -15,6 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
@@ -99,6 +102,38 @@ class AsgSchemaTest {
                                                                     Asciidoc.parse(source), true));
                                                 }));
         return Stream.concat(corpus, fixtures);
+    }
+
+    /** What the processing phase resolves a document down to must be a legal graph as well. */
+    private static final List<String> RESOLVED_CORPUS =
+            List.of(
+                    "= Title\n:product: Widget\n\n// a comment\n\nThe {product}.\n\n:late: yes\n",
+                    ":flag:\n\nifdef::flag[]\nkept\nendif::[]\n\nifndef::flag[]\ndropped\nendif::[]\n",
+                    ":n: 3\n\nifeval::[{n} >= 3]\nkept\nendif::[]\n",
+                    "include::part.adoc[]\n\nafter the include\n",
+                    "[[anchor]]\n== Target\n\nSee <<anchor>> and https://example.org[the site].\n",
+                    "////\na comment block\n////\n\nbody\n");
+
+    @TestFactory
+    Stream<DynamicTest> resolvedDocumentsValidateToo() throws IOException {
+        JsonSchema schema = schema();
+        return RESOLVED_CORPUS.stream()
+                .map(
+                        source ->
+                                DynamicTest.dynamicTest(
+                                        "resolved: " + oneLine(source),
+                                        () -> validate(schema, resolve(source))));
+    }
+
+    private static JsonNode resolve(String source) {
+        Processor.Result result =
+                Processor.run(
+                        Asciidoc.parse(source),
+                        new Processor.Options(
+                                Map.of(),
+                                IncludeResolver.of(Map.of("part.adoc", "included content\n"))));
+        assertThat(result.warnings()).isEmpty();
+        return AsgProjection.document(result.document(), true);
     }
 
     /** The sample the specification itself ships, as a check on the validator and the schema. */

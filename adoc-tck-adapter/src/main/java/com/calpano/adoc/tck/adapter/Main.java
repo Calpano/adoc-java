@@ -3,6 +3,7 @@ package com.calpano.adoc.tck.adapter;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.Processor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
@@ -61,7 +62,12 @@ public final class Main {
             asg = AsgProjection.inlines(contents, Asciidoc.inlines(contents), emitLocations);
         } else {
             Document document = Asciidoc.parse(contents, path);
-            asg = AsgProjection.document(document, emitLocations);
+            // The ASG is the resolved document, so the processing phase runs before the
+            // projection: includes are applied, conditionals evaluated, attributes substituted.
+            // Includes resolve against the path the harness gave us.
+            Processor.Result processed = Processor.run(document, Processor.Options.defaults());
+            processed.warnings().forEach(warning -> System.err.println("warning: " + warning));
+            asg = AsgProjection.document(processed.document(), emitLocations);
         }
         return MAPPER.writeValueAsString(asg);
     }
