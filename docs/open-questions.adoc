@@ -36,28 +36,31 @@ Everything in these notes marked *[secondary]* is second-hand as a result.
 * EPL-2.0 as the licence on *every* relevant repository.
 
 [#decisions]
-== Decisions to make
+== Decisions taken
 
-[cols="1,3"]
+Settled 2026-09-21. Rationale and consequences are in xref:../plan.adoc#decisions[the plan].
+
+[cols="1,2"]
 |===
-|Decision |Notes
+|Topic |Decision
 
-|Artifact naming
-|"AsciiDoc(R)" and "AsciiDoc Language(TM)" are Eclipse Foundation trademarks.
-Check the WG trademark policy before naming a published artifact `asciidoc-*`.
-
-|Java baseline
-|21 (LTS, records + sealed + pattern matching) vs 25. See xref:../plan.adoc[the plan].
-
-|Dependency budget
-|Proposed: zero runtime dependencies in model/parser/generator/asg. Test-scope only.
-
-|Scope of v1
-|ASG conformance + lossless round-trip. HTML output is explicitly *not* specified
-by the spec and can wait.
-
-|Tables
-|The draft ASG schema has no table shape and the PEG grammar has not mapped
-tables. We parse them into our own model and refuse to serialise them to ASG —
-matching what other implementations do.
+|Java baseline |Java 25 (LTS)
+|Coordinates |`com.calpano.adoc` : `adoc-*` — avoids the Eclipse "AsciiDoc(R)" trademark
+|Dependencies |Jackson where useful (`adoc-asg`, adapter); core modules stay dependency-free
+|v1 scope |ASG conformance + lossless round-trip + an HTML converter
+|Parser technique |Hand-written scannerless recursive descent
+|Round-trip strictness |Byte-exact *modulo line endings* — CRLF normalised on read, dominant ending re-emitted
+|Repository |`main2` stays an orphan branch with its own line of history
+|Network |Unblock `gitlab.eclipse.org` — *requested, not yet in effect*
 |===
+
+== Still open
+
+* *Tables.* The draft ASG schema defines no table shape and the PEG grammar has
+  not mapped tables. Interim plan: parse them into our own model and refuse to
+  serialise them to ASG, as other implementations do. Revisit when the schema
+  lands one.
+* *Trademark policy.* `adoc-*` avoids the issue, but check the WG policy before
+  the first publish to Maven Central regardless.
+* *Adapter startup budget.* Whether plain `java -jar` is fast enough across the
+  full TCK, or we need AppCDS / `jlink` / native image. Measure at M3.

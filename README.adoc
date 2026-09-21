@@ -52,5 +52,6 @@ milestones and risks.
 
 == Next step
 
-Scaffold the Maven project (milestone M0), once the
-xref:docs/open-questions.adoc#decisions[open decisions] are settled.
+Scaffold the Maven project — milestone M0 in xref:plan.adoc[the plan].
+The design decisions are settled; see
+xref:docs/open-questions.adoc#decisions[Decisions taken].

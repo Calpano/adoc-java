@@ -154,8 +154,9 @@ generation re-emits the directive rather than its expansion.
 property-test:
 
 [horizontal]
-Round-trip:: `generate(parse(s)) == s`, byte for byte, for every file in the TCK
-corpus and our own. This is the headline test and it should run on every commit.
+Round-trip:: `generate(parse(s)) == s`, byte for byte *modulo line endings*
+(CRLF is normalised on read and the dominant ending re-emitted), for every file
+in the TCK corpus and our own. This is the headline test and it should run on every commit.
 Idempotence:: `generate(parse(generate(parse(s)))) == generate(parse(s))`.
 Locality of splice:: after editing node `N`, `generate()` differs from the
 original only inside `N`'s span (plus any enclosing delimiter that had to grow).
