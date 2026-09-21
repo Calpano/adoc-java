@@ -72,7 +72,7 @@ public final class HtmlConverter {
         document.title()
                 .ifPresent(
                         title -> {
-                            body.remove(title);
+                            body.removeIf(block -> block == title);
                             out.append("<h1>")
                                     .append(inlines(title.title(), title.titleRaw()))
                                     .append("</h1>\n");
@@ -146,6 +146,8 @@ public final class HtmlConverter {
     private String idFor(Block.Heading heading) {
         String declared = heading.meta().id();
         if (declared != null) {
+            // Remembered too, so a generated id cannot later collide with a declared one.
+            usedIds.add(declared);
             return declared;
         }
         String slug = heading.titleRaw().toLowerCase(java.util.Locale.ROOT)
