@@ -5,6 +5,7 @@ import com.calpano.adoc.model.AttrList;
 import com.calpano.adoc.model.Block;
 import com.calpano.adoc.model.DListItem;
 import com.calpano.adoc.model.Document;
+import com.calpano.adoc.model.Inline;
 import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.ListKind;
 import java.util.List;
@@ -16,7 +17,8 @@ import java.util.List;
  * and nothing depends on it, so churn here cannot destabilise the parser. The specification does
  * not mandate any output format, so none of this is normative — it is ours to design.
  *
- * <p>Inline markup is not yet parsed (milestone M4), so text is emitted escaped and verbatim.
+ * <p>Inline nodes are rendered when the parser produced them; a block built in code carries none,
+ * and its text is then escaped and emitted verbatim.
  */
 public final class HtmlConverter {
 
@@ -44,7 +46,7 @@ public final class HtmlConverter {
         switch (block) {
             case Block.Paragraph paragraph -> {
                 if (!paragraph.lines().isEmpty()) {
-                    tag("p", escape(paragraph.text()));
+                    tag("p", inlines(paragraph.inlines(), paragraph.text()));
                 }
             }
             case Block.Heading heading -> {
@@ -54,7 +56,11 @@ public final class HtmlConverter {
                 if (id != null) {
                     out.append(" id=\"").append(escapeAttribute(id)).append('"');
                 }
-                out.append('>').append(escape(heading.titleRaw())).append("</h").append(level).append(">\n");
+                out.append('>')
+                        .append(inlines(heading.title(), heading.titleRaw()))
+                        .append("</h")
+                        .append(level)
+                        .append(">\n");
             }
             case Block.Delimited delimited -> delimited(delimited);
             case Block.ListBlock list -> list(list);
@@ -131,7 +137,7 @@ public final class HtmlConverter {
         titled(list.meta().title());
         out.append('<').append(tag).append(">\n");
         for (ListItem item : list.items()) {
-            out.append("<li>").append(escape(item.principal().strip()));
+            out.append("<li>").append(inlines(item.principalInlines(), item.principal()).strip());
             attachments(item.attachments());
             out.append("</li>\n");
         }
@@ -142,11 +148,14 @@ public final class HtmlConverter {
         titled(list.meta().title());
         out.append("<dl>\n");
         for (DListItem item : list.items()) {
-            for (String term : item.terms()) {
-                tagInline("dt", escape(term));
+            List<String> terms = item.terms();
+            for (int i = 0; i < terms.size(); i++) {
+                List<Inline> parsed =
+                        i < item.termInlines().size() ? item.termInlines().get(i) : List.of();
+                tagInline("dt", inlines(parsed, terms.get(i)));
                 out.append('\n');
             }
-            out.append("<dd>").append(escape(item.principal().strip()));
+            out.append("<dd>").append(inlines(item.principalInlines(), item.principal()).strip());
             attachments(item.attachments());
             out.append("</dd>\n");
         }
@@ -175,6 +184,83 @@ public final class HtmlConverter {
         if (title != null) {
             tag("div class=\"title\"", escape(title));
         }
+    }
+
+    /** Renders inline nodes, falling back to the escaped raw text when there are none. */
+    private static String inlines(List<Inline> inlines, String raw) {
+        if (inlines.isEmpty()) {
+            return escape(raw);
+        }
+        StringBuilder out = new StringBuilder();
+        for (Inline inline : inlines) {
+            inline(out, inline);
+        }
+        return out.toString();
+    }
+
+    private static void inline(StringBuilder out, Inline inline) {
+        switch (inline) {
+            case Inline.Text text -> out.append(escape(text.value()));
+            case Inline.Escaped escaped -> out.append(escape(escaped.value()));
+            // A passthrough is exactly the markup that must not be escaped.
+            case Inline.Passthrough passthrough -> out.append(passthrough.value());
+            case Inline.AttributeRef ref -> out.append(escape(ref.raw()));
+            case Inline.LineBreak ignored -> out.append("<br/>");
+            case Inline.Span span -> {
+                String tag = tagOf(span.variant());
+                out.append('<').append(tag).append('>');
+                span.inlines().forEach(child -> inline(out, child));
+                out.append("</").append(tag).append('>');
+            }
+            case Inline.Ref ref -> {
+                out.append("<a href=\"#").append(escapeAttribute(ref.target())).append("\">");
+                if (ref.inlines().isEmpty()) {
+                    out.append(escape(ref.target()));
+                } else {
+                    ref.inlines().forEach(child -> inline(out, child));
+                }
+                out.append("</a>");
+            }
+            case Inline.Macro macro -> inlineMacro(out, macro);
+        }
+    }
+
+    private static void inlineMacro(StringBuilder out, Inline.Macro macro) {
+        String label = macro.label();
+        switch (macro.name()) {
+            case "link" ->
+                    out.append("<a href=\"")
+                            .append(escapeAttribute(macro.target()))
+                            .append("\">")
+                            .append(escape(label == null || label.isEmpty() ? macro.target() : label))
+                            .append("</a>");
+            case "image" ->
+                    out.append("<img src=\"")
+                            .append(escapeAttribute(macro.target()))
+                            .append("\" alt=\"")
+                            .append(escapeAttribute(label == null ? "" : label))
+                            .append("\"/>");
+            case "kbd" -> tagged(out, "kbd", label == null ? macro.target() : label);
+            case "btn" -> tagged(out, "b", label == null ? macro.target() : label);
+            case "footnote" -> tagged(out, "sup", label == null ? "" : label);
+            // Anything else is a macro we have no rendering for; its source is the honest answer.
+            default -> out.append(escape(macro.raw()));
+        }
+    }
+
+    private static void tagged(StringBuilder out, String tag, String body) {
+        out.append('<').append(tag).append('>').append(escape(body)).append("</").append(tag).append('>');
+    }
+
+    private static String tagOf(com.calpano.adoc.model.SpanVariant variant) {
+        return switch (variant) {
+            case STRONG -> "strong";
+            case EMPHASIS -> "em";
+            case MONOSPACE -> "code";
+            case MARK -> "mark";
+            case SUBSCRIPT -> "sub";
+            case SUPERSCRIPT -> "sup";
+        };
     }
 
     private void tag(String tag, String body) {

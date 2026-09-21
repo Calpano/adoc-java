@@ -9,8 +9,8 @@ toc::[]
 
 == Status
 
-Milestones *M0–M2 are done and M3 is partly done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 80 tests, one skipped (the official TCK is not synced —
+Milestones *M0–M2 and M4 are done, M3 is partly done*; see xref:plan.adoc[the plan].
+`mvn verify` is green: 140 tests, one skipped (the official TCK is not synced —
 `gitlab.eclipse.org` is blocked from this environment).
 
 What works today:
@@ -21,10 +21,11 @@ What works today:
 * splice-based editing: replacing one block rewrites only that block
 * an ASG projection, and a TCK adapter jar that speaks the harness's wire protocol
 * a first-cut HTML converter
+* an inline parser: spans, cross references, macros, passthroughs, escapes,
+  attribute references — span-annotated, and rendered to both ASG and HTML
 
-Not yet: the inline parser (M4), so a block's principal text is still one text
-node; source locations are implemented but off by default (M5); the processing
-phase — includes, conditionals, attribute substitution (M6).
+Not yet: source locations are implemented but off by default (M5); the
+processing phase — includes, conditionals, attribute substitution (M6).
 
 The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
 (dogfooding the format we intend to parse).
@@ -48,7 +49,7 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |Module |Responsibility
 
 |`adoc-model` |The lossless document model: nodes, spans, concrete syntax. Zero dependencies.
-|`adoc-parser` |Scannerless recursive-descent parser. Never discards input.
+|`adoc-parser` |Scannerless recursive-descent parser, block and inline. Never discards input.
 |`adoc-generator` |Model to `.adoc`, by splicing or by rendering.
 |`adoc-asg` |Projection onto the official ASG. The only code allowed to drop information.
 |`adoc-html` |Model to HTML. Nothing depends on it.
@@ -94,6 +95,7 @@ milestones and risks.
 
 == Next step
 
-Scaffold the Maven project — milestone M0 in xref:plan.adoc[the plan].
-The design decisions are settled; see
-xref:docs/open-questions.adoc#decisions[Decisions taken].
+Milestone M5 — turn locations on by default and verify the end-column-inclusive
+conversion against the harness. That, and everything else still outstanding in
+M3, needs `gitlab.eclipse.org`; see
+xref:docs/open-questions.adoc#blocker[the blocker].

@@ -286,10 +286,13 @@ the node shapes the TCK documents, including the documented paragraph fixture
 with exact locations. Outstanding: running the real harness, which needs
 `gitlab.eclipse.org`.
 
-|*M4*
+|*M4* ✔
 |Inline parser
-|Spans (constrained/unconstrained), refs, macros, escapes, passthroughs.
-Pass count up; `inline/` TCK categories green.
+|*Done.* Spans (constrained and unconstrained, six variants), cross references in both
+spellings, inline macros and bare URLs, escapes, passthroughs, attribute references, hard line
+breaks. Parsed for paragraphs, headings, list and dlist items and block titles; projected to
+`span` and `ref` nodes, rendered by the HTML converter. Measuring it against the `inline/` TCK
+categories still needs the harness.
 
 |*M5*
 |Locations on

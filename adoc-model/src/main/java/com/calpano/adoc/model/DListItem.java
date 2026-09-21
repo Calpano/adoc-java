@@ -7,19 +7,35 @@ import java.util.List;
  *
  * <p>{@code lines} holds the item verbatim: every term line, the line carrying the {@code ::}
  * marker, and any wrapped text. Terms are derived rather than stored split, because a term line
- * may carry the description on the same line and re-splitting it is cheap.
+ * may carry the description on the same line and re-splitting it is cheap. The ASG wants one
+ * inline sequence per term, so {@code termInlines} is a list of lists, parallel to
+ * {@link #terms()}.
  */
 public record DListItem(
         String gapBefore,
         String indent,
         String marker,
         List<String> lines,
+        List<List<Inline>> termInlines,
+        List<Inline> principalInlines,
         List<Attachment> attachments,
         SourceSpan span) {
 
     public DListItem {
         lines = List.copyOf(lines);
+        termInlines = termInlines.stream().map(List::copyOf).toList();
+        principalInlines = List.copyOf(principalInlines);
         attachments = List.copyOf(attachments);
+    }
+
+    public DListItem(
+            String gapBefore,
+            String indent,
+            String marker,
+            List<String> lines,
+            List<Attachment> attachments,
+            SourceSpan span) {
+        this(gapBefore, indent, marker, lines, List.of(), List.of(), attachments, span);
     }
 
     /** The terms, in order, as written. */
@@ -33,6 +49,60 @@ public record DListItem(
     private static String termOf(String line) {
         int marker = line.indexOf("::");
         return marker < 0 ? null : line.substring(0, marker).trim();
+    }
+
+    /** The absolute offset of each term in {@link #terms()}, or an empty list without source. */
+    public List<Integer> termStarts() {
+        if (span == null) {
+            return List.of();
+        }
+        List<Integer> starts = new java.util.ArrayList<>();
+        int offset = span.start();
+        for (String line : lines) {
+            if (termOf(line) != null) {
+                starts.add(offset + (line.length() - line.stripLeading().length()));
+            }
+            offset += line.length() + 1;
+        }
+        return List.copyOf(starts);
+    }
+
+    /**
+     * The absolute offset {@link #principal()} starts at, or {@code -1} when there is no source or
+     * no description. Mirrors {@link #principal()} line for line, so the two cannot drift apart.
+     */
+    public int principalStart() {
+        if (span == null) {
+            return -1;
+        }
+        int offset = span.start();
+        boolean started = false;
+        for (String line : lines) {
+            if (!started) {
+                int at = line.indexOf(marker);
+                if (at >= 0) {
+                    started = true;
+                    String rest = line.substring(at + marker.length());
+                    if (!rest.isBlank()) {
+                        int lead = rest.length() - rest.stripLeading().length();
+                        return offset + at + marker.length() + lead;
+                    }
+                }
+                offset += line.length() + 1;
+                continue;
+            }
+            return offset;
+        }
+        return -1;
+    }
+
+    public DListItem withAttachments(List<Attachment> replacement) {
+        return new DListItem(
+                gapBefore, indent, marker, lines, termInlines, principalInlines, replacement, span);
+    }
+
+    public DListItem withInlines(List<List<Inline>> terms, List<Inline> principal) {
+        return new DListItem(gapBefore, indent, marker, lines, terms, principal, attachments, span);
     }
 
     /** The description text: whatever follows the marker on the last term line, plus wrapped lines. */

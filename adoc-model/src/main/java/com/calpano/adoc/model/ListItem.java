@@ -8,7 +8,8 @@ import java.util.List;
  * <p>{@code lines} holds the item's own lines verbatim, starting with the marker line and
  * including any wrapped continuation lines, so the item round-trips without reconstruction.
  * {@code indent}, {@code marker} and {@code spaceAfterMarker} are the decomposition of the first
- * line that semantic consumers need; {@link #principal()} derives the item's text.
+ * line that semantic consumers need; {@link #principal()} derives the item's text, and
+ * {@code principalInlines} is that text parsed, empty for an item built in code.
  */
 public record ListItem(
         String gapBefore,
@@ -16,12 +17,25 @@ public record ListItem(
         String marker,
         String spaceAfterMarker,
         List<String> lines,
+        List<Inline> principalInlines,
         List<Attachment> attachments,
         SourceSpan span) {
 
     public ListItem {
         lines = List.copyOf(lines);
+        principalInlines = List.copyOf(principalInlines);
         attachments = List.copyOf(attachments);
+    }
+
+    public ListItem(
+            String gapBefore,
+            String indent,
+            String marker,
+            String spaceAfterMarker,
+            List<String> lines,
+            List<Attachment> attachments,
+            SourceSpan span) {
+        this(gapBefore, indent, marker, spaceAfterMarker, lines, List.of(), attachments, span);
     }
 
     /** The item's text, with the marker stripped from the first line. */
@@ -35,6 +49,20 @@ public record ListItem(
             out.append('\n').append(lines.get(i));
         }
         return out.toString();
+    }
+
+    /** The absolute offset {@link #principal()} starts at, or {@code -1} without source. */
+    public int principalStart() {
+        return span == null ? -1 : span.start() + indent.length() + marker.length() + spaceAfterMarker.length();
+    }
+
+    public ListItem withAttachments(List<Attachment> replacement) {
+        return new ListItem(
+                gapBefore, indent, marker, spaceAfterMarker, lines, principalInlines, replacement, span);
+    }
+
+    public ListItem withPrincipalInlines(List<Inline> parsed) {
+        return new ListItem(gapBefore, indent, marker, spaceAfterMarker, lines, parsed, attachments, span);
     }
 
     /** The nesting depth implied by the marker, 1-based. */

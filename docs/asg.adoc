@@ -114,6 +114,37 @@ can turn it off while the parser matures and still pass structural tests.
 . Block metadata is nested: `metadata.attributes` (with `style` and `id` folded
   in), `metadata.roles`, `metadata.options`.
 
+[#inline-nodes]
+== Inline nodes we emit
+
+*[implemented — milestone M4.]* The inline parser produces a superset of the graph, and the
+projection narrows it:
+
+[cols="2,3"]
+|===
+|Model node |ASG
+
+|`Text`
+|`text` string node
+
+|`Span`
+|`span` with `variant` (`strong`, `emphasis`, `monospace`, `mark`, `subscript`, `superscript`)
+and `form` (`constrained`, `unconstrained`)
+
+|`Ref` — `+<<id>>+`, `+<<id,text>>+`, `+xref:id[text]+`
+|`ref` with `target`, and `inlines` when the source gave link text
+
+|`Escaped`, `Passthrough`, `LineBreak`, `Macro`, `AttributeRef`
+|*no node exists*: each projects to the string it stands for and merges with the neighbouring
+text, so a run of plain text stays a single `text` node
+|===
+
+The last row is a deliberate compromise, and the one place the projection does not throw. An
+attribute reference projects to its raw `{name}` because substituting it is the processing phase's
+job (milestone M6); a generic macro projects to its source spelling. Both are wrong answers we can
+measure, rather than an adapter error the harness cannot compare. Revisit each against
+`asg/schema.json` as soon as xref:open-questions.adoc#blocker[the network allows].
+
 [#extension-nodes]
 == What is deliberately NOT in the schema
 

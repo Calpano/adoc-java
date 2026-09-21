@@ -12,6 +12,10 @@ public record Attachment(String gapBefore, String continuationLine, Block block)
         return new Attachment(gapBefore, null, block);
     }
 
+    public Attachment withBlock(Block replacement) {
+        return new Attachment(gapBefore, continuationLine, replacement);
+    }
+
     public boolean isContinuation() {
         return continuationLine != null;
     }

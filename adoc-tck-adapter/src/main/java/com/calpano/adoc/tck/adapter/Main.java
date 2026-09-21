@@ -57,7 +57,7 @@ public final class Main {
 
         JsonNode asg;
         if ("inline".equals(type)) {
-            asg = AsgProjection.inlines(contents, emitLocations);
+            asg = AsgProjection.inlines(contents, Asciidoc.inlines(contents), emitLocations);
         } else {
             Document document = Asciidoc.parse(contents, path);
             asg = AsgProjection.document(document, emitLocations);

@@ -39,6 +39,9 @@ This is the set of "deviations" we must memorise. *[inferred — compiled from t
 grammar rule inventory, the lab's unmapped-syntax list, and AsciiDoc practice.]*
 
 .Inline
+*[implemented — each spelling below is a field on the inline node that records it: `SpanForm`,
+`RefForm`, `MacroForm`, `PassthroughForm`.]*
+
 [cols="2,3"]
 |===
 |Structure |Spellings

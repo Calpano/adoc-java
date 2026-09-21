@@ -40,6 +40,16 @@ class AdapterTest {
     }
 
     @Test
+    @DisplayName("an inline request parses markup, not just text")
+    void inlineMarkupRequest() throws Exception {
+        JsonNode asg = request("{\"contents\":\"*s*\\n\",\"type\":\"inline\"}", false);
+        assertThat(asg.get(0).get("name").asText()).isEqualTo("span");
+        assertThat(asg.get(0).get("variant").asText()).isEqualTo("strong");
+        assertThat(asg.get(0).get("form").asText()).isEqualTo("constrained");
+        assertThat(asg.get(0).get("inlines").get(0).get("value").asText()).isEqualTo("s");
+    }
+
+    @Test
     @DisplayName("a missing type defaults to a document parse")
     void defaultsToBlock() throws Exception {
         assertThat(request("{\"contents\":\"text\\n\"}", false).get("name").asText())
