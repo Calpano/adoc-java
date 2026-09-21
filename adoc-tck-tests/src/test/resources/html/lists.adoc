@@ -1,0 +1,18 @@
+* one
+* two
+** nested
+* three
+
+. first
+. second
+
+A term:: its description
+Another term:: another description
++
+An attached paragraph.
+
+* an item
++
+----
+attached listing
+----

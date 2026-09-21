@@ -9,8 +9,8 @@ toc::[]
 
 == Status
 
-Milestones *M0–M6 are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 960 tests, none skipped. The official Eclipse TCK harness passes
+All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
+`mvn verify` is green: 983 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -23,15 +23,17 @@ What works today:
 * splice-based editing: replacing one block rewrites only that block
 * an ASG projection validated against the *normative* `asg/schema.json`, and a TCK
   adapter jar that speaks the harness's wire protocol
-* a first-cut HTML converter
+* an HTML converter: nested sections with generated ids, admonitions, tables, roles,
+  and a standalone-page mode — held still by golden files
 * an inline parser: spans, cross references, macros, passthroughs, escapes,
   attribute references — span-annotated, and rendered to both ASG and HTML
 * a processing phase: attribute substitution, `ifdef` / `ifndef` / `ifeval`,
   `include::` with a pluggable resolver, and cross-reference text — as a pass that
   returns a *second* document, so the parsed one still round-trips
 
-Not yet: `tag=` and `lines=` on an include, generated section ids, locations for
-included content, and a normalising formatter.
+Not yet: `tag=` and `lines=` on an include, locations for included content
+(the schema's `location[].file`), tables in the ASG — the schema has no shape for
+them — a normalising formatter, and the `adoc-cli` module.
 
 The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
 (dogfooding the format we intend to parse).
@@ -101,5 +103,7 @@ milestones and risks.
 
 == Next step
 
-Milestone M7 — the HTML converter, measured by golden files over the corpus
-rather than by the handful of cases it is tested on today.
+The plan's milestones are done. What is worth doing next, in order: `adoc-cli`
+so the thing is usable from a shell; `location[].file`, so included content
+carries a position again; `tag=` and `lines=` on includes; and the normalising
+formatter that `adoc-generator` was built to host.

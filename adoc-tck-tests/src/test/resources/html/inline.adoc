@@ -1,0 +1,11 @@
+A paragraph with a \*escaped* asterisk, a +passthrough+, an {undefined} reference
+and a hard line break +
+onto the next line.
+
+image::diagram.png[A diagram]
+
+An inline image:icon.png[icon] and a kbd:[Ctrl] and a footnote:[a note].
+
+A bare URL https://example.org and a mailto:someone@example.org[mail link].
+
+An unknown:macro[form] stays as written.
