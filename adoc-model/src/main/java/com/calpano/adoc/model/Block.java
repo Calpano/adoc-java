@@ -113,6 +113,10 @@ public sealed interface Block extends Node
      * delimiter length is significant: it is what makes nesting of same-kind blocks possible, and
      * it is an explicit topic of a specification decision record. A {@code null} close delimiter
      * means the block was left unterminated at end of input.
+     *
+     * @param contentSpan the span of what is between the delimiters, which is not derivable from
+     *     {@code span} once metadata lines and delimiter length vary. The ASG reports it as the
+     *     location of a verbatim block's text.
      */
     record Delimited(
             BlockMeta meta,
@@ -122,6 +126,7 @@ public sealed interface Block extends Node
             List<String> rawLines,
             List<Block> blocks,
             String innerTrailingGap,
+            SourceSpan contentSpan,
             SourceSpan span)
             implements Block {
 
@@ -137,13 +142,13 @@ public sealed interface Block extends Node
         public Delimited withBlocks(List<Block> replacement) {
             return new Delimited(
                     meta, kind, openDelimiter, closeDelimiter, rawLines, replacement,
-                    innerTrailingGap, span);
+                    innerTrailingGap, contentSpan, span);
         }
 
         public Delimited withMeta(BlockMeta replacement) {
             return new Delimited(
                     replacement, kind, openDelimiter, closeDelimiter, rawLines, blocks,
-                    innerTrailingGap, span);
+                    innerTrailingGap, contentSpan, span);
         }
     }
 

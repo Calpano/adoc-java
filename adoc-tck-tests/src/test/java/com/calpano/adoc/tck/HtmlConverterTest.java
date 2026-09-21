@@ -15,10 +15,51 @@ class HtmlConverterTest {
     }
 
     @Test
-    @DisplayName("headings, paragraphs and lists")
+    @DisplayName("a section is a heading plus everything under it, in a div that says its level")
     void basics() {
         assertThat(html("== Section\n\nText.\n\n* one\n* two\n"))
-                .isEqualTo("<h2>Section</h2>\n<p>Text.</p>\n<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n");
+                .isEqualTo(
+                        """
+                        <div class="sect1" id="_section">
+                        <h2>Section</h2>
+                        <div class="sectionbody">
+                        <p>Text.</p>
+                        <ul>
+                        <li>one</li>
+                        <li>two</li>
+                        </ul>
+                        </div>
+                        </div>
+                        """);
+    }
+
+    @Test
+    @DisplayName("a discrete heading opens no section")
+    void discreteHeading() {
+        assertThat(html("[discrete]\n== Not a section\n")).isEqualTo("<h2>Not a section</h2>\n");
+    }
+
+    @Test
+    @DisplayName("a generated id is unique even when two sections are called the same")
+    void duplicateTitles() {
+        assertThat(html("== Same\n\n== Same\n"))
+                .contains("id=\"_same\"")
+                .contains("id=\"_same_2\"");
+    }
+
+    @Test
+    @DisplayName("an admonition is a style, on a paragraph or on a block")
+    void admonitions() {
+        assertThat(html("[NOTE]\nCareful.\n"))
+                .isEqualTo(
+                        """
+                        <div class="admonitionblock note">
+                        <div class="icon">Note</div>
+                        <div class="content">
+                        <p>Careful.</p>
+                        </div>
+                        </div>
+                        """);
     }
 
     @Test

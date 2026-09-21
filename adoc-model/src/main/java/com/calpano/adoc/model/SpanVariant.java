@@ -4,15 +4,18 @@ package com.calpano.adoc.model;
  * The kind of a formatted inline span.
  *
  * <p>The ASG keeps this as a {@code variant} field rather than a distinct node name, which is why
- * new span syntax is parser work and not a new node type.
+ * new span syntax is parser work and not a new node type. The official schema's variant enum is
+ * {@code strong}, {@code emphasis}, {@code code} and {@code mark}; monospace is therefore spelled
+ * {@code code} there, and subscript and superscript have no graph shape at all, which is what a
+ * {@code null} {@link #asgName()} records.
  */
 public enum SpanVariant {
     STRONG('*', "strong"),
     EMPHASIS('_', "emphasis"),
-    MONOSPACE('`', "monospace"),
+    MONOSPACE('`', "code"),
     MARK('#', "mark"),
-    SUBSCRIPT('~', "subscript"),
-    SUPERSCRIPT('^', "superscript");
+    SUBSCRIPT('~', null),
+    SUPERSCRIPT('^', null);
 
     private final char mark;
     private final String asgName;
@@ -27,8 +30,14 @@ public enum SpanVariant {
         return mark;
     }
 
+    /** The schema's {@code variant} value, or {@code null} when the ASG has no shape for it. */
     public String asgName() {
         return asgName;
+    }
+
+    /** Whether the official graph can represent this span at all. */
+    public boolean hasAsgShape() {
+        return asgName != null;
     }
 
     /** The variant a given delimiter opens, or {@code null} if the character delimits nothing. */

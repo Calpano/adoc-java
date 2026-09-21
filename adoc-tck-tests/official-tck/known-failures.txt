@@ -4,11 +4,4 @@
 # here may not. A listed fixture that starts passing fails the build until it is removed from this
 # file, so the pass count can only go up. See adoc-tck-tests/.../TckFixtureTest.java.
 #
-# 10 of the 13 pass. The three below are all locations (M5), in two shapes:
-#
-#   - a container's location stops at its title instead of spanning its children
-#     (header, section);
-#   - verbatim content carries no location at all (listing).
-block/header/attribute-entries-below-title
-block/listing/multiple-lines
-block/section/title-body
+# Empty: all 13 official fixtures pass, locations included.

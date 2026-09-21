@@ -25,9 +25,16 @@ public sealed interface Inline extends Node {
             inlines = List.copyOf(inlines);
         }
 
-        /** The delimiter as written: one mark character, or two for the unconstrained form. */
+        /**
+         * The delimiter as written: one mark character, or two for the unconstrained form.
+         *
+         * <p>Subscript and superscript are the exception. They have no constrained form at all, so
+         * {@code ~2~} is unconstrained and still written with a single mark; doubling it would
+         * produce source that means something else.
+         */
         public String marker() {
-            return String.valueOf(variant.mark()).repeat(form == SpanForm.UNCONSTRAINED ? 2 : 1);
+            boolean doubled = form == SpanForm.UNCONSTRAINED && variant.hasConstrainedForm();
+            return String.valueOf(variant.mark()).repeat(doubled ? 2 : 1);
         }
     }
 

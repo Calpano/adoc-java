@@ -19,7 +19,7 @@ Settled 2026-09-21. These are inputs to everything below, not proposals.
 |Parser technique |*Hand-written scannerless recursive descent* |PEG-ordered-choice semantics, memoised. No codegen.
 |Round-trip strictness |*Byte-exact modulo line endings* |CRLF normalised to LF on read; the document's dominant ending is re-emitted.
 |Repository |*Its own repository, `Calpano/adoc-java`* |Merged there from the `main2` branch of `Calpano/tripletext`, where the work started.
-|Network |*Commit the primary sources* |`gitlab.eclipse.org` is blocked from some environments, so the spec and the TCK are committed under xref:upstream/README.adoc[`upstream/`] at pinned commits. Only `run-tck.sh` still needs the network, for `npm ci`.
+|Network |*Commit the primary sources* |`gitlab.eclipse.org` is blocked from some environments, so the spec and the TCK are committed under xref:upstream/README.adoc[`upstream/`] at pinned commits. Nothing in the build or the conformance run needs the network any more: the TCK harness has no runtime dependencies and is invoked with `node` directly.
 |===
 
 == Goals
@@ -46,12 +46,16 @@ One model, three exits.
 
 [source]
 ----
-                           ┌── generate() ─────────► .adoc   (lossless, splicing)
-.adoc ──parse()──► DocumentModel ──┼── AsgView.of() ───────► ASG JSON (resolved, for the TCK)
-   ▲                       └── HtmlConverter ──────► HTML
-   │                               │
+                           ┌── generate() ─────────────────────────► .adoc  (lossless, splicing)
+                           │
+.adoc ──parse()──► DocumentModel ──process()──► DocumentModel ──┬── AsgProjection ──► ASG JSON
+   ▲                       │                    (resolved)      └── HtmlConverter ──► HTML
+   │                       │
    └──── edit programmatically ────┘
 ----
+
+`process()` is a *pure function to a second document*, not a mutation of the first: generate from
+the parsed one, project from the resolved one.
 
 `DocumentModel` is a *superset* of the xref:docs/asg.adoc[ASG]: it additionally
 retains comments, `include::` directives, conditionals, raw attribute
@@ -79,7 +83,9 @@ builder DSL. The public API.
 |`adoc-parser`
 |`adoc-model`
 |Four-layer scannerless recursive-descent parser: preprocessor, block, inline,
-attrlist. Produces a fully span-annotated model. Never discards input.
+attrlist. Produces a fully span-annotated model. Never discards input. Also hosts the
+*processing phase* (`Processor`), which needs the parser to read what an `include::` pulls in and
+so cannot live downstream of it.
 
 |`adoc-generator`
 |`adoc-model`
@@ -88,13 +94,15 @@ attrlist. Produces a fully span-annotated model. Never discards input.
 
 |`adoc-asg`
 |`adoc-model`, Jackson
-|Model -> official ASG JSON. Resolution passes (attributes, includes,
-conditionals, xrefs). *Fails loudly* on any node with no official serialisation.
+|Model -> official ASG JSON, and nothing else: resolution moved to `adoc-parser`, because
+resolving an include means parsing one. *Fails loudly* on any node with no official
+serialisation.
 
 |`adoc-html`
 |`adoc-model`
-|Model -> HTML. Deliberately downstream of everything else, so churn here cannot
-destabilise the parser.
+|Model -> HTML, as a body fragment or a standalone page. Deliberately downstream of everything
+else, so churn here cannot destabilise the parser. Nothing about the output is normative, so
+golden files rather than a specification are what hold it still.
 
 |`adoc-tck-adapter`
 |`adoc-parser`, `adoc-asg`, Jackson
@@ -283,13 +291,11 @@ the nodes that make them.
 dlists, attrlists, comments, breaks, macros. `render(parse(s)) == s` over the
 sample corpus and this project's own `.adoc` files.
 
-|*M3* ◐
+|*M3* ✔
 |ASG projection + TCK adapter
-|*Partly done.* The projection and the adapter jar exist and are tested against
-the node shapes the TCK documents, including the documented paragraph fixture
-with exact locations. The official fixtures now replay in-process: *10 of 13 pass*, and
-the three that do not are all locations (M5). Outstanding: running the real harness,
-whose `npm ci` needs `registry.npmjs.org`.
+|*Done.* The projection and the adapter jar are validated against the normative
+`asg/schema.json`, not just against the fixtures. The official Node harness runs offline via
+`run-tck.sh` and reports *13 of 13*; `run-tck.sh` is itself the gate and fails on any failure.
 
 |*M4* ✔
 |Inline parser
@@ -299,25 +305,35 @@ breaks. Parsed for paragraphs, headings, list and dlist items and block titles; 
 `span` and `ref` nodes, rendered by the HTML converter. Both `inline/` TCK fixtures pass in
 the in-process replay; the official harness run is still outstanding.
 
-|*M5*
+|*M5* ✔
 |Locations on
-|`TCK_LOCATIONS=true` by default; end-column-inclusive conversion verified; pass
-count does not drop.
+|*Done.* Locations are emitted by default (`TCK_LOCATIONS=false` still turns them off). The
+end-column-inclusive conversion is verified against the fixtures, containers span their children,
+and verbatim content carries its own location. The pass count went from 10 to *13 of 13*.
 
-|*M6*
+|*M6* ✔
 |Processing phase
-|`include::`, conditionals, attribute substitution, xref resolution — as a
-*non-destructive* pass, so round-trip still holds.
+|*Done.* `Processor` resolves attribute entries and `{references}`, `ifdef` / `ifndef` / `ifeval`
+regions in both forms, `include::` through a pluggable `IncludeResolver` (with cycle and depth
+guards), and the link text of a cross reference that gave none. Comments and body attribute
+entries — processing instructions, not content — are removed, so a real document projects instead
+of throwing. It returns a *new* document and never touches the parsed one, so the round-trip
+guarantee is untouched. Not yet: `tag=`/`lines=` on an include, `leveloffset`, generated section
+ids, and the locations of included content (see the risks below).
 
-|*M7*
+|*M7* ✔
 |HTML converter
-|`adoc-html` renders the model; golden-file tests over the corpus.
+|*Done.* `adoc-html` renders the resolved model: sections nested with generated ids, a document
+title, admonitions in both spellings, roles as classes, lists and description lists with their
+attached blocks, tables grouped into rows by column count with a header row, and every inline node
+the parser produces. `HtmlConverter.page` wraps it in a standalone HTML5 document. Golden files in
+`adoc-tck-tests/src/test/resources/html` are the record: `mvn test -Dgolden.update=true` rewrites
+them, and the diff is the review.
 |===
 
-Nothing up to and including M3 needs network access: the spec and the TCK are
-committed under xref:upstream/README.adoc[`upstream/`]. The official harness run
-(`run-tck.sh`) needs `registry.npmjs.org` for its `npm ci` — see
-xref:docs/open-questions.adoc#blocker[the network note].
+Nothing needs network access: the spec and the TCK are committed under
+xref:upstream/README.adoc[`upstream/`], and the official harness runs straight out of that copy
+with `node` — see xref:docs/open-questions.adoc#blocker[the network note].
 
 == Risks
 
@@ -325,13 +341,21 @@ xref:docs/open-questions.adoc#blocker[the network note].
 |===
 |Risk |Mitigation
 
-|The spec is a moving target; our ASG shape is reconstructed, not normative
-|Fetch `asg/schema.json` as soon as the network allows and diff it against our
-serialiser. Keep the serialiser a thin, single-file mapping so the diff is cheap.
+|The spec is a moving target; our ASG shape was reconstructed, not normative
+|*Closed.* `asg/schema.json` is vendored and `AsgSchemaTest` validates our output against it on
+every build, so a divergence is a failing test. Bumping the pin re-runs that check, which is what
+makes an upstream change reviewable. It found four real deviations the fixtures did not: the
+`code` variant, the `ref` variant, the block-macro name enum, and a passthrough block shape we
+were refusing to emit.
 
 |Round-trip and ASG conformance pull in opposite directions
 |They do not conflict if the model is a strict superset and the ASG is a
 projection. Enforce it: `AsgView` is the *only* code allowed to drop information.
+
+|Included content has no source location, because its offsets index another buffer
+|The schema says a location boundary may name its `file`, which is the real fix. Until then the
+processing phase strips the spans of included nodes: no location, rather than a location that
+points into the wrong file. Everything not included keeps its own.
 
 |JVM startup cost, one process per TCK test
 |Measure first. AppCDS, then `jlink`, then GraalVM native image if needed.
