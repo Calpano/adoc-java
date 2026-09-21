@@ -1,0 +1,17 @@
+[NOTE]
+A short note.
+
+[TIP]
+====
+A tip with a whole block inside.
+====
+
+.Titled warning
+[WARNING]
+Watch out.
+
+[IMPORTANT]
+Read this.
+
+[CAUTION]
+And this.

@@ -100,8 +100,9 @@ serialisation.
 
 |`adoc-html`
 |`adoc-model`
-|Model -> HTML. Deliberately downstream of everything else, so churn here cannot
-destabilise the parser.
+|Model -> HTML, as a body fragment or a standalone page. Deliberately downstream of everything
+else, so churn here cannot destabilise the parser. Nothing about the output is normative, so
+golden files rather than a specification are what hold it still.
 
 |`adoc-tck-adapter`
 |`adoc-parser`, `adoc-asg`, Jackson
@@ -320,9 +321,14 @@ of throwing. It returns a *new* document and never touches the parsed one, so th
 guarantee is untouched. Not yet: `tag=`/`lines=` on an include, `leveloffset`, generated section
 ids, and the locations of included content (see the risks below).
 
-|*M7*
+|*M7* ✔
 |HTML converter
-|`adoc-html` renders the model; golden-file tests over the corpus. A first cut exists.
+|*Done.* `adoc-html` renders the resolved model: sections nested with generated ids, a document
+title, admonitions in both spellings, roles as classes, lists and description lists with their
+attached blocks, tables grouped into rows by column count with a header row, and every inline node
+the parser produces. `HtmlConverter.page` wraps it in a standalone HTML5 document. Golden files in
+`adoc-tck-tests/src/test/resources/html` are the record: `mvn test -Dgolden.update=true` rewrites
+them, and the diff is the review.
 |===
 
 Nothing needs network access: the spec and the TCK are committed under
