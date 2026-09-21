@@ -4,26 +4,32 @@
 toc::[]
 
 [#blocker]
-== Blocker: network access
+== Network access, and what it no longer blocks
 
-`gitlab.eclipse.org` — where *all* the primary sources live — is blocked by this
-environment's egress policy, as are `projects.eclipse.org`,
+`gitlab.eclipse.org` — where *all* the primary sources live — is blocked by some of
+the environments this is worked in, as are `projects.eclipse.org`,
 `asciidoc-wg.eclipse.org` and `docs.asciidoctor.org`. `www.eclipse.org`,
 `github.com` and `registry.npmjs.org` are reachable.
 
-Everything in these notes marked *[secondary]* is second-hand as a result.
+*The spec and the TCK no longer depend on that.* Both are committed at pinned
+commits under xref:../upstream/README.adoc[`upstream/`], fetched from a machine that
+does reach GitLab, and `scripts/sync-tck.sh` stages the TCK with no network at all.
 
-.To unblock, allow these domains in the environment's network policy
-* `gitlab.eclipse.org` — the spec, the ASG schema, the TCK **(essential: we cannot run the TCK without it)**
+Still wanted, and still blocked from a sandbox:
+
 * `projects.eclipse.org`, `asciidoc-wg.eclipse.org` — governance, project metadata
 * `docs.asciidoctor.org` — the behavioural reference for Asciidoctor 2.0.x compatibility
+* `registry.npmjs.org` — reachable, and needed: `run-tck.sh` runs `npm ci` in the
+  TCK's own Node harness
 
-.Artifacts to fetch first, once unblocked
-. `asciidoc-lang/asg/schema.json` — the *normative* ASG shape. Replaces our reconstruction.
-. `asciidoc-lang/spec/outline.adoc` — real chapter list.
-. `asciidoc-lang/process/release-plan.adoc` — real milestone status.
-. `asciidoc-lang/spec/` decision records — the SDRs (delimiters, block styles, PEG, inline syntax).
-. `asciidoc-tck` — clone it; count the tests; read `harness/lib/adapter-manager.js`.
+Everything in these notes marked *[secondary]* was second-hand when it was written.
+
+.Primary artifacts now readable in the tree, and worth reading before trusting a *[secondary]* claim
+. `upstream/asciidoc-lang/asg/schema.json` — the *normative* ASG shape. Replaces our reconstruction.
+. `upstream/asciidoc-lang/spec/outline.adoc` — real chapter list.
+. `upstream/asciidoc-lang/process/release-plan.adoc` — real milestone status.
+. `upstream/asciidoc-lang/spec/` decision records — the SDRs (delimiters, block styles, PEG, inline syntax).
+. `upstream/asciidoc-tck` — count the tests; read `harness/lib/adapter-manager.js`.
 
 == Unverified claims to re-check
 
@@ -51,7 +57,7 @@ Settled 2026-09-21. Rationale and consequences are in xref:../plan.adoc#decision
 |Parser technique |Hand-written scannerless recursive descent
 |Round-trip strictness |Byte-exact *modulo line endings* — CRLF normalised on read, dominant ending re-emitted
 |Repository |Its own repository, `Calpano/adoc-java`
-|Network |Unblock `gitlab.eclipse.org` — *requested, not yet in effect*
+|Network |Commit the primary sources under `upstream/` at pinned commits, rather than depend on `gitlab.eclipse.org` being reachable
 |===
 
 == Still open

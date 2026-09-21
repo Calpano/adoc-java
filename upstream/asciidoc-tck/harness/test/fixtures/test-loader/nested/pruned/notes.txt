@@ -1,0 +1,1 @@
+A directory without any *-input.adoc file must be pruned from the entries.

@@ -1,0 +1,15 @@
+# Official TCK fixtures this implementation does not pass yet, one id per line.
+#
+# The ratchet: a fixture listed here may fail (it is reported as skipped); a fixture NOT listed
+# here may not. A listed fixture that starts passing fails the build until it is removed from this
+# file, so the pass count can only go up. See adoc-tck-tests/.../TckFixtureTest.java.
+#
+# All of the entries below are the same two gaps: inline text carries no source location (M5) and
+# the inline parser does not exist yet, so a span is still one text node (M4).
+block/document/header-body
+block/header/attribute-entries-below-title
+block/list/unordered/single-item
+block/listing/multiple-lines
+block/section/title-body
+block/sidebar/containing-unordered-list
+inline/span/strong/constrained-single-char

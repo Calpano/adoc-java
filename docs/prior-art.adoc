@@ -85,8 +85,9 @@ well-tested answer to exactly our problem:
   visible errors.
 * *Two-speed testing.* The official Node harness is the conformance source of
   truth; a fast local fixture replay is the inner loop.
-* *Pinned TCK.* The upstream TCK is synced by script into a gitignored clone,
-  with the commit hash checked in.
+* *Pinned TCK.* The upstream TCK is synced by script at a pinned commit. We keep the
+  pinning but commit the copy (xref:../upstream/README.adoc[`upstream/`]), because the
+  environments this is built in cannot always reach `gitlab.eclipse.org`.
 * Property-based tests alongside example-based ones.
 
 *[inferred]* What we would do differently: Maven instead of Gradle/KMP, plain

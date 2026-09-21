@@ -1,0 +1,69 @@
+{
+  "name": "asciidoc-tck",
+  "version": "1.0.0-alpha.0",
+  "description": "AsciiDoc Test Compatibility Kit",
+  "type": "module",
+  "bin": {
+    "asciidoc-tck": "harness/bin/asciidoc-tck.js"
+  },
+  "main": "harness/lib/index.js",
+  "exports": {
+    ".": "./harness/lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#runner": "./harness/lib/runner.js"
+  },
+  "files": [
+    "harness/lib"
+  ],
+  "scripts": {
+    "dist": "rollup -c .rolluprc.js && node --build-sea sea-config.json",
+    "build": "npm run lint && npm t",
+    "coverage": "CODE_COVERAGE=1 c8 npm run test:ci",
+    "format": "node npm/format.js harness,npm",
+    "lint": "eslint \"{harness,npm}/**/*.js\" \"harness/test/**/*.js\"",
+    "test": "node harness/test/index.js",
+    "test:ci": "node --test-reporter=dot --test-reporter=junit --test-reporter-destination=stdout --test-reporter-destination=reports/tests-xunit.xml harness/test/index.js",
+    "prepublishOnly": "npx -y downdoc --prepublish",
+    "postpublish": "npx -y downdoc --postpublish"
+  },
+  "keywords": [],
+  "author": "AsciiDoc Working Group",
+  "contributors": [
+    "Guillaume Grossetie <ggrossetie@yuzutech.fr>",
+    "Dan Allen <dan@opendevise.com>"
+  ],
+  "homepage": "https://asciidoc.org",
+  "license": "EPL-2.0",
+  "engines": {
+    "node": ">=25.8"
+  },
+  "devDependencies": {
+    "@rollup/plugin-json": "~6.1",
+    "c8": "~7.12",
+    "eslint": "~9.39",
+    "neostandard": "~0.13",
+    "prettier-eslint": "17.0.0-alpha.1",
+    "rollup": "~3.29"
+  },
+  "c8": {
+    "all": true,
+    "cacheDir": "node_modules/.cache/nyc",
+    "include": [
+      "harness/lib/*.js"
+    ],
+    "reporter": [
+      "cobertura",
+      "lcov",
+      "text"
+    ],
+    "reportDir": "reports"
+  },
+  "workspaces": [
+    "."
+  ],
+  "volta": {
+    "node": "25.8.2"
+  }
+}

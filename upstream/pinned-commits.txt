@@ -1,0 +1,2 @@
+asciidoc-lang 68ed0b22e8d9b919897542d8ae14f03e7dbdd2e4
+asciidoc-tck cdfada9c2768b164eadf4bc12e9f9c68e6caf68a
