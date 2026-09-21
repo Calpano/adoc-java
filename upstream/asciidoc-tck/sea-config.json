@@ -1,0 +1,4 @@
+{
+  "main": "dist/index.cjs",
+  "output": "dist/asciidoc-tck"
+}

@@ -7,66 +7,69 @@
 Somebody else's work, kept here to read and to test against.
 
 Nothing in the two directories beside this file was written here, and nothing here should be edited.
-They are clones of the Eclipse AsciiDoc Language project, which is what this project is an
+They are copies of the Eclipse AsciiDoc Language project, which is what this project is an
 implementation of.
 
 [[what]]
 == What is here
 
-.The clones, and what each is for
+.The copies, and what each is for
 asciidoc-lang:: The specification itself, plus the ASG schema. The prose lives under `spec/modules`,
 and `asg/schema.json` is the machine-readable shape of the abstract semantic graph a conforming
 processor produces.
 asciidoc-tck:: The Technology Compatibility Kit: AsciiDoc inputs under `tests/` with the ASG each
-should parse to, as JSON. What a Java implementation is measured against.
+should parse to, as JSON. What a Java implementation is measured against. `scripts/sync-tck.sh`
+copies it into `adoc-tck-tests/official-tck/repository` for `run-tck.sh`.
 
 [[where]]
 == Where it came from
 
-.Sources, at the commit cloned
-[cols="1,2,2",options="header"]
+.Sources
+[cols="1,2"]
 |===
 | Directory
 | Origin
-| Commit
 
 | `asciidoc-lang`
 | link:{url-lang}[gitlab.eclipse.org]
-| `68ed0b22e8d9b919897542d8ae14f03e7dbdd2e4`
 
 | `asciidoc-tck`
 | link:{url-tck}[gitlab.eclipse.org]
-| `cdfada9c2768b164eadf4bc12e9f9c68e6caf68a`
 |===
 
-Both are Eclipse Public License 2.0, and both carry their own licence and notice files.
-The project is run by the link:{url-wg}[AsciiDoc Working Group] under the Eclipse Foundation
-Specification Process.
+The commit each directory holds is recorded in `pinned-commits.txt`, so an implementation note
+referring to "the spec" can be tied to a version of it.
+
+Both are Eclipse Public License 2.0. `asciidoc-lang` carries its own `LICENSE` and `NOTICE.adoc`;
+`asciidoc-tck` declares `"license": "EPL-2.0"` in its `package.json` and carries no separate licence
+file. EPL-2.0 is file-level weak copyleft: these files keep their own licence and notices, and being
+here changes nothing about the licence of the Java code around them. "AsciiDoc(R)" and "AsciiDoc
+Language(TM)" are trademarks of the Eclipse Foundation. The project is run by the
+link:{url-wg}[AsciiDoc Working Group] under the Eclipse Foundation Specification Process.
+
+[[why]]
+== Why this is committed
+
+`gitlab.eclipse.org` is blocked from some of the environments this repository is worked in -- a
+cloud agent, a CI runner -- and it is where every primary source lives. A clone that cannot be made
+is a spec that cannot be read and a TCK that cannot be run, so the files are committed here instead
+of being fetched on demand. It is 3.8 MB.
+
+The two directories therefore hold plain files and no `.git`: a clone inside a repository becomes a
+gitlink, which records a commit hash and none of the content, which is the failure this is meant to
+avoid.
 
 [[updating]]
 == Updating
 
-Each directory is a full clone with its history, so the ordinary commands work:
+`scripts/vendor-upstream.sh` is the only thing that writes these directories. It clones each
+repository into a temporary directory, checks out the pinned commit and replaces the copy with the
+result, then rewrites `pinned-commits.txt`. It needs `gitlab.eclipse.org`.
 
 [source,bash]
 ----
-git -C upstream/asciidoc-lang pull
-git -C upstream/asciidoc-tck pull
+scripts/vendor-upstream.sh                 # re-fetch both at their pinned commits
+scripts/vendor-upstream.sh asciidoc-lang=main   # move one to the tip of a branch
 ----
 
-The commits above are what was read when this file was written; update them when you pull, so that
-an implementation note referring to "the spec" can be tied to a version of it.
-
-[[not-committed]]
-== Why this is not committed
-
-`.gitignore` keeps both clones out of this repository, and this file is the only thing in `upstream`
-that is tracked.
-
-A clone inside a repository is not a directory of files to git: it becomes a gitlink, which records
-a commit hash and none of the content, so committing it would produce something that looks like the
-spec is here and behaves like an empty folder for anybody who clones this.
-
-The alternative -- stripping each `.git` and committing the files -- would work, and would also
-republish several megabytes of somebody else's licensed material into a private repository for no
-gain over the two commands above.
+Bumping a pin is an ordinary reviewable commit: the diff shows what changed upstream.
