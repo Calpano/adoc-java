@@ -15,12 +15,15 @@ the environments this is worked in, as are `projects.eclipse.org`,
 commits under xref:../upstream/README.adoc[`upstream/`], fetched from a machine that
 does reach GitLab, and `scripts/sync-tck.sh` stages the TCK with no network at all.
 
+*The official harness no longer depends on it either.* The TCK harness is a plain Node program
+with no runtime dependencies, so `run-tck.sh` runs it straight out of the staged checkout with
+`node`; the `npm ci` it used to do only ever fetched the TCK's own dev tooling. Conformance is now
+measurable with no network at all.
+
 Still wanted, and still blocked from a sandbox:
 
 * `projects.eclipse.org`, `asciidoc-wg.eclipse.org` — governance, project metadata
 * `docs.asciidoctor.org` — the behavioural reference for Asciidoctor 2.0.x compatibility
-* `registry.npmjs.org` — reachable, and needed: `run-tck.sh` runs `npm ci` in the
-  TCK's own Node harness
 
 Everything in these notes marked *[secondary]* was second-hand when it was written.
 
@@ -34,12 +37,25 @@ Everything in these notes marked *[secondary]* was second-hand when it was writt
 == Unverified claims to re-check
 
 * Milestone numbering (0.1.0 outline, 0.2.0 SDRs) and current status.
-* That the adapter path is still passed via environment variable rather than CLI flags.
-* The exact required/optional field set of the ASG schema — we reconstructed it
-  from implementations, which is good evidence but not normative.
-* Whether the TCK harness still needs Node.js >= 20 (an issue proposed dropping
-  mocha for the built-in test runner).
 * EPL-2.0 as the licence on *every* relevant repository.
+
+.Settled by reading the vendored copies
+[cols="2,3"]
+|===
+|Claim |What the sources say
+
+|The required/optional field set of the ASG
+|*Settled.* `asg/schema.json` is normative and vendored; `AsgSchemaTest` validates our output
+against it on every build. See xref:asg.adoc#closed-vocabularies[the closed vocabularies].
+
+|How the adapter path is passed
+|*Settled.* Still `ASCIIDOC_TCK_ADAPTER`, and `--adapter-command` as a CLI flag. `run-tck.sh`
+passes both.
+
+|Whether the harness still needs Node.js >= 20
+|*Settled.* `package.json` asks for >= 25.8, its README says >= 20, and it runs on 22. The
+harness uses `node:test`; mocha is gone. `run-tck.sh` keeps the >= 20 check.
+|===
 
 [#decisions]
 == Decisions taken
@@ -74,5 +90,11 @@ Settled 2026-09-21. Rationale and consequences are in xref:../plan.adoc#decision
   default and drops to 21 on an older JDK via the `jdk-below-25` profile, so
   local tests run; CI installs a real 25. Remove the profile once every
   developer machine has 25.
-* *Adapter startup budget.* Whether plain `java -jar` is fast enough across the
-  full TCK, or we need AppCDS / `jlink` / native image. Measure at M3.
+* *Adapter startup budget.* *Measured at M3:* plain `java -jar` costs about 0.36 s per test, so
+  the thirteen official tests run in roughly 5 s — one JVM start per test, and nothing else.
+  That is fine at this suite size. Revisit at a few hundred fixtures, in the order AppCDS,
+  `jlink`, native image.
+
+* *Unset document attributes.* The spec outline and the ASG schema disagree about whether an
+  unset attribute is reported as `false` / `null` or not at all; we follow the schema. See
+  xref:asg.adoc#unset-attributes[the ASG page].

@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Projects the document model onto the official AsciiDoc Abstract Semantic Graph.
@@ -41,6 +42,12 @@ import java.util.List;
 public final class AsgProjection {
 
     private static final JsonNodeFactory JSON = JsonNodeFactory.instance;
+
+    /** The only block macro names the schema defines a node for. */
+    private static final Set<String> BLOCK_MACROS = Set.of("audio", "video", "image", "toc");
+
+    /** Inline macro names that are really a {@code ref} of variant {@code link}. */
+    private static final Set<String> LINK_MACROS = Set.of("link", "mailto");
 
     private final LineIndex lines;
     private final boolean emitLocations;
@@ -89,7 +96,13 @@ public final class AsgProjection {
 
             ObjectNode header = JSON.objectNode();
             header.set("title", title(title.get()));
-            location(header, title.get().span());
+            // The header is the title line plus the attribute entries around it, so its location
+            // spans all of them and not just the title.
+            SourceSpan headerSpan = title.get().span();
+            for (Block.AttributeEntry entry : document.headerAttributes()) {
+                headerSpan = extend(headerSpan, entry.span());
+            }
+            location(header, headerSpan);
             node.set("header", header);
 
             body.removeIf(
@@ -139,11 +152,18 @@ public final class AsgProjection {
                 section.put("type", "block");
                 section.set("title", title(heading));
                 section.put("level", heading.level());
-                ArrayNode children = sectionise(blocks.subList(i + 1, end), depth + 1);
+                List<Block> body = blocks.subList(i + 1, end);
+                ArrayNode children = sectionise(body, depth + 1);
                 if (!children.isEmpty()) {
                     section.set("blocks", children);
                 }
-                location(section, heading.span());
+                // A section is its title and everything under it: the location spans the body too,
+                // which is what distinguishes it from the heading block it was built from.
+                SourceSpan sectionSpan = heading.span();
+                for (Block child : body) {
+                    sectionSpan = extend(sectionSpan, child.span());
+                }
+                location(section, sectionSpan);
                 out.add(section);
                 i = end;
                 continue;
@@ -214,9 +234,6 @@ public final class AsgProjection {
         if (kind == DelimiterKind.COMMENT) {
             throw unsupported("comment block", "comments are not part of the ASG");
         }
-        if (kind == DelimiterKind.PASSTHROUGH) {
-            throw unsupported("passthrough block", "the draft schema defines no passthrough shape");
-        }
         if (kind == DelimiterKind.TABLE) {
             throw unsupported("table", "the draft ASG schema defines no table shape");
         }
@@ -226,7 +243,7 @@ public final class AsgProjection {
         node.put("form", "delimited");
         node.put("delimiter", block.openDelimiter());
         if (kind.isVerbatim()) {
-            node.set("inlines", inlineText(String.join("\n", block.rawLines()), null));
+            node.set("inlines", inlineText(String.join("\n", block.rawLines()), block.contentSpan()));
         } else {
             ArrayNode blocks = sectionise(block.blocks(), 1);
             if (!blocks.isEmpty()) {
@@ -313,6 +330,11 @@ public final class AsgProjection {
             default -> {
                 // fall through
             }
+        }
+        if (!BLOCK_MACROS.contains(macro.name())) {
+            throw unsupported(
+                    macro.name() + ":: block macro",
+                    "the schema names only " + BLOCK_MACROS + " as block macros");
         }
         ObjectNode node = JSON.objectNode();
         node.put("name", macro.name());
@@ -436,7 +458,22 @@ public final class AsgProjection {
             // job (milestone M6), and inventing a value here would be worse than reporting none.
             case Inline.AttributeRef ref -> ref.raw();
             case Inline.LineBreak lineBreak -> lineBreak.raw();
-            case Inline.Macro macro -> macro.raw();
+            case Inline.Macro macro when !LINK_MACROS.contains(macro.name()) -> macro.raw();
+            // Subscript and superscript are in the language but not in the graph. They read back
+            // as what was written, which is the same rule the passthroughs above follow -- unless
+            // they wrap something that DOES have a shape, and then flattening would lose it, so
+            // the projection refuses instead.
+            case Inline.Span span when !span.variant().hasAsgShape() -> {
+                StringBuilder raw = new StringBuilder(span.marker());
+                for (Inline child : span.inlines()) {
+                    String text = asString(child);
+                    if (text == null) {
+                        yield null;
+                    }
+                    raw.append(text);
+                }
+                yield raw.append(span.marker()).toString();
+            }
             default -> null;
         };
     }
@@ -453,21 +490,34 @@ public final class AsgProjection {
                 location(node, span.span());
                 yield node;
             }
-            case Inline.Ref ref -> {
-                ObjectNode node = JSON.objectNode();
-                node.put("name", "ref");
-                node.put("type", "inline");
-                node.put("target", ref.target());
-                if (!ref.inlines().isEmpty()) {
-                    node.set("inlines", inlineNodes(ref.inlines()));
-                }
-                location(node, ref.span());
-                yield node;
+            case Inline.Ref ref -> refNode("xref", ref.target(), inlineNodes(ref.inlines()), ref.span());
+            // A link is the same node with the other variant. It reaches here rather than
+            // asString() because, unlike the other macros, the schema does have a shape for it.
+            case Inline.Macro macro when LINK_MACROS.contains(macro.name()) -> {
+                String label = macro.label();
+                yield refNode(
+                        "link",
+                        macro.target(),
+                        label == null || label.isEmpty() ? JSON.arrayNode() : inlineText(label, null),
+                        macro.span());
             }
             default ->
                     throw unsupported(
                             inline.getClass().getSimpleName(), "it has no inline node shape");
         };
+    }
+
+    private ObjectNode refNode(String variant, String target, ArrayNode inlines, SourceSpan span) {
+        ObjectNode node = JSON.objectNode();
+        node.put("name", "ref");
+        node.put("type", "inline");
+        node.put("variant", variant);
+        node.put("target", target);
+        // The schema requires inlines on a ref; an empty array is how "the source gave no link
+        // text" is spelled, and filling it in is the processing phase's job.
+        node.set("inlines", inlines);
+        location(node, span);
+        return node;
     }
 
     private ArrayNode inlineText(String value, SourceSpan span) {

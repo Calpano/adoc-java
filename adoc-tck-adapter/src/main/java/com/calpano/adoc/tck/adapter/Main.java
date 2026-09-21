@@ -21,9 +21,10 @@ import java.nio.charset.StandardCharsets;
  *   <li>all diagnostics go to stderr
  * </ul>
  *
- * <p>Location emission is gated by {@code TCK_LOCATIONS}. When the output carries no
- * {@code location} keys at all, the harness compares with locations stripped, which is the
- * intended escape hatch while positions are still being built out.
+ * <p>Locations are emitted. {@code TCK_LOCATIONS=false} suppresses them: when the output carries
+ * no {@code location} key at all, the harness compares with locations stripped. That escape hatch
+ * exists for bisecting a positional failure; it is not how conformance is measured, and the
+ * official suite passes with locations on.
  */
 public final class Main {
 
@@ -45,7 +46,7 @@ public final class Main {
     }
 
     public static boolean emitLocations() {
-        return Boolean.parseBoolean(System.getenv().getOrDefault("TCK_LOCATIONS", "false"));
+        return Boolean.parseBoolean(System.getenv().getOrDefault("TCK_LOCATIONS", "true"));
     }
 
     /** Handles one adapter request. Exposed for testing; the CLI path goes through {@link #main}. */
