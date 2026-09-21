@@ -1,0 +1,222 @@
+package com.calpano.adoc.tck;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.calpano.adoc.asg.AsgProjection;
+import com.calpano.adoc.generator.AdocWriter;
+import com.calpano.adoc.model.Document;
+import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.IncludeResolver;
+import com.calpano.adoc.parser.Processor;
+import java.util.Map;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+/** The processing phase: milestone M6. */
+class ProcessorTest {
+
+    private static Processor.Result run(String source, Map<String, String> files) {
+        return Processor.run(
+                Asciidoc.parse(source),
+                new Processor.Options(Map.of(), IncludeResolver.of(files)));
+    }
+
+    private static Document process(String source) {
+        return run(source, Map.of()).document();
+    }
+
+    /** The resolved text of the document's blocks, which is what every assertion here is about. */
+    private static String text(Document document) {
+        return AsgProjection.document(document, false).toString();
+    }
+
+    @Test
+    @DisplayName("an attribute reference is substituted with the value in force at that point")
+    void substitutes() {
+        assertThat(text(process(":name: World\n\nHello {name}!\n"))).contains("Hello World!");
+    }
+
+    @Test
+    @DisplayName("an attribute set in the body applies from there on, not before")
+    void setInBody() {
+        Document document = process("Before {x}.\n\n:x: now\n\nAfter {x}.\n");
+        assertThat(text(document)).contains("Before {x}.").contains("After now.");
+    }
+
+    @Test
+    @DisplayName("an undefined reference is left exactly as written")
+    void undefinedIsLeftAlone() {
+        assertThat(text(process("Hello {nobody}!\n"))).contains("Hello {nobody}!");
+    }
+
+    @Test
+    @DisplayName("an unset attribute stops being substituted")
+    void unset() {
+        Document document = process(":x: v\n\n{x} one\n\n:x!:\n\n{x} two\n");
+        assertThat(text(document)).contains("v one").contains("{x} two");
+    }
+
+    @Test
+    @DisplayName("attribute entries outside the header are removed; the header keeps its own")
+    void attributeEntriesAreProcessingInstructions() {
+        Document document = process("= Title\n:kept: yes\n\nbody\n\n:dropped: yes\n\nmore\n");
+        assertThat(document.headerAttributes()).hasSize(1);
+        assertThat(document.blocks())
+                .filteredOn(b -> b instanceof com.calpano.adoc.model.Block.AttributeEntry)
+                .hasSize(1);
+    }
+
+    @Test
+    @DisplayName("comments are removed, because the graph has no shape for them")
+    void commentsGo() {
+        Document document = process("// a line comment\n\nbody\n\n////\nblock\n////\n");
+        assertThat(document.blocks()).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("ifdef keeps its region when the attribute is set, and drops it otherwise")
+    void ifdef() {
+        assertThat(text(process(":flag:\n\nifdef::flag[]\nyes\nendif::[]\n"))).contains("yes");
+        assertThat(text(process("ifdef::flag[]\nyes\nendif::[]\n"))).doesNotContain("yes");
+    }
+
+    @Test
+    @DisplayName("ifndef is the opposite, and the long-form endif closes by name")
+    void ifndef() {
+        assertThat(text(process("ifndef::flag[]\nyes\nendif::flag[]\n"))).contains("yes");
+        assertThat(text(process(":flag:\n\nifndef::flag[]\nno\nendif::flag[]\n")))
+                .doesNotContain("no");
+    }
+
+    @Test
+    @DisplayName("the single-line form carries its content in the brackets and needs no endif")
+    void singleLineConditional() {
+        assertThat(text(process(":v: 3\n\nifdef::v[The version is {v}.]\n")))
+                .contains("The version is 3.");
+        assertThat(text(process("ifdef::v[Not shown.]\n"))).doesNotContain("Not shown");
+    }
+
+    @Test
+    @DisplayName("a comma is any-of and a plus is all-of")
+    void combinators() {
+        assertThat(text(process(":b:\n\nifdef::a,b[yes]\n"))).contains("yes");
+        assertThat(text(process(":b:\n\nifdef::a+b[no]\n"))).doesNotContain("no");
+        assertThat(text(process(":a:\n:b:\n\nifdef::a+b[yes]\n"))).contains("yes");
+    }
+
+    @Test
+    @DisplayName("conditionals nest, and the inner one is evaluated only when the outer keeps it")
+    void nestedConditionals() {
+        String source = ":a:\n\nifdef::a[]\nouter\nifdef::b[]\ninner\nendif::[]\nendif::[]\n";
+        String out = text(process(source));
+        assertThat(out).contains("outer").doesNotContain("inner");
+    }
+
+    @Test
+    @DisplayName("ifeval compares numbers and quoted strings")
+    void ifeval() {
+        assertThat(text(process(":n: 3\n\nifeval::[{n} == 3]\nyes\nendif::[]\n"))).contains("yes");
+        assertThat(text(process(":n: 3\n\nifeval::[{n} > 3]\nno\nendif::[]\n"))).doesNotContain("no");
+        assertThat(text(process(":b: html5\n\nifeval::[\"{b}\" == \"html5\"]\nyes\nendif::[]\n")))
+                .contains("yes");
+    }
+
+    @Test
+    @DisplayName("an unterminated conditional is reported and swallows the rest of the document")
+    void unterminated() {
+        Processor.Result result = run("ifdef::flag[]\nbody\n", Map.of());
+        assertThat(result.warnings()).anySatisfy(w -> assertThat(w).contains("unterminated"));
+    }
+
+    @Test
+    @DisplayName("an include is replaced by the parsed content of its target")
+    void include() {
+        Processor.Result result =
+                run("before\n\ninclude::part.adoc[]\n\nafter\n", Map.of("part.adoc", "included\n"));
+        assertThat(result.warnings()).isEmpty();
+        assertThat(text(result.document())).contains("before").contains("included").contains("after");
+    }
+
+    @Test
+    @DisplayName("an included file is itself processed: its includes and attributes resolve too")
+    void nestedInclude() {
+        Processor.Result result =
+                run(
+                        ":who: world\n\ninclude::a.adoc[]\n",
+                        Map.of("a.adoc", "include::b.adoc[]\n", "b.adoc", "hello {who}\n"));
+        assertThat(text(result.document())).contains("hello world");
+    }
+
+    @Test
+    @DisplayName("a missing include is a warning, not an exception, and the rest still resolves")
+    void missingInclude() {
+        Processor.Result result = run("include::nope.adoc[]\n\nbody\n", Map.of());
+        assertThat(result.warnings()).anySatisfy(w -> assertThat(w).contains("unresolved include"));
+        assertThat(text(result.document())).contains("body");
+    }
+
+    @Test
+    @DisplayName("an include cycle is broken rather than followed")
+    void includeCycle() {
+        Processor.Result result =
+                run("include::a.adoc[]\n", Map.of("a.adoc", "include::a.adoc[]\nstill here\n"));
+        assertThat(result.warnings()).anySatisfy(w -> assertThat(w).contains("cycle"));
+        assertThat(text(result.document())).contains("still here");
+    }
+
+    @Test
+    @DisplayName("a cross reference with no text takes it from the block it points at")
+    void xref() {
+        Document document = process("[[target]]\n== The Section\n\nSee <<target>>.\n");
+        assertThat(text(document)).contains("The Section");
+    }
+
+    @Test
+    @DisplayName("an anchor's reftext wins over the title")
+    void reftext() {
+        Document document = process("[[target,the ref text]]\n== The Section\n\nSee <<target>>.\n");
+        assertThat(text(document)).contains("the ref text");
+    }
+
+    @Test
+    @DisplayName("a reference to nothing keeps its target and gains no text")
+    void danglingXref() {
+        assertThat(text(process("See <<nowhere>>.\n"))).contains("nowhere");
+    }
+
+    @Test
+    @DisplayName("the pass is non-destructive: the parsed document still round-trips")
+    void nonDestructive() {
+        String source =
+                "= Title\n:name: World\n\n// comment\n\nHello {name}!\n\nifdef::name[]\nyes\nendif::[]\n";
+        Document parsed = Asciidoc.parse(source);
+        Document processed = Processor.run(parsed, Processor.Options.defaults()).document();
+
+        assertThat(AdocWriter.splice(parsed)).isEqualTo(source);
+        assertThat(processed.blocks()).isNotEqualTo(parsed.blocks());
+        assertThat(AdocWriter.splice(parsed)).isEqualTo(source);
+    }
+
+    @Test
+    @DisplayName("what the processing phase leaves behind is projectable, which is the point")
+    void resolvedDocumentsProject() {
+        String source =
+                """
+                = Title
+                :product: Widget
+
+                // a comment that the graph has no shape for
+
+                The {product} is here.
+
+                ifdef::product[]
+                Only when the product is named.
+                endif::[]
+
+                :internal: yes
+                """;
+        assertThat(AsgProjection.document(process(source), true).toString())
+                .contains("Widget is here")
+                .contains("Only when the product is named");
+    }
+}

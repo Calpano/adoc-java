@@ -84,32 +84,34 @@ public final class AsgProjection {
 
         var title = document.title();
         List<Block> body = new ArrayList<>(document.blocks());
-        if (title.isPresent()) {
+        List<Block.AttributeEntry> headerAttributes = document.headerAttributes();
+        if (title.isPresent() || !headerAttributes.isEmpty()) {
             ObjectNode attributes = JSON.objectNode();
-            for (Block.AttributeEntry entry : document.headerAttributes()) {
+            for (Block.AttributeEntry entry : headerAttributes) {
                 if (!entry.unset()) {
                     attributes.put(entry.name(), entry.value());
                 }
             }
-            // The schema requires the attributes map, possibly empty, when a header exists.
+            // The schema requires the attributes map, possibly empty, when a header exists. A
+            // document with attribute entries but no title has attributes and no header, which
+            // the schema allows: the implication only runs the other way.
             node.set("attributes", attributes);
-
+            // By identity: two entries that read the same are still two blocks, and only the one
+            // in the header belongs to the header.
+            body.removeIf(block -> containsIdentical(headerAttributes, block));
+        }
+        if (title.isPresent()) {
             ObjectNode header = JSON.objectNode();
             header.set("title", title(title.get()));
             // The header is the title line plus the attribute entries around it, so its location
             // spans all of them and not just the title.
             SourceSpan headerSpan = title.get().span();
-            for (Block.AttributeEntry entry : document.headerAttributes()) {
+            for (Block.AttributeEntry entry : headerAttributes) {
                 headerSpan = extend(headerSpan, entry.span());
             }
             location(header, headerSpan);
             node.set("header", header);
-
-            body.removeIf(
-                    block ->
-                            block == title.get()
-                                    || (block instanceof Block.AttributeEntry entry
-                                            && document.headerAttributes().contains(entry)));
+            body.removeIf(block -> block == title.get());
         }
 
         ArrayNode blocks = sectionise(body, 1);
@@ -552,6 +554,15 @@ public final class AsgProjection {
         location.add(JSON.objectNode().put("line", start.line()).put("col", start.col()));
         location.add(JSON.objectNode().put("line", end.line()).put("col", end.col()));
         node.set("location", location);
+    }
+
+    private static boolean containsIdentical(List<? extends Block> blocks, Block block) {
+        for (Block candidate : blocks) {
+            if (candidate == block) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static SourceSpan span(Block block) {

@@ -159,8 +159,9 @@ text, so a run of plain text stays a single `text` node
 |===
 
 The last row is a deliberate compromise, and the one place the projection does not throw. An
-attribute reference projects to its raw `{name}` because substituting it is the processing phase's
-job (milestone M6); a generic macro projects to its source spelling. Both are wrong answers we can
+attribute reference that survives to here projects to its raw `{name}`: substituting it is the
+processing phase's job, and a reference that still has its braces after that pass is one no
+attribute defines. A generic macro projects to its source spelling. Both are wrong answers we can
 measure, rather than an adapter error the harness cannot compare.
 
 [#closed-vocabularies]
@@ -208,7 +209,8 @@ upstream resolves it.
 *[verified — an ASG-native implementation refuses to serialise these]*
 
 These constructs must be *resolved away* by the processing phase (or by an
-extension) before the graph is serialised:
+extension) before the graph is serialised — which, as of milestone M6, is what
+`Processor` does with the first four:
 
 * comments (block and line)
 * `include::` directives

@@ -46,12 +46,16 @@ One model, three exits.
 
 [source]
 ----
-                           ┌── generate() ─────────► .adoc   (lossless, splicing)
-.adoc ──parse()──► DocumentModel ──┼── AsgView.of() ───────► ASG JSON (resolved, for the TCK)
-   ▲                       └── HtmlConverter ──────► HTML
-   │                               │
+                           ┌── generate() ─────────────────────────► .adoc  (lossless, splicing)
+                           │
+.adoc ──parse()──► DocumentModel ──process()──► DocumentModel ──┬── AsgProjection ──► ASG JSON
+   ▲                       │                    (resolved)      └── HtmlConverter ──► HTML
+   │                       │
    └──── edit programmatically ────┘
 ----
+
+`process()` is a *pure function to a second document*, not a mutation of the first: generate from
+the parsed one, project from the resolved one.
 
 `DocumentModel` is a *superset* of the xref:docs/asg.adoc[ASG]: it additionally
 retains comments, `include::` directives, conditionals, raw attribute
@@ -79,7 +83,9 @@ builder DSL. The public API.
 |`adoc-parser`
 |`adoc-model`
 |Four-layer scannerless recursive-descent parser: preprocessor, block, inline,
-attrlist. Produces a fully span-annotated model. Never discards input.
+attrlist. Produces a fully span-annotated model. Never discards input. Also hosts the
+*processing phase* (`Processor`), which needs the parser to read what an `include::` pulls in and
+so cannot live downstream of it.
 
 |`adoc-generator`
 |`adoc-model`
@@ -88,8 +94,9 @@ attrlist. Produces a fully span-annotated model. Never discards input.
 
 |`adoc-asg`
 |`adoc-model`, Jackson
-|Model -> official ASG JSON. Resolution passes (attributes, includes,
-conditionals, xrefs). *Fails loudly* on any node with no official serialisation.
+|Model -> official ASG JSON, and nothing else: resolution moved to `adoc-parser`, because
+resolving an include means parsing one. *Fails loudly* on any node with no official
+serialisation.
 
 |`adoc-html`
 |`adoc-model`
@@ -303,14 +310,19 @@ the in-process replay; the official harness run is still outstanding.
 end-column-inclusive conversion is verified against the fixtures, containers span their children,
 and verbatim content carries its own location. The pass count went from 10 to *13 of 13*.
 
-|*M6*
+|*M6* ✔
 |Processing phase
-|`include::`, conditionals, attribute substitution, xref resolution — as a
-*non-destructive* pass, so round-trip still holds.
+|*Done.* `Processor` resolves attribute entries and `{references}`, `ifdef` / `ifndef` / `ifeval`
+regions in both forms, `include::` through a pluggable `IncludeResolver` (with cycle and depth
+guards), and the link text of a cross reference that gave none. Comments and body attribute
+entries — processing instructions, not content — are removed, so a real document projects instead
+of throwing. It returns a *new* document and never touches the parsed one, so the round-trip
+guarantee is untouched. Not yet: `tag=`/`lines=` on an include, `leveloffset`, generated section
+ids, and the locations of included content (see the risks below).
 
 |*M7*
 |HTML converter
-|`adoc-html` renders the model; golden-file tests over the corpus.
+|`adoc-html` renders the model; golden-file tests over the corpus. A first cut exists.
 |===
 
 Nothing needs network access: the spec and the TCK are committed under
@@ -333,6 +345,11 @@ were refusing to emit.
 |Round-trip and ASG conformance pull in opposite directions
 |They do not conflict if the model is a strict superset and the ASG is a
 projection. Enforce it: `AsgView` is the *only* code allowed to drop information.
+
+|Included content has no source location, because its offsets index another buffer
+|The schema says a location boundary may name its `file`, which is the real fix. Until then the
+processing phase strips the spans of included nodes: no location, rather than a location that
+points into the wrong file. Everything not included keeps its own.
 
 |JVM startup cost, one process per TCK test
 |Measure first. AppCDS, then `jlink`, then GraalVM native image if needed.

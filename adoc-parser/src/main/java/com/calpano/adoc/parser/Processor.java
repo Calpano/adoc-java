@@ -1,0 +1,525 @@
+package com.calpano.adoc.parser;
+
+import com.calpano.adoc.model.Attachment;
+import com.calpano.adoc.model.Block;
+import com.calpano.adoc.model.DListItem;
+import com.calpano.adoc.model.DelimiterKind;
+import com.calpano.adoc.model.Document;
+import com.calpano.adoc.model.Inline;
+import com.calpano.adoc.model.ListItem;
+import com.calpano.adoc.model.MetaLine;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * The processing phase: milestone M6.
+ *
+ * <p>The ASG is a <em>semantic</em> graph, which is to say the resolved state of a document. The
+ * parser deliberately does not resolve anything — it records {@code include::} directives,
+ * conditionals, attribute entries and attribute references as nodes, because the generator has to
+ * be able to write them back. This pass turns that record into the resolved document the graph
+ * describes:
+ *
+ * <ul>
+ *   <li>attribute entries are applied in document order, and {@code {name}} references are
+ *       substituted with the value in force at that point;
+ *   <li>{@code ifdef} / {@code ifndef} / {@code ifeval} regions are kept or dropped, and the
+ *       directives themselves disappear either way;
+ *   <li>{@code include::} directives are replaced by the parsed content of their target;
+ *   <li>comments, and the attribute entries outside the header, are removed — they are processing
+ *       instructions, not content, and the graph has no shape for them;
+ *   <li>a cross reference with no link text takes it from the block it points at.
+ * </ul>
+ *
+ * <p><strong>Non-destructive.</strong> The pass returns a new document and never touches the one
+ * it was given, which is what keeps the round-trip guarantee intact: generate from the
+ * <em>parsed</em> document, project or convert from the processed one. Generating from a processed
+ * document is not a supported operation — half its nodes no longer correspond to source.
+ *
+ * <p>Nodes that came from an included file carry no span, because their offsets index a different
+ * buffer than the one the document's locations are measured against. The schema's
+ * {@code location.file} is the eventual answer; until then, no location is better than a wrong one.
+ */
+public final class Processor {
+
+    /** Guards against an include cycle that a stack alone would not catch. */
+    private static final int MAX_INCLUDE_DEPTH = 32;
+
+    private static final Pattern IFEVAL =
+            Pattern.compile("^\\s*(.+?)\\s*(==|!=|<=|>=|<|>)\\s*(.+?)\\s*$");
+
+    private static final Set<String> CONDITIONALS = Set.of("ifdef", "ifndef", "ifeval");
+
+    /**
+     * @param attributes attributes set from outside the document — the API equivalent of
+     *     {@code -a name=value}. A document's own header can override them, as in Asciidoctor,
+     *     unless the name ends with {@code @}, which this pass does not implement.
+     * @param includes where {@code include::} goes looking; {@link IncludeResolver#none()} to
+     *     refuse every include
+     */
+    public record Options(Map<String, String> attributes, IncludeResolver includes) {
+
+        public Options {
+            attributes = Map.copyOf(attributes);
+        }
+
+        public static Options defaults() {
+            return new Options(Map.of(), IncludeResolver.filesystem());
+        }
+
+        public Options with(String name, String value) {
+            Map<String, String> merged = new LinkedHashMap<>(attributes);
+            merged.put(name, value);
+            return new Options(merged, includes);
+        }
+
+        public Options withIncludes(IncludeResolver resolver) {
+            return new Options(attributes, resolver);
+        }
+    }
+
+    /**
+     * @param document the resolved document
+     * @param attributes the attributes in force at the end of the document
+     * @param warnings what could not be resolved — a missing include, an expression that does not
+     *     parse. Never an exception: an unresolvable directive is a defect in the document, not in
+     *     the processor, and the rest of the document still has to come out.
+     */
+    public record Result(Document document, Map<String, String> attributes, List<String> warnings) {
+
+        public Result {
+            attributes = Map.copyOf(attributes);
+            warnings = List.copyOf(warnings);
+        }
+    }
+
+    private Processor() {}
+
+    /** The directive a block is, or {@code null} when it is ordinary content. */
+    private static String directiveName(Block block) {
+        if (!(block instanceof Block.Macro macro)) {
+            return null;
+        }
+        String name = macro.name();
+        return CONDITIONALS.contains(name) || "endif".equals(name) || "include".equals(name)
+                ? name
+                : null;
+    }
+
+    /** Resolves with the default options: filesystem includes, no externally set attributes. */
+    public static Document process(Document document) {
+        return run(document, Options.defaults()).document();
+    }
+
+    public static Result run(Document document, Options options) {
+        Run run = new Run(options);
+        List<Block> resolved = run.blocks(run.headerAware(document), document.source() == null
+                ? null
+                : document.source().origin());
+        Document out =
+                new Document(
+                        run.xrefs(resolved),
+                        document.trailingGap(),
+                        document.finalNewline(),
+                        document.source());
+        return new Result(out, run.attributes, run.warnings);
+    }
+
+    /** The mutable state of one run: the attribute table, the include stack and the warnings. */
+    private static final class Run {
+
+        private final Options options;
+        private final Map<String, String> attributes = new LinkedHashMap<>();
+        private final List<String> warnings = new ArrayList<>();
+        private final Deque<String> includeStack = new ArrayDeque<>();
+        private Set<Block> headerEntries = Set.of();
+
+        Run(Options options) {
+            this.options = options;
+            this.attributes.putAll(options.attributes());
+        }
+
+        /**
+         * Remembers which attribute entries belong to the document header, because those are the
+         * only ones that survive: the graph reports them as the document's {@code attributes} and
+         * measures the header's location across them.
+         */
+        List<Block> headerAware(Document document) {
+            headerEntries = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+            headerEntries.addAll(document.headerAttributes());
+            return document.blocks();
+        }
+
+        List<Block> blocks(List<Block> blocks, String origin) {
+            List<Block> out = new ArrayList<>(blocks.size());
+            int i = 0;
+            while (i < blocks.size()) {
+                Block block = blocks.get(i);
+                String directive = directiveName(block);
+                if (directive != null && CONDITIONALS.contains(directive)) {
+                    i = conditional(blocks, i, out, origin);
+                    continue;
+                }
+                if ("endif".equals(directive)) {
+                    // An endif with no opener: the document is malformed, and dropping the line is
+                    // what every processor does with it.
+                    i++;
+                    continue;
+                }
+                if ("include".equals(directive)) {
+                    include((Block.Macro) block, out, origin);
+                    i++;
+                    continue;
+                }
+                Block resolved = block(block, origin);
+                if (resolved != null) {
+                    out.add(resolved);
+                }
+                i++;
+            }
+            return out;
+        }
+
+        /**
+         * Handles one conditional at {@code start}, appending what survives, and returns the index
+         * to continue from.
+         */
+        private int conditional(List<Block> blocks, int start, List<Block> out, String origin) {
+            Block.Macro directive = (Block.Macro) blocks.get(start);
+            boolean keep = evaluate(directive);
+            String body = singleLineContent(directive);
+
+            if (body != null) {
+                // Single-line form: the content is inside the brackets and there is no endif.
+                if (keep) {
+                    out.addAll(foreign(Asciidoc.parse(substitute(body) + "\n").blocks(), origin));
+                }
+                return start + 1;
+            }
+
+            int end = matchingEndif(blocks, start);
+            List<Block> enclosed = blocks.subList(start + 1, Math.min(end, blocks.size()));
+            if (keep) {
+                out.addAll(blocks(enclosed, origin));
+            } else {
+                // The dropped region can still set attributes for what follows? No: a skipped
+                // region is skipped entirely, including its attribute entries. That is what
+                // "the lines are skipped" in the specification means.
+                declareDropped(enclosed);
+            }
+            return Math.min(end + 1, blocks.size());
+        }
+
+        /** The index of the {@code endif} closing the conditional at {@code start}. */
+        private int matchingEndif(List<Block> blocks, int start) {
+            int depth = 0;
+            for (int i = start; i < blocks.size(); i++) {
+                String name = directiveName(blocks.get(i));
+                if (name == null) {
+                    continue;
+                }
+                if (CONDITIONALS.contains(name) && isBlockForm(blocks.get(i))) {
+                    depth++;
+                } else if ("endif".equals(name)) {
+                    depth--;
+                    if (depth == 0) {
+                        return i;
+                    }
+                }
+            }
+            warnings.add("unterminated conditional: " + ((Block.Macro) blocks.get(start)).raw());
+            return blocks.size();
+        }
+
+        private static boolean isBlockForm(Block block) {
+            return singleLineContent(block) == null;
+        }
+
+        /**
+         * The content of a single-line conditional, or {@code null} when the directive opens a
+         * region that an {@code endif} has to close.
+         *
+         * <p>{@code ifeval} has no single-line form at all — its brackets hold the expression, not
+         * content — which is stated in the specification and is easy to get wrong, because it
+         * looks exactly like the form that does.
+         */
+        private static String singleLineContent(Block block) {
+            if (!(block instanceof Block.Macro macro) || "ifeval".equals(macro.name())) {
+                return null;
+            }
+            String body = macro.attrs() == null ? "" : macro.attrs().raw();
+            return body.isEmpty() ? null : body;
+        }
+
+        /** A dropped region contributes nothing, not even its attribute entries. */
+        private void declareDropped(List<Block> ignored) {}
+
+        private boolean evaluate(Block.Macro directive) {
+            String condition = substitute(directive.target());
+            return switch (directive.name()) {
+                case "ifdef" -> attributesMatch(condition);
+                case "ifndef" -> !attributesMatch(condition);
+                case "ifeval" -> ifeval(directive);
+                default -> true;
+            };
+        }
+
+        /** {@code a,b} is "any of", {@code a+b} is "all of"; the two may not be mixed. */
+        private boolean attributesMatch(String condition) {
+            if (condition.isEmpty()) {
+                return false;
+            }
+            if (condition.indexOf(',') >= 0) {
+                for (String name : condition.split(",")) {
+                    if (attributes.containsKey(name.strip())) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            for (String name : condition.split("\\+")) {
+                if (!attributes.containsKey(name.strip())) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private boolean ifeval(Block.Macro directive) {
+            String expression = substitute(directive.attrs() == null ? "" : directive.attrs().raw());
+            Matcher matcher = IFEVAL.matcher(expression);
+            if (!matcher.matches()) {
+                warnings.add("cannot evaluate: ifeval::[" + expression + "]");
+                return false;
+            }
+            String left = unquote(matcher.group(1));
+            String right = unquote(matcher.group(3));
+            String operator = matcher.group(2);
+            Double leftNumber = number(left);
+            Double rightNumber = number(right);
+            if (leftNumber != null && rightNumber != null) {
+                int order = Double.compare(leftNumber, rightNumber);
+                return switch (operator) {
+                    case "==" -> order == 0;
+                    case "!=" -> order != 0;
+                    case "<" -> order < 0;
+                    case "<=" -> order <= 0;
+                    case ">" -> order > 0;
+                    default -> order >= 0;
+                };
+            }
+            return switch (operator) {
+                case "==" -> left.equals(right);
+                case "!=" -> !left.equals(right);
+                default -> {
+                    warnings.add("cannot order non-numbers: ifeval::[" + expression + "]");
+                    yield false;
+                }
+            };
+        }
+
+        private static String unquote(String value) {
+            if (value.length() >= 2
+                    && (value.startsWith("\"") && value.endsWith("\"")
+                            || value.startsWith("'") && value.endsWith("'"))) {
+                return value.substring(1, value.length() - 1);
+            }
+            return value;
+        }
+
+        private static Double number(String value) {
+            try {
+                return Double.valueOf(value);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+
+        private void include(Block.Macro directive, List<Block> out, String origin) {
+            String target = substitute(directive.target());
+            if (includeStack.contains(target) || includeStack.size() >= MAX_INCLUDE_DEPTH) {
+                warnings.add("include cycle or nesting limit reached at: " + target);
+                return;
+            }
+            Optional<IncludeResolver.Included> resolved = options.includes().resolve(target, origin);
+            if (resolved.isEmpty()) {
+                warnings.add("unresolved include: " + directive.raw());
+                return;
+            }
+            includeStack.push(target);
+            try {
+                Document included =
+                        Asciidoc.parse(resolved.get().text(), resolved.get().origin());
+                out.addAll(foreign(blocks(included.blocks(), resolved.get().origin()), origin));
+            } finally {
+                includeStack.pop();
+            }
+        }
+
+        /** Strips the spans of blocks that came from another buffer. See the class comment. */
+        private List<Block> foreign(List<Block> blocks, String origin) {
+            List<Block> out = new ArrayList<>(blocks.size());
+            for (Block block : blocks) {
+                out.add(Spans.strip(block));
+            }
+            return out;
+        }
+
+        /** One ordinary block: {@code null} when the processing phase removes it. */
+        private Block block(Block block, String origin) {
+            switch (block) {
+                case Block.AttributeEntry entry -> {
+                    apply(entry);
+                    return headerEntries.contains(entry) ? entry : null;
+                }
+                case Block.LineComment ignored -> {
+                    return null;
+                }
+                case Block.Delimited delimited when delimited.kind() == DelimiterKind.COMMENT -> {
+                    return null;
+                }
+                default -> {
+                    // fall through
+                }
+            }
+            return switch (block) {
+                case Block.Paragraph paragraph ->
+                        paragraph.withInlines(inlines(paragraph.inlines())).withMeta(meta(paragraph.meta()));
+                case Block.Heading heading ->
+                        heading.withTitle(inlines(heading.title())).withMeta(meta(heading.meta()));
+                case Block.Delimited delimited ->
+                        delimited
+                                .withBlocks(blocks(delimited.blocks(), origin))
+                                .withMeta(meta(delimited.meta()));
+                case Block.ListBlock list ->
+                        list.withItems(list.items().stream().map(item -> item(item, origin)).toList())
+                                .withMeta(meta(list.meta()));
+                case Block.DList list ->
+                        list.withItems(list.items().stream().map(item -> item(item, origin)).toList())
+                                .withMeta(meta(list.meta()));
+                case Block.Macro macro ->
+                        new Block.Macro(
+                                meta(macro.meta()),
+                                macro.raw(),
+                                macro.name(),
+                                substitute(macro.target()),
+                                macro.attrs(),
+                                macro.span());
+                default -> block;
+            };
+        }
+
+        private ListItem item(ListItem item, String origin) {
+            return item.withPrincipalInlines(inlines(item.principalInlines()))
+                    .withAttachments(attachments(item.attachments(), origin));
+        }
+
+        private DListItem item(DListItem item, String origin) {
+            return item.withInlines(
+                            item.termInlines().stream().map(this::inlines).toList(),
+                            inlines(item.principalInlines()))
+                    .withAttachments(attachments(item.attachments(), origin));
+        }
+
+        private List<Attachment> attachments(List<Attachment> attachments, String origin) {
+            List<Attachment> out = new ArrayList<>(attachments.size());
+            for (Attachment attachment : attachments) {
+                Block resolved = block(attachment.block(), origin);
+                if (resolved != null) {
+                    out.add(attachment.withBlock(resolved));
+                }
+            }
+            return out;
+        }
+
+        private com.calpano.adoc.model.BlockMeta meta(com.calpano.adoc.model.BlockMeta meta) {
+            List<MetaLine> lines = new ArrayList<>(meta.lines().size());
+            for (MetaLine line : meta.lines()) {
+                lines.add(
+                        line instanceof MetaLine.TitleLine title
+                                ? title.withInlines(inlines(title.inlines()))
+                                : line);
+            }
+            return new com.calpano.adoc.model.BlockMeta(meta.gapBefore(), lines);
+        }
+
+        private void apply(Block.AttributeEntry entry) {
+            if (entry.unset()) {
+                attributes.remove(entry.name());
+            } else {
+                attributes.put(entry.name(), substitute(entry.value()));
+            }
+        }
+
+        /**
+         * Substitutes attribute references in inline content.
+         *
+         * <p>The substituted text keeps the span of the reference it replaces, so a run of text
+         * still reports the source range it was written in even though its value now differs from
+         * what is there. An undefined reference is left exactly as written, which is
+         * {@code attribute-missing=skip}, the default behaviour.
+         */
+        private List<Inline> inlines(List<Inline> inlines) {
+            List<Inline> out = new ArrayList<>(inlines.size());
+            for (Inline inline : inlines) {
+                switch (inline) {
+                    case Inline.AttributeRef ref -> {
+                        String value = attributes.get(ref.name());
+                        out.add(value == null ? ref : new Inline.Text(value, ref.span()));
+                    }
+                    case Inline.Span span ->
+                            out.add(
+                                    new Inline.Span(
+                                            span.variant(), span.form(), inlines(span.inlines()), span.span()));
+                    case Inline.Ref ref ->
+                            out.add(
+                                    new Inline.Ref(
+                                            substitute(ref.target()),
+                                            ref.form(),
+                                            inlines(ref.inlines()),
+                                            ref.span()));
+                    default -> out.add(inline);
+                }
+            }
+            return out;
+        }
+
+        /** Substitutes {@code {name}} in a plain string: a target, a value, an expression. */
+        private String substitute(String text) {
+            if (text == null || text.indexOf('{') < 0) {
+                return text;
+            }
+            StringBuilder out = new StringBuilder(text.length());
+            int i = 0;
+            while (i < text.length()) {
+                int open = text.indexOf('{', i);
+                int close = open < 0 ? -1 : text.indexOf('}', open + 1);
+                if (open < 0 || close < 0) {
+                    out.append(text, i, text.length());
+                    break;
+                }
+                out.append(text, i, open);
+                String name = text.substring(open + 1, close);
+                String value = attributes.get(name);
+                out.append(value == null ? text.substring(open, close + 1) : value);
+                i = close + 1;
+            }
+            return out.toString();
+        }
+
+        /** Fills in the link text of cross references that did not give one. */
+        List<Block> xrefs(List<Block> blocks) {
+            Map<String, List<Inline>> targets = new LinkedHashMap<>();
+            Xrefs.collect(blocks, targets);
+            return targets.isEmpty() ? blocks : Xrefs.resolve(blocks, targets);
+        }
+    }
+}
