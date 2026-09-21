@@ -2,6 +2,7 @@ package com.calpano.adoc.parser;
 
 import com.calpano.adoc.model.Attachment;
 import com.calpano.adoc.model.Block;
+import com.calpano.adoc.model.BlockMeta;
 import com.calpano.adoc.model.DListItem;
 import com.calpano.adoc.model.DelimiterKind;
 import com.calpano.adoc.model.Document;
@@ -200,20 +201,17 @@ public final class Processor {
             if (body != null) {
                 // Single-line form: the content is inside the brackets and there is no endif.
                 if (keep) {
-                    out.addAll(foreign(Asciidoc.parse(substitute(body) + "\n").blocks(), origin));
+                    out.addAll(foreign(Asciidoc.parse(substitute(body) + "\n").blocks()));
                 }
                 return start + 1;
             }
 
             int end = matchingEndif(blocks, start);
             List<Block> enclosed = blocks.subList(start + 1, Math.min(end, blocks.size()));
+            // A dropped region contributes nothing at all -- not even its attribute entries.
+            // "The lines are skipped" is what the specification says, and it means the lines.
             if (keep) {
                 out.addAll(blocks(enclosed, origin));
-            } else {
-                // The dropped region can still set attributes for what follows? No: a skipped
-                // region is skipped entirely, including its attribute entries. That is what
-                // "the lines are skipped" in the specification means.
-                declareDropped(enclosed);
             }
             return Math.min(end + 1, blocks.size());
         }
@@ -258,9 +256,6 @@ public final class Processor {
             String body = macro.attrs() == null ? "" : macro.attrs().raw();
             return body.isEmpty() ? null : body;
         }
-
-        /** A dropped region contributes nothing, not even its attribute entries. */
-        private void declareDropped(List<Block> ignored) {}
 
         private boolean evaluate(Block.Macro directive) {
             String condition = substitute(directive.target());
@@ -358,14 +353,14 @@ public final class Processor {
             try {
                 Document included =
                         Asciidoc.parse(resolved.get().text(), resolved.get().origin());
-                out.addAll(foreign(blocks(included.blocks(), resolved.get().origin()), origin));
+                out.addAll(foreign(blocks(included.blocks(), resolved.get().origin())));
             } finally {
                 includeStack.pop();
             }
         }
 
         /** Strips the spans of blocks that came from another buffer. See the class comment. */
-        private List<Block> foreign(List<Block> blocks, String origin) {
+        private List<Block> foreign(List<Block> blocks) {
             List<Block> out = new ArrayList<>(blocks.size());
             for (Block block : blocks) {
                 out.add(Spans.strip(block));
@@ -440,7 +435,7 @@ public final class Processor {
             return out;
         }
 
-        private com.calpano.adoc.model.BlockMeta meta(com.calpano.adoc.model.BlockMeta meta) {
+        private BlockMeta meta(BlockMeta meta) {
             List<MetaLine> lines = new ArrayList<>(meta.lines().size());
             for (MetaLine line : meta.lines()) {
                 lines.add(
@@ -448,7 +443,7 @@ public final class Processor {
                                 ? title.withInlines(inlines(title.inlines()))
                                 : line);
             }
-            return new com.calpano.adoc.model.BlockMeta(meta.gapBefore(), lines);
+            return new BlockMeta(meta.gapBefore(), lines);
         }
 
         private void apply(Block.AttributeEntry entry) {
