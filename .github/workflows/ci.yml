@@ -1,0 +1,38 @@
+name: adoc CI
+
+on:
+  push:
+    branches: [main2, 'claude/main2-**']
+  pull_request:
+    branches: [main2]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: main2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build and test
+        run: mvn -B verify
+
+      # The official TCK lives on gitlab.eclipse.org. Once that is reachable from CI, drop
+      # continue-on-error and add the conformance gate: a change may never reduce the pass count.
+      - name: Sync official TCK
+        id: sync
+        continue-on-error: true
+        run: ./scripts/sync-tck.sh
+
+      - name: Official TCK harness
+        if: steps.sync.outcome == 'success'
+        continue-on-error: true
+        run: ./run-tck.sh
