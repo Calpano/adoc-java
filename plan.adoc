@@ -18,7 +18,7 @@ Settled 2026-09-21. These are inputs to everything below, not proposals.
 |v1 scope |*ASG conformance + round-trip + HTML converter* |An `adoc-html` module ships in v1.
 |Parser technique |*Hand-written scannerless recursive descent* |PEG-ordered-choice semantics, memoised. No codegen.
 |Round-trip strictness |*Byte-exact modulo line endings* |CRLF normalised to LF on read; the document's dominant ending is re-emitted.
-|Repository |*`main2` stays an orphan branch* |Own line of history. Never merges into `main`.
+|Repository |*Its own repository, `Calpano/adoc-java`* |The Maven reactor is the repository root.
 |Network |*Unblock `gitlab.eclipse.org`* |Required from M3 on. See xref:docs/open-questions.adoc#blocker[the blocker] — not yet in effect.
 |===
 
@@ -64,7 +64,7 @@ the deviation inventory: xref:docs/document-model.adoc[Internal document model].
 
 == Module layout
 
-A Maven multi-module build rooted at `main2/`, groupId `com.calpano.adoc`.
+A Maven multi-module build rooted at the repository root, groupId `com.calpano.adoc`.
 
 [cols="1,1,3"]
 |===

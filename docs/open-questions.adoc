@@ -50,7 +50,7 @@ Settled 2026-09-21. Rationale and consequences are in xref:../plan.adoc#decision
 |v1 scope |ASG conformance + lossless round-trip + an HTML converter
 |Parser technique |Hand-written scannerless recursive descent
 |Round-trip strictness |Byte-exact *modulo line endings* — CRLF normalised on read, dominant ending re-emitted
-|Repository |`main2` stays an orphan branch with its own line of history
+|Repository |Its own repository, `Calpano/adoc-java`
 |Network |Unblock `gitlab.eclipse.org` — *requested, not yet in effect*
 |===
 

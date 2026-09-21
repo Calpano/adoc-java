@@ -2,16 +2,13 @@ name: adoc CI
 
 on:
   push:
-    branches: [main2, 'claude/main2-**']
+    branches: [main]
   pull_request:
-    branches: [main2]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: main2
     steps:
       - uses: actions/checkout@v4
 
