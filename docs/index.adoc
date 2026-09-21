@@ -1,0 +1,43 @@
+= AsciiDoc Specification — Research Notes
+:toc: macro
+
+Notes collected 2026-09-21 in preparation for a pure-Java AsciiDoc implementation.
+
+toc::[]
+
+== How to read these notes
+
+Every claim is tagged with its confidence:
+
+[horizontal]
+*[verified]*:: read from a primary artifact (source file, mailing-list post, repository content) that we fetched ourselves.
+*[secondary]*:: reported by a search engine summary of a primary source we could not fetch directly. Trustworthy enough to plan on, but re-check before it becomes normative in our code.
+*[inferred]*:: our own reading of the evidence. Not a fact about the spec.
+
+The main primary source, `gitlab.eclipse.org`, is *unreachable from this
+environment* (blocked by the sandbox egress policy). See
+xref:open-questions.adoc[Open questions] for what that cost us and how to fix it.
+
+== Pages
+
+* xref:eclipse-projects.adoc[Eclipse projects and governance]
+* xref:spec-status.adoc[Specification status and roadmap]
+* xref:asg.adoc[The Abstract Semantic Graph]
+* xref:tck.adoc[The Technology Compatibility Kit]
+* xref:grammar.adoc[The PEG grammar]
+* xref:document-model.adoc[Internal document model — lossless round-trip]
+* xref:prior-art.adoc[Prior art]
+* xref:open-questions.adoc[Open questions and decisions]
+* xref:../plan.adoc[Architecture and implementation plan]
+
+== One-paragraph summary
+
+AsciiDoc is being standardised at the Eclipse Foundation under the AsciiDoc
+Working Group, via the `asciidoc-lang` project, following the Eclipse Foundation
+Specification Process. The centrepiece is a *formal PEG grammar* plus an
+*Abstract Semantic Graph* (ASG) — a JSON-shaped document model defined by
+`asg/schema.json` — and a *TCK* that feeds AsciiDoc source to an implementation's
+CLI adapter and structurally compares the emitted ASG JSON against expected
+fixtures. A conforming implementation therefore needs three things: a parser, an
+ASG serialiser, and a TCK adapter binary. Nothing on the JVM currently does this
+in pure Java.

@@ -1,0 +1,56 @@
+= AsciiDoc Java Implementation — Working Area
+:toc: macro
+:toclevels: 2
+
+Working area for a modern, Maven-built, pure-Java implementation of the
+AsciiDoc Language, targeting the Eclipse Foundation specification and its TCK.
+
+toc::[]
+
+== Status
+
+Phase 0 — *knowledge collection*. No code yet.
+
+The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
+(dogfooding the format we intend to parse).
+
+== Contents
+
+[cols="1,3"]
+|===
+|Page |What it covers
+
+|xref:docs/eclipse-projects.adoc[Eclipse projects]
+|Working group, top-level project, `asciidoc-lang`, `asciidoc-tck`, governance, licensing
+
+|xref:docs/spec-status.adoc[Specification status]
+|Goals, milestones, specification decision records, PEG grammar choice
+
+|xref:docs/asg.adoc[ASG]
+|The Abstract Semantic Graph — node shapes, fields, location rules, worked examples
+
+|xref:docs/tck.adoc[TCK]
+|Fixture format, adapter wire protocol, harness mechanics, conformance gate
+
+|xref:docs/grammar.adoc[Grammar]
+|The four-layer PEG grammar from the parsing lab, rule inventory, unmapped syntax
+
+|xref:docs/document-model.adoc[Internal document model]
+|Lossless round-trip: parse -> edit -> generate, memorising syntactic deviations
+
+|xref:docs/prior-art.adoc[Prior art]
+|Existing JVM and non-JVM implementations, and where the gap is
+
+|xref:docs/open-questions.adoc[Open questions]
+|What we could not verify, and what we need network access for
+|===
+
+== The plan
+
+xref:plan.adoc[plan.adoc] — architecture, module layout, technology choices,
+milestones and risks.
+
+== Next step
+
+Scaffold the Maven project (milestone M0), once the
+xref:docs/open-questions.adoc#decisions[open decisions] are settled.

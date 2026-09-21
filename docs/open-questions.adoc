@@ -1,0 +1,63 @@
+= Open questions and decisions
+:toc: macro
+
+toc::[]
+
+[#blocker]
+== Blocker: network access
+
+`gitlab.eclipse.org` — where *all* the primary sources live — is blocked by this
+environment's egress policy, as are `projects.eclipse.org`,
+`asciidoc-wg.eclipse.org` and `docs.asciidoctor.org`. `www.eclipse.org`,
+`github.com` and `registry.npmjs.org` are reachable.
+
+Everything in these notes marked *[secondary]* is second-hand as a result.
+
+.To unblock, allow these domains in the environment's network policy
+* `gitlab.eclipse.org` — the spec, the ASG schema, the TCK **(essential: we cannot run the TCK without it)**
+* `projects.eclipse.org`, `asciidoc-wg.eclipse.org` — governance, project metadata
+* `docs.asciidoctor.org` — the behavioural reference for Asciidoctor 2.0.x compatibility
+
+.Artifacts to fetch first, once unblocked
+. `asciidoc-lang/asg/schema.json` — the *normative* ASG shape. Replaces our reconstruction.
+. `asciidoc-lang/spec/outline.adoc` — real chapter list.
+. `asciidoc-lang/process/release-plan.adoc` — real milestone status.
+. `asciidoc-lang/spec/` decision records — the SDRs (delimiters, block styles, PEG, inline syntax).
+. `asciidoc-tck` — clone it; count the tests; read `harness/lib/adapter-manager.js`.
+
+== Unverified claims to re-check
+
+* Milestone numbering (0.1.0 outline, 0.2.0 SDRs) and current status.
+* That the adapter path is still passed via environment variable rather than CLI flags.
+* The exact required/optional field set of the ASG schema — we reconstructed it
+  from implementations, which is good evidence but not normative.
+* Whether the TCK harness still needs Node.js >= 20 (an issue proposed dropping
+  mocha for the built-in test runner).
+* EPL-2.0 as the licence on *every* relevant repository.
+
+[#decisions]
+== Decisions to make
+
+[cols="1,3"]
+|===
+|Decision |Notes
+
+|Artifact naming
+|"AsciiDoc(R)" and "AsciiDoc Language(TM)" are Eclipse Foundation trademarks.
+Check the WG trademark policy before naming a published artifact `asciidoc-*`.
+
+|Java baseline
+|21 (LTS, records + sealed + pattern matching) vs 25. See xref:../plan.adoc[the plan].
+
+|Dependency budget
+|Proposed: zero runtime dependencies in model/parser/generator/asg. Test-scope only.
+
+|Scope of v1
+|ASG conformance + lossless round-trip. HTML output is explicitly *not* specified
+by the spec and can wait.
+
+|Tables
+|The draft ASG schema has no table shape and the PEG grammar has not mapped
+tables. We parse them into our own model and refuse to serialise them to ASG —
+matching what other implementations do.
+|===
