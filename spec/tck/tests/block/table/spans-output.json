@@ -1,0 +1,95 @@
+{
+  "name": "document",
+  "type": "block",
+  "blocks": [
+    {
+      "name": "table",
+      "type": "block",
+      "form": "delimited",
+      "delimiter": "|===",
+      "columns": [
+        {
+          "name": "tableColumn",
+          "type": "block",
+          "width": 1,
+          "percent": 33.3333,
+          "halign": "left",
+          "valign": "top"
+        },
+        {
+          "name": "tableColumn",
+          "type": "block",
+          "width": 1,
+          "percent": 33.3333,
+          "halign": "left",
+          "valign": "top"
+        },
+        {
+          "name": "tableColumn",
+          "type": "block",
+          "width": 1,
+          "percent": 33.3334,
+          "halign": "left",
+          "valign": "top"
+        }
+      ],
+      "rows": [
+        {
+          "name": "tableRow",
+          "type": "block",
+          "variant": "body",
+          "cells": [
+            {
+              "name": "tableCell",
+              "type": "block",
+              "colspan": 2,
+              "rowspan": 2,
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "big"
+                }
+              ]
+            },
+            {
+              "name": "tableCell",
+              "type": "block",
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tableRow",
+          "type": "block",
+          "variant": "body",
+          "cells": [
+            {
+              "name": "tableCell",
+              "type": "block",
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "y"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

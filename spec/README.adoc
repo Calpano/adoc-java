@@ -1,0 +1,124 @@
+= Our specification, where the Eclipse one is silent
+:url-issues: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/issues
+:url-asciidoctor: https://github.com/asciidoctor/asciidoctor
+:toc: macro
+
+The Eclipse AsciiDoc Language specification is unfinished. Its own `spec/outline.adoc` is an
+outline, several of its decisions are open issues, and the draft ASG schema has no shape at all
+for constructs that ordinary documents are full of. A corpus sweep over 2,700 real documents
+found that *38% of them cannot be projected to a graph* -- almost entirely because they contain
+a table.
+
+We cannot wait for that, and we will not guess. This directory is what we write down instead.
+
+toc::[]
+
+[#method]
+== The method
+
+Asciidoctor is the reference implementation the specification is being written *from*. Where the
+specification says nothing, Asciidoctor's behaviour is the standard, and this directory records
+it.
+
+Three rules keep that honest:
+
+Observed, not remembered::
+Every rule here cites what Asciidoctor actually did, not what its documentation says it does.
+The two disagree more often than is comfortable -- `v` is documented as a table cell style and
+is silently not one (<<table.adoc#cell-styles,see the table page>>).
+
+Reproducible::
+`scripts/asciidoctor-dump.rb` prints Asciidoctor's parse tree as JSON. Every observation in here
+can be re-run, and must be re-run when the pinned version changes.
++
+[source,console]
+----
+$ printf '|===\n| a | b\n\n| c | d\n|===\n' | scripts/asciidoctor-dump.rb -
+----
+
+Subordinate::
+Nothing here overrides the Eclipse specification. When an upstream issue closes, upstream wins
+and the page here is deleted or rewritten to match -- even if we preferred our answer. Each page
+names the issue it is standing in for, so that swap is a small, visible change.
+
+.The version observed
+[horizontal]
+Asciidoctor:: 2.0.26, on Ruby 4.0.7
+Eclipse spec:: the commit pinned in `upstream/pinned-commits.txt`
+
+[#pages]
+== The pages
+
+[cols="1,2,1",options="header"]
+|===
+| Page
+| The hole it fills
+| Upstream
+
+| xref:table.adoc[Tables]
+| The draft schema defines no table node. 1,037 documents in the corpus contain one, so this is
+  the whole difference between a graph and an exception for most real AsciiDoc.
+| {url-issues}/66[#66], {url-issues}/13[#13]
+
+| xref:block-macros.adoc[Block macros beyond the four]
+| The schema admits only `toc`, `audio`, `image` and `video` as block macros. The specification's
+  own documentation uses `stem::`, which by that rule is unrepresentable.
+| --
+
+| xref:undecided.adoc[Questions upstream has open]
+| What Asciidoctor answers for the parsing questions the specification has not settled, so our
+  behaviour is a choice with a reason rather than an accident.
+| {url-issues}/38[#38], {url-issues}/40[#40], {url-issues}/41[#41], {url-issues}/66[#66]
+|===
+
+[#schema]
+== The schema extension
+
+`asg-ext.schema.json` defines the node shapes these pages introduce, in the same idiom as the
+normative `upstream/asciidoc-lang/asg/schema.json`: `$defs` entries, `allOf` onto `abstractBlock`,
+`unevaluatedProperties: false`.
+
+It is *not* a fork. The normative schema is never edited. A validator merges the two by adding
+our branches to `$defs.block.oneOf` and our `$defs` alongside, which is what `AsgExtSchemaTest`
+does, so upstream can be bumped without a merge conflict in a copied file.
+
+A document that uses nothing from this directory validates against the normative schema alone.
+That is the property that keeps "conformant" meaningful: our extension only ever *adds* a shape
+where upstream has none.
+
+[#tck]
+== The fixtures
+
+`tck/tests/` holds fixtures in the official TCK's own layout -- `NAME-input.adoc` beside
+`NAME-output.json` -- so they can be replayed by the same machinery, and so they can be handed
+upstream as a contribution if any of this is ever wanted there.
+
+Every expected graph in there is validated against the merged schema on each build, which is
+what stops this directory from drifting into a wish list: the spec and its examples have to agree
+before anybody implements them.
+
+[#status]
+== Status
+
+[cols="1,1,3",options="header"]
+|===
+| Page | Implemented | Note
+
+| Tables
+| *No*
+| Specified and fixtured; `AsgProjection` still refuses a table. This is the next piece of work,
+  and it is worth 1,037 documents.
+
+| Block macros
+| *Yes*
+| An unclaimed macro is a paragraph, as Asciidoctor has it. This removed every macro refusal in
+  the corpus; no schema extension was needed, because there was no hole -- only our mistake.
+
+| Undecided questions
+| Partly
+| Recorded as tests in `UpstreamEdgeCaseTest`. We match Asciidoctor on
+  xref:undecided.adoc#i40[#40] and specify a match on xref:undecided.adoc#i66[#66]; we differ on
+  xref:undecided.adoc#i38[#38] (paragraph where Asciidoctor has a literal block) and
+  xref:undecided.adoc#i41[#41] (no attribute continuation). Both divergences are ours to fix and
+  need no new node shape.
+|===

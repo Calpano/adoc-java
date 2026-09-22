@@ -1,0 +1,77 @@
+= Block macros beyond the four
+:toc: macro
+
+The normative schema admits exactly four block macro names -- `audio`, `image`, `toc`, `video` --
+and `additionalProperties: false` around them. Read literally, `plantuml::diagram.puml[]` cannot
+be represented at all.
+
+That reading is wrong, and Asciidoctor says why.
+
+toc::[]
+
+[#rule]
+== The rule
+
+*A name outside the four is not a block macro.* It is a paragraph, whose text is the line exactly
+as written.
+
+There is no hole in the schema here, and nothing to extend. A block macro line is only a macro
+once something claims the name; with nothing registered, the line was never a macro, and a
+paragraph is the correct and complete representation of it.
+
+.Observed
+[source,console]
+----
+$ printf 'plantuml::diagram.puml[]\n' | scripts/asciidoctor-dump.rb -
+  paragraph("plantuml::diagram.puml[]")
+
+$ printf 'chart::data.csv[line]\n'
+  paragraph("chart::data.csv[line]")
+
+$ printf 'foo::bar[a=1,b]\n'
+  paragraph("foo::bar[a=1,b]")
+----
+
+[#stem]
+== The `stem::` trap
+
+`stem::` looks like the counter-example, because the specification's own documentation uses it:
+`upstream/asciidoc-lang/docs/modules/stem/examples/stem.adoc` contains `stem::[x_0(1 + r)^2]`,
+and `stem` is in the schema's `leafBlock` enum.
+
+It is not a counter-example. `stem::[...]` is a *paragraph* in Asciidoctor, with or without the
+`stem` attribute set. The `stem` leaf block comes from the block *style*, not from a macro:
+
+.Observed
+[source,console]
+----
+$ printf ':stem: latexmath\n\nstem::[x_0(1 + r)^2]\n'
+  paragraph("stem::[x_0(1 + r)^2]")           <1>
+
+$ printf ':stem: latexmath\n\n[stem]\n++++\nx + 1\n++++\n'
+  stem/latexmath("x + 1")                     <2>
+----
+<1> The macro form is not a macro.
+<2> The block style is what produces a `stem` node, and the schema already has one.
+
+So a line in the specification's own examples would be a paragraph in the reference
+implementation. Worth raising upstream, but it does not change what we emit.
+
+[#extensions]
+== When something does claim the name
+
+Asciidoctor lets an extension register a block macro, and then the same line is a macro with that
+name -- a name the normative schema has no node for. That case is genuinely unrepresentable, and
+we do not pretend otherwise: we have no extension mechanism, so no document we process can reach
+it. If one is ever added, this page has to grow a rule and the schema an `x-` branch.
+
+[#us]
+== What we do
+
+`AsgProjection` used to throw `UnsupportedAsgNodeException` for any macro outside the four. That
+was wrong -- it refused six documents in the corpus for a construct that has a perfectly good
+representation. It now emits the paragraph, matching Asciidoctor.
+
+The directives are a separate matter and still throw: `include::`, `ifdef::`, `ifndef::`,
+`ifeval::` and `endif::` are processing instructions, and a graph containing one means the
+processing phase was skipped. That is a bug in the caller, not a document to represent.

@@ -1,0 +1,134 @@
+= Questions upstream has open
+:url-issues: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/issues
+:toc: macro
+
+Four parsing questions are open issues on the AsciiDoc Language project. Being open, they have no
+right answer yet -- but they do have Asciidoctor's answer, and that is the one we take, so our
+behaviour is a decision with a reason rather than an accident.
+
+Each is recorded twice: here, with the observation, and in `UpstreamEdgeCaseTest`, so it cannot
+drift unnoticed. When an issue closes, upstream wins and both change.
+
+toc::[]
+
+[#scorecard]
+== Where we stand
+
+[cols="1,2,1",options="header"]
+|===
+| Issue
+| Asciidoctor's answer
+| Us
+
+| {url-issues}/40[#40] -- document attributes in the ASG
+| An attribute applies *from its declaration onward*. Before it, a reference stays unresolved.
+| *Match*
+
+| {url-issues}/66[#66] -- tables parsed before inlines
+| Yes. A separator inside backticks still ends the cell.
+| *Match* (specified in xref:table.adoc[the table page]; not yet implemented)
+
+| {url-issues}/38[#38] -- unindented line after an indented one
+| It does *not* interrupt. Both lines are one literal block.
+| *Differ* -- we make a paragraph
+
+| {url-issues}/41[#41] -- attribute continuation
+| A trailing `\` joins the next line with a single space.
+| *Differ* -- we do not join
+|===
+
+[#i40]
+== #40: attributes apply from where they are declared
+
+The issue proposes that an attribute in the ASG carry a `source` of `external`, `header`, `body`
+or `intrinsic`, "because where and how the attribute was declared (set or unset) matters too".
+The draft schema has no such record, so the question for us is narrower: what does a body
+declaration *do*?
+
+.Observed
+[cols="2,1",options="header"]
+|===
+| Document | Renders as
+
+| `pass:[{flavour}]` … then `:flavour: vanilla` … then `pass:[{flavour}]`
+| `{flavour}` … `vanilla`
+
+| `:x: one` in the header, `pass:[{x}]`, then `:x!:`, then `pass:[{x}]`
+| `one` … `{x}`
+|===
+
+So an entry is a *positional* instruction: it changes the attribute from that point in the
+document, and an unset does the same. The entry line itself produces no output.
+
+We do exactly this, verified node by node against the same four cases. Our processing phase
+applies the entry and drops the node, which is also what keeps our graphs schema-valid today --
+and is precisely what #40 would change, by giving the declaration a representation.
+
+[#i66]
+== #66: structure before inline markup
+
+The issue asks whether a pipe inside backticks should still split a table cell, calling the
+behaviour "unintuitive, and arises solely from the parsing order", and notes the spec is silent.
+
+.Observed
+[source,console]
+----
+$ printf '|===\n| a `b | c` d\n|===\n' | scripts/asciidoctor-dump.rb -
+  body: (a `b) | (c` d)
+----
+
+Two cells. The backticks do not protect the separator, because the table is cut into cells before
+any inline parsing happens. We specify the same in xref:table.adoc#separators[the table page]: a
+cell is found by the separator, and `\|` is the only way to write a literal one.
+
+[#i38]
+== #38: an unindented line does not interrupt an indented block
+
+An indented run is a literal block. The question is what a following unindented line does.
+
+.Observed
+[source,console]
+----
+$ printf '  indented\nnot indented\n'
+  literal("  indented\nnot indented")     <1>
+
+$ printf '  indented\n\nnot indented\n'
+  literal("indented") + paragraph("not indented")   <2>
+----
+<1> One block. The unindented line is swallowed by the literal.
+<2> A blank line ends it, as it ends any block.
+
+*We differ.* We produce a paragraph for the indented run, not a literal block with the indented
+form -- so we agree about the shape (one block, both lines) and disagree about what kind of block
+it is. The schema has `leafBlock` with `name: "literal"` and `form: "indented"` for exactly this,
+so the fix is ours to make and needs no new node. It is not yet made.
+
+[#i41]
+== #41: the backslash attribute continuation
+
+The issue says the continuation "has never been very well defined beyond a basic example".
+Asciidoctor's definition, observed:
+
+.Observed
+[cols="2,1",options="header"]
+|===
+| Document | Value of `d`
+
+| `:d: first \` + newline + `second`
+| `first second`
+
+| `:d: first` + newline + `second`
+| `first`
+
+| `:d: a \` + newline + `   b` (indented continuation)
+| `a b`
+|===
+
+So: a trailing backslash joins the next line, exactly one space is inserted, and leading
+whitespace on the continuation line is dropped. Without the backslash the following line is not
+part of the value at all.
+
+*We differ.* We do not join: the value keeps the trailing backslash and the next line becomes a
+separate paragraph. Both the value and the block structure are wrong. The lossless model makes
+this slightly delicate -- the continuation is two source lines that must render back as two -- but
+that is a solved problem elsewhere in the model, and the same solution applies.

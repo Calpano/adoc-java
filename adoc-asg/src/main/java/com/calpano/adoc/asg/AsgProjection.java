@@ -242,15 +242,22 @@ public final class AsgProjection {
         return out;
     }
 
-    private ObjectNode headingAsParagraph(Block.Heading heading) {
+    /** A paragraph whose text is a line that turned out not to be the construct it resembled. */
+    private ObjectNode paragraphOf(String text, BlockMeta meta, SourceSpan span) {
         ObjectNode node = JSON.objectNode();
         node.put("name", "paragraph");
         node.put("type", "block");
-        String text = heading.marker() + heading.spaceAfterMarker() + heading.titleRaw();
-        node.set("inlines", inlineText(text, textSpan(heading.span(), text)));
-        metadata(node, heading.meta());
-        location(node, heading.span());
+        node.set("inlines", inlineText(text, textSpan(span, text)));
+        metadata(node, meta);
+        location(node, span);
         return node;
+    }
+
+    private ObjectNode headingAsParagraph(Block.Heading heading) {
+        return paragraphOf(
+                heading.marker() + heading.spaceAfterMarker() + heading.titleRaw(),
+                heading.meta(),
+                heading.span());
     }
 
     private ObjectNode paragraph(Block.Paragraph paragraph) {
@@ -382,9 +389,12 @@ public final class AsgProjection {
             }
         }
         if (!BLOCK_MACROS.contains(macro.name())) {
-            throw unsupported(
-                    macro.name() + ":: block macro",
-                    "the schema names only " + BLOCK_MACROS + " as block macros");
+            // Not a hole in the schema: a name outside the four is not a block macro at all.
+            // Asciidoctor 2.0.26 parses `plantuml::diagram.puml[]`, `chart::data.csv[line]` and
+            // even `stem::[x_0]` -- with `:stem:` set -- as a paragraph whose text is the line as
+            // written, because no extension claimed the name. Only `[stem]` on a delimited block
+            // produces a stem node. See spec/block-macros.adoc.
+            return paragraphOf(macro.raw(), macro.meta(), macro.span());
         }
         ObjectNode node = JSON.objectNode();
         node.put("name", macro.name());

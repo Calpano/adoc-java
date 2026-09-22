@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://calpano.com/adoc/asg-ext/draft-01",
+  "title": "AsciiDoc ASG extensions",
+  "description": "Node shapes for constructs the normative ASG schema does not define. Merged into the normative schema by adding these $defs and appending the branches in x-block-branches to $defs.block.oneOf. The normative schema is never edited; see spec/README.adoc.",
+  "x-normative": "https://schemas.asciidoc.org/asg/1-0-0/draft-01",
+  "x-block-branches": ["table"],
+  "$defs": {
+    "table": {
+      "type": "object",
+      "allOf": [{ "$ref": "https://schemas.asciidoc.org/asg/1-0-0/draft-01#/$defs/abstractBlock" }],
+      "unevaluatedProperties": false,
+      "required": ["name", "form", "delimiter", "columns", "rows"],
+      "properties": {
+        "name": { "type": "string", "const": "table" },
+        "form": { "type": "string", "const": "delimited" },
+        "delimiter": {
+          "description": "The delimiter as written, which is what makes the source form recoverable.",
+          "type": "string"
+        },
+        "format": {
+          "description": "The effective cell format. Absent means psv, the default for |===.",
+          "type": "string",
+          "enum": ["psv", "csv", "dsv", "tsv"]
+        },
+        "separator": {
+          "description": "Present only when [separator=X] overrode the format's own separator.",
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tableColumn" }
+        },
+        "rows": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tableRow" }
+        }
+      }
+    },
+
+    "tableColumn": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["name", "type", "width", "percent", "halign", "valign"],
+      "properties": {
+        "name": { "type": "string", "const": "tableColumn" },
+        "type": { "type": "string", "const": "block" },
+        "width": {
+          "description": "The proportional width as declared. 1 when cols gave none.",
+          "type": "number"
+        },
+        "percent": {
+          "description": "The width as a percentage of the table, as Asciidoctor computes it: divided to six decimal places with the remainder given to the last column.",
+          "type": "number"
+        },
+        "halign": { "$ref": "#/$defs/halign" },
+        "valign": { "$ref": "#/$defs/valign" },
+        "style": { "$ref": "#/$defs/cellStyle" },
+        "location": { "$ref": "https://schemas.asciidoc.org/asg/1-0-0/draft-01#/$defs/location" }
+      }
+    },
+
+    "tableRow": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["name", "type", "variant", "cells"],
+      "properties": {
+        "name": { "type": "string", "const": "tableRow" },
+        "type": { "type": "string", "const": "block" },
+        "variant": {
+          "description": "Which part of the table the row belongs to. A head row may also arise implicitly, from a blank line after the first row.",
+          "type": "string",
+          "enum": ["head", "body", "foot"]
+        },
+        "cells": {
+          "description": "Only the cells written in this row. A cell spanning rows appears once, in the row that declares it.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/tableCell" }
+        },
+        "location": { "$ref": "https://schemas.asciidoc.org/asg/1-0-0/draft-01#/$defs/location" }
+      }
+    },
+
+    "tableCell": {
+      "type": "object",
+      "unevaluatedProperties": false,
+      "required": ["name", "type", "halign", "valign"],
+      "oneOf": [
+        { "required": ["inlines"], "not": { "required": ["blocks"] } },
+        { "required": ["blocks"], "not": { "required": ["inlines"] } }
+      ],
+      "properties": {
+        "name": { "type": "string", "const": "tableCell" },
+        "type": { "type": "string", "const": "block" },
+        "colspan": { "type": "integer", "minimum": 2 },
+        "rowspan": { "type": "integer", "minimum": 2 },
+        "halign": { "$ref": "#/$defs/halign" },
+        "valign": { "$ref": "#/$defs/valign" },
+        "style": { "$ref": "#/$defs/cellStyle" },
+        "inlines": {
+          "description": "The content of every cell but an asciidoc one.",
+          "$ref": "https://schemas.asciidoc.org/asg/1-0-0/draft-01#/$defs/inlines"
+        },
+        "blocks": {
+          "description": "The content of an asciidoc (a|) cell: a nested document, which may itself contain a table.",
+          "$ref": "https://schemas.asciidoc.org/asg/1-0-0/draft-01#/$defs/nonSectionBlockBody"
+        },
+        "location": { "$ref": "https://schemas.asciidoc.org/asg/1-0-0/draft-01#/$defs/location" }
+      }
+    },
+
+    "halign": { "type": "string", "enum": ["left", "center", "right"] },
+    "valign": { "type": "string", "enum": ["top", "middle", "bottom"] },
+    "cellStyle": {
+      "description": "Asciidoctor 2.0.26 reports exactly these. Note the absence of verse: v| is documented as a cell style and is not one.",
+      "type": "string",
+      "enum": ["asciidoc", "emphasis", "header", "literal", "monospaced", "none", "strong"]
+    }
+  }
+}

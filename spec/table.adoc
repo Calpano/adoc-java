@@ -1,0 +1,254 @@
+= Tables in the ASG
+:url-issues: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/issues
+:toc: macro
+
+The draft ASG schema defines no table node. A conforming processor therefore has nothing to emit
+for a construct that appears in 1,037 of the 2,700 documents we measured, which makes the graph
+useless for most real AsciiDoc. This page defines the shape we emit, from Asciidoctor's
+behaviour.
+
+toc::[]
+
+[#model]
+== The model
+
+Asciidoctor parses a table into three parts, and we keep all three, because the distinction is
+not recoverable afterwards:
+
+columns:: A description of each column -- its width, its default alignment, its default cell
+style. The count is decided before any row is read, and it governs how cells wrap into rows.
+rows:: Cells, grouped into rows, each row belonging to the head, the body or the foot.
+cells:: The content, plus the span and the alignment that override the column's.
+
+The shape follows the normative schema's idiom rather than Asciidoctor's object graph: rows are
+nodes with a `variant`, the way a list has one, instead of three separate arrays.
+
+[source,json]
+----
+{
+  "name": "table", "type": "block", "form": "delimited", "delimiter": "|===",
+  "columns": [ { "name": "tableColumn", "type": "block", "width": 1, "percent": 50,
+                 "halign": "left", "valign": "top" } ],
+  "rows": [ { "name": "tableRow", "type": "block", "variant": "body",
+              "cells": [ { "name": "tableCell", "type": "block",
+                           "halign": "left", "valign": "top",
+                           "inlines": [ { "name": "text", "type": "string", "value": "a" } ] } ] } ]
+}
+----
+
+`columns` and `rows` are both required and both may be empty: `|===` immediately closed by `|===`
+is a table with no columns and no rows, which Asciidoctor accepts (`colcount` 0, `rowcount` 0).
+
+[#counting]
+== How cells become rows
+
+*Rule.* The column count is fixed by the first row, or by `cols` when it is given. Cells are then
+taken in source order and wrapped into rows of that width.
+
+A row is not a line. One line may hold several cells and one cell may span several lines; what
+ends a row is having taken as many cells as there are columns.
+
+.Observed
+[source,console]
+----
+$ printf '[cols="2"]\n|===\n| a | b | c | d\n|===\n' | scripts/asciidoctor-dump.rb -
+  body: (a) | (b)  ||  (c) | (d)
+----
+
+Four cells on one line, two columns, two rows. A single `.adoc` line produced two rows.
+
+*Rule.* A trailing row with too few cells is *dropped*, with an error. Asciidoctor says
+`dropping cells from incomplete row detected end of table`. We keep the cells we have and report
+a diagnostic instead of dropping them, because the model may never lose input -- see
+<<deviations>>.
+
+[#header]
+== Head, body and foot
+
+*Rule.* The first row is a header row when either:
+
+. the options say so -- `[options="header"]` or the shorthand `[%header]`; or
+. *the first row is followed by a blank line*, and no explicit header option was given.
+
+The second is the one that surprises people, and it is not in the draft schema's vocabulary at
+all.
+
+.Observed
+[source,console]
+----
+$ printf '|===\n| a | b\n| c | d\n|===\n'   # no blank line
+  body: (a) | (b)  ||  (c) | (d)
+
+$ printf '|===\n| a | b\n\n| c | d\n|===\n' # blank line after the first row
+  head: (a) | (b)
+  body: (c) | (d)
+----
+
+*Rule.* `[%footer]` makes the last row a footer row. Head and foot hold at most one row each.
+
+[#cols]
+== The `cols` attribute
+
+*Rule.* `cols` is a comma-separated list of column specifiers. Each specifier is, in order and
+all optional: a repeat count `N*`, a horizontal alignment, a vertical alignment, a width, and a
+style letter.
+
+[cols="1,3",options="header"]
+|===
+| Specifier | Meaning
+
+| `3*`
+| Repeat the following specifier three times. `[cols="3*"]` is three equal columns.
+
+| `2*3`
+| Two columns, each of width 3.
+
+| `<`, `^`, `>`
+| Horizontal alignment: left, centre, right.
+
+| `.<`, `.^`, `.>`
+| Vertical alignment: top, middle, bottom.
+
+| `a e h l m d s`
+| The default cell style for the column; see <<cell-styles>>.
+|===
+
+*Rule.* Widths are proportional, not absolute, and are reported as a percentage of the table
+width. Asciidoctor divides to six decimal places and gives the remainder to the last column:
+`[cols="3*"]` yields 33.3333, 33.3333, 33.3334. We emit both the declared `width` and the
+computed `percent`, because the first is what the author wrote and the second is what a converter
+needs.
+
+[#spans]
+== Spans
+
+*Rule.* A cell specifier before the `|` sets the span: `N+` columns, `.N+` rows, `N.M+` both.
+
+.Observed
+[source,console]
+----
+$ printf '|===\n2.2+| big | x\n| y\n|===\n'
+  cols=3
+  body: [2x2](big) | (x)  ||  (y)
+----
+
+A cell that spans rows occupies its column in the rows below, which is why the second row shows
+one cell, not two. Consumers must account for that: a row's `cells` array holds only the cells
+*written* in it.
+
+[#cell-styles]
+== Cell styles
+
+*Rule.* A style letter immediately before the `|` overrides the column's style for that cell.
+
+[cols="1,1,2",options="header"]
+|===
+| Letter | Style | Content
+
+| `a`
+| `asciidoc`
+| A nested document. The cell holds *blocks*, not inlines.
+
+| `d`
+| `none`
+| Ordinary inline text. Note that an explicit `d\|` reports the style `none`, while a cell with no
+  letter at all reports no style; the content model is identical.
+
+| `e`
+| `emphasis`
+| Inline text, emphasised as a whole.
+
+| `h`
+| `header`
+| Inline text, treated as a heading cell wherever it stands.
+
+| `l`
+| `literal`
+| Verbatim text; leading whitespace is preserved.
+
+| `m`
+| `monospaced`
+| Inline text, monospaced as a whole.
+
+| `s`
+| `strong`
+| Inline text, bold as a whole.
+|===
+
+*Rule.* `v` is *not* a cell style, although it is widely documented as one. Asciidoctor 2.0.26
+reports no style for `v|` and for `[cols="v"]`, and treats the content as ordinary text. We do
+the same. This is exactly why this directory records observations rather than documentation.
+
+*Rule.* An `a` cell contains a whole document. Its blocks are ordinary blocks, including another
+table: a nested table is written with `!===` and `!` separators, and appears in the graph as an
+ordinary table inside the cell's `blocks`.
+
+[#separators]
+== Separators and formats
+
+*Rule.* The delimiter line chooses the default format:
+
+[cols="1,1,2",options="header"]
+|===
+| Delimiter | Format | Cell separator
+
+| `\|===`
+| `psv`
+| `\|`
+
+| `,===`
+| `csv`
+| `,`
+
+| `:===`
+| `dsv`
+| `:`
+|===
+
+*Rule.* `[format=...]` overrides it -- `psv`, `csv`, `dsv`, `tsv` -- and `[separator=X]` overrides
+the separator character alone. We record the effective `format` on the table node and the
+delimiter as written, so the source form is recoverable.
+
+*Rule.* In `psv`, a `\` before the separator escapes it: `| a \| b` is one cell reading `a | b`.
+
+*Rule.* Structure is resolved before inline markup, so a separator inside backticks still ends
+the cell. `| a \`b | c\` d` is *two* cells. This is the question of
+{url-issues}/66[upstream issue #66], which calls the behaviour "unintuitive, and arises solely
+from the parsing order"; until that issue decides otherwise, matching Asciidoctor is the
+standard, and we match it.
+
+[#whitespace]
+== Whitespace
+
+*Rule.* Leading and trailing whitespace in a cell is stripped, except in a `literal` cell, where
+leading whitespace is significant and kept.
+
+[#deviations]
+== Where we deliberately differ
+
+This project keeps a lossless model and projects it onto the graph, so two of Asciidoctor's
+behaviours cannot be copied as they stand:
+
+An incomplete final row::
+Asciidoctor drops it. Dropping input is not available to us -- `render(parse(s)) == s` is the
+guarantee the whole model rests on -- so the cells stay in the model and the projection emits the
+short row as written. A consumer that needs Asciidoctor's shape can discard it; a consumer that
+has our graph can still see what the author typed.
+
+An unterminated table::
+Asciidoctor warns and closes the table at end of input. We do the same, and keep the missing
+delimiter recorded on the model so the document still round-trips.
+
+Both are recorded here rather than silently done, because "we match Asciidoctor" is a claim this
+directory has to be able to make precisely.
+
+[#open]
+== Not yet specified
+
+* Column and cell *anchors*. `[[id]]` inside a cell is substituted into the cell text by
+  Asciidoctor rather than being modelled, which is an artefact of its converter-first design and
+  a poor model for a graph.
+* `%autowidth`, `frame`, `grid`, `stripes`. These are presentation attributes; they ride along in
+  `metadata.attributes` and need no node shape.
+* The `cols` *specifier grammar* as a grammar. The rules above describe it; a PEG for it belongs
+  here once the parser needs one.

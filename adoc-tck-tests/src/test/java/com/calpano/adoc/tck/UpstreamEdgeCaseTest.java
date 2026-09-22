@@ -18,6 +18,11 @@ import org.junit.jupiter.api.Test;
  * whether it was right. When an issue closes, the test either becomes a real assertion or has to
  * change, and the diff is the place to argue about it.
  *
+ * <p>Where the specification is silent we take Asciidoctor's answer, observed with
+ * {@code scripts/asciidoctor-dump.rb} and written down in {@code spec/undecided.adoc}. So each
+ * case below says which of the two it is: a rule we match, or a divergence we know about and have
+ * not fixed. A divergence is stated as what we do now, never as what is right.
+ *
  * <p>What none of these may do is assert conformance. A test here failing after an upstream
  * decision is the system working.
  *
@@ -32,14 +37,20 @@ class UpstreamEdgeCaseTest {
      * the issue's own words, "has never been very well defined beyond a basic example".
      */
     @Test
-    @DisplayName("[#41 undecided] an attribute value continued with a trailing backslash")
+    @DisplayName("[#41 we differ] an attribute value continued with a trailing backslash")
     void attributeContinuation() {
+        // Asciidoctor joins the two lines with one space, giving `first part second part`, and
+        // produces no extra block. We keep the backslash and make the continuation its own
+        // paragraph: both the value and the structure are wrong. spec/undecided.adoc#i41.
         String source = ":description: first part \\\nsecond part\n\nbody\n";
         Document doc = Asciidoc.parse(source);
 
         assertThat(AdocWriter.render(doc))
-                .as("whatever we decide it means, it must round-trip")
+                .as("wrong or not, it must round-trip")
                 .isEqualTo(source);
+        assertThat(doc.blocks())
+                .as("today the continuation line is a block of its own; Asciidoctor has no such block")
+                .hasSizeGreaterThan(2);
     }
 
     /**
@@ -48,16 +59,21 @@ class UpstreamEdgeCaseTest {
      * continues it or starts a paragraph.
      */
     @Test
-    @DisplayName("[#38 undecided] an unindented line directly after an indented one")
+    @DisplayName("[#38 partly] an unindented line does not interrupt an indented block")
     void unindentedLineAfterIndentedBlock() {
+        // Asciidoctor: one literal block holding both lines. We agree it is one block and
+        // disagree about the kind -- we make a paragraph, where the schema has leafBlock
+        // literal/indented for exactly this. spec/undecided.adoc#i38.
         String source = "  indented\nnot indented\n";
         Document doc = Asciidoc.parse(source);
 
         assertThat(AdocWriter.render(doc)).isEqualTo(source);
         assertThat(doc.blocks())
-                .as("we currently read this as %d block(s); #38 will say whether that is right",
-                        doc.blocks().size())
-                .hasSizeGreaterThanOrEqualTo(1);
+                .as("the unindented line does not start a second block, which is the part we match")
+                .hasSize(1);
+
+        // And a blank line does end it, for both of us.
+        assertThat(Asciidoc.parse("  indented\n\nnot indented\n").blocks()).hasSize(2);
     }
 
     /**
@@ -87,13 +103,66 @@ class UpstreamEdgeCaseTest {
      * entry does not survive into the graph. If #40 lands, both halves change.
      */
     @Test
-    @DisplayName("[#40 undecided] an attribute declared in the body applies but leaves no node")
-    void bodyAttributeAppliesButIsNotRepresented() {
-        String source = "= T\n\n:flavour: vanilla\n\nthe {flavour} one\n";
-        Document doc = Asciidoc.parse(source);
+    @DisplayName("[#40 we match] an attribute applies from its declaration onward, and only then")
+    void bodyAttributeAppliesFromItsDeclarationOnward() {
+        // Asciidoctor renders `{flavour}` before the entry literally and `vanilla` after it, and
+        // an unset takes effect the same way. Verified against Asciidoctor 2.0.26 for all four
+        // cases; spec/undecided.adoc#i40.
+        assertThat(resolvedText("= T\n\npara\n\n:flavour: vanilla\n\n{flavour}\n"))
+                .containsExactly("T", "para", "vanilla");
+        assertThat(resolvedText("= T\n\n{flavour}\n\n:flavour: vanilla\n\nafter\n"))
+                .as("a reference before the declaration stays unresolved")
+                .containsExactly("T", "{flavour}", "after");
+        assertThat(resolvedText("= T\n:x: one\n\n{x}\n\n:x!:\n\n{x}\n"))
+                .as("an unset applies from where it stands, just as a set does")
+                .containsExactly("T", "one", "{x}");
 
-        assertThat(AdocWriter.render(doc))
+        String source = "= T\n\n:flavour: vanilla\n\nthe {flavour} one\n";
+        assertThat(AdocWriter.render(Asciidoc.parse(source)))
                 .as("the entry is still in the document we parsed")
                 .isEqualTo(source);
+    }
+
+    /** Every string value in the graph, in order: what a consumer of the ASG actually reads. */
+    private static java.util.List<String> resolvedText(String source) {
+        com.fasterxml.jackson.databind.JsonNode graph =
+                com.calpano.adoc.asg.AsgProjection.document(
+                        com.calpano.adoc.parser.Processor.run(
+                                        Asciidoc.parse(source),
+                                        com.calpano.adoc.parser.Processor.Options.defaults())
+                                .document(),
+                        false);
+        java.util.List<String> out = new java.util.ArrayList<>();
+        collectText(graph, out);
+        return out;
+    }
+
+    private static void collectText(
+            com.fasterxml.jackson.databind.JsonNode node, java.util.List<String> out) {
+        if (node.isObject() && "string".equals(node.path("type").asText())) {
+            out.add(node.path("value").asText());
+        }
+        for (com.fasterxml.jackson.databind.JsonNode child : node) {
+            collectText(child, out);
+        }
+    }
+
+    @Test
+    @DisplayName("[gold standard] a block macro nobody claims is a paragraph")
+    void unclaimedBlockMacroIsAParagraph() {
+        // Asciidoctor parses plantuml::, chart:: and even stem::[...] as paragraphs, because no
+        // extension claimed the name -- so this is not a hole in the schema at all.
+        // spec/block-macros.adoc.
+        for (String line : new String[] {
+            "plantuml::diagram.puml[]", "chart::data.csv[line]", "stem::[x_0]", "foo::bar[a=1,b]"
+        }) {
+            com.fasterxml.jackson.databind.JsonNode block =
+                    com.calpano.adoc.asg.AsgProjection.document(Asciidoc.parse(line + "\n"), false)
+                            .at("/blocks/0");
+            assertThat(block.path("name").asText()).as("%s", line).isEqualTo("paragraph");
+            assertThat(block.at("/inlines/0/value").asText())
+                    .as("the text is the line as written")
+                    .isEqualTo(line);
+        }
     }
 }

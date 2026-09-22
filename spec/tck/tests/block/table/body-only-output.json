@@ -1,0 +1,98 @@
+{
+  "name": "document",
+  "type": "block",
+  "blocks": [
+    {
+      "name": "table",
+      "type": "block",
+      "form": "delimited",
+      "delimiter": "|===",
+      "columns": [
+        {
+          "name": "tableColumn",
+          "type": "block",
+          "width": 1,
+          "percent": 50,
+          "halign": "left",
+          "valign": "top"
+        },
+        {
+          "name": "tableColumn",
+          "type": "block",
+          "width": 1,
+          "percent": 50,
+          "halign": "left",
+          "valign": "top"
+        }
+      ],
+      "rows": [
+        {
+          "name": "tableRow",
+          "type": "block",
+          "variant": "body",
+          "cells": [
+            {
+              "name": "tableCell",
+              "type": "block",
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "a"
+                }
+              ]
+            },
+            {
+              "name": "tableCell",
+              "type": "block",
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "b"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tableRow",
+          "type": "block",
+          "variant": "body",
+          "cells": [
+            {
+              "name": "tableCell",
+              "type": "block",
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "c"
+                }
+              ]
+            },
+            {
+              "name": "tableCell",
+              "type": "block",
+              "halign": "left",
+              "valign": "top",
+              "inlines": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "value": "d"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
