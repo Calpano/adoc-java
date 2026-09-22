@@ -67,11 +67,11 @@ final class Xrefs {
         if (block instanceof Block.Heading heading) {
             return heading.title().isEmpty()
                     ? List.of(new Inline.Text(heading.titleRaw(), null))
-                    : Spans.inlines(heading.title());
+                    : Spans.inlines(heading.title(), null);
         }
         List<Inline> title = block.meta().titleInlines();
         if (!title.isEmpty()) {
-            return Spans.inlines(title);
+            return Spans.inlines(title, null);
         }
         String raw = block.meta().title();
         return raw == null ? List.of() : List.of(new Inline.Text(raw, null));

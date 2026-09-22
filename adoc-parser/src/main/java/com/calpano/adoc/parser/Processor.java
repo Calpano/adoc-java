@@ -8,7 +8,9 @@ import com.calpano.adoc.model.DListItem;
 import com.calpano.adoc.model.DelimiterKind;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.model.Inline;
+import com.calpano.adoc.model.LineIndex;
 import com.calpano.adoc.model.ListItem;
+import com.calpano.adoc.model.SourceSpan;
 import com.calpano.adoc.model.MetaLine;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -143,6 +145,14 @@ public final class Processor {
         private final List<String> warnings = new ArrayList<>();
         private final Deque<String> includeStack = new ArrayDeque<>();
         private Set<Block> headerEntries = Set.of();
+
+        /**
+         * How far every heading is shifted, from {@code :leveloffset:} or from an include's own
+         * {@code leveloffset=}. Both forms are positional -- the attribute applies to what follows
+         * it, and an include's applies to what it brings in -- which is why this is state and not
+         * a parameter.
+         */
+        private int levelOffset;
 
         Run(Options options) {
             this.options = options;
@@ -363,12 +373,32 @@ public final class Processor {
                     attrs == null ? null : substitute(firstOf(attrs.named().get("tags"), attrs.named().get("tag"))),
                     warnings::add);
 
+            // indent= re-indents before parsing, which is what makes it able to turn an indented
+            // run into an ordinary paragraph -- the reason it exists.
+            String indent = attrs == null ? null : substitute(attrs.named().get("indent"));
+            if (indent != null && !indent.isBlank()) {
+                selected = IncludeSelection.reindent(selected, indent, warnings::add);
+            }
+
+            int outerOffset = levelOffset;
+            String declared = attrs == null ? null : substitute(attrs.named().get("leveloffset"));
+            if (declared != null && !declared.isBlank()) {
+                levelOffset = offset(declared, outerOffset);
+            }
             includeStack.push(target);
             try {
                 Document included = Asciidoc.parse(selected, resolved.get().origin());
-                out.addAll(foreign(blocks(included.blocks(), resolved.get().origin())));
+                // The stack is the file property of every location in here: outermost include
+                // first, this one last. The offsets stay as parsed, because they are exact in the
+                // file they were parsed from.
+                List<String> stack = new ArrayList<>(includeStack);
+                java.util.Collections.reverse(stack);
+                SourceSpan.Included from =
+                        new SourceSpan.Included(stack, LineIndex.of(selected));
+                out.addAll(foreign(blocks(included.blocks(), resolved.get().origin()), from));
             } finally {
                 includeStack.pop();
+                levelOffset = outerOffset; // an include's offset does not outlive the include
             }
         }
 
@@ -377,11 +407,23 @@ public final class Processor {
             return first != null ? first : second;
         }
 
-        /** Strips the spans of blocks that came from another buffer. See the class comment. */
+        /**
+         * Re-bases blocks that came from another buffer onto the file they came from.
+         *
+         * <p>Their offsets are meaningless in the including document and exact in the included
+         * one, which is what {@code location[].file} is for: the boundary carries the include
+         * stack, outermost first. With no origin to name -- a conditional's inlined body, say --
+         * the spans are dropped instead, because a location measured against the wrong buffer is
+         * worse than none.
+         */
         private List<Block> foreign(List<Block> blocks) {
+            return foreign(blocks, null);
+        }
+
+        private List<Block> foreign(List<Block> blocks, SourceSpan.Included origin) {
             List<Block> out = new ArrayList<>(blocks.size());
             for (Block block : blocks) {
-                out.add(Spans.strip(block));
+                out.add(Spans.rebase(block, origin));
             }
             return out;
         }
@@ -406,8 +448,13 @@ public final class Processor {
             return switch (block) {
                 case Block.Paragraph paragraph ->
                         paragraph.withInlines(inlines(paragraph.inlines())).withMeta(meta(paragraph.meta()));
-                case Block.Heading heading ->
-                        heading.withTitle(inlines(heading.title())).withMeta(meta(heading.meta()));
+                case Block.Heading heading -> {
+                    Block.Heading resolved =
+                            heading.withTitle(inlines(heading.title())).withMeta(meta(heading.meta()));
+                    yield levelOffset == 0 || heading.isDiscrete()
+                            ? resolved
+                            : resolved.withLevel(heading.level() + levelOffset);
+                }
                 case Block.Delimited delimited ->
                         delimited
                                 .withBlocks(blocks(delimited.blocks(), origin))
@@ -468,8 +515,37 @@ public final class Processor {
         private void apply(Block.AttributeEntry entry) {
             if (entry.unset()) {
                 attributes.remove(entry.name());
-            } else {
-                attributes.put(entry.name(), substitute(entry.value()));
+                if ("leveloffset".equals(entry.name())) {
+                    levelOffset = 0;
+                }
+                return;
+            }
+            String value = substitute(entry.value());
+            attributes.put(entry.name(), value);
+            if ("leveloffset".equals(entry.name())) {
+                levelOffset = offset(value, levelOffset);
+            }
+        }
+
+        /**
+         * A {@code leveloffset} value against the offset in force: {@code +1} and {@code -1} are
+         * relative, a bare number is absolute, and anything else leaves the offset alone.
+         */
+        private int offset(String value, int current) {
+            if (value == null || value.isBlank()) {
+                return 0;
+            }
+            String text = value.strip();
+            boolean relative = text.startsWith("+") || text.startsWith("-");
+            try {
+                int number = Integer.parseInt(relative ? text.substring(1) : text);
+                if (text.startsWith("-")) {
+                    number = -number;
+                }
+                return relative ? current + number : number;
+            } catch (NumberFormatException notANumber) {
+                warnings.add("leveloffset is not a number: " + value);
+                return current;
             }
         }
 

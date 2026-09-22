@@ -80,11 +80,46 @@ $ asciidoctor -e -o - main4.adoc       # include::part.adoc[tags=**]
 before KEEP THIS after
 ----
 
+[#leveloffset]
+== `leveloffset` and `indent`
+
+*Rule.* `leveloffset=+1` shifts every heading the include brings in by one level; `-1` shifts the
+other way; a bare number sets the offset outright. The offset does not outlive the include.
+
+*Rule.* `:leveloffset:` as a document attribute does the same to everything that follows it, and
+is positional like any other attribute entry -- `:leveloffset: 0` puts it back.
+
+*Rule.* `indent=N` re-indents the included text to `N` spaces before it is parsed, removing
+whatever indentation it had. This is why it exists: a run pulled out of a source file is indented,
+and an indented run would otherwise be a xref:undecided.adoc#i38[literal block] by accident.
+`indent=0` makes it ordinary text.
+
+.Observed
+[source,console]
+----
+$ asciidoctor -e -o - lo.adoc      # include::sec.adoc[leveloffset=+1]
+<h2>Included Title</h2>            # was = Included Title, a level-0 title
+<h3>Sub</h3>                       # was == Sub
+
+$ asciidoctor -e -o - ind.adoc     # include::code.adoc[indent=0]
+<p>indented line ...</p>           # a paragraph, where without indent= it is a literal block
+----
+
+[#locations]
+== Where included content says it is
+
+Included nodes used to carry no location at all: their offsets index the included file, not the
+document, and a location measured against the wrong buffer is worse than none.
+
+The schema says how to report exactly this. `location[].file` is an array -- the include stack,
+outermost first -- so a node from `two.adoc`, included by `one.adoc`, reports
+`"file": ["one.adoc", "two.adoc"]` with a line number that means something in `two.adoc`.
+
+That is what we emit. A node from the document itself has no `file` at all, which is how a
+consumer tells the two apart.
+
 [#open]
 == Not yet
 
-* `leveloffset` on an include, which shifts the section levels of what comes in.
-* `indent`, which re-indents included verbatim content.
-* The location of included content. The schema's `location[].file` is meant for exactly this;
-  until we emit it, included nodes carry no location at all, because a location measured against
-  the wrong buffer is worse than none.
+* `optional`, which makes a missing include a non-event rather than a warning.
+* An include whose target is a URL.

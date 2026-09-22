@@ -1,0 +1,143 @@
+package com.calpano.adoc.tck;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.calpano.adoc.cli.Main;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+/**
+ * The command line, which is how anybody who is not writing Java reaches any of this.
+ *
+ * <p>Exit status is part of the interface and is tested as such: 0 when the document came out, 1
+ * when it could not, 2 when the command line was wrong. A script has to be able to tell "this
+ * document has no graph" from "you typed it wrong", and only the status says which.
+ */
+class CliTest {
+
+    @Test
+    @DisplayName("adoc re-emits the source byte for byte")
+    void adocRoundTrips(@TempDir Path dir) throws IOException {
+        String source = "= Title\n:v: 2.0\n\nHello {v} with *bold*.\n\n|===\n| a | b\n|===\n";
+        Path file = write(dir, source);
+
+        Run run = run("adoc", file.toString());
+        assertThat(run.status).isZero();
+        assertThat(run.out)
+                .as("the parsed document is what round-trips; attributes stay unresolved")
+                .isEqualTo(source);
+    }
+
+    @Test
+    @DisplayName("--process flattens includes; attribute references are still written as they were")
+    void processFlattensIncludes(@TempDir Path dir) throws IOException {
+        Files.writeString(dir.resolve("part.adoc"), "included line\n", StandardCharsets.UTF_8);
+        Path file = write(dir, "= T\n:v: 2.0\n\nHello {v}.\n\ninclude::part.adoc[]\n");
+
+        assertThat(run("adoc", file.toString()).out)
+                .as("as parsed, the directive is still a directive")
+                .contains("include::part.adoc[]");
+        String processed = run("adoc", "--process", file.toString()).out;
+        assertThat(processed)
+                .as("resolved, the directive is replaced by what it pulled in")
+                .contains("included line")
+                .doesNotContain("include::part.adoc[]");
+        assertThat(processed)
+                .as("the generator emits each node's own source, so a reference stays as written")
+                .contains("{v}");
+        assertThat(run("json", "--compact", file.toString()).out)
+                .as("the graph is where resolution shows")
+                .contains("Hello 2.0.");
+    }
+
+    @Test
+    @DisplayName("json projects the resolved document, and html renders it")
+    void jsonAndHtml(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "= T\n:v: 2.0\n\nHello {v}.\n\n|===\n| a | b\n|===\n");
+
+        Run json = run("json", "--compact", file.toString());
+        assertThat(json.status).isZero();
+        assertThat(json.out).contains("\"name\":\"table\"").contains("Hello 2.0.");
+
+        Run html = run("html", file.toString());
+        assertThat(html.status).isZero();
+        assertThat(html.out).contains("<table>").contains("Hello 2.0.");
+        assertThat(run("html", "--standalone", file.toString()).out)
+                .as("a whole page, not a fragment")
+                .contains("<!DOCTYPE html>");
+    }
+
+    @Test
+    @DisplayName("-a sets an attribute, as it does in Asciidoctor")
+    void attributesFromTheCommandLine(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "= T\n\n{who}\n");
+        assertThat(run("html", "-a", "who=world", file.toString()).out).contains("world");
+        assertThat(run("html", "-awho=world", file.toString()).out)
+                .as("the joined spelling too")
+                .contains("world");
+    }
+
+    @Test
+    @DisplayName("a document with no graph exits 1 and says why, in a sentence")
+    void unprojectableDocumentExitsOne(@TempDir Path dir) throws IOException {
+        // A bracketed URL parses as an attribute list and yields a name the schema's pattern
+        // cannot express. There is nothing to emit, so the projection refuses -- and a refusal is
+        // a fact about the document, not a crash.
+        Path file = write(dir, "[https://example.org/x?page=1]\n____\nquoted\n____\n");
+
+        Run json = run("json", file.toString());
+        assertThat(json.status).isEqualTo(1);
+        assertThat(json.err).contains("cannot project this document");
+        assertThat(json.err).doesNotContain("Exception in thread");
+
+        assertThat(run("html", file.toString()).status)
+                .as("HTML has no schema to refuse against, so the same document still renders")
+                .isZero();
+    }
+
+    @Test
+    @DisplayName("the command line itself being wrong is a different failure, and says 2")
+    void usageErrorsExitTwo() {
+        assertThat(run("nope", "file.adoc").status).isEqualTo(2);
+        assertThat(run("json", "--nonsense", "file.adoc").status).isEqualTo(2);
+        assertThat(run("json").status).as("no file given").isEqualTo(2);
+        assertThat(run().status).as("nothing at all").isEqualTo(2);
+
+        Run help = run("--help");
+        assertThat(help.status).as("asking for help is not an error").isZero();
+        assertThat(help.out).contains("adoc json FILE");
+    }
+
+    @Test
+    @DisplayName("a file that is not there is reported, not thrown")
+    void missingFileExitsOne() {
+        Run run = run("html", "no-such-file.adoc");
+        assertThat(run.status).isEqualTo(1);
+        assertThat(run.err).contains("cannot read");
+    }
+
+    private static Path write(Path dir, String source) throws IOException {
+        Path file = dir.resolve("doc.adoc");
+        Files.writeString(file, source, StandardCharsets.UTF_8);
+        return file;
+    }
+
+    private record Run(int status, String out, String err) {}
+
+    private static Run run(String... args) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ByteArrayOutputStream err = new ByteArrayOutputStream();
+        int status = Main.run(
+                args,
+                new PrintStream(out, true, StandardCharsets.UTF_8),
+                new PrintStream(err, true, StandardCharsets.UTF_8));
+        return new Run(status, out.toString(StandardCharsets.UTF_8), err.toString(StandardCharsets.UTF_8));
+    }
+}

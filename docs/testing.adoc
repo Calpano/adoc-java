@@ -61,6 +61,11 @@ toc::[]
 | That `spec/` is self-consistent: the extension merges onto the normative schema, every fixture
   validates, and a malformed table is rejected.
 | That the specification is *right* -- only that it hangs together.
+
+| `CliTest`
+| That the command line behaves as a command line should, exit status included: 0 written, 1 the
+  document could not be, 2 the command line was wrong.
+| Anything about the content, which the layers above cover.
 |===
 
 [#corpus]

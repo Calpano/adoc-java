@@ -299,4 +299,80 @@ class ProcessorTest {
                 new Processor.Options(
                         Map.of(), IncludeResolver.of(Map.of("part.adoc", part))));
     }
+
+    @Test
+    @DisplayName("leveloffset shifts headings, from an include and from an attribute alike")
+    void levelOffsetShiftsHeadings() {
+        String section = "= Included Title\n\ntext\n\n== Sub\n\nmore\n";
+
+        assertThat(sectionLevels("= Doc\n\ninclude::sec.adoc[leveloffset=+1]\n", section))
+                .as("+1 is relative to the offset in force")
+                .containsExactly(1, 2);
+        assertThat(sectionLevels("= Doc\n\ninclude::sec.adoc[leveloffset=1]\n", section))
+                .as("a bare number is absolute")
+                .containsExactly(1, 2);
+
+        // The attribute form is positional, like every other attribute entry: it applies to what
+        // follows it, and setting it to 0 puts it back.
+        assertThat(sectionLevels(
+                        "= Doc\n\n== One\n\n:leveloffset: +1\n\n== Two\n\n:leveloffset: 0\n\n== Three\n",
+                        section))
+                .containsExactly(1, 2, 1);
+
+        assertThat(sectionLevels("= Doc\n\ninclude::sec.adoc[leveloffset=+1]\n\n== After\n", section))
+                .as("an include's offset does not outlive the include")
+                .containsExactly(1, 2, 1);
+    }
+
+    @Test
+    @DisplayName("indent= re-indents included content before it is parsed")
+    void indentReindentsBeforeParsing() {
+        // The point of indent=0: a run pulled out of a source file is indented, and an indented
+        // run is a literal block by accident. Re-indenting to zero makes it ordinary text.
+        String code = "    indented line\n    second line\n";
+        assertThat(blockNames("= Doc\n\ninclude::code.adoc[]\n", code))
+                .as("without it, the indentation makes a literal block")
+                .contains("literal");
+        assertThat(blockNames("= Doc\n\ninclude::code.adoc[indent=0]\n", code))
+                .as("with indent=0 the same lines are a paragraph")
+                .contains("paragraph")
+                .doesNotContain("literal");
+    }
+
+    private static java.util.List<Integer> sectionLevels(String source, String section) {
+        java.util.List<Integer> levels = new java.util.ArrayList<>();
+        collect(graph(source, Map.of("sec.adoc", section)), "section",
+                node -> levels.add(node.path("level").asInt()));
+        return levels;
+    }
+
+    private static java.util.List<String> blockNames(String source, String code) {
+        java.util.List<String> names = new java.util.ArrayList<>();
+        collect(graph(source, Map.of("code.adoc", code)), null,
+                node -> names.add(node.path("name").asText()));
+        return names;
+    }
+
+    private static com.fasterxml.jackson.databind.JsonNode graph(
+            String source, Map<String, String> files) {
+        return AsgProjection.document(
+                Processor.run(
+                                Asciidoc.parse(source),
+                                new Processor.Options(Map.of(), IncludeResolver.of(files)))
+                        .document(),
+                false);
+    }
+
+    private static void collect(
+            com.fasterxml.jackson.databind.JsonNode node,
+            String name,
+            java.util.function.Consumer<com.fasterxml.jackson.databind.JsonNode> found) {
+        if (node.isObject() && node.has("name")
+                && (name == null || name.equals(node.get("name").asText()))) {
+            found.accept(node);
+        }
+        for (com.fasterxml.jackson.databind.JsonNode child : node) {
+            collect(child, name, found);
+        }
+    }
 }

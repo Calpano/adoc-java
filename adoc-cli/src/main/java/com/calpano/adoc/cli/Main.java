@@ -1,0 +1,224 @@
+package com.calpano.adoc.cli;
+
+import com.calpano.adoc.asg.AsgProjection;
+import com.calpano.adoc.asg.UnsupportedAsgNodeException;
+import com.calpano.adoc.generator.AdocWriter;
+import com.calpano.adoc.html.HtmlConverter;
+import com.calpano.adoc.model.Document;
+import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.IncludeResolver;
+import com.calpano.adoc.parser.Processor;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The command line.
+ *
+ * <p>Everything this project does was reachable only from Java or from the TCK harness, which made
+ * it hard to look at and impossible to use in a pipeline. The three things it does are the three
+ * commands:
+ *
+ * <pre>
+ *   adoc adoc  FILE   re-emit the source            (byte for byte, unless --process)
+ *   adoc json  FILE   project to the ASG as JSON
+ *   adoc html  FILE   render to HTML
+ * </pre>
+ *
+ * <p>Reading from {@code -} is reading standard input, so it composes. Exit status is 0 when the
+ * document came out, 1 when it did not, and 2 when the command line itself was wrong -- the
+ * ordinary convention, so a script can tell "this document has no graph" from "you typed it wrong".
+ */
+public final class Main {
+
+    private static final ObjectMapper JSON = new ObjectMapper();
+
+    private Main() {}
+
+    public static void main(String[] args) {
+        System.exit(run(args, System.out, System.err));
+    }
+
+    /** Separated from {@link #main} so it can be tested without ending the JVM. */
+    public static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length == 0 || isHelp(args[0])) {
+            usage(out);
+            return args.length == 0 ? 2 : 0;
+        }
+        String command = args[0];
+        if (!List.of("adoc", "json", "html").contains(command)) {
+            err.println("unknown command: " + command);
+            usage(err);
+            return 2;
+        }
+
+        Options options;
+        try {
+            options = Options.of(args);
+        } catch (IllegalArgumentException wrong) {
+            err.println(wrong.getMessage());
+            return 2;
+        }
+        if (options.file == null) {
+            err.println("nothing to read: give a file, or - for standard input");
+            return 2;
+        }
+
+        String source;
+        try {
+            source = read(options.file);
+        } catch (IOException unreadable) {
+            err.println("cannot read " + options.file + ": " + unreadable.getMessage());
+            return 1;
+        }
+
+        Document parsed = Asciidoc.parse(source, "-".equals(options.file) ? "<stdin>" : options.file);
+        // `adoc` writes the document as parsed, because that is the one that round-trips; the
+        // others want the resolved one, because a graph and a page are about what it means.
+        // With --process it writes the resolved one too, which flattens includes -- the visible
+        // part of resolving, since the generator still emits each node's own source text.
+        boolean resolve = !"adoc".equals(command) || options.process;
+        Document document = parsed;
+        if (resolve) {
+            Processor.Result result = Processor.run(parsed, processorOptions(options));
+            document = result.document();
+            result.warnings().forEach(warning -> err.println("warning: " + warning));
+        }
+
+        try {
+            switch (command) {
+                case "adoc" -> out.print(AdocWriter.render(document));
+                case "json" -> out.println(json(document, options));
+                case "html" -> out.print(options.standalone
+                        ? HtmlConverter.page(document)
+                        : HtmlConverter.convert(document));
+                default -> throw new IllegalStateException(command);
+            }
+        } catch (UnsupportedAsgNodeException refused) {
+            // The projection refuses what the schema has no shape for. That is a fact about the
+            // document, not a crash, and it deserves a plain sentence rather than a stack trace.
+            err.println("cannot project this document: " + refused.getMessage());
+            return 1;
+        } catch (RuntimeException failed) {
+            err.println("failed: " + failed);
+            return 1;
+        }
+        return 0;
+    }
+
+    private static String json(Document document, Options options) {
+        var graph = AsgProjection.document(document, options.locations);
+        try {
+            return options.compact
+                    ? JSON.writeValueAsString(graph)
+                    : JSON.writerWithDefaultPrettyPrinter().writeValueAsString(graph);
+        } catch (IOException impossible) {
+            throw new UncheckedIOException(impossible);
+        }
+    }
+
+    private static Processor.Options processorOptions(Options options) {
+        IncludeResolver resolver =
+                options.noIncludes ? IncludeResolver.none() : IncludeResolver.filesystem();
+        return new Processor.Options(options.attributes, resolver);
+    }
+
+    private static String read(String file) throws IOException {
+        if ("-".equals(file)) {
+            return new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        return Files.readString(Path.of(file), StandardCharsets.UTF_8);
+    }
+
+    private static boolean isHelp(String arg) {
+        return List.of("-h", "--help", "help").contains(arg);
+    }
+
+    private static void usage(PrintStream to) {
+        to.println("""
+                adoc — AsciiDoc in, AsciiDoc, JSON or HTML out
+
+                  adoc adoc FILE    re-emit the source, byte for byte
+                  adoc json FILE    project to the ASG as JSON
+                  adoc html FILE    render to HTML
+
+                FILE may be - to read standard input.
+
+                  -a NAME=VALUE   set a document attribute, as -a does in Asciidoctor
+                  --process       resolve includes and conditionals before re-emitting, so the
+                                  output is one flat document. Attribute references are still
+                                  written as they were: the generator emits the source it was
+                                  given, and only the graph and the HTML resolve them.
+                  --no-includes   refuse every include:: instead of reading it
+                  --locations     include source locations in the JSON
+                  --compact       JSON on one line
+                  --standalone    a whole HTML page rather than a fragment
+
+                Exit status: 0 written, 1 the document could not be, 2 the command line was wrong.
+                """);
+    }
+
+    /** The parsed command line. */
+    private static final class Options {
+        private String file;
+        private boolean process;
+        private boolean noIncludes;
+        private boolean locations;
+        private boolean compact;
+        private boolean standalone;
+        private final Map<String, String> attributes = new LinkedHashMap<>();
+
+        static Options of(String[] args) {
+            Options options = new Options();
+            List<String> rest = new ArrayList<>();
+            for (int i = 1; i < args.length; i++) {
+                String arg = args[i];
+                switch (arg) {
+                    case "--process" -> options.process = true;
+                    case "--no-includes" -> options.noIncludes = true;
+                    case "--locations" -> options.locations = true;
+                    case "--compact" -> options.compact = true;
+                    case "--standalone" -> options.standalone = true;
+                    case "-a" -> {
+                        if (i + 1 >= args.length) {
+                            throw new IllegalArgumentException("-a needs NAME=VALUE");
+                        }
+                        options.attribute(args[++i]);
+                    }
+                    default -> {
+                        if (arg.startsWith("-a") && arg.length() > 2) {
+                            options.attribute(arg.substring(2));
+                        } else if (arg.startsWith("-") && !arg.equals("-")) {
+                            throw new IllegalArgumentException("unknown option: " + arg);
+                        } else {
+                            rest.add(arg);
+                        }
+                    }
+                }
+            }
+            if (rest.size() > 1) {
+                throw new IllegalArgumentException("one file at a time, not " + rest.size());
+            }
+            options.file = rest.isEmpty() ? null : rest.get(0);
+            return options;
+        }
+
+        /** {@code name=value}, or a bare {@code name} for an attribute that is merely set. */
+        private void attribute(String spec) {
+            int equals = spec.indexOf('=');
+            if (equals < 0) {
+                attributes.put(spec, "");
+            } else {
+                attributes.put(spec.substring(0, equals), spec.substring(equals + 1));
+            }
+        }
+    }
+}

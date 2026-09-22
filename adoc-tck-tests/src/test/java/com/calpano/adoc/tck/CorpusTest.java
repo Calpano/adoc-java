@@ -189,6 +189,9 @@ class CorpusTest {
             return; // no graph, no locations to check; projectOrRefuse judges the refusal itself
         }
         walkLocations(graph, loc -> {
+            // A boundary that names a file is measured against an included file, whose length
+            // this document knows nothing about. Everything else here still has to hold.
+            boolean included = loc.get(0).has("file") || loc.get(1).has("file");
             int startLine = loc.get(0).get("line").asInt();
             int startCol = loc.get(0).get("col").asInt();
             int endLine = loc.get(1).get("line").asInt();
@@ -201,9 +204,11 @@ class CorpusTest {
                         .as("a single-line range does not run backwards")
                         .isGreaterThanOrEqualTo(startCol - 1); // an empty range is allowed
             }
-            assertThat(endLine)
-                    .as("a range does not point past the last line (%d)", lines)
-                    .isLessThanOrEqualTo(Math.max(lines, 1));
+            if (!included) {
+                assertThat(endLine)
+                        .as("a range does not point past the last line (%d)", lines)
+                        .isLessThanOrEqualTo(Math.max(lines, 1));
+            }
         });
     }
 
