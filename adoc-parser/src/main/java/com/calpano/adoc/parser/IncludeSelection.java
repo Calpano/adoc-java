@@ -148,6 +148,43 @@ final class IncludeSelection {
         return join(out);
     }
 
+    /**
+     * Re-indents included text to {@code indent} spaces.
+     *
+     * <p>The block's own indentation is removed and the requested amount put back, so
+     * {@code indent=0} turns a run pulled out of a source file into ordinary unindented lines --
+     * which is the point of it: an indented run would otherwise be a literal block by accident.
+     * Blank lines stay blank rather than becoming a line of spaces.
+     */
+    static String reindent(String text, String indent, Consumer<String> warn) {
+        int width;
+        try {
+            width = Integer.parseInt(indent.strip());
+        } catch (NumberFormatException notANumber) {
+            warn.accept("include indent= is not a number: " + indent);
+            return text;
+        }
+        if (width < 0) {
+            return text;
+        }
+        List<String> source = List.of(text.split("\n", -1));
+        int common = Integer.MAX_VALUE;
+        for (String line : source) {
+            if (!line.isBlank()) {
+                common = Math.min(common, line.length() - line.stripLeading().length());
+            }
+        }
+        if (common == Integer.MAX_VALUE) {
+            return text;
+        }
+        String prefix = " ".repeat(width);
+        List<String> out = new ArrayList<>(source.size());
+        for (String line : source) {
+            out.add(line.isBlank() ? "" : prefix + line.substring(common));
+        }
+        return join(out);
+    }
+
     private static String join(List<String> lines) {
         if (lines.isEmpty()) {
             return "";

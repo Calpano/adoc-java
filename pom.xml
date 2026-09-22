@@ -18,6 +18,7 @@
     <module>adoc-generator</module>
     <module>adoc-asg</module>
     <module>adoc-html</module>
+    <module>adoc-cli</module>
     <module>adoc-tck-adapter</module>
     <module>adoc-tck-tests</module>
   </modules>

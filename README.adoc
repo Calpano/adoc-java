@@ -42,8 +42,8 @@ name the ASG schema cannot express; refusing it is right, because there is nothi
 Where the specification is silent — a table has no shape in the draft schema at all — 
 <<spec/README.adoc#,`spec/`>> writes down what Asciidoctor does, and we follow it.
 
-Not yet: `tag=` and `lines=` on an include, locations for included content
-(the schema's `location[].file`), a normalising formatter, and the `adoc-cli` module.
+Not yet: `optional` on an include and an include whose target is a URL, and a normalising
+formatter.
 
 How all of that is tested -- and what each layer can and cannot prove -- is in
 xref:docs/testing.adoc[docs/testing.adoc]. Briefly: the official TCK is thirteen tests, so most
@@ -53,6 +53,21 @@ a re-render, honest locations, deliberate refusals, HTML never throwing); a prop
 generator asserts the same over documents nobody wrote; the questions the specification has not
 settled are recorded as characterisation tests naming their upstream issue; and where we follow
 Asciidoctor rather than a document, `AsciidoctorDiffTest` runs the real Asciidoctor and compares.
+
+== The command line
+
+[source,console]
+----
+$ mvn -q -pl adoc-cli -am package
+$ java -jar adoc-cli/target/adoc-all.jar html doc.adoc      # render
+$ java -jar adoc-cli/target/adoc-all.jar json doc.adoc      # the ASG
+$ java -jar adoc-cli/target/adoc-all.jar adoc doc.adoc      # re-emit, byte for byte
+$ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
+----
+
+`-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
+locations in the JSON, `--standalone` makes a whole HTML page. Exit status is 0 when the document
+came out, 1 when it could not, 2 when the command line was wrong.
 
 .Run the corpus sweep over any pile of AsciiDoc
 [source,console]

@@ -147,6 +147,18 @@ public sealed interface Block extends Node
         public Heading withMeta(BlockMeta replacement) {
             return new Heading(replacement, level, marker, spaceAfterMarker, titleRaw, title, span);
         }
+
+        /**
+         * The same heading at another depth, with the marker rebuilt to match.
+         *
+         * <p>Used by the processing phase for {@code leveloffset}. The marker has to follow the
+         * level or the two would disagree, and the marker is what a generator writes.
+         */
+        public Heading withLevel(int replacement) {
+            int level = Math.max(0, replacement);
+            return new Heading(
+                    meta, level, "=".repeat(level + 1), spaceAfterMarker, titleRaw, title, span);
+        }
     }
 
     /**

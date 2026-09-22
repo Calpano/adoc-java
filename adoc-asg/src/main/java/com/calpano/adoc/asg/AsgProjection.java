@@ -743,8 +743,13 @@ public final class AsgProjection {
         if (!emitLocations || span == null) {
             return;
         }
-        LineIndex.Position start = lines.start(span);
-        LineIndex.Position end = lines.end(span);
+        // A span from an included file is measured against that file, and says which one.
+        LineIndex index = span.included() == null ? lines : span.included().lines();
+        if (index == null) {
+            return;
+        }
+        LineIndex.Position start = index.start(span);
+        LineIndex.Position end = index.end(span);
         // An empty span has nothing to be inclusive of. Reported end-inclusively it would finish
         // one character before it starts, and at a line boundary -- an empty cell written as a
         // lone `|` on its own line -- that character is on the previous line, so the range would
@@ -754,9 +759,26 @@ public final class AsgProjection {
             end = start;
         }
         ArrayNode location = JSON.arrayNode();
-        location.add(JSON.objectNode().put("line", start.line()).put("col", start.col()));
-        location.add(JSON.objectNode().put("line", end.line()).put("col", end.col()));
+        location.add(boundary(start, span));
+        location.add(boundary(end, span));
         node.set("location", location);
+    }
+
+    /**
+     * One end of a range: the line and column, and the include stack when the span belongs to an
+     * included file. {@code file} is the stack outermost first, which is what the schema asks for
+     * and what lets a consumer resolve the name against its own idea of the filesystem.
+     */
+    private ObjectNode boundary(LineIndex.Position position, SourceSpan span) {
+        ObjectNode node = JSON.objectNode();
+        node.put("line", position.line());
+        node.put("col", position.col());
+        if (span.included() != null) {
+            ArrayNode file = JSON.arrayNode();
+            span.included().file().forEach(file::add);
+            node.set("file", file);
+        }
+        return node;
     }
 
     private static boolean containsIdentical(List<? extends Block> blocks, Block block) {

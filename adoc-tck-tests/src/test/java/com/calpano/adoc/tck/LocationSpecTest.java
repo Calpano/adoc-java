@@ -121,4 +121,70 @@ class LocationSpecTest {
     private static JsonNode end(JsonNode node) {
         return node.get("location").get(1);
     }
+
+    @Test
+    @DisplayName("included content is located in the file it came from, and names the stack")
+    void includedContentCarriesItsFile() {
+        // Issue #48: "The file property captures the include target stack, when applicable,
+        // starting from the first include in the stack." Until now included nodes carried no
+        // location at all, because their offsets index another buffer -- true, and a poor excuse
+        // once the schema says how to report exactly that.
+        com.fasterxml.jackson.databind.JsonNode graph = resolved(
+                "= Doc\n\nlocal para\n\ninclude::one.adoc[]\n",
+                java.util.Map.of(
+                        "one.adoc", "included para\n\ninclude::two.adoc[]\n",
+                        "two.adoc", "nested para\n"));
+
+        assertThat(fileOf(graph, "local para")).as("the document's own content names no file").isNull();
+        assertThat(fileOf(graph, "included para")).containsExactly("one.adoc");
+        assertThat(fileOf(graph, "nested para"))
+                .as("the whole stack, outermost first")
+                .containsExactly("one.adoc", "two.adoc");
+
+        assertThat(lineOf(graph, "included para"))
+                .as("the line is the one in the included file, not in the including document")
+                .isEqualTo(1);
+    }
+
+    private static com.fasterxml.jackson.databind.JsonNode resolved(
+            String source, java.util.Map<String, String> files) {
+        return AsgProjection.document(
+                Processor.run(
+                                Asciidoc.parse(source),
+                                new Processor.Options(
+                                        java.util.Map.of(),
+                                        com.calpano.adoc.parser.IncludeResolver.of(files)))
+                        .document(),
+                true);
+    }
+
+    private static java.util.List<String> fileOf(
+            com.fasterxml.jackson.databind.JsonNode graph, String value) {
+        com.fasterxml.jackson.databind.JsonNode start = boundaryOf(graph, value);
+        if (start == null || !start.has("file")) {
+            return null;
+        }
+        java.util.List<String> out = new java.util.ArrayList<>();
+        start.get("file").forEach(f -> out.add(f.asText()));
+        return out;
+    }
+
+    private static int lineOf(com.fasterxml.jackson.databind.JsonNode graph, String value) {
+        return boundaryOf(graph, value).get("line").asInt();
+    }
+
+    /** The start boundary of the text node with this value. */
+    private static com.fasterxml.jackson.databind.JsonNode boundaryOf(
+            com.fasterxml.jackson.databind.JsonNode node, String value) {
+        if (node.isObject() && value.equals(node.path("value").asText()) && node.has("location")) {
+            return node.get("location").get(0);
+        }
+        for (com.fasterxml.jackson.databind.JsonNode child : node) {
+            com.fasterxml.jackson.databind.JsonNode found = boundaryOf(child, value);
+            if (found != null) {
+                return found;
+            }
+        }
+        return null;
+    }
 }
