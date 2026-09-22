@@ -354,14 +354,27 @@ public final class Processor {
                 warnings.add("unresolved include: " + directive.raw());
                 return;
             }
+            // tag=, tags= and lines= choose part of the file. Ignoring them did not fail -- it
+            // included the whole file instead, which is the wrong content with no complaint.
+            var attrs = directive.attrs();
+            String selected = IncludeSelection.select(
+                    resolved.get().text(),
+                    attrs == null ? null : substitute(attrs.named().get("lines")),
+                    attrs == null ? null : substitute(firstOf(attrs.named().get("tags"), attrs.named().get("tag"))),
+                    warnings::add);
+
             includeStack.push(target);
             try {
-                Document included =
-                        Asciidoc.parse(resolved.get().text(), resolved.get().origin());
+                Document included = Asciidoc.parse(selected, resolved.get().origin());
                 out.addAll(foreign(blocks(included.blocks(), resolved.get().origin())));
             } finally {
                 includeStack.pop();
             }
+        }
+
+        /** {@code tags} if it was given, else {@code tag}; Asciidoctor accepts either spelling. */
+        private static String firstOf(String first, String second) {
+            return first != null ? first : second;
         }
 
         /** Strips the spans of blocks that came from another buffer. See the class comment. */

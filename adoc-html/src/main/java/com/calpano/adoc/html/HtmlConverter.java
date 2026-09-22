@@ -171,6 +171,8 @@ public final class HtmlConverter {
     /** One block, taking its style at face value. The admonition check has already happened. */
     private void blockBody(Block block) {
         switch (block) {
+            case Block.Literal literal ->
+                    out.append("<pre>").append(escape(literal.text())).append("</pre>\n");
             case Block.Paragraph paragraph -> {
                 if (!paragraph.lines().isEmpty()) {
                     out.append("<p")

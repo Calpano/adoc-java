@@ -65,6 +65,11 @@ Eclipse spec:: the commit pinned in `upstream/pinned-commits.txt`
   own documentation uses `stem::`, which by that rule is unrepresentable.
 | --
 
+| xref:includes.adoc[What an include includes]
+| `tag=`, `tags=` and `lines=` are not in the specification at all. Ignoring them does not fail --
+  it includes the whole file, which is the wrong content with no complaint, in 100 documents.
+| --
+
 | xref:inline-spans.adoc[Subscript and superscript]
 | The span variant enum names `strong`, `emphasis`, `code` and `mark`, and stops. AsciiDoc has two
   more, and a superscript wrapping a cross reference cannot be flattened to text.
@@ -126,10 +131,9 @@ before anybody implements them.
   the corpus; no schema extension was needed, because there was no hole -- only our mistake.
 
 | Undecided questions
-| Partly
-| Recorded as tests in `UpstreamEdgeCaseTest`. We match Asciidoctor on
-  xref:undecided.adoc#i40[#40] and specify a match on xref:undecided.adoc#i66[#66]; we differ on
-  xref:undecided.adoc#i38[#38] (paragraph where Asciidoctor has a literal block) and
-  xref:undecided.adoc#i41[#41] (no attribute continuation). Both divergences are ours to fix and
-  need no new node shape.
+| *Yes*
+| Recorded as tests in `UpstreamEdgeCaseTest`, and we now match Asciidoctor on all four --
+  xref:undecided.adoc#i38[#38], xref:undecided.adoc#i40[#40], xref:undecided.adoc#i41[#41] and
+  xref:undecided.adoc#i66[#66]. Nothing here is a divergence any more; when an issue closes, the
+  answer it settles on is what these tests have to be measured against again.
 |===

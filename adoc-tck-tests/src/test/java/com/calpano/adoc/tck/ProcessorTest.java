@@ -252,4 +252,51 @@ class ProcessorTest {
                     .doesNotContain("\"name\":\"a\"");
         }
     }
+
+    @Test
+    @DisplayName("include tag= and lines= select part of the file, and say so when they select none")
+    void includeSelectsPartOfTheFile() {
+        // Before this, every one of these included the whole file: not an error, not a warning,
+        // just the wrong content. A hundred documents in the corpus ask for a tag or a range.
+        String part = "before\n// tag::wanted[]\nKEEP THIS\n// end::wanted[]\nafter\n";
+        assertThat(included("include::part.adoc[tag=wanted]\n", part)).isEqualTo("KEEP THIS");
+        assertThat(included("include::part.adoc[tags=wanted]\n", part)).isEqualTo("KEEP THIS");
+        assertThat(included("include::part.adoc[lines=3]\n", part)).isEqualTo("KEEP THIS");
+        assertThat(included("include::part.adoc[lines=1..2;5]\n", part)).isEqualTo("before\nafter");
+        assertThat(included("include::part.adoc[lines=5..-1]\n", part)).isEqualTo("after");
+        assertThat(included("include::part.adoc[tags=**]\n", part))
+                .as("** is the whole file, markers removed")
+                .isEqualTo("before\nKEEP THIS\nafter");
+        assertThat(included("include::part.adoc[tags=!wanted]\n", part))
+                .as("an exclusion keeps everything else")
+                .isEqualTo("before\nafter");
+
+        Processor.Result missing = run("include::part.adoc[tag=nosuch]\n", part);
+        assertThat(missing.warnings())
+                .as("a tag that matches nothing is a typo, and silence would hide it")
+                .isNotEmpty();
+    }
+
+    @Test
+    @DisplayName("nested and repeated tag regions are both taken whole")
+    void nestedAndRepeatedTags() {
+        String part = "// tag::outer[]\na\n// tag::inner[]\nb\n// end::inner[]\nc\n"
+                + "// end::outer[]\nd\n// tag::inner[]\ne\n// end::inner[]\n";
+        assertThat(included("include::part.adoc[tag=outer]\n", part)).isEqualTo("a\nb\nc");
+        assertThat(included("include::part.adoc[tag=inner]\n", part))
+                .as("both runs of a repeated tag")
+                .isEqualTo("b\ne");
+    }
+
+    /** The text an include pulled in, rendered back, so the assertion reads like the document. */
+    private static String included(String source, String part) {
+        return AdocWriter.render(run(source, part).document()).strip();
+    }
+
+    private static Processor.Result run(String source, String part) {
+        return Processor.run(
+                Asciidoc.parse(source),
+                new Processor.Options(
+                        Map.of(), IncludeResolver.of(Map.of("part.adoc", part))));
+    }
 }

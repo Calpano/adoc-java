@@ -27,6 +27,8 @@ final class Spans {
             case Block.Paragraph paragraph ->
                     new Block.Paragraph(
                             meta(paragraph.meta()), paragraph.lines(), inlines(paragraph.inlines()), null);
+            case Block.Literal literal ->
+                    new Block.Literal(meta(literal.meta()), literal.lines(), null);
             case Block.Heading heading ->
                     new Block.Heading(
                             meta(heading.meta()),

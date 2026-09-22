@@ -11,6 +11,7 @@ import java.util.List;
  */
 public sealed interface Block extends Node
         permits Block.Paragraph,
+                Block.Literal,
                 Block.Heading,
                 Block.Delimited,
                 Block.ListBlock,
@@ -63,6 +64,49 @@ public sealed interface Block extends Node
      * A section title or discrete heading. {@code level} is 0 for the document title
      * ({@code = Title}), 1 for {@code == Title}, and so on.
      */
+    /**
+     * A run of indented lines: a literal block written without a delimiter.
+     *
+     * <p>Indentation is the block's, not its content's, so the ASG reports the text with the
+     * common leading whitespace removed while {@link #lines()} keeps every byte for the generator.
+     * It is verbatim, so nothing in it is parsed as inline markup -- an asterisk in an indented
+     * block is an asterisk.
+     *
+     * <p>The run ends at a blank line and not before: an unindented line in the middle of one is
+     * swallowed rather than starting a paragraph, which is
+     * <a href="https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/issues/38">upstream
+     * issue #38</a> and, until it is settled, Asciidoctor's answer.
+     */
+    record Literal(BlockMeta meta, List<String> lines, SourceSpan span) implements Block {
+
+        public Literal {
+            lines = List.copyOf(lines);
+        }
+
+        /** The content, with the block's own indentation removed. */
+        public String text() {
+            int indent = Integer.MAX_VALUE;
+            for (String line : lines) {
+                if (line.isBlank()) {
+                    continue;
+                }
+                indent = Math.min(indent, line.length() - line.stripLeading().length());
+            }
+            if (indent == Integer.MAX_VALUE || indent == 0) {
+                return String.join("\n", lines);
+            }
+            List<String> stripped = new java.util.ArrayList<>(lines.size());
+            for (String line : lines) {
+                stripped.add(line.length() >= indent ? line.substring(indent) : line.stripLeading());
+            }
+            return String.join("\n", stripped);
+        }
+
+        public Literal withMeta(BlockMeta replacement) {
+            return new Literal(replacement, lines, span);
+        }
+    }
+
     record Heading(
             BlockMeta meta,
             int level,

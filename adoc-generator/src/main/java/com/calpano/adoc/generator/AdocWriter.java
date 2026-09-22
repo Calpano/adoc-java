@@ -90,6 +90,7 @@ public final class AdocWriter {
     private void body(Block block) {
         switch (block) {
             case Block.Paragraph paragraph -> lines(paragraph.lines());
+            case Block.Literal literal -> lines(literal.lines());
             case Block.Heading heading ->
                     out.append(heading.marker())
                             .append(heading.spaceAfterMarker())

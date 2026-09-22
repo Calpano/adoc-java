@@ -184,6 +184,7 @@ public final class AsgProjection {
     private ObjectNode block(Block block) {
         return switch (block) {
             case Block.Paragraph paragraph -> paragraph(paragraph);
+            case Block.Literal literal -> literalBlock(literal);
             case Block.Heading heading -> heading(heading);
             case Block.Delimited delimited -> delimited(delimited);
             case Block.ListBlock list -> list(list);
@@ -259,6 +260,26 @@ public final class AsgProjection {
                 heading.marker() + heading.spaceAfterMarker() + heading.titleRaw(),
                 heading.meta(),
                 heading.span());
+    }
+
+    /**
+     * An indented literal block.
+     *
+     * <p>{@code leafBlock} has named {@code literal} with {@code form: indented} from the start;
+     * we were calling these paragraphs, so 206 blocks in the corpus were reported as prose, with
+     * their asterisks parsed as bold. The text drops the block's own indentation, because that is
+     * the block's, not the content's.
+     */
+    private ObjectNode literalBlock(Block.Literal literal) {
+        ObjectNode node = JSON.objectNode();
+        node.put("name", "literal");
+        node.put("type", "block");
+        node.put("form", "indented");
+        String text = literal.text();
+        node.set("inlines", inlineText(text, textSpan(literal.span(), text)));
+        metadata(node, literal.meta());
+        location(node, literal.span());
+        return node;
     }
 
     private ObjectNode paragraph(Block.Paragraph paragraph) {
