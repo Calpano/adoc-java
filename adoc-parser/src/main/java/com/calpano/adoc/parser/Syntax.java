@@ -27,7 +27,7 @@ final class Syntax {
     static final Pattern ATTR_LINE = Pattern.compile("^\\[(.*)\\][ \\t]*$");
     static final Pattern TITLE_LINE = Pattern.compile("^\\.([^.\\s].*)$");
     static final Pattern DELIMITER = Pattern.compile("^([-.=*_+/])\\1+[ \\t]*$");
-    static final Pattern TABLE_DELIMITER = Pattern.compile("^[|!]={3,}[ \\t]*$");
+    static final Pattern TABLE_DELIMITER = Pattern.compile("^[|!,:]={3,}[ \\t]*$");
     static final Pattern UNORDERED_ITEM = Pattern.compile("^([ \\t]*)(\\*+|-)([ \\t]+)(.*)$");
     static final Pattern ORDERED_ITEM =
             Pattern.compile("^([ \\t]*)(\\.+|[0-9]+\\.|[a-zA-Z]\\.)([ \\t]+)(.*)$");

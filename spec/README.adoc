@@ -65,6 +65,11 @@ Eclipse spec:: the commit pinned in `upstream/pinned-commits.txt`
   own documentation uses `stem::`, which by that rule is unrepresentable.
 | --
 
+| xref:inline-spans.adoc[Subscript and superscript]
+| The span variant enum names `strong`, `emphasis`, `code` and `mark`, and stops. AsciiDoc has two
+  more, and a superscript wrapping a cross reference cannot be flattened to text.
+| --
+
 | xref:undecided.adoc[Questions upstream has open]
 | What Asciidoctor answers for the parsing questions the specification has not settled, so our
   behaviour is a choice with a reason rather than an accident.
@@ -105,9 +110,15 @@ before anybody implements them.
 | Page | Implemented | Note
 
 | Tables
-| *No*
-| Specified and fixtured; `AsgProjection` still refuses a table. This is the next piece of work,
-  and it is worth 1,037 documents.
+| *Yes*
+| Parsed, projected and rendered. `AsciidoctorDiffTest` compares our reading with Asciidoctor's on
+  24 cases covering every rule on the page, and all 24 agree. Corpus projection went from 61% of
+  documents to *99.96%*.
+
+| Subscript and superscript
+| *Yes*
+| Emitted as spans under the variants the extension adds, rather than flattened back to text --
+  which could not be done at all when one wrapped a cross reference.
 
 | Block macros
 | *Yes*

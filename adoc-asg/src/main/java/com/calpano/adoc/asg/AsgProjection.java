@@ -12,6 +12,7 @@ import com.calpano.adoc.model.LineIndex;
 import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.Source;
 import com.calpano.adoc.model.SourceSpan;
+import com.calpano.adoc.model.TableStructure;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
@@ -292,7 +293,7 @@ public final class AsgProjection {
             throw unsupported("comment block", "comments are not part of the ASG");
         }
         if (kind == DelimiterKind.TABLE) {
-            throw unsupported("table", "the draft ASG schema defines no table shape");
+            return table(block);
         }
         ObjectNode node = JSON.objectNode();
         node.put("name", kind.asgName());
@@ -309,6 +310,116 @@ public final class AsgProjection {
         }
         metadata(node, block.meta());
         location(node, block.span());
+        return node;
+    }
+
+    /**
+     * A table, in the shape {@code spec/asg-ext.schema.json} defines.
+     *
+     * <p>The normative schema has no table node at all, which is why 38% of real documents could
+     * not be projected. Ours is written from Asciidoctor's behaviour and lives beside the normative
+     * schema rather than in it: a graph that contains no table still validates against the
+     * normative schema alone. The rules are in {@code spec/table.adoc}.
+     */
+    private ObjectNode table(Block.Delimited block) {
+        TableStructure structure = block.table();
+        if (structure == null) {
+            throw unsupported("table", "its structure was never read; this is a parser bug");
+        }
+        ObjectNode node = JSON.objectNode();
+        node.put("name", "table");
+        node.put("type", "block");
+        node.put("form", "delimited");
+        node.put("delimiter", block.openDelimiter().strip());
+        if (structure.format() != TableStructure.TableFormat.PSV) {
+            node.put("format", structure.format().name().toLowerCase());
+        }
+        if (!structure.separator().equals(structure.format().separator())) {
+            node.put("separator", structure.separator());
+        }
+
+        ArrayNode columns = JSON.arrayNode();
+        for (TableStructure.TableColumn column : structure.columns()) {
+            ObjectNode c = JSON.objectNode();
+            c.put("name", "tableColumn");
+            c.put("type", "block");
+            number(c, "width", column.width());
+            number(c, "percent", column.percent());
+            c.put("halign", column.halign().asgName());
+            c.put("valign", column.valign().asgName());
+            if (column.style() != null) {
+                c.put("style", column.style().asgName());
+            }
+            columns.add(c);
+        }
+        node.set("columns", columns);
+
+        ArrayNode rows = JSON.arrayNode();
+        for (TableStructure.TableRow row : structure.rows()) {
+            ObjectNode r = JSON.objectNode();
+            r.put("name", "tableRow");
+            r.put("type", "block");
+            r.put("variant", row.variant().asgName());
+            ArrayNode cells = JSON.arrayNode();
+            for (TableStructure.TableCell cell : row.cells()) {
+                cells.add(cell(cell));
+            }
+            r.set("cells", cells);
+            location(r, row.span());
+            rows.add(r);
+        }
+        node.set("rows", rows);
+
+        metadata(node, block.meta());
+        location(node, block.span());
+        return node;
+    }
+
+    /**
+     * A width as JSON: a whole number as an integer, anything else as it is.
+     *
+     * <p>{@code 50.0} and {@code 50} are the same width and different JSON, and the TCK compares
+     * graphs structurally -- so emitting the double would make every table fixture fail on a
+     * decimal point. Asciidoctor reports these as integers too.
+     */
+    private static void number(ObjectNode node, String name, double value) {
+        if (value == Math.rint(value) && !Double.isInfinite(value)
+                && value >= Integer.MIN_VALUE && value <= Integer.MAX_VALUE) {
+            // An int, not a long: Jackson compares numeric nodes by type as well as by value, so
+            // a LongNode(1) and the IntNode(1) a fixture parses to are not equal.
+            node.put(name, (int) value);
+        } else {
+            node.put(name, value);
+        }
+    }
+
+    private ObjectNode cell(TableStructure.TableCell cell) {
+        ObjectNode node = JSON.objectNode();
+        node.put("name", "tableCell");
+        node.put("type", "block");
+        // Only a span worth mentioning is mentioned: the schema starts both at 2.
+        if (cell.colspan() > 1) {
+            node.put("colspan", cell.colspan());
+        }
+        if (cell.rowspan() > 1) {
+            node.put("rowspan", cell.rowspan());
+        }
+        node.put("halign", cell.halign().asgName());
+        node.put("valign", cell.valign().asgName());
+        if (cell.style() != null) {
+            node.put("style", cell.style().asgName());
+        }
+        if (cell.isAsciiDoc()) {
+            // An a| cell is a whole document, so it holds blocks -- and may hold another table.
+            node.set("blocks", withoutSections(cell.blocks()));
+        } else {
+            node.set(
+                    "inlines",
+                    cell.inlines().isEmpty()
+                            ? inlineText(cell.text(), textSpan(cell.span(), cell.text()))
+                            : inlineNodes(cell.inlines()));
+        }
+        location(node, cell.span());
         return node;
     }
 
@@ -539,21 +650,6 @@ public final class AsgProjection {
             case Inline.AttributeRef ref -> ref.raw();
             case Inline.LineBreak lineBreak -> lineBreak.raw();
             case Inline.Macro macro when !LINK_MACROS.contains(macro.name()) -> macro.raw();
-            // Subscript and superscript are in the language but not in the graph. They read back
-            // as what was written, which is the same rule the passthroughs above follow -- unless
-            // they wrap something that DOES have a shape, and then flattening would lose it, so
-            // the projection refuses instead.
-            case Inline.Span span when !span.variant().hasAsgShape() -> {
-                StringBuilder raw = new StringBuilder(span.marker());
-                for (Inline child : span.inlines()) {
-                    String text = asString(child);
-                    if (text == null) {
-                        yield null;
-                    }
-                    raw.append(text);
-                }
-                yield raw.append(span.marker()).toString();
-            }
             default -> null;
         };
     }
@@ -628,6 +724,14 @@ public final class AsgProjection {
         }
         LineIndex.Position start = lines.start(span);
         LineIndex.Position end = lines.end(span);
+        // An empty span has nothing to be inclusive of. Reported end-inclusively it would finish
+        // one character before it starts, and at a line boundary -- an empty cell written as a
+        // lone `|` on its own line -- that character is on the previous line, so the range would
+        // run backwards. A range that begins and ends in the same place says the same thing and
+        // is always readable.
+        if (end.line() < start.line() || (end.line() == start.line() && end.col() < start.col())) {
+            end = start;
+        }
         ArrayNode location = JSON.arrayNode();
         location.add(JSON.objectNode().put("line", start.line()).put("col", start.col()));
         location.add(JSON.objectNode().put("line", end.line()).put("col", end.col()));

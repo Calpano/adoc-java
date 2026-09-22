@@ -125,7 +125,13 @@
             }
           ]
         }
-      ]
+      ],
+      "metadata": {
+        "options": [
+          "header",
+          "footer"
+        ]
+      }
     }
   ]
 }

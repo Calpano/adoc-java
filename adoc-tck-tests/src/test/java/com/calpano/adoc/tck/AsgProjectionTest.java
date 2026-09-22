@@ -137,14 +137,14 @@ class AsgProjectionTest {
     }
 
     @Test
-    @DisplayName("nodes with no official serialisation fail loudly instead of guessing")
+    @DisplayName("nodes with no serialisation at all fail loudly instead of guessing")
     void refusesUnsupportedNodes() {
+        // A table is no longer here: spec/asg-ext.schema.json gives it a shape, so we emit one.
+        // What remains are the processing instructions, which mean the processing phase was
+        // skipped -- a bug in the caller, not a document to represent.
         assertThatThrownBy(() -> asg("// a comment\n", false))
                 .isInstanceOf(UnsupportedAsgNodeException.class)
                 .hasMessageContaining("comment");
-        assertThatThrownBy(() -> asg("|===\n|a\n|===\n", false))
-                .isInstanceOf(UnsupportedAsgNodeException.class)
-                .hasMessageContaining("table");
         assertThatThrownBy(() -> asg("include::other.adoc[]\n", false))
                 .isInstanceOf(UnsupportedAsgNodeException.class)
                 .hasMessageContaining("include");

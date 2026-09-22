@@ -91,11 +91,23 @@ class InlineAsgTest {
 
     @Test
     @DisplayName("subscript and superscript have no graph shape, so they read back as written")
-    void subscriptAndSuperscriptStayText() throws Exception {
+    void subscriptAndSuperscriptAreSpans() throws Exception {
+        // They used to flatten back to their own source text, because the normative variant enum
+        // is strong/emphasis/code/mark and names neither. Flattening lost the markup, and could
+        // not be done at all when the span wrapped an xref -- which is how a real document in the
+        // specification's own docs came to produce `"variant": null`. They are spans now, under
+        // the names spec/asg-ext.schema.json adds. See spec/inline-spans.adoc.
         assertJsonEquals(
                 inlines("H~2~O e^x^\n", false),
                 """
-                [ { "name": "text", "type": "string", "value": "H~2~O e^x^" } ]
+                [ { "name": "text", "type": "string", "value": "H" },
+                  { "name": "span", "type": "inline", "variant": "subscript",
+                    "form": "unconstrained",
+                    "inlines": [ { "name": "text", "type": "string", "value": "2" } ] },
+                  { "name": "text", "type": "string", "value": "O e" },
+                  { "name": "span", "type": "inline", "variant": "superscript",
+                    "form": "unconstrained",
+                    "inlines": [ { "name": "text", "type": "string", "value": "x" } ] } ]
                 """);
     }
 
