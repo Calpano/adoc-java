@@ -114,10 +114,14 @@ style letter.
 |===
 
 *Rule.* Widths are proportional, not absolute, and are reported as a percentage of the table
-width. Asciidoctor divides to six decimal places and gives the remainder to the last column:
-`[cols="3*"]` yields 33.3333, 33.3333, 33.3334. We emit both the declared `width` and the
-computed `percent`, because the first is what the author wrote and the second is what a converter
-needs.
+width, rounded to *four* decimal places, with the remainder given to the last column so they
+total 100: `[cols="1,2"]` yields 33.3333 and 66.6667, and `[cols="3*"]` yields 33.3333, 33.3333,
+33.3334. We emit both the declared `width` and the computed `percent`, because the first is what
+the author wrote and the second is what a converter needs.
+
+*Rule.* A `cols` value that is a bare number is a column *count*, not a width: `[cols="3"]` is
+three default columns. A number is a width only in a list, where it can be nothing else --
+`[cols="1,2"]` is two columns of widths 1 and 2.
 
 [#spans]
 == Spans

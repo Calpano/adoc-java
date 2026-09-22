@@ -1,0 +1,70 @@
+= Subscript and superscript
+:toc: macro
+
+The normative schema gives a span four variants -- `strong`, `emphasis`, `code`, `mark` -- and
+stops. AsciiDoc has two more, `~subscript~` and `^superscript^`, which Asciidoctor parses,
+documents and renders. They have nowhere to go in the graph.
+
+toc::[]
+
+[#rule]
+== The rule
+
+*A subscript is a span of variant `subscript`; a superscript is a span of variant `superscript`.*
+Both are unconstrained-only: a single `~` or `^` pair matches anywhere, as in `H~2~O`.
+
+`asg-ext.schema.json` adds the two values to the existing enum rather than defining a new node,
+through `x-enum-extensions`:
+
+[source,json]
+----
+"x-enum-extensions": {
+  "inlineSpan": { "variant": ["subscript", "superscript"] }
+}
+----
+
+Adding a value to an enum is not redefining a shape, so the rule this directory lives by still
+holds: a document that uses neither validates against the normative schema alone, unchanged.
+
+[#why]
+== Why not leave them as text
+
+We used to flatten them back to their own source: `H~2~O` became the four characters `H~2~O`,
+on the grounds that a variant the schema cannot express should not be invented.
+
+That was defensible until a table was projectable. Then this line, from the specification's own
+documentation, reached the graph:
+
+[source,asciidoc]
+----
+|Last modified time of the source document.^[<<note-docdatetime,1>>,<<note-sourcedateepoch,2>>]^
+----
+
+A superscript wrapping two cross references cannot be flattened: the references have shapes of
+their own, and turning them into text would lose them. The old code gave up at that point and
+emitted `"variant": null` -- a span that validates against nothing at all. One real document, in
+the spec's own repository, produced a graph no conforming consumer would accept.
+
+So the choice was never "text or a variant". It was "a variant, or a graph that is wrong". The
+markup is real, Asciidoctor agrees it is real, and naming it costs an enum value.
+
+[#observed]
+== Observed
+
+[source,console]
+----
+$ printf 'H~2~O and e^x^\n' | scripts/asciidoctor-dump.rb -
+  paragraph("H~2~O and e^x^")
+----
+
+Asciidoctor keeps them as inline markup and renders `<sub>` and `<sup>`; the dump shows the
+paragraph because subscript and superscript are inline substitutions, applied when the text is
+converted rather than recorded as separate nodes in its block tree. That is a difference in
+Asciidoctor's internal model, not in the language: both are markup, and both are rendered.
+
+[#upstream]
+== What would settle it
+
+Nothing in the issue tracker asks for these variants yet. If upstream adds them, this page goes
+and the enum extension with it -- `AsgExtSchemaTest` fails the moment the normative schema starts
+accepting a superscript, which is exactly the signal to delete this.

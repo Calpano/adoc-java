@@ -127,12 +127,30 @@ public sealed interface Block extends Node
             List<Block> blocks,
             String innerTrailingGap,
             SourceSpan contentSpan,
-            SourceSpan span)
+            SourceSpan span,
+            TableStructure table)
             implements Block {
 
         public Delimited {
             rawLines = List.copyOf(rawLines);
             blocks = List.copyOf(blocks);
+        }
+
+        /**
+         * A table's reading of its own raw lines, or {@code null} for every other kind of block.
+         *
+         * <p>It is derived, never authoritative: {@link #rawLines()} is what the generator emits,
+         * so a table round-trips whatever we made of it. See {@link TableStructure}.
+         */
+        public TableStructure table() {
+            return table;
+        }
+
+        /** The same block without the table reading, for the parser to fill in afterwards. */
+        public Delimited withTable(TableStructure replacement) {
+            return new Delimited(
+                    meta, kind, openDelimiter, closeDelimiter, rawLines, blocks, innerTrailingGap,
+                    contentSpan, span, replacement);
         }
 
         public boolean isTerminated() {
@@ -142,13 +160,13 @@ public sealed interface Block extends Node
         public Delimited withBlocks(List<Block> replacement) {
             return new Delimited(
                     meta, kind, openDelimiter, closeDelimiter, rawLines, replacement,
-                    innerTrailingGap, contentSpan, span);
+                    innerTrailingGap, contentSpan, span, table);
         }
 
         public Delimited withMeta(BlockMeta replacement) {
             return new Delimited(
                     replacement, kind, openDelimiter, closeDelimiter, rawLines, blocks,
-                    innerTrailingGap, contentSpan, span);
+                    innerTrailingGap, contentSpan, span, table);
         }
     }
 

@@ -247,7 +247,7 @@ public final class BlockParser {
         if (!reader.atEnd() && closes.test(reader.peek())) {
             closeDelimiter = reader.next().text();
         }
-        return new Block.Delimited(
+        Block.Delimited delimited = new Block.Delimited(
                 meta,
                 kind,
                 open.text(),
@@ -256,7 +256,11 @@ public final class BlockParser {
                 blocks,
                 innerTrailingGap,
                 new SourceSpan(contentStart, Math.max(contentStart, contentEnd)),
-                new SourceSpan(open.start(), reader.offset()));
+                new SourceSpan(open.start(), reader.offset()),
+                null);
+        // A table is kept verbatim like any other verbatim block; what its lines mean is read
+        // separately, so the raw lines stay the thing the generator emits.
+        return kind == DelimiterKind.TABLE ? delimited.withTable(TableParser.parse(delimited)) : delimited;
     }
 
     private Block parseList(BlockMeta meta, Syntax.ListMarker first) {

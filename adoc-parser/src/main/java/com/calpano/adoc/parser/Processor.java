@@ -2,6 +2,7 @@ package com.calpano.adoc.parser;
 
 import com.calpano.adoc.model.Attachment;
 import com.calpano.adoc.model.Block;
+import com.calpano.adoc.model.TableStructure;
 import com.calpano.adoc.model.BlockMeta;
 import com.calpano.adoc.model.DListItem;
 import com.calpano.adoc.model.DelimiterKind;
@@ -397,6 +398,7 @@ public final class Processor {
                 case Block.Delimited delimited ->
                         delimited
                                 .withBlocks(blocks(delimited.blocks(), origin))
+                                .withTable(table(delimited.table(), origin))
                                 .withMeta(meta(delimited.meta()));
                 case Block.ListBlock list ->
                         list.withItems(list.items().stream().map(item -> item(item, origin)).toList())
@@ -492,6 +494,43 @@ public final class Processor {
         }
 
         /** Substitutes {@code {name}} in a plain string: a target, a value, an expression. */
+        /**
+         * The processing phase reaches inside a table as well.
+         *
+         * <p>An {@code a|} cell holds a whole document, and everything the phase does to a
+         * document it has to do there too: a comment, an attribute entry or an include inside such
+         * a cell is a processing instruction like any other. Before this, four real documents
+         * projected everywhere except inside a table cell, where an unresolved {@code include::}
+         * reached the graph and was refused.
+         *
+         * <p>Inline text in every other kind of cell gets its attribute references resolved, so
+         * {@code {product}} means the same in a cell as in a paragraph.
+         */
+        private TableStructure table(TableStructure structure, String origin) {
+            if (structure == null) {
+                return null;
+            }
+            List<TableStructure.TableRow> rows = new ArrayList<>(structure.rows().size());
+            for (TableStructure.TableRow row : structure.rows()) {
+                List<TableStructure.TableCell> cells = new ArrayList<>(row.cells().size());
+                for (TableStructure.TableCell cell : row.cells()) {
+                    cells.add(new TableStructure.TableCell(
+                            cell.colspan(),
+                            cell.rowspan(),
+                            cell.halign(),
+                            cell.valign(),
+                            cell.style(),
+                            cell.isAsciiDoc() ? cell.text() : substitute(cell.text()),
+                            cell.isAsciiDoc() ? cell.inlines() : inlines(cell.inlines()),
+                            cell.isAsciiDoc() ? blocks(cell.blocks(), origin) : cell.blocks(),
+                            cell.span()));
+                }
+                rows.add(new TableStructure.TableRow(row.variant(), cells, row.span()));
+            }
+            return new TableStructure(
+                    structure.format(), structure.separator(), structure.columns(), rows);
+        }
+
         private String substitute(String text) {
             if (text == null || text.indexOf('{') < 0) {
                 return text;

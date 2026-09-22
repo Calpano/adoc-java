@@ -75,7 +75,12 @@
             }
           ]
         }
-      ]
+      ],
+      "metadata": {
+        "attributes": {
+          "cols": "1,2"
+        }
+      }
     }
   ]
 }

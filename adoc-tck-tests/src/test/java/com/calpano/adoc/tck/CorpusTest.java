@@ -126,7 +126,7 @@ class CorpusTest {
     private void validateWithinBudget(JsonNode asg, Path file) throws IOException {
         java.util.concurrent.FutureTask<IOException> task = new java.util.concurrent.FutureTask<>(() -> {
             try {
-                AsgSchemaTest.assertValid(asg, file.toString());
+                AsgExtSchemaTest.assertValidMerged(asg, file.toString());
                 return null;
             } catch (IOException e) {
                 return e;

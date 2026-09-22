@@ -190,6 +190,41 @@ class AsgExtSchemaTest {
         assertThat(merged.validate(ok)).isEmpty();
     }
 
+    @Test
+    @DisplayName("a subscript and a superscript validate against the merged schema and only it")
+    void subAndSuperscriptNeedTheExtension() throws IOException {
+        assumeSpecPresent();
+        JsonNode graph = com.calpano.adoc.asg.AsgProjection.document(
+                com.calpano.adoc.parser.Asciidoc.parse("H~2~O and e^x^\n"), false);
+
+        assertValidMerged(graph, "H~2~O and e^x^");
+        assertThat(normativeSchema().validate(graph))
+                .as("the normative enum names strong, emphasis, code and mark, and no more -- if "
+                        + "this ever passes, upstream has added them and the extension can go")
+                .isNotEmpty();
+    }
+
+    /**
+     * Validates a graph against the normative schema extended by ours, for callers outside this
+     * class. The merged schema is built once: a corpus run does this thousands of times.
+     */
+    static void assertValidMerged(JsonNode graph, String what) throws IOException {
+        Set<ValidationMessage> errors = sharedMerged().validate(graph);
+        assertThat(errors)
+                .withFailMessage(() -> what + " does not validate against the ASG schema (normative"
+                        + " plus spec/asg-ext.schema.json):\n" + errors)
+                .isEmpty();
+    }
+
+    private static JsonSchema sharedMerged;
+
+    private static synchronized JsonSchema sharedMerged() throws IOException {
+        if (sharedMerged == null) {
+            sharedMerged = merged();
+        }
+        return sharedMerged;
+    }
+
     /**
      * The normative schema with our branches added: {@code $defs} copied in beside the normative
      * ones, and each name in {@code x-block-branches} appended to {@code $defs.block.oneOf}.
@@ -216,6 +251,25 @@ class AsgExtSchemaTest {
         ArrayNode branches = (ArrayNode) defs.get("block").get("oneOf");
         for (JsonNode branch : extension.get("x-block-branches")) {
             branches.add(MAPPER.createObjectNode().put("$ref", "#/$defs/" + branch.asText()));
+        }
+
+        // Widen the enums upstream has but left short: its span variants name strong, emphasis,
+        // code and mark, and say nothing of subscript or superscript, which Asciidoctor renders
+        // and documents. Adding a value is not redefining the shape.
+        JsonNode enums = extension.get("x-enum-extensions");
+        if (enums != null) {
+            enums.fields().forEachRemaining(def -> {
+                ObjectNode target = (ObjectNode) defs.get(def.getKey());
+                if (target == null) {
+                    throw new IllegalStateException(
+                            "x-enum-extensions names $defs." + def.getKey() + ", which is not there");
+                }
+                def.getValue().fields().forEachRemaining(property -> {
+                    ArrayNode values = (ArrayNode)
+                            target.get("properties").get(property.getKey()).get("enum");
+                    property.getValue().forEach(values::add);
+                });
+            });
         }
         return JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012).getSchema(normative);
     }

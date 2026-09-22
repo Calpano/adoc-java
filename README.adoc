@@ -25,23 +25,34 @@ What works today:
   adapter jar that speaks the harness's wire protocol
 * an HTML converter: nested sections with generated ids, admonitions, tables, roles,
   and a standalone-page mode — held still by golden files
+* tables: columns, spans, cell styles, the psv/csv/dsv/tsv formats and nested tables,
+  read once and used by both the graph and the HTML — and checked against Asciidoctor
+  itself, which agrees on all 24 cases we ask it about
 * an inline parser: spans, cross references, macros, passthroughs, escapes,
   attribute references — span-annotated, and rendered to both ASG and HTML
 * a processing phase: attribute substitution, `ifdef` / `ifndef` / `ifeval`,
   `include::` with a pluggable resolver, and cross-reference text — as a pass that
   returns a *second* document, so the parsed one still round-trips
 
+*The three outputs work on everything we could find.* Over 2,721 real documents from forty
+projects: every one re-emits byte for byte, every one renders to HTML, and *2,720 project to
+JSON*. The exception is a bracketed URL that parses as an attribute list and yields an attribute
+name the ASG schema cannot express; refusing it is right, because there is nothing to emit.
+
+Where the specification is silent — a table has no shape in the draft schema at all — 
+<<spec/README.adoc#,`spec/`>> writes down what Asciidoctor does, and we follow it.
+
 Not yet: `tag=` and `lines=` on an include, locations for included content
-(the schema's `location[].file`), tables in the ASG — the schema has no shape for
-them — a normalising formatter, and the `adoc-cli` module.
+(the schema's `location[].file`), a normalising formatter, and the `adoc-cli` module.
 
 How all of that is tested -- and what each layer can and cannot prove -- is in
 xref:docs/testing.adoc[docs/testing.adoc]. Briefly: the official TCK is thirteen tests, so most
 of the assurance comes from elsewhere. A corpus sweep asserts seven invariants over every
 `.adoc` file it can find (round-trip, idempotence, schema conformance, meaning preserved across
 a re-render, honest locations, deliberate refusals, HTML never throwing); a property-based
-generator asserts the same over documents nobody wrote; and the questions the specification has
-not settled are recorded as characterisation tests naming their upstream issue.
+generator asserts the same over documents nobody wrote; the questions the specification has not
+settled are recorded as characterisation tests naming their upstream issue; and where we follow
+Asciidoctor rather than a document, `AsciidoctorDiffTest` runs the real Asciidoctor and compares.
 
 .Run the corpus sweep over any pile of AsciiDoc
 [source,console]

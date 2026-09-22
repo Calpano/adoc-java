@@ -3,6 +3,7 @@ package com.calpano.adoc.html;
 import com.calpano.adoc.model.Attachment;
 import com.calpano.adoc.model.AttrList;
 import com.calpano.adoc.model.Block;
+import com.calpano.adoc.model.TableStructure;
 import com.calpano.adoc.model.DListItem;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.model.Inline;
@@ -288,61 +289,95 @@ public final class HtmlConverter {
      * ASG has no table shape to hold a parsed one; when the schema grows one, the parser will
      * model cells and this will render them.
      */
+    /**
+     * A table, from the reading the parser made of it.
+     *
+     * <p>This used to guess: split every line on {@code |}, ignore spans, styles, escapes and
+     * formats, and hope. It now renders {@link TableStructure}, the same reading the ASG
+     * projection emits, so HTML and JSON cannot disagree about what a table says.
+     */
     private void table(Block.Delimited block) {
-        List<String> cells = new ArrayList<>();
-        int columns = columnCount(block);
-        // Where the first blank line fell. A table whose opening row is followed by one is
-        // declaring that row a header, which is the convention the syntax uses.
-        int cellsBeforeBlank = -1;
-        for (String line : block.rawLines()) {
-            String trimmed = line.strip();
-            if (trimmed.isEmpty()) {
-                if (cellsBeforeBlank < 0 && !cells.isEmpty()) {
-                    cellsBeforeBlank = cells.size();
-                }
-                continue;
-            }
-            if (!trimmed.startsWith("|")) {
-                continue;
-            }
-            for (String cell : trimmed.substring(1).split("\\|", -1)) {
-                cells.add(cell.strip());
-            }
+        TableStructure structure = block.table();
+        if (structure == null) {
+            return; // not a table after all; nothing to render
         }
-        if (columns <= 0) {
-            columns = Math.max(1, cells.size());
-        }
-        boolean headerRow =
-                cellsBeforeBlank == columns
-                        || hasOption(block, "header") && cells.size() >= columns;
-
         titled(block.meta().title());
         out.append("<table>\n");
-        int index = 0;
-        if (headerRow && cells.size() >= columns) {
-            out.append("<thead>\n");
-            row(cells.subList(0, columns), "th");
-            out.append("</thead>\n");
-            index = columns;
-        }
-        if (index < cells.size()) {
-            out.append("<tbody>\n");
-            while (index < cells.size()) {
-                int end = Math.min(index + columns, cells.size());
-                row(cells.subList(index, end), "td");
-                index = end;
+
+        if (!structure.columns().isEmpty()) {
+            out.append("<colgroup>\n");
+            for (TableStructure.TableColumn column : structure.columns()) {
+                out.append("<col style=\"width: ").append(trim(column.percent())).append("%;\">\n");
             }
-            out.append("</tbody>\n");
+            out.append("</colgroup>\n");
         }
+
+        section("thead", structure, TableStructure.RowVariant.HEAD);
+        section("tbody", structure, TableStructure.RowVariant.BODY);
+        section("tfoot", structure, TableStructure.RowVariant.FOOT);
         out.append("</table>\n");
     }
 
-    private void row(List<String> cells, String cellTag) {
-        out.append("<tr>");
-        for (String cell : cells) {
-            tagInline(cellTag, escape(cell));
+    private void section(String tag, TableStructure structure, TableStructure.RowVariant variant) {
+        List<TableStructure.TableRow> rows = structure.rows().stream()
+                .filter(row -> row.variant() == variant)
+                .toList();
+        if (rows.isEmpty()) {
+            return;
         }
-        out.append("</tr>\n");
+        out.append('<').append(tag).append(">\n");
+        for (TableStructure.TableRow row : rows) {
+            out.append("<tr>");
+            for (TableStructure.TableCell cell : row.cells()) {
+                cell(cell, variant);
+            }
+            out.append("</tr>\n");
+        }
+        out.append("</").append(tag).append(">\n");
+    }
+
+    private void cell(TableStructure.TableCell cell, TableStructure.RowVariant variant) {
+        // A header row makes every cell a header cell; so does the h style, wherever it stands.
+        boolean header = variant == TableStructure.RowVariant.HEAD
+                || cell.style() == TableStructure.CellStyle.HEADER;
+        String tag = header ? "th" : "td";
+        out.append('<').append(tag);
+        if (cell.colspan() > 1) {
+            out.append(" colspan=\"").append(cell.colspan()).append('"');
+        }
+        if (cell.rowspan() > 1) {
+            out.append(" rowspan=\"").append(cell.rowspan()).append('"');
+        }
+        out.append(" class=\"halign-").append(cell.halign().asgName())
+                .append(" valign-").append(cell.valign().asgName()).append('"');
+        out.append('>');
+        out.append(body(cell));
+        out.append("</").append(tag).append('>');
+    }
+
+    private String body(TableStructure.TableCell cell) {
+        if (cell.isAsciiDoc()) {
+            // A whole document in a cell: render it with a converter of its own, so that nothing
+            // it does can disturb the table being written here.
+            HtmlConverter nested = new HtmlConverter();
+            cell.blocks().forEach(nested::block);
+            return nested.out.toString().strip();
+        }
+        String text = inlines(cell.inlines(), cell.text());
+        return switch (cell.style() == null ? TableStructure.CellStyle.NONE : cell.style()) {
+            case EMPHASIS -> "<em>" + text + "</em>";
+            case STRONG -> "<strong>" + text + "</strong>";
+            case MONOSPACED -> "<code>" + text + "</code>";
+            case LITERAL -> "<pre>" + escape(cell.text()) + "</pre>";
+            default -> text;
+        };
+    }
+
+    /** {@code 50} rather than {@code 50.0}, and {@code 33.3333} unchanged. */
+    private static String trim(double value) {
+        return value == Math.rint(value)
+                ? String.valueOf((long) value)
+                : String.valueOf(value);
     }
 
     private static boolean hasOption(Block block, String option) {

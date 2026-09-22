@@ -46,7 +46,8 @@ final class Spans {
                             delimited.blocks().stream().map(Spans::strip).toList(),
                             delimited.innerTrailingGap(),
                             null,
-                            null);
+                            null,
+                            delimited.table());
             case Block.ListBlock list ->
                     new Block.ListBlock(
                             meta(list.meta()),

@@ -42,7 +42,15 @@ class AsgSchemaTest {
     private static final Path SCHEMA =
             Path.of("..", "upstream", "asciidoc-lang", "asg", "schema.json");
 
-    /** One AsciiDoc source per ASG node shape we claim to produce. */
+    /**
+     * One AsciiDoc source per ASG node shape we claim to produce <em>and</em> the normative schema
+     * defines.
+     *
+     * <p>Subscript and superscript are deliberately absent: the normative variant enum names
+     * strong, emphasis, code and mark only, so they are covered by {@code AsgExtSchemaTest}
+     * against the merged schema instead. Keeping them out of this list is the point -- it is what
+     * shows which shapes need our extension and which do not.
+     */
     private static final List<String> CORPUS =
             List.of(
                     "= Document Title\n:icons: font\n\nbody\n",
@@ -65,7 +73,6 @@ class AsgSchemaTest {
                     "[#id.role%option]\n.Title\nparagraph with metadata\n",
                     "*strong* _emphasis_ `code` #mark#\n",
                     "**un**constrained __emphasis__ ``code`` ##mark##\n",
-                    "H~2~O and e^x^\n",
                     "See <<target>> and <<target,the text>>.\n",
                     "See xref:target[] and xref:target[the text].\n",
                     "A \\*escaped* and a +passthrough+ and {attribute-ref}.\n",

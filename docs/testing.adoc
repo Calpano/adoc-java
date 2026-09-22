@@ -50,6 +50,17 @@ toc::[]
 | `UpstreamEdgeCaseTest`
 | That behaviour on *undecided* questions does not drift by accident.
 | That the behaviour is correct -- by construction, nobody knows yet.
+
+| `AsciidoctorDiffTest`
+| That our reading of a table is Asciidoctor's reading of it, by running the real Asciidoctor and
+  comparing. This is the only layer that checks the gold standard rather than a record of it.
+| Anything Asciidoctor is not asked about. It is skipped where Ruby is not installed, so it must
+  never be the only cover for a rule.
+
+| `AsgExtSchemaTest`
+| That `spec/` is self-consistent: the extension merges onto the normative schema, every fixture
+  validates, and a malformed table is rejected.
+| That the specification is *right* -- only that it hangs together.
 |===
 
 [#corpus]
@@ -113,13 +124,14 @@ A sweep over 2,700 real documents across forty projects found:
 | 1
 |===
 
-* *1,049 deliberate refusals, and now all but one are the same hole*: a table, for which the
-  draft schema defines no shape at all. xref:../spec/table.adoc[We have since specified one].
+* *One refusal left, out of 2,721 documents.* It was 1,049 when the sweep first ran, and all but
+  a handful were tables -- which xref:../spec/table.adoc[are now specified and implemented]. The
+  one that remains is a bracketed URL that parses as a block attribute list and yields a name the
+  schema's pattern cannot express; refusing it is correct, because there is nothing to emit.
 +
-The six documents refused for using a block macro outside `[toc, audio, image, video]` were not
-a hole at all, and refusing them was our bug: Asciidoctor parses an unclaimed block macro as a
-*paragraph*, `stem::[...]` included. Fixed, and written down in
-xref:../spec/block-macros.adoc[spec/block-macros.adoc].
+Two other groups turned out not to be holes in the schema but bugs of ours: an unclaimed block
+macro is a *paragraph* (xref:../spec/block-macros.adoc[block-macros.adoc]), and subscript and
+superscript are *spans* (xref:../spec/inline-spans.adoc[inline-spans.adoc]).
 
 The first three defects were invisible to every other layer: the TCK has no `;;` list, no section
 inside a block and no conditional, and the hand-written schema corpus only ever tested shapes
