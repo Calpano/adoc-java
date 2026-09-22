@@ -37,20 +37,34 @@ class UpstreamEdgeCaseTest {
      * the issue's own words, "has never been very well defined beyond a basic example".
      */
     @Test
-    @DisplayName("[#41 we differ] an attribute value continued with a trailing backslash")
+    @DisplayName("[#41 we match] an attribute value continued with a trailing backslash")
     void attributeContinuation() {
-        // Asciidoctor joins the two lines with one space, giving `first part second part`, and
-        // produces no extra block. We keep the backslash and make the continuation its own
-        // paragraph: both the value and the structure are wrong. spec/undecided.adoc#i41.
+        // One space joins the lines, the backslash and the continuation's indentation go, and no
+        // extra block appears. Verified against Asciidoctor 2.0.26; spec/undecided.adoc#i41.
         String source = ":description: first part \\\nsecond part\n\nbody\n";
         Document doc = Asciidoc.parse(source);
 
         assertThat(AdocWriter.render(doc))
-                .as("wrong or not, it must round-trip")
+                .as("two source lines still come back as two")
                 .isEqualTo(source);
         assertThat(doc.blocks())
-                .as("today the continuation line is a block of its own; Asciidoctor has no such block")
-                .hasSizeGreaterThan(2);
+                .as("the continuation is part of the entry, not a block of its own")
+                .hasSize(2);
+        assertThat(value(source, "description")).isEqualTo("first part second part");
+        assertThat(value(":d: a \\\n   b\n\nbody\n", "d"))
+                .as("the continuation's own indentation is not part of the value")
+                .isEqualTo("a b");
+        assertThat(value(":d: first\nsecond\n\nbody\n", "d"))
+                .as("without the backslash the next line is not part of the value at all")
+                .isEqualTo("first");
+    }
+
+    private static String value(String source, String name) {
+        return com.calpano.adoc.parser.Processor.run(
+                        Asciidoc.parse(source),
+                        com.calpano.adoc.parser.Processor.Options.defaults())
+                .attributes()
+                .get(name);
     }
 
     /**
@@ -59,21 +73,28 @@ class UpstreamEdgeCaseTest {
      * continues it or starts a paragraph.
      */
     @Test
-    @DisplayName("[#38 partly] an unindented line does not interrupt an indented block")
+    @DisplayName("[#38 we match] an indented run is one literal block, to the blank line")
     void unindentedLineAfterIndentedBlock() {
-        // Asciidoctor: one literal block holding both lines. We agree it is one block and
-        // disagree about the kind -- we make a paragraph, where the schema has leafBlock
-        // literal/indented for exactly this. spec/undecided.adoc#i38.
+        // Asciidoctor: one literal block holding both lines, the unindented one swallowed.
+        // We used to make a paragraph of it, which also meant its asterisks were parsed as bold.
+        // spec/undecided.adoc#i38.
         String source = "  indented\nnot indented\n";
         Document doc = Asciidoc.parse(source);
 
         assertThat(AdocWriter.render(doc)).isEqualTo(source);
-        assertThat(doc.blocks())
-                .as("the unindented line does not start a second block, which is the part we match")
-                .hasSize(1);
+        assertThat(doc.blocks()).hasSize(1);
+        assertThat(doc.blocks().get(0)).isInstanceOf(com.calpano.adoc.model.Block.Literal.class);
 
-        // And a blank line does end it, for both of us.
+        // A blank line does end it, for both of us.
         assertThat(Asciidoc.parse("  indented\n\nnot indented\n").blocks()).hasSize(2);
+
+        // And it is verbatim: an asterisk in there is an asterisk.
+        com.fasterxml.jackson.databind.JsonNode block =
+                com.calpano.adoc.asg.AsgProjection.document(Asciidoc.parse("  a *b* c\n"), false)
+                        .at("/blocks/0");
+        assertThat(block.get("name").asText()).isEqualTo("literal");
+        assertThat(block.get("form").asText()).isEqualTo("indented");
+        assertThat(block.at("/inlines/0/value").asText()).isEqualTo("a *b* c");
     }
 
     /**

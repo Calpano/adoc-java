@@ -157,13 +157,32 @@ public final class BlockParser {
         if (entry.matches()) {
             reader.next();
             boolean unset = !entry.group(1).isEmpty() || !entry.group(3).isEmpty();
+            // A value ending in a backslash continues on the next line. The raw text keeps every
+            // line so the entry still round-trips; the value is the lines joined by one space,
+            // with the backslashes and the continuation lines' indentation gone. See
+            // spec/undecided.adoc#i41 for what Asciidoctor does, which is this.
+            StringBuilder raw = new StringBuilder(line.text());
+            StringBuilder value = new StringBuilder(entry.group(4).stripLeading());
+            int end = line.end();
+            while (continues(value) && !reader.atEnd() && !reader.peek().isBlank()) {
+                Line next = reader.next();
+                raw.append('\n').append(next.text());
+                // The backslash goes, and so does the space that usually precedes it: the two
+                // lines are joined by exactly one space, never two.
+                value.setLength(value.length() - 1);
+                while (!value.isEmpty() && Character.isWhitespace(value.charAt(value.length() - 1))) {
+                    value.setLength(value.length() - 1);
+                }
+                value.append(value.isEmpty() ? "" : " ").append(next.text().strip());
+                end = next.end();
+            }
             return new Block.AttributeEntry(
                     meta,
-                    line.text(),
+                    raw.toString(),
                     entry.group(2),
-                    entry.group(4).stripLeading(),
+                    value.toString().strip(),
                     unset,
-                    new SourceSpan(line.start(), line.end()));
+                    new SourceSpan(line.start(), end));
         }
         if (Syntax.isLineComment(line)) {
             reader.next();
@@ -187,7 +206,40 @@ public final class BlockParser {
         if (Syntax.dlistMarker(line) != null) {
             return parseDList(meta);
         }
+        // An indented run is a literal block, not a paragraph -- unless an explicit style says
+        // what it is, in which case the style wins. See spec/undecided.adoc#i38.
+        if (startsIndented(line) && meta.style() == null) {
+            return parseLiteral(meta);
+        }
         return parseParagraph(meta);
+    }
+
+    /** True when a value ends in the backslash that carries it onto the next line. */
+    private static boolean continues(CharSequence value) {
+        return value.length() > 0 && value.charAt(value.length() - 1) == '\\';
+    }
+
+    private static boolean startsIndented(Line line) {
+        String text = line.text();
+        return !text.isBlank() && (text.startsWith(" ") || text.startsWith("\t"));
+    }
+
+    /**
+     * An indented literal block: every line to the next blank one, indentation and all.
+     *
+     * <p>An unindented line does not end it. That is Asciidoctor's answer to the question upstream
+     * issue #38 leaves open, and until the issue is settled it is the one we follow.
+     */
+    private Block parseLiteral(BlockMeta meta) {
+        int start = reader.peek().start();
+        List<String> lines = new ArrayList<>();
+        int end = start;
+        while (!reader.atEnd() && !reader.peek().isBlank()) {
+            Line line = reader.next();
+            lines.add(line.text());
+            end = line.end();
+        }
+        return new Block.Literal(meta, lines, new SourceSpan(start, end));
     }
 
     private Block parseParagraph(BlockMeta meta) {

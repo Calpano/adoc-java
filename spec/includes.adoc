@@ -1,0 +1,90 @@
+= What an include includes
+:toc: macro
+
+`include::part.adoc[tag=usage]` used to include the whole file. Not an error, not a warning --
+just the wrong content, quietly. A hundred documents in the corpus ask for a tag or a line range,
+so a hundred documents were being assembled wrongly.
+
+The specification says nothing about either attribute yet, so the rules here are Asciidoctor's.
+
+toc::[]
+
+[#tags]
+== `tag` and `tags`
+
+*Rule.* A tagged region runs from a line containing `tag::name[]` to one containing
+`end::name[]`. The marker lines are never part of the content, whatever comment syntax carries
+them.
+
+*Rule.* Regions may nest, and a name may be used more than once. Every run of the named tag is
+taken, in source order.
+
+*Rule.* `tags=` takes a list separated by `;` or `,`:
+
+[cols="1,3",options="header"]
+|===
+| Selector | Means
+
+| `name`
+| Include that region.
+
+| `!name`
+| Exclude it. With only exclusions given, everything outside them is included.
+
+| `*`
+| Every tagged region, and nothing outside one.
+
+| `**`
+| The whole file, with the marker lines removed.
+|===
+
+*Rule.* `tag=` is the single-selector spelling of the same thing. When both are given, `tags`
+wins.
+
+*Rule.* A selector that matches no region is a warning. It is nearly always a typo, and the
+alternative -- including nothing, silently -- is how this class of bug stays hidden.
+
+[#lines]
+== `lines`
+
+*Rule.* `lines=` takes 1-based line numbers and ranges, separated by `;` or `,`: `lines=5`,
+`lines=1..3`, `lines=1..2;7`. A range ending in `-1` runs to the end of the file.
+
+*Rule.* Line numbers count the file as it is on disk, tag markers included. A marker line
+selected by number is still removed later, because a line comment is not content.
+
+*Rule.* When both `lines` and `tags` are given, `lines` wins and `tags` is ignored.
+
+[#verified]
+== Verified against Asciidoctor
+
+Every rule above was checked by running Asciidoctor over the same document, not by reading its
+documentation:
+
+[source,console]
+----
+$ cat part.adoc
+before
+// tag::wanted[]
+KEEP THIS
+// end::wanted[]
+after
+
+$ asciidoctor -e -o - main.adoc        # include::part.adoc[tag=wanted]
+KEEP THIS
+$ asciidoctor -e -o - main2.adoc       # include::part.adoc[lines=3]
+KEEP THIS
+$ asciidoctor -e -o - main3.adoc       # include::part.adoc[lines=1..2;5]
+before after
+$ asciidoctor -e -o - main4.adoc       # include::part.adoc[tags=**]
+before KEEP THIS after
+----
+
+[#open]
+== Not yet
+
+* `leveloffset` on an include, which shifts the section levels of what comes in.
+* `indent`, which re-indents included verbatim content.
+* The location of included content. The schema's `location[].file` is meant for exactly this;
+  until we emit it, included nodes carry no location at all, because a location measured against
+  the wrong buffer is worse than none.

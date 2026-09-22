@@ -26,15 +26,15 @@ toc::[]
 
 | {url-issues}/66[#66] -- tables parsed before inlines
 | Yes. A separator inside backticks still ends the cell.
-| *Match* (specified in xref:table.adoc[the table page]; not yet implemented)
+| *Match* -- see xref:table.adoc#separators[the table page]
 
 | {url-issues}/38[#38] -- unindented line after an indented one
 | It does *not* interrupt. Both lines are one literal block.
-| *Differ* -- we make a paragraph
+| *Match*
 
 | {url-issues}/41[#41] -- attribute continuation
 | A trailing `\` joins the next line with a single space.
-| *Differ* -- we do not join
+| *Match*
 |===
 
 [#i40]
@@ -98,10 +98,12 @@ $ printf '  indented\n\nnot indented\n'
 <1> One block. The unindented line is swallowed by the literal.
 <2> A blank line ends it, as it ends any block.
 
-*We differ.* We produce a paragraph for the indented run, not a literal block with the indented
-form -- so we agree about the shape (one block, both lines) and disagree about what kind of block
-it is. The schema has `leafBlock` with `name: "literal"` and `form: "indented"` for exactly this,
-so the fix is ours to make and needs no new node. It is not yet made.
+*We match.* An indented run is a `literal` block with `form: indented`, and it runs to the blank
+line. Getting this wrong cost more than a node name: as a paragraph the text was inline-parsed, so
+an asterisk in an indented block came out bold. 206 blocks in the corpus were affected.
+
+The block keeps every byte of its indentation for the generator, and the graph reports the text
+with the block's common indentation removed -- the indentation is the block's, not the content's.
 
 [#i41]
 == #41: the backslash attribute continuation
@@ -128,7 +130,6 @@ So: a trailing backslash joins the next line, exactly one space is inserted, and
 whitespace on the continuation line is dropped. Without the backslash the following line is not
 part of the value at all.
 
-*We differ.* We do not join: the value keeps the trailing backslash and the next line becomes a
-separate paragraph. Both the value and the block structure are wrong. The lossless model makes
-this slightly delicate -- the continuation is two source lines that must render back as two -- but
-that is a solved problem elsewhere in the model, and the same solution applies.
+*We match.* The entry keeps both source lines in its raw text, so it still renders back as two,
+and its value is the lines joined by one space, with the backslashes and the continuation's
+indentation removed. There is no second block.

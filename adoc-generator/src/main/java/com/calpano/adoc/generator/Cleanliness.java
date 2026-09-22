@@ -23,6 +23,7 @@ final class Cleanliness {
         }
         return switch (block) {
             case Block.Paragraph ignored -> true;
+            case Block.Literal ignored -> true;
             case Block.Heading ignored -> true;
             case Block.AttributeEntry ignored -> true;
             case Block.LineComment ignored -> true;
