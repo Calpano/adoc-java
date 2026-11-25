@@ -263,6 +263,7 @@ final class Html5Converter implements Converter {
         if (highlighterInfo) {
             result.add(highlighter.docinfo(true, node, cdn, slash));
         }
+        int codeStyle = result.size();
         addUnlessEmpty(result, node.docinfo("head"));
         result.add("</head>");
         boolean sectioned = node.hasSections();
@@ -317,6 +318,10 @@ final class Html5Converter implements Converter {
         addUnlessEmpty(result, node.docinfo("footer"));
         result.add("</body>");
         result.add("</html>");
+        String styles = node.codeFormat == null ? null : node.codeFormat.docinfo(node, linkcss, slash);
+        if (styles != null) {
+            result.add(codeStyle, styles);
+        }
         return String.join("\n", result);
     }
 
@@ -853,7 +858,9 @@ final class Html5Converter implements Converter {
         } else {
             String lang = node.attr("language");
             SyntaxHighlighter highlighter = node.document.syntaxHighlighter;
-            pre = highlighter != null
+            pre = node.document.codeFormat != null
+                    ? node.document.codeFormat.format(node, lang, nowrap)
+                    : highlighter != null
                     ? highlighter.format(node, lang, nowrap)
                     : "<pre class=\"highlight" + (nowrap ? " nowrap" : "") + "\"><code"
                             + (lang == null ? "" : " class=\"language-" + lang + "\" data-lang=\"" + lang + "\"") + ">"

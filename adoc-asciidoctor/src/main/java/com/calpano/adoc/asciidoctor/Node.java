@@ -10,6 +10,7 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 
@@ -33,7 +34,7 @@ public abstract class Node {
     private static final String DEL = "\u007f";
     private static final String PASS_START = "\u0096";
     private static final String PASS_END = "\u0097";
-    private static final java.util.regex.Pattern PASS_SLOT = Rx.rx(PASS_START + "(\\d+)" + PASS_END);
+    static final java.util.regex.Pattern PASS_SLOT = Rx.rx(PASS_START + "(\\d+)" + PASS_END);
 
     /** Text taken out of the way of the substitutions; {@code subs} of {@code null} means none. */
     private record Pass(String text, List<String> subs, String type, Attrs attributes) {}
@@ -319,7 +320,8 @@ public abstract class Node {
                 case "attributes" -> text.contains("{") ? subAttributes(text, null) : text;
                 case "replacements" -> subReplacements(text);
                 case "macros" -> subMacros(text);
-                case "callouts" -> subCallouts(text);
+                case "highlight" -> highlight(text, subs.contains("callouts"));
+                case "callouts" -> subs.contains("highlight") ? text : subCallouts(text);
                 case "post_replacements" -> subPostReplacements(text);
                 default -> {
                     document.log.warn("unknown substitution type " + sub);
@@ -1138,6 +1140,52 @@ public abstract class Node {
             return Rx.gsub(Rx.HARD_LINE_BREAK, text, m -> new Inline(this, "break", m.group(1), "line").convert());
         }
         return text;
+    }
+
+    private record Conum(Object guard, String number) {}
+
+    /** The source with its tokens marked, and its callouts taken out meanwhile. */
+    String highlight(String given, boolean callouts) {
+        String source = given;
+        Map<Integer, List<Conum>> conums = new TreeMap<>();
+        if (callouts) {
+            List<String> lines = Str.splitAll(given, "\n");
+            int[] autonum = {0};
+            for (int i = 0; i < lines.size(); i++) {
+                int line = i + 1;
+                lines.set(i, Rx.gsub(
+                        hasAttr("line-comment") ? Rx.calloutExtract(attr("line-comment", "")) : Rx.CALLOUT_EXTRACT,
+                        lines.get(i), m -> {
+                            if (m.group(2) != null) {
+                                return m.group().replaceFirst("\\\\", "");
+                            }
+                            Object guard = m.group(1) != null
+                                    ? m.group(1) : "--".equals(m.group(3)) ? List.of("<!--", "-->") : null;
+                            conums.computeIfAbsent(line, key -> new ArrayList<>()).add(new Conum(
+                                    guard, m.group(4).equals(".") ? String.valueOf(++autonum[0]) : m.group(4)));
+                            return "";
+                        }));
+            }
+            source = String.join("\n", lines) + (conums.containsKey(lines.size()) ? "\n" : "");
+        }
+        CodeFormat.Highlighted result = document.codeFormat.highlight((Block) this, source, !conums.isEmpty());
+        String html = result.html();
+        if (conums.isEmpty()) {
+            return html;
+        }
+        List<String> lines = Str.splitAll(html.substring(result.start()), "\n");
+        for (int i = 0; i < lines.size(); i++) {
+            List<String> marks = new ArrayList<>();
+            for (Conum conum : conums.getOrDefault(i + 1, List.of())) {
+                Attrs attrs = new Attrs();
+                attrs.put("guard", conum.guard());
+                Inline callout = new Inline(this, "callout", conum.number(), null, attrs);
+                callout.id = document.catalog.callouts.readNextId();
+                marks.add(callout.convert());
+            }
+            lines.set(i, lines.get(i) + String.join(" ", marks));
+        }
+        return html.substring(0, result.start()) + String.join("\n", lines);
     }
 
     private String subCallouts(String text) {

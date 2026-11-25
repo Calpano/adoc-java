@@ -6,6 +6,7 @@ import com.calpano.adoc.asciidoctor.Extensions;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.asg.UnsupportedAsgNodeException;
 import com.calpano.adoc.generator.AdocWriter;
+import com.calpano.adoc.highlight.TextMate;
 import com.calpano.adoc.html.HtmlConverter;
 import com.calpano.adoc.html.HtmlSanitizer;
 import com.calpano.adoc.html.PassthroughHtml;
@@ -210,6 +211,7 @@ public final class Main {
             attributes.put("outdir", output.getParent().toString());
         }
         Extensions extensions = new Extensions();
+        new TextMate().register(extensions);
         for (String name : options.required) {
             ServiceLoader.load(Extensions.Provider.class).stream()
                     .map(ServiceLoader.Provider::get)
@@ -223,7 +225,7 @@ public final class Main {
                 .withBaseDir(dir)
                 .withModified(modified)
                 .withVersion(options.version)
-                .withExtensions(options.required.isEmpty() ? null : extensions)
+                .withExtensions(extensions)
                 .withLog(message -> report(options, message.severity(), "asciidoctor: " + message, err))
                 .withStandalone(options.standalone)
                 .withBackend(options.backend)

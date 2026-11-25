@@ -59,6 +59,11 @@ toc::[]
 | Extensions, custom converters, templates, and server-side highlighters, which
   are left out of the corpus.
 
+| `HighlightTest`
+| That highlighted code has Asciidoctor's HTML for Rouge, apart from the tokens, over 200 documents that
+  `scripts/asciidoctor-corpus/highlight.py` makes up. That TM4E's regex engine takes every pattern of every grammar.
+| That the colours are good ones.
+
 | `scripts/asciidoctor-fuzz/fuzz.sh`
 | The same over documents spliced together at random from the corpus, against Asciidoctor itself. Not
   part of the build; run it when the pins move or the engine changes, and add what it finds to

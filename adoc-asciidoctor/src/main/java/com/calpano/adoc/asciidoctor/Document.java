@@ -90,6 +90,8 @@ public final class Document extends Block {
     String outfilesuffix;
     Converter converter;
     SyntaxHighlighter syntaxHighlighter;
+    /** The highlighter that works here rather than in the browser, or {@code null}. */
+    CodeFormat codeFormat;
     Section header;
     private final boolean standalone;
     private final Map<String, Object> overrides;
@@ -143,6 +145,7 @@ public final class Document extends Block {
             extensions = parent.extensions;
             converter = parent.converter;
             syntaxHighlighter = parent.syntaxHighlighter;
+            codeFormat = parent.codeFormat;
         } else {
             catalog = new Catalog(null, false);
             overrides = new LinkedHashMap<>();
@@ -775,7 +778,9 @@ public final class Document extends Block {
                 }
             }
             if (highlighter != null && attrs.get(highlighter + "-unavailable") == null) {
-                syntaxHighlighter = SyntaxHighlighter.of(highlighter);
+                Highlighter own = extensions == null ? null : extensions.highlighter(highlighter);
+                codeFormat = own == null ? null : new CodeFormat(own, highlighter);
+                syntaxHighlighter = own == null ? SyntaxHighlighter.of(highlighter) : null;
             }
             outfilesuffix = attrs.str("outfilesuffix");
             if (truthy(overrides.get("sectnums"))) {

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.calpano.adoc</groupId>
+    <artifactId>adoc-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>adoc-highlight</artifactId>
+  <name>adoc-highlight</name>
+  <description>Colours for source code, from TextMate grammars, with the core of Eclipse TM4E.</description>
+  <dependencies>
+    <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
+    <!-- TM4E itself is not on Maven Central; this is its core as NetBeans builds it. It names no dependencies, so they follow. -->
+    <dependency><groupId>org.netbeans.external</groupId><artifactId>org.eclipse.tm4e.core-0.14.1</artifactId></dependency>
+    <dependency><groupId>org.jruby.joni</groupId><artifactId>joni</artifactId></dependency>
+    <dependency><groupId>org.jruby.jcodings</groupId><artifactId>jcodings</artifactId></dependency>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId></dependency>
+    <dependency><groupId>org.snakeyaml</groupId><artifactId>snakeyaml-engine</artifactId></dependency>
+  </dependencies>
+</project>

@@ -71,6 +71,9 @@ public class Block extends Node {
         } else {
             subs = new ArrayList<>(defaults);
         }
+        if (context.equals("listing") && "source".equals(style) && document.codeFormat != null) {
+            subs.replaceAll(sub -> sub.equals("specialcharacters") ? "highlight" : sub);
+        }
     }
 
     public String convert() {
@@ -90,7 +93,11 @@ public class Block extends Node {
             }
             case "simple" -> applySubs(String.join("\n", lines), subs);
             case "verbatim", "raw" -> {
-                List<String> result = Str.lines(applySubs(String.join("\n", lines), subs));
+                String source = String.join("\n", lines);
+                // One empty line is something to highlight, unlike no line.
+                List<String> result = Str.lines(source.isEmpty() && !lines.isEmpty() && subs.contains("highlight")
+                        ? highlight(source, false)
+                        : applySubs(source, subs));
                 if (result.size() < 2) {
                     yield result.isEmpty() ? "" : result.getFirst();
                 }

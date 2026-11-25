@@ -91,6 +91,14 @@ final class Rx {
     static final Pattern CALLOUT_SOURCE =
             rx("((?://|#|--|;;) ?)?(\\\\)?&lt;!?(|--)(\\d+|\\.)\\3&gt;(?=(?: ?\\\\?&lt;!?\\3(?:\\d+|\\.)\\3&gt;)*$)");
 
+    static final Pattern CALLOUT_EXTRACT =
+            rx("((?://|#|--|;;) ?)?(\\\\)?<!?(|--)(\\d+|\\.)\\3>(?=(?: ?\\\\?<!?\\3(?:\\d+|\\.)\\3>)*$)");
+
+    static Pattern calloutExtract(String comment) {
+        return rx("(" + (comment.isEmpty() ? "" : Pattern.quote(comment) + " ?") + ")?"
+                + "(\\\\)?<()(\\d+|\\.)>(?=(?: ?\\\\?<(?:\\d+|\\.)>)*$)");
+    }
+
     static Pattern calloutSource(String comment) {
         return rx("(" + (comment.isEmpty() ? "" : Pattern.quote(comment) + " ?") + ")?"
                 + "(\\\\)?&lt;()(\\d+|\\.)&gt;(?=(?: ?\\\\?&lt;(?:\\d+|\\.)&gt;)*$)");

@@ -48,6 +48,10 @@ for v in main release; do
 done
 ruby "$TOOLS/build.rb" merge "$WORK/prepared.jsonl" "$WORK/main.jsonl" "$WORK/release.jsonl" "$OUT/corpus" "$WORK/base"
 
+# Source code with Rouge, for the highlighter that stands in for it.
+python3 -I "$TOOLS/highlight.py" 1 200 | ruby "$TOOLS/highlight.rb" "$WORK/main/lib" main > "$WORK/highlight.json"
+ruby "$TOOLS/highlight.rb" "$WORK/release/lib" release "$WORK/highlight.json" > "$OUT/highlight.json"
+
 rm -rf "$OUT/test" && mkdir -p "$OUT/test" && cp -R "$WORK/main/test/fixtures" "$OUT/test/fixtures"
 cp "$WORK/main/LICENSE" "$OUT/LICENSE"
 { echo "main $(git -C "$WORK/main" rev-parse HEAD)"

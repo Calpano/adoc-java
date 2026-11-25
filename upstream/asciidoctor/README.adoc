@@ -6,9 +6,10 @@ the output. `scripts/sync-asciidoctor.sh` makes one from them. Nothing here is e
 .Contents
 `corpus/`:: One JSON file per area. A case has its `source`, the `options` the test used, the HTML of
 Asciidoctor's `main` branch and, only where it differs, the HTML of its latest `release`. `main-log` and
-`release-log` are what it logs at any level, with `{base}` for this directory.
+`release-log` are what it logs at any level, with `+{base}+` for this directory.
 `docbook`, `manpage` and the keys that start with them are the same for those formats.
 `test/fixtures/`:: The files that cases include.
+`highlight.json`:: Documents of ours with source code, as Asciidoctor converts them with Rouge.
 `pinned-commits.txt`:: The versions. `scripts/sync-asciidoctor.sh --latest` moves them.
 
 Inputs come from Asciidoctor's test suite and from asciidoctor-doctest, both MIT-licensed; see

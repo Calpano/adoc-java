@@ -148,6 +148,7 @@ public final class Extensions {
     private final Map<String, Syntax> blocks = new LinkedHashMap<>();
     private final Map<String, Syntax> blockMacros = new LinkedHashMap<>();
     private final Map<String, Syntax> inlineMacros = new LinkedHashMap<>();
+    private final Map<String, Highlighter> highlighters = new LinkedHashMap<>();
 
     public Extensions preprocessor(Preprocessor processor) {
         preprocessors.add(processor);
@@ -173,6 +174,12 @@ public final class Extensions {
     /** @param handles whether a target is for this processor */
     public Extensions include(BiPredicate<Document, String> handles, IncludeProcessor processor) {
         includes.add(new Include(handles, processor));
+        return this;
+    }
+
+    /** @param name the value of {@code source-highlighter} that asks for it */
+    public Extensions highlighter(String name, Highlighter highlighter) {
+        highlighters.put(name, highlighter);
         return this;
     }
 
@@ -232,6 +239,10 @@ public final class Extensions {
             }
         }
         return null;
+    }
+
+    Highlighter highlighter(String name) {
+        return highlighters.get(name);
     }
 
     /** The extension for a block of a kind, or {@code null}. */

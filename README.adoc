@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,739 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,755 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -105,9 +105,9 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 |Asciidoctor
 |adoc-java
 
-|Highlighting with Rouge, CodeRay or Pygments
+|Highlighting with CodeRay or Pygments
 |Colours the code as it converts, and adds a stylesheet.
-|Writes the code as if there were no highlighter. highlight.js, prettify and html-pipeline work.
+|Writes the code as if there were no highlighter. <<differences-highlighting,Rouge>>, highlight.js, prettify and html-pipeline work.
 
 |Other backends
 |HTML, DocBook and man pages are built in, and others come as Ruby gems.
@@ -124,6 +124,14 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 .Including a file that is not text
 Asciidoctor stops with an error.
 adoc-java logs that the file is not readable, marks the directive as unresolved, and goes on.
+
+[[differences-highlighting]]
+.Source code in colours
+`:source-highlighter: rouge` highlights with TextMate grammars, through the core of Eclipse TM4E, instead of with Rouge.
+The HTML, the line numbers, the marked lines, the callouts and the styles are those of Asciidoctor with Rouge 4.7; only which piece of the code is which kind of token differs.
+Languages are those in link:adoc-highlight/src/main/resources/com/calpano/adoc/highlight/languages.tsv[], and any other stays plain.
+`:source-highlighter: textmate` is the same, with attributes such as `textmate-style`.
+With `linkcss`, the page links to `rouge-STYLE.css`, but that file is not written.
 
 .Reading from the network
 `allow-uri-read` works for `http` and `https`, but not for `ftp`, and `cache-uri` is ignored.
@@ -201,6 +209,7 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |`adoc-html` |Model to HTML, for the `eclipse` profile.
 |`adoc-asciidoctor` |AsciiDoc to HTML exactly as Asciidoctor does it. A parser of its own.
 |`adoc-diagram` |PlantUML, Salt and Graphviz diagrams, as an extension of `adoc-asciidoctor`.
+|`adoc-highlight` |Colours for source code, from TextMate grammars, as an extension of `adoc-asciidoctor`.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

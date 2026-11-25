@@ -301,4 +301,8 @@ final class Str {
         }
         return lines;
     }
+
+    static String rjust(String text, int width) {
+        return " ".repeat(Math.max(0, width - text.length())) + text;
+    }
 }
