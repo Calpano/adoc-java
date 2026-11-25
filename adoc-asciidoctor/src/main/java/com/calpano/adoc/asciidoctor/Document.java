@@ -2,10 +2,6 @@ package com.calpano.adoc.asciidoctor;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
-import java.time.ZoneId;
-import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -197,12 +193,12 @@ public final class Document extends Block {
             baseDir = parent.baseDir;
             overrides.put("docdir", baseDir);
         } else if (options.baseDir() != null) {
-            baseDir = options.baseDir().toAbsolutePath().normalize().toString().replace('\\', '/');
+            baseDir = Platform.absolutePath(options.baseDir());
             overrides.put("docdir", baseDir);
         } else if (truthy(overrides.get("docdir"))) {
             baseDir = overrides.get("docdir").toString();
         } else {
-            baseDir = System.getProperty("user.dir").replace('\\', '/');
+            baseDir = Platform.workingDir();
             overrides.put("docdir", baseDir);
         }
         if (parent == null && options.backend() != null) {
@@ -231,7 +227,7 @@ public final class Document extends Block {
                 orSet("icons", null);
             }
         } else {
-            orSet("user-home", System.getProperty("user.home"));
+            orSet("user-home", Platform.home());
         }
         orSet("max-attribute-value-size", null);
         Object size = overrides.get("max-attribute-value-size");
@@ -793,29 +789,27 @@ public final class Document extends Block {
     private void fillDatetime() {
         Attrs attrs = attributes;
         Instant fixed = options.now();
-        String epoch = System.getenv("SOURCE_DATE_EPOCH");
+        String epoch = Platform.env("SOURCE_DATE_EPOCH");
         if (fixed == null && !Str.empty(epoch)) {
             fixed = Instant.ofEpochSecond(Long.parseLong(epoch));
         }
-        ZonedDateTime now = fixed == null ? ZonedDateTime.now() : fixed.atZone(ZoneOffset.UTC);
+        Platform.Time now = Platform.time(fixed, fixed != null);
         fillDatetime(attrs, "local", now);
         fillDatetime(attrs, "doc", fixed != null || options.modified() == null
                 ? now
-                : options.modified().atZone(ZoneId.systemDefault()));
+                : Platform.time(options.modified(), false));
     }
 
-    private static void fillDatetime(Attrs attrs, String kind, ZonedDateTime time) {
+    private static void fillDatetime(Attrs attrs, String kind, Platform.Time time) {
         String date = attrs.str(kind + "date");
         if (date != null) {
             attrs.orSet(kind + "year", date.indexOf('-') == 4 ? date.substring(0, 4) : null);
         } else {
-            date = time.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            date = time.date();
             attrs.put(kind + "date", date);
-            attrs.orSet(kind + "year", String.valueOf(time.getYear()));
+            attrs.orSet(kind + "year", time.year());
         }
-        attrs.orSet(kind + "time", time.format(DateTimeFormatter.ofPattern("HH:mm:ss "))
-                + (time.getOffset().getTotalSeconds() == 0
-                        ? "UTC" : time.format(DateTimeFormatter.ofPattern("xx"))));
+        attrs.orSet(kind + "time", time.time());
         attrs.orSet(kind + "datetime", date + " " + attrs.str(kind + "time"));
     }
 

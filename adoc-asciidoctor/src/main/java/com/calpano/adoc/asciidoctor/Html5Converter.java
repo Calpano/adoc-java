@@ -1,11 +1,6 @@
 package com.calpano.adoc.asciidoctor;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UncheckedIOException;
-import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -313,7 +308,7 @@ final class Html5Converter implements Converter {
         }
         if (node.hasAttr("stem")) {
             String eqnums = node.attr("eqnums", "none");
-            result.add(MATHJAX.formatted(eqnums.isEmpty() ? "AMS" : eqnums, cdn));
+            result.add(MATHJAX.replace("%EQNUMS%", eqnums.isEmpty() ? "AMS" : eqnums).replace("%CDN%", cdn));
         }
         addUnlessEmpty(result, node.docinfo("footer"));
         result.add("</body>");
@@ -338,7 +333,7 @@ final class Html5Converter implements Converter {
                 delimiters: [["\\\\\\\\$", "\\\\\\\\$"]],
                 ignoreClass: "nostem|noasciimath"
               },
-              TeX: { equationNumbers: { autoNumber: "%s" } }
+              TeX: { equationNumbers: { autoNumber: "%EQNUMS%" } }
             })
             MathJax.Hub.Register.StartupHook("AsciiMath Jax Ready", function () {
               MathJax.InputJax.AsciiMath.postfilterHooks.Add(function (data, node) {
@@ -349,7 +344,7 @@ final class Html5Converter implements Converter {
               })
             })
             </script>
-            <script src="%s/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>""".replace("\\\\\\\\", "\\\\");
+            <script src="%CDN%/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML"></script>""".replace("\\\\\\\\", "\\\\");
 
     private void meta(List<String> result, String name, String content) {
         if (content != null) {
@@ -368,12 +363,7 @@ final class Html5Converter implements Converter {
     }
 
     private static String defaultStylesheet(boolean v20) {
-        try (InputStream in = Html5Converter.class.getResourceAsStream(
-                v20 ? "asciidoctor-2.0.css" : "asciidoctor-default.css")) {
-            return Str.rstrip(new String(in.readAllBytes(), StandardCharsets.UTF_8));
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
+        return Str.rstrip(Platform.resource(v20 ? "asciidoctor-2.0.css" : "asciidoctor-default.css"));
     }
 
     private static void details(Document node, String br, List<String> result) {
@@ -802,9 +792,8 @@ final class Html5Converter implements Converter {
             svg = node.readContents(target, node.document.attr("imagesdir"), true, "SVG", true);
         } else if (target.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, target)) {
             try {
-                byte[] bytes = java.util.Base64.getMimeDecoder().decode(target.substring(target.indexOf(',') + 1));
-                // A decoder of its own, because String would replace what is not UTF-8.
-                svg = Str.rstrip(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString());
+                byte[] bytes = Platform.fromBase64(target.substring(target.indexOf(',') + 1));
+                svg = Str.rstrip(Platform.decode(bytes, 0, bytes.length, null));
             } catch (IllegalArgumentException | CharacterCodingException broken) {
                 node.document.log.warn("could not decode contents of SVG data URI: " + target);
                 return null;

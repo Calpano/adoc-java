@@ -1,13 +1,7 @@
 package com.calpano.adoc.asciidoctor;
 
 import java.io.IOException;
-import java.net.URI;
-import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -199,10 +193,14 @@ public final class PreprocessorReader extends Reader {
 
     /** The URI with its path up to the last segment. */
     private static String remoteDir(String uri) {
-        URI parsed = URI.create(uri);
-        String parent = Str.dirname(parsed.getRawPath());
-        return uri.substring(0, uri.indexOf(parsed.getRawPath(), uri.indexOf("//") + 2)) + (parent.equals("/") ? "" : parent)
-                + (parsed.getRawQuery() == null ? "" : "?" + parsed.getRawQuery());
+        int hash = uri.indexOf('#');
+        String whole = hash < 0 ? uri : uri.substring(0, hash);
+        int query = whole.indexOf('?');
+        String rest = query < 0 ? "" : whole.substring(query);
+        String location = query < 0 ? whole : whole.substring(0, query);
+        int from = location.indexOf('/', location.indexOf("//") + 2);
+        String parent = from < 0 ? "/" : Str.dirname(location.substring(from));
+        return (from < 0 ? location : location.substring(0, from)) + (parent.equals("/") ? "" : parent) + rest;
     }
 
     private void popInclude() {
@@ -476,7 +474,7 @@ public final class PreprocessorReader extends Reader {
         if (remote) {
             try {
                 return select(
-                        Remote.read(expanded).bytes(), attrlist, attrs, new Source("uri", expanded, expanded), unresolved);
+                        Platform.readUri(expanded).bytes(), attrlist, attrs, new Source("uri", expanded, expanded), unresolved);
             } catch (IOException unreadable) {
                 log.error(cursor(), "include uri not readable: " + expanded);
                 replaceNextLine(unresolved);
@@ -484,8 +482,7 @@ public final class PreprocessorReader extends Reader {
             }
         }
         String includePath = document.normalizeSystemPath(expanded, dir, "include file");
-        Path on = Path.of(includePath);
-        if (!Files.isRegularFile(on)) {
+        if (!Platform.isFile(includePath)) {
             if (attrs.get("optional-option") != null) {
                 log.info(cursor(), "optional include dropped because include file not found: " + includePath);
                 shift();
@@ -498,7 +495,7 @@ public final class PreprocessorReader extends Reader {
         String relative = document.paths.relativePath(includePath, document.baseDir);
         try {
             return select(
-                    Files.readAllBytes(on), attrlist, attrs, new Source("file", includePath, relative), unresolved);
+                    Platform.readFile(includePath), attrlist, attrs, new Source("file", includePath, relative), unresolved);
         } catch (IOException unreadable) {
             log.error(cursor(), "include file not readable: " + includePath);
             replaceNextLine(unresolved);
@@ -517,7 +514,7 @@ public final class PreprocessorReader extends Reader {
 
     /** Takes the lines that the directive asks for. */
     private boolean select(byte[] content, String attrlist, Attrs attrs, Source source, String unresolved) {
-        List<String> all = rawLines(content, charset(attrs.str("encoding")));
+        List<String> all = rawLines(content, attrs.str("encoding"));
         if (attrlist != null && attrs.has("lines") && lineNumbers(attrs.str("lines")) != null) {
             TreeSet<Integer> numbers = lineNumbers(attrs.str("lines"));
             boolean open = numbers.contains(Integer.MAX_VALUE);
@@ -566,14 +563,6 @@ public final class PreprocessorReader extends Reader {
         }
     }
 
-    private static Charset charset(String name) {
-        try {
-            return name == null ? StandardCharsets.UTF_8 : Charset.forName(name);
-        } catch (IllegalArgumentException unknown) {
-            return StandardCharsets.UTF_8;
-        }
-    }
-
     private void linkInstead(String target, String attrlist) {
         String to = target.contains(" ") ? "pass:c[" + target + "]" : target;
         String attrs = (document.v20 ? document.hasAttr("compat-mode") : document.compatMode)
@@ -583,7 +572,7 @@ public final class PreprocessorReader extends Reader {
     }
 
     /** The lines of a file; one that is not text in the charset is {@code null}, and harmless until selected. */
-    private static List<String> rawLines(byte[] content, Charset charset) {
+    private static List<String> rawLines(byte[] content, String charset) {
         List<String> lines = new ArrayList<>();
         int start = content.length > 2 && content[0] == (byte) 0xEF && content[1] == (byte) 0xBB
                         && content[2] == (byte) 0xBF
@@ -595,7 +584,7 @@ public final class PreprocessorReader extends Reader {
                 end++;
             }
             try {
-                lines.add(charset.newDecoder().decode(ByteBuffer.wrap(content, start, end - start)).toString());
+                lines.add(Platform.decode(content, start, end, charset));
             } catch (CharacterCodingException notText) {
                 lines.add(null);
             }

@@ -1,12 +1,8 @@
 package com.calpano.adoc.asciidoctor;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Base64;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -188,10 +184,10 @@ public abstract class Node {
             return uri;
         }
         try {
-            Remote.Content image = Remote.read(uri);
+            Platform.Content image = Platform.readUri(uri);
             String format = document.v20 ? null : imageFormat(uri);
             String type = format == null ? image.type() : format.equals("svg") ? "image/svg+xml" : "image/" + format;
-            return "data:" + type + ";base64," + Base64.getEncoder().encodeToString(image.bytes());
+            return "data:" + type + ";base64," + Platform.base64(image.bytes());
         } catch (IOException unreadable) {
             document.log.warn("could not retrieve image data from URI: " + uri);
             return uri;
@@ -212,7 +208,7 @@ public abstract class Node {
                 ? "application/octet-stream"
                 : format.equals("svg") ? "image/svg+xml" : "image/" + format;
         try {
-            return "data:" + type + ";base64," + Base64.getEncoder().encodeToString(Files.readAllBytes(Path.of(path)));
+            return "data:" + type + ";base64," + Platform.base64(Platform.readFile(path));
         } catch (IOException unreadable) {
             document.log.warn("image to embed not found or not readable: " + path);
             return "data:" + type + ";base64,";
@@ -253,9 +249,10 @@ public abstract class Node {
      */
     String readAsset(String path, boolean normalize, String label) {
         try {
+            byte[] bytes = Platform.readFile(path);
             return normalize
-                    ? String.join("\n", Str.sourceLines(Str.decode(Files.readAllBytes(Path.of(path))), true))
-                    : Files.readString(Path.of(path), StandardCharsets.UTF_8);
+                    ? String.join("\n", Str.sourceLines(Str.decode(bytes), true))
+                    : Platform.decode(bytes, 0, bytes.length, null);
         } catch (IOException unreadable) {
             if (label != null) {
                 String docfile = (document.v20 ? this : document).attr("docfile", "<stdin>");
@@ -288,7 +285,7 @@ public abstract class Node {
             return null;
         }
         try {
-            String text = Str.decode(Remote.read(uri).bytes());
+            String text = Str.decode(Platform.readUri(uri).bytes());
             return normalize ? String.join("\n", Str.sourceLines(text, true)) : text;
         } catch (IOException unreadable) {
             document.log.warn("could not retrieve contents of " + label + " at URI: " + uri);

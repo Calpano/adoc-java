@@ -48,10 +48,8 @@ final class Parser {
             delimited("////", "comment"),
             delimited("```", "fenced_code"));
 
-    /** Marks a list continuation, compared by identity. */
-    private static final String CONTINUATION = new String("+");
-
-    private static final String PLACEHOLDER = new String("");
+    /** Stands for a list continuation while the lines of an item are read, to tell it from a plus sign in a block. */
+    private static final String CONTINUATION = Reader.PLACEHOLDER + "+";
 
     private Parser() {}
 
@@ -1617,7 +1615,11 @@ final class Parser {
     }
 
     private static boolean marked(String line) {
-        return line == CONTINUATION || line == PLACEHOLDER; // identity, on purpose
+        return Reader.PLACEHOLDER.equals(line) || CONTINUATION.equals(line);
+    }
+
+    private static boolean blank(String line) {
+        return line.isEmpty() || line.equals(Reader.PLACEHOLDER);
     }
 
     /** Whether the line starts a list that can be nested here; {@code empty[0]} if it is a term without text. */
@@ -1650,6 +1652,8 @@ final class Parser {
             }
             if (line.equals("+")) {
                 line = CONTINUATION;
+            } else if (reader.tookPlaceholder()) {
+                line = Reader.PLACEHOLDER;
             }
             String previous = buffer.isEmpty() ? null : buffer.getLast();
             if (marked(previous)) {
@@ -1657,7 +1661,7 @@ final class Parser {
                     continuation = 'a';
                     hasText = true;
                     if (!withinNested) {
-                        buffer.set(buffer.size() - 1, PLACEHOLDER);
+                        buffer.set(buffer.size() - 1, Reader.PLACEHOLDER);
                     }
                 }
                 if (marked(line)) {
@@ -1700,7 +1704,7 @@ final class Parser {
                     reader.unshiftAll(attributeLines);
                     break;
                 }
-            } else if (continuation == 'a' && !line.isEmpty()) {
+            } else if (continuation == 'a' && !blank(line)) {
                 if (Rx.matches(Rx.LITERAL_PARAGRAPH, line)) {
                     reader.unshift(line);
                     buffer.addAll(reader.readLinesUntil(
@@ -1718,14 +1722,14 @@ final class Parser {
                     buffer.add(line);
                     continuation = 'i';
                 }
-            } else if (previous != null && previous.isEmpty()) {
-                if (line.isEmpty()) {
+            } else if (previous != null && blank(previous)) {
+                if (blank(line)) {
                     line = reader.skipBlankLines() == null ? null : reader.readLine();
                     if (line == null || sibling.test(line)) {
                         break;
                     }
                 }
-                if (line.equals("+")) {
+                if (line.equals("+") || line.equals(CONTINUATION)) {
                     detached = buffer.size();
                     buffer.add(CONTINUATION);
                 } else if (hasText) {
@@ -1754,7 +1758,7 @@ final class Parser {
                 hasText = true;
                 buffer.add(line);
             } else {
-                if (!line.isEmpty()) {
+                if (!blank(line)) {
                     hasText = true;
                     if (startsNested(line, withinNested, emptyTerm)) {
                         withinNested = true;
@@ -1769,7 +1773,7 @@ final class Parser {
             reader.unshift(line);
         }
         if (detached >= 0) {
-            buffer.set(detached, PLACEHOLDER);
+            buffer.set(detached, Reader.PLACEHOLDER);
         }
         while (!buffer.isEmpty()) {
             String last = buffer.getLast();
@@ -1782,6 +1786,7 @@ final class Parser {
             }
             buffer.removeLast();
         }
+        buffer.replaceAll(it -> it.equals(CONTINUATION) ? "+" : it);
         return buffer;
     }
 

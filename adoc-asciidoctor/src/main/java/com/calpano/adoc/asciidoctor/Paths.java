@@ -10,7 +10,7 @@ final class Paths {
 
     private final boolean v20;
     private final Log log;
-    private final String workingDir = System.getProperty("user.dir").replace('\\', '/');
+    private final String workingDir = Platform.workingDir();
 
     Paths(boolean v20, Log log) {
         this.log = log;
@@ -39,7 +39,7 @@ final class Paths {
         if (offset >= 0) {
             return path.substring(offset);
         }
-        return java.nio.file.Path.of(base).relativize(java.nio.file.Path.of(path)).toString().replace('\\', '/');
+        return Platform.relativePath(path, base);
     }
 
     private Parts partition(String path, boolean web) {

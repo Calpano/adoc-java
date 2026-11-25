@@ -96,6 +96,14 @@ public class Reader {
     final Log log;
     private Cursor mark;
     private Object[] saved;
+    /** Whether the line that was taken last is one that {@link #PLACEHOLDER} stands for. */
+    private boolean tookPlaceholder;
+
+    /**
+     * Stands for an empty line that is in the place of a list continuation. No document has such a line, and
+     * nobody but who asks with {@link #tookPlaceholder} sees one.
+     */
+    static final String PLACEHOLDER = "\ufdd0\ufdd0";
 
     Reader(List<String> data, Cursor cursor, Log log) {
         this.log = log;
@@ -160,6 +168,7 @@ public class Reader {
     String peekLine(boolean direct) {
         while (true) {
             String next = lines.isEmpty() ? null : lines.getLast();
+            next = PLACEHOLDER.equals(next) ? "" : next;
             if (direct || lookAhead > 0) {
                 return unescapeNextLine ? next.substring(1) : next;
             }
@@ -177,6 +186,7 @@ public class Reader {
     List<String> peekLines(int count, boolean direct) {
         int oldLookAhead = lookAhead;
         List<String> result = new ArrayList<>();
+        List<String> taken = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             String line = direct ? shift() : readLine();
             if (line == null) {
@@ -186,9 +196,10 @@ public class Reader {
                 break;
             }
             result.add(line);
+            taken.add(tookPlaceholder ? PLACEHOLDER : line);
         }
         if (!result.isEmpty()) {
-            unshiftAll(result);
+            unshiftAll(taken);
             if (direct) {
                 lookAhead = oldLookAhead;
             }
@@ -323,7 +334,13 @@ public class Reader {
         if (lookAhead != 0) {
             lookAhead--;
         }
-        return lines.isEmpty() ? null : lines.removeLast();
+        String line = lines.isEmpty() ? null : lines.removeLast();
+        tookPlaceholder = PLACEHOLDER.equals(line);
+        return tookPlaceholder ? "" : line;
+    }
+
+    boolean tookPlaceholder() {
+        return tookPlaceholder;
     }
 
     void unshift(String line) {

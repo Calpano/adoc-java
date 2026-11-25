@@ -1,10 +1,6 @@
 package com.calpano.adoc.asciidoctor;
 
-import java.net.URLEncoder;
-import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -65,7 +61,14 @@ final class Str {
         if (s.isEmpty()) {
             return new ArrayList<>();
         }
-        return new ArrayList<>(Arrays.asList(s.split(Pattern.quote(separator), -1)));
+        List<String> parts = new ArrayList<>();
+        int at = 0;
+        for (int next = s.indexOf(separator); next >= 0; next = s.indexOf(separator, at)) {
+            parts.add(s.substring(at, next));
+            at = next + separator.length();
+        }
+        parts.add(s.substring(at));
+        return parts;
     }
 
     static List<String> words(String s) {
@@ -142,7 +145,7 @@ final class Str {
     }
 
     static String encodeUriComponent(String s) {
-        return URLEncoder.encode(s, StandardCharsets.UTF_8).replace("+", "%20").replace("%7E", "~");
+        return Platform.encodeUriComponent(s);
     }
 
     /** @param v20 whether a dot at the end is an extension, as it is in Asciidoctor 2.0 */
@@ -271,18 +274,18 @@ final class Str {
 
     /** Without a byte order mark, which says what the encoding is. */
     static String decode(byte[] data) throws CharacterCodingException {
-        Charset charset = StandardCharsets.UTF_8;
+        String charset = "UTF-8";
         int skip = 0;
         if (at(data, 0) == 0xFF && at(data, 1) == 0xFE) {
-            charset = StandardCharsets.UTF_16LE;
+            charset = "UTF-16LE";
             skip = 2;
         } else if (at(data, 0) == 0xFE && at(data, 1) == 0xFF) {
-            charset = StandardCharsets.UTF_16BE;
+            charset = "UTF-16BE";
             skip = 2;
         } else if (at(data, 0) == 0xEF && at(data, 1) == 0xBB && at(data, 2) == 0xBF) {
             skip = 3;
         }
-        return charset.newDecoder().decode(ByteBuffer.wrap(data, skip, data.length - skip)).toString();
+        return Platform.decode(data, skip, data.length, charset);
     }
 
     /** Source text as lines, each without trailing whitespace ({@code trim}) or line ending. */
