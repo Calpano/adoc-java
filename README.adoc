@@ -44,7 +44,7 @@ JSON*. The exception is a bracketed URL that parses as an attribute list and yie
 name the ASG schema cannot express; refusing it is right, because there is nothing to emit.
 
 Where the specification is silent — a table has no shape in the draft schema at all — 
-<<spec/README.adoc#,`spec/`>> writes down what Asciidoctor does, and we follow it.
+xref:spec/README.adoc[`spec/`] writes down what Asciidoctor does, and we follow it.
 
 Not yet: `optional` on an include and an include whose target is a URL, and a normalising
 formatter.
@@ -173,7 +173,7 @@ xref:spec/README.adoc[The spec directory] has the rules, and what Asciidoctor wa
 
 This is evidence and not proof: a difference that none of these documents show is possible, and would be a bug.
 
-The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
+The research notes live in xref:docs/index.adoc[`docs/`] and are written in AsciiDoc
 (dogfooding the format we intend to parse).
 
 == Build

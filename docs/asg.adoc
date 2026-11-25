@@ -46,7 +46,7 @@ in its schema-faithful serialiser.]*
 [#locations]
 == Locations
 
-[source,json5]
+[source,text]
 ----
 "location": [ { "line": 1, "col": 1 }, { "line": 1, "col": 43 } ]
 ----
@@ -160,7 +160,7 @@ text, so a run of plain text stays a single `text` node
 |===
 
 The last row is a deliberate compromise, and the one place the projection does not throw. An
-attribute reference that survives to here projects to its raw `{name}`: substituting it is the
+attribute reference that survives to here projects to its raw `+{name}+`: substituting it is the
 processing phase's job, and a reference that still has its braces after that pass is one no
 attribute defines. A generic macro projects to its source spelling. Both are wrong answers we can
 measure, rather than an adapter error the harness cannot compare.

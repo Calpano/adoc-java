@@ -51,10 +51,10 @@ declaration *do*?
 | Document | Renders as
 
 | `pass:[{flavour}]` … then `:flavour: vanilla` … then `pass:[{flavour}]`
-| `{flavour}` … `vanilla`
+| `+{flavour}+` … `vanilla`
 
 | `:x: one` in the header, `pass:[{x}]`, then `:x!:`, then `pass:[{x}]`
-| `one` … `{x}`
+| `one` … `+{x}+`
 |===
 
 So an entry is a *positional* instruction: it changes the attribute from that point in the

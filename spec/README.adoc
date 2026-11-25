@@ -30,7 +30,7 @@ Three rules keep that honest:
 Observed, not remembered::
 Every rule here cites what Asciidoctor actually did, not what its documentation says it does.
 The two disagree more often than is comfortable -- `v` is documented as a table cell style and
-is silently not one (<<table.adoc#cell-styles,see the table page>>).
+is silently not one (xref:table.adoc#cell-styles[see the table page]).
 
 Reproducible::
 `scripts/asciidoctor-dump.rb` prints Asciidoctor's parse tree as JSON. Every observation in here

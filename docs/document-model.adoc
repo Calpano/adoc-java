@@ -13,7 +13,7 @@ toc::[]
 The xref:asg.adoc[ASG] is a *resolved, semantic* graph. It is deliberately lossy:
 
 * it drops comments, and applies `include::` and `ifdef` rather than recording them;
-* it substitutes attribute references instead of keeping `{attr}`;
+* it substitutes attribute references instead of keeping `+{attr}+`;
 * it has no place for blank lines, indentation, or trailing whitespace;
 * it normalises several distinct spellings onto one node shape.
 
@@ -145,7 +145,7 @@ list marker, shorthand or named attributes, delimiter length).
 
 === Attribute references and includes
 
-Non-destructive resolution: a node keeps *both* the raw `{name}` reference and
+Non-destructive resolution: a node keeps *both* the raw `+{name}+` reference and
 its resolved value. `generate()` emits the raw form; `AsgView` emits the
 resolved one. Same for `include::` — the model keeps the directive *and*, once
 resolved, the included subtree, marked as "not originating from this buffer" so

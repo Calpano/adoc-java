@@ -313,7 +313,7 @@ and verbatim content carries its own location. The pass count went from 10 to *1
 
 |*M6* ✔
 |Processing phase
-|*Done.* `Processor` resolves attribute entries and `{references}`, `ifdef` / `ifndef` / `ifeval`
+|*Done.* `Processor` resolves attribute entries and `+{references}+`, `ifdef` / `ifndef` / `ifeval`
 regions in both forms, `include::` through a pluggable `IncludeResolver` (with cycle and depth
 guards), and the link text of a cross reference that gave none. Comments and body attribute
 entries — processing instructions, not content — are removed, so a real document projects instead
