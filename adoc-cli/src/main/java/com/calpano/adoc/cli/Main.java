@@ -1,6 +1,7 @@
 package com.calpano.adoc.cli;
 
 import com.calpano.adoc.asciidoctor.Asciidoctor;
+import com.calpano.adoc.asciidoctor.Asciidoctor.Severity;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.asg.UnsupportedAsgNodeException;
 import com.calpano.adoc.generator.AdocWriter;
@@ -21,6 +22,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -97,7 +99,7 @@ public final class Main {
             Processor.Result result = Processor.run(parsed, processorOptions(options));
             document = result.document();
             attributes = result.attributes();
-            result.warnings().forEach(warning -> err.println("warning: " + warning));
+            result.warnings().forEach(warning -> report(options, Severity.WARN, "warning: " + warning, err));
         }
 
         try {
@@ -105,7 +107,7 @@ public final class Main {
                 case "adoc" -> out.print(AdocWriter.render(document));
                 case "json" -> out.println(json(document, options));
                 case "html" -> out.print(!options.eclipse
-                        ? asciidoctor(source, options)
+                        ? asciidoctor(source, options, err)
                         : options.standalone
                         ? HtmlConverter.page(document, htmlOptions(options, attributes))
                         : HtmlConverter.convert(document, htmlOptions(options, attributes)));
@@ -120,7 +122,15 @@ public final class Main {
             err.println("failed: " + failed);
             return 1;
         }
-        return 0;
+        return options.failed ? 1 : 0;
+    }
+
+    /** Prints what there is to say about the document, and notes whether it is as bad as that. */
+    private static void report(Options options, Severity severity, String message, PrintStream err) {
+        if (options.shown != null && severity.compareTo(options.shown) >= 0) {
+            err.println(message);
+        }
+        options.failed |= options.failureLevel != null && severity.compareTo(options.failureLevel) >= 0;
     }
 
     private static String json(Document document, Options options) {
@@ -141,7 +151,7 @@ public final class Main {
     }
 
     /** What Asciidoctor would print. Its command line trusts the document, and so does this one. */
-    private static String asciidoctor(String source, Options options) {
+    private static String asciidoctor(String source, Options options, PrintStream err) {
         Map<String, Object> attributes = new LinkedHashMap<>(options.attributes);
         Path dir = null;
         if (!"-".equals(options.file)) {
@@ -158,6 +168,7 @@ public final class Main {
                 .withAttributes(attributes)
                 .withBaseDir(dir)
                 .withVersion(options.version)
+                .withLog(message -> report(options, message.severity(), "asciidoctor: " + message, err))
                 .withStandalone(options.standalone)
                 .withSafe(options.noIncludes || options.sanitize
                         ? Asciidoctor.SafeMode.SECURE
@@ -225,6 +236,11 @@ public final class Main {
                   --sanitize      no scripts in the HTML, whatever the document says: for input you
                                   do not trust. With --profile eclipse, add --no-includes to keep it
                                   from reading files; otherwise that is included.
+                  -q, --quiet     no messages about the document
+                  -v, --verbose   all of them, rather than warnings and errors
+                  --failure-level LEVEL
+                                  exit with status 1 if there is a message this bad, shown or not:
+                                  INFO, WARN, ERROR or FATAL, the default
 
                 Exit status: 0 written, 1 the document could not be, 2 the command line was wrong.
                 """);
@@ -240,6 +256,11 @@ public final class Main {
         private boolean standalone;
         private boolean sanitize;
         private boolean eclipse;
+        /** The least severe message to show, or {@code null} for none. */
+        private Severity shown = Severity.WARN;
+        /** The least severe message that makes for a failure, or {@code null} for none. */
+        private Severity failureLevel;
+        private boolean failed;
         private Asciidoctor.Version version = Asciidoctor.Version.MAIN;
         private final Map<String, String> attributes = new LinkedHashMap<>();
 
@@ -255,6 +276,19 @@ public final class Main {
                     case "--compact" -> options.compact = true;
                     case "--standalone" -> options.standalone = true;
                     case "--sanitize" -> options.sanitize = true;
+                    case "-q", "--quiet" -> options.shown = null;
+                    case "-v", "--verbose" -> options.shown = Severity.DEBUG;
+                    case "--failure-level" -> {
+                        String level = i + 1 < args.length ? args[++i].toUpperCase(Locale.ROOT) : "";
+                        options.failureLevel = switch (level) {
+                            case "INFO" -> Severity.INFO;
+                            case "WARN", "WARNING" -> Severity.WARN;
+                            case "ERROR" -> Severity.ERROR;
+                            case "FATAL" -> null;
+                            default -> throw new IllegalArgumentException(
+                                    "--failure-level needs INFO, WARN, ERROR or FATAL");
+                        };
+                    }
                     case "--profile" -> {
                         String name = i + 1 < args.length ? args[++i] : "";
                         if (!List.of("asciidoctor", "asciidoctor-2.0", "eclipse").contains(name)) {

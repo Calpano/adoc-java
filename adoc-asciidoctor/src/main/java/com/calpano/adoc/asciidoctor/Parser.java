@@ -167,6 +167,7 @@ final class Parser {
             docAttrs.put("mantitle", (title.contains("{") ? document.subAttributes(title, null) : title)
                     .toLowerCase(Locale.ROOT));
         } else {
+            document.log.error(reader.cursorAtLine(1), "non-conforming manpage title");
             docAttrs.put("mantitle", docAttrs.str("doctitle", docAttrs.str("docname", "command")));
             docAttrs.put("manvolnum", "1");
         }
@@ -189,6 +190,9 @@ final class Parser {
         }
         if (name == null) {
             reader.restoreSave();
+            document.log.error(reader.cursor(), level == null
+                    ? "name section expected"
+                    : level == 1 ? "non-conforming name section body" : "name section must be at level 1");
             String fallback = docAttrs.str("docname", "command");
             docAttrs.put("manname", fallback);
             docAttrs.put("mannames", List.of(fallback));
@@ -389,8 +393,8 @@ final class Parser {
                 }
             } else {
                 String name = Str.strip(Str.squeeze(entry, ' '));
-                out.put("author" + suffix, name);
                 out.put("firstname" + suffix, name);
+                out.put("author" + suffix, name);
                 out.put("authorinitials" + suffix, Str.firstChar(name));
             }
             if (index == 1) {
@@ -421,6 +425,9 @@ final class Parser {
         boolean book = document.doctype.equals("book");
         Block section;
         int currentLevel;
+        // The levels a subsection may have: none, when negative any.
+        Integer expected;
+        Integer alternative = null;
         boolean enterDocument = false;
         if (parent instanceof Document && parent.blocks.isEmpty()) {
             enterDocument = document.header != null
@@ -438,6 +445,8 @@ final class Parser {
             }
             section = parent;
             currentLevel = 0;
+            expected = parent.attributes.has("fragment") ? -1 : 1;
+            alternative = book && expected > 0 ? 0 : null;
         } else {
             Section started = initializeSection(reader, parent, attributes);
             section = started;
@@ -448,6 +457,10 @@ final class Parser {
             }
             currentLevel = started.level;
             part = currentLevel == 0 && book;
+            expected = currentLevel == 1 && started.special
+                            && !List.of("appendix", "preface", "abstract").contains(started.sectname)
+                    ? null
+                    : currentLevel + 1;
         }
         reader.skipBlankLines();
         while (reader.hasMoreLines()) {
@@ -458,6 +471,19 @@ final class Parser {
                     nextLevel = Math.max(0, nextLevel + Str.toInt(document.attr("leveloffset")));
                 }
                 if (nextLevel > currentLevel || nextLevel == 0 && section == document) {
+                    if (nextLevel <= currentLevel) {
+                        if (!book) {
+                            document.log.error(
+                                    reader.cursor(), "level 0 sections can only be used when doctype is book");
+                        }
+                    } else if (expected == null) {
+                        document.log.error(
+                                reader.cursor(), ((Section) section).sectname + " sections do not support nested sections");
+                    } else if (expected >= 0 && !nextLevel.equals(expected) && !nextLevel.equals(alternative)) {
+                        document.log.warn(reader.cursor(), "section title out of sequence: expected "
+                                + (alternative == null ? "level " : "levels " + alternative + " or ") + expected
+                                + ", got level " + nextLevel);
+                    }
                     SectionResult result = nextSection(reader, section, attributes);
                     attributes = result.attributes();
                     section.assignNumeral(result.section());
@@ -466,6 +492,7 @@ final class Parser {
                     break;
                 }
             } else {
+                Reader.Cursor cursor = reader.cursor();
                 Block block = nextBlock(reader, intro != null ? intro : section, attributes, false, false, null);
                 if (block != null) {
                     if (part) {
@@ -487,7 +514,11 @@ final class Parser {
                             }
                         } else if (section.blocks.size() == 1) {
                             Block first = section.blocks.getFirst();
-                            if (!first.contentModel.equals("compound")) {
+                            if (first.contentModel.equals("compound")) {
+                                if (intro == null) {
+                                    document.log.error(cursor, "illegal block content outside of partintro block");
+                                }
+                            } else {
                                 intro = new Block(section, "open", "compound");
                                 intro.style = "partintro";
                                 block.parent = intro;
@@ -508,6 +539,10 @@ final class Parser {
             if (reader.skipBlankLines() == null) {
                 break;
             }
+        }
+        if (part && (section.blocks.isEmpty() || !section.blocks.getLast().context.equals("section"))) {
+            document.log.error(reader.cursor(),
+                    "invalid part, must have at least one section (e.g., chapter, appendix, etc.)");
         }
         if (!part && preamble != null) {
             if (preamble.blocks.isEmpty()) {
@@ -583,8 +618,9 @@ final class Parser {
         } else if (document.attributes.has("sectids")) {
             section.id = Section.generateId(section.title(), document);
         }
-        if (section.id != null) {
-            document.register(section.id, section);
+        if (section.id != null && !document.register(section.id, section)) {
+            document.log.warn(reader.cursorAtLine(reader.lineno - (parsed.atx() ? 1 : 2)),
+                    "id assigned to section already in use: " + section.id);
         }
         section.attributes.putAll(attributes);
         reader.skipBlankLines();
@@ -699,12 +735,6 @@ final class Parser {
         return new Delimited(found.context(), found.masq(), tip, body);
     }
 
-    private static boolean dropsLine(Node node, String target, Attrs docAttrs) {
-        return node.subAttributes(target, null).isEmpty()
-                && "drop-line".equals(docAttrs.str("attribute-missing", "skip"))
-                && node.subAttributes(target + " ", "drop-line").isEmpty();
-    }
-
     /**
      * @param parseMetadata whether the attribute lines above the block are still to be read
      * @param textOnly whether only text can follow, because it continues a list item's
@@ -747,6 +777,7 @@ final class Parser {
                 } else if (delimited.masq().contains("admonition") && ADMONITIONS.contains(style)) {
                     blockContext = "admonition";
                 } else {
+                    document.log.debug(reader.cursorAtMark(), "unknown style for " + blockContext + " block: " + style);
                     style = blockContext;
                 }
             }
@@ -777,6 +808,8 @@ final class Parser {
                         } else if (line.startsWith("toc:") && (m = Rx.match(Rx.BLOCK_TOC_MACRO, line)) != null) {
                             block = new Block(parent, "toc", "empty");
                             block.parseAttributes(m.group(1), List.of(), attributes, true);
+                        } else if ((m = Rx.match(Rx.CUSTOM_BLOCK_MACRO, line)) != null) {
+                            document.log.debug(reader.cursorAtMark(), "unknown name for block macro: " + m.group(1));
                         }
                     }
                 }
@@ -829,6 +862,7 @@ final class Parser {
                     reader.unshift(line);
                 } else {
                     if (style != null && !style.equals("normal")) {
+                        document.log.debug(reader.cursorAtMark(), "unknown style for paragraph: " + style);
                         style = null;
                     }
                     reader.unshift(line);
@@ -857,10 +891,12 @@ final class Parser {
             block.id = attributes.str("id");
         }
         if (block.id != null) {
-            if (title == null || title.contains("{")) {
+            if (block.title != null && block.title.contains("{")) {
                 block.title();
             }
-            document.register(block.id, block);
+            if (!document.register(block.id, block)) {
+                document.log.warn(reader.cursorAtMark(), "id assigned to block already in use: " + block.id);
+            }
         }
         block.attributes.putAll(attributes);
         block.commitSubs();
@@ -883,10 +919,12 @@ final class Parser {
                 attributes, true);
         attributes.remove("style");
         if (target.contains("{")) {
-            if (dropsLine(block, target, document.attributes)) {
+            String expanded = block.subAttributes(target, null);
+            if (expanded.isEmpty() && "drop-line".equals(document.attributes.str("attribute-missing", "skip"))
+                    && block.subAttributes(target + " ", "drop-line", true).isEmpty()) {
                 return null;
             }
-            target = block.subAttributes(target, null);
+            target = expanded;
         }
         if (context.equals("image")) {
             block.setImagesdir(attributes);
@@ -933,7 +971,9 @@ final class Parser {
             if (indented && "normal".equals(style)) {
                 adjustIndentation(lines, 0, 0);
             }
-            return new Block(parent, "paragraph", "simple", lines, attributes);
+            block = new Block(parent, "paragraph", "simple", lines, attributes);
+            catalogInlineAnchors(String.join("\n", lines), block, document, reader);
+            return block;
         }
         Matcher m = line.contains(":") ? Rx.match(Rx.ADMONITION_PARAGRAPH, line) : null;
         if (m != null) {
@@ -948,7 +988,7 @@ final class Parser {
             lines.replaceAll(l -> l.equals(">") ? "" : l.startsWith("> ") ? l.substring(2) : l);
             String credit = credit(lines);
             attributes.put("style", "quote");
-            block = buildBlock("quote", "compound", null, new Reader(lines), parent, reader, attributes);
+            block = buildBlock("quote", "compound", null, new Reader(lines, null, document.log), parent, reader, attributes);
             attribute(block, credit, attributes);
         } else if (line.startsWith("\"") && lines.size() > 1 && lines.getLast().startsWith("-- ")
                 && lines.get(lines.size() - 2).endsWith("\"")) {
@@ -964,7 +1004,7 @@ final class Parser {
             }
             block = new Block(parent, "paragraph", "simple", lines, attributes);
         }
-        catalogInlineAnchors(String.join("\n", lines), block, document);
+        catalogInlineAnchors(String.join("\n", lines), block, document, reader);
         return block;
     }
 
@@ -1065,7 +1105,10 @@ final class Parser {
             case "table" -> {
                 Reader.Cursor cursor = reader.cursor();
                 Reader tableReader = new Reader(
-                        reader.readLinesUntil(Reader.Until.terminator(terminator).skipComments(true), null), cursor);
+                        reader.readLinesUntil(
+                                Reader.Until.terminator(terminator).skipComments(true).block("table", true), null),
+                        cursor,
+                        reader.log);
                 if (!terminator.startsWith("|") && !terminator.startsWith("!")) {
                     attributes.orSet("format", terminator.startsWith(",") ? "csv" : "dsv");
                 }
@@ -1145,9 +1188,10 @@ final class Parser {
                 }
             } else {
                 Reader.Cursor cursor = reader.cursor();
-                lines = reader.readLinesUntil(Reader.Until.terminator(terminator).skipProcessing(skip), null);
+                lines = reader.readLinesUntil(
+                        Reader.Until.terminator(terminator).skipProcessing(skip).block(context, true), null);
                 if (parseAs.equals("compound")) {
-                    blockReader = new Reader(lines, cursor);
+                    blockReader = new Reader(lines, cursor, reader.log);
                     lines = null;
                 }
             }
@@ -1206,12 +1250,14 @@ final class Parser {
         return inline;
     }
 
-    static void catalogInlineAnchor(String id, String given, Node node) {
+    static void catalogInlineAnchor(String id, String given, Node node, Reader.Cursor at) {
         String reftext = given != null && given.contains("{") ? node.document.subAttributes(given, null) : given;
-        node.document.register(id, anchor(node, id, reftext, "ref"));
+        if (!node.document.register(id, anchor(node, id, reftext, "ref"))) {
+            node.document.log.warn(at, "id assigned to anchor already in use: " + id);
+        }
     }
 
-    private static void catalogInlineAnchors(String text, Block block, Document document) {
+    private static void catalogInlineAnchors(String text, Block block, Document document, Reader reader) {
         if (!text.contains("[[") && !text.contains("or:")) {
             return;
         }
@@ -1219,6 +1265,7 @@ final class Parser {
         while (m.find()) {
             String id = m.group(1);
             String reftext;
+            boolean bracket = false;
             if (id != null) {
                 reftext = m.group(2);
                 // Their code tests the substituted text here and keeps the original.
@@ -1232,7 +1279,7 @@ final class Parser {
                 id = m.group(3);
                 reftext = m.group(4);
                 if (reftext != null) {
-                    boolean bracket = reftext.contains("]");
+                    bracket = reftext.contains("]");
                     reftext = reftext.replace("\\]", "]");
                     if (reftext.contains("{")) {
                         reftext = document.subAttributes(reftext, null);
@@ -1240,7 +1287,12 @@ final class Parser {
                     }
                 }
             }
-            document.register(id, anchor(block, id, reftext, "ref"));
+            if (!document.register(id, anchor(block, id, reftext, "ref"))) {
+                // Unescaping a bracket makes Ruby forget where the anchor was.
+                int offset = bracket ? 0 : Str.count(text.substring(0, m.start()), '\n') + (m.group().startsWith("\n") ? 1 : 0);
+                document.log.warn(
+                        reader.cursorAtMark().advance(offset), "id assigned to anchor already in use: " + id);
+            }
         }
     }
 
@@ -1284,13 +1336,28 @@ final class Parser {
 
     private static ListBlock parseCalloutList(Reader reader, Matcher first, Block parent) {
         ListBlock list = new ListBlock(parent, "colist");
+        Log log = parent.document.log;
+        Reader.Cursor mark = reader.mark();
+        int autonum = 0;
+        int next = 1;
         Matcher m = first;
         while (m != null) {
+            String num = m.group(1).equals(".") ? String.valueOf(++autonum) : m.group(1);
+            if (!num.equals(String.valueOf(next))) {
+                log.warn(reader.cursorAtMark(), "callout list item index: expected " + next + ", got " + num);
+            }
+            next++;
             list.items.add(parseListItem(reader, list, m, "<1>", null, null).item());
+            if (!parent.document.catalog.callouts.contains(list.items.size())) {
+                log.warn(reader.cursorAtMark(), "no callout found for <" + list.items.size() + ">");
+            }
             m = Rx.match(Rx.CALLOUT_LIST, reader.peekLine());
             if (m != null) {
                 reader.mark();
             }
+        }
+        if (!parent.document.v20) {
+            reader.restoreMark(mark);
         }
         parent.document.catalog.callouts.nextList();
         return list;
@@ -1312,7 +1379,8 @@ final class Parser {
             Matcher anchor = text.startsWith("[[") ? Rx.match(Rx.LEADING_INLINE_ANCHOR, text) : null;
             if (anchor != null) {
                 catalogInlineAnchor(anchor.group(1),
-                        anchor.group(2) != null ? anchor.group(2) : Str.lstrip(text.substring(anchor.end())), term);
+                        anchor.group(2) != null ? anchor.group(2) : Str.lstrip(text.substring(anchor.end())), term,
+                        reader.cursor());
             }
             hasText = m.group(3) != null;
             item = new ListBlock.Item(list, m.group(3));
@@ -1327,11 +1395,15 @@ final class Parser {
                     if ("bibliography".equals(style)) {
                         if ((anchor = Rx.match(Rx.INLINE_BIBLIO_ANCHOR, text)) != null) {
                             String reftext = anchor.group(2) == null ? null : "[" + anchor.group(2) + "]";
-                            item.document.register(anchor.group(1), anchor(item, anchor.group(1), reftext, "bibref"));
+                            if (!item.document.register(
+                                    anchor.group(1), anchor(item, anchor.group(1), reftext, "bibref"))) {
+                                item.document.log.warn(reader.cursor(),
+                                        "id assigned to bibliography anchor already in use: " + anchor.group(1));
+                            }
                         }
                     } else if (text.startsWith("[[")) {
                         if ((anchor = Rx.match(Rx.LEADING_INLINE_ANCHOR, text)) != null) {
-                            catalogInlineAnchor(anchor.group(1), anchor.group(2), item);
+                            catalogInlineAnchor(anchor.group(1), anchor.group(2), item, reader.cursor());
                         }
                     } else if (text.startsWith("[ ] ") || text.startsWith("[x] ") || text.startsWith("[*] ")) {
                         list.attributes.put("checklist-option", "");
@@ -1345,11 +1417,18 @@ final class Parser {
             } else {
                 if (type.equals("olist")) {
                     boolean first = list.items.isEmpty();
-                    if (first && !list.document.v20 && list.attributes.get("start") == null) {
-                        int start = orderedStart(marker);
-                        if (start != 1) {
-                            list.attributes.put("start", start);
+                    boolean validate = true;
+                    int ordinal = list.items.size() + 1;
+                    if (!list.document.v20) {
+                        if (list.attributes.get("start") != null) {
+                            ordinal += Str.toInt(list.attributes.get("start")) - 1;
+                        } else if (first && orderedStart(marker) != 1) {
+                            list.attributes.put("start", orderedStart(marker));
+                            validate = false;
                         }
+                    }
+                    if (validate) {
+                        checkOrdinal(marker, ordinal, reader);
                     }
                     String implicit = orderedStyle(marker);
                     marker = orderedMarker(marker);
@@ -1364,14 +1443,14 @@ final class Parser {
                 item.marker = marker;
                 Matcher anchor = text.startsWith("[[") ? Rx.match(Rx.LEADING_INLINE_ANCHOR, text) : null;
                 if (anchor != null) {
-                    catalogInlineAnchor(anchor.group(1), anchor.group(2), item);
+                    catalogInlineAnchor(anchor.group(1), anchor.group(2), item, reader.cursor());
                 }
             }
         }
         reader.shift();
         Reader.Cursor cursor = reader.cursor();
         Reader itemReader = new Reader(
-                readLinesForListItem(reader, list.document.v20, type, marker, sibling, hasText), cursor);
+                readLinesForListItem(reader, list.document.v20, type, marker, sibling, hasText), cursor, reader.log);
         if (itemReader.hasMoreLines()) {
             boolean adjacent = false;
             List<String> comments = itemReader.skipLineComments();
@@ -1608,6 +1687,24 @@ final class Parser {
         };
     }
 
+    private static void checkOrdinal(String marker, int ordinal, Reader reader) {
+        String style = orderedStyle(marker);
+        if (style == null) {
+            return;
+        }
+        String expected = switch (style) {
+            case "arabic" -> String.valueOf(ordinal);
+            case "loweralpha" -> String.valueOf((char) (96 + ordinal));
+            case "upperalpha" -> String.valueOf((char) (64 + ordinal));
+            case "lowerroman" -> Str.toRoman(ordinal).toLowerCase(Locale.ROOT);
+            default -> Str.toRoman(ordinal);
+        };
+        String actual = style.equals("arabic") ? String.valueOf(Str.toInt(marker)) : Str.chop(marker);
+        if (!expected.equals(actual)) {
+            reader.log.warn(reader.cursor(), "list item index: expected " + expected + ", got " + actual);
+        }
+    }
+
     private static int orderedStart(String marker) {
         String style = orderedStyle(marker);
         String body = Str.chop(marker);
@@ -1656,7 +1753,7 @@ final class Parser {
                 Object current = attributes.get("1");
                 document.parseAttributes(m.group(1), List.of(), attributes, true, document);
                 if (attributes.get("1") != null) {
-                    String style = parseStyle(attributes);
+                    String style = parseStyle(attributes, reader);
                     attributes.put("1", style != null ? style : current);
                 }
                 return true;
@@ -1667,16 +1764,21 @@ final class Parser {
                 return true;
             }
         } else if (c == '/') {
+            if (!line.startsWith("//")) {
+                return false;
+            }
             if (line.equals("//")) {
                 return true;
             }
             if (normal && Str.uniform(line, '/')) {
                 if (line.length() != 3) {
                     reader.readLinesUntil(
-                            Reader.Until.terminator(line).skipFirst().preserveLast().skipProcessing(true), null);
+                            Reader.Until.terminator(line).skipFirst().preserveLast().skipProcessing(true)
+                                    .block("comment", false),
+                            null);
                     return true;
                 }
-            } else if (line.startsWith("//") && !line.startsWith("///")) {
+            } else if (!line.startsWith("///")) {
                 return true;
             }
         } else if ((m = Rx.match(Rx.ATTRIBUTE_ENTRY, line)) != null) {
@@ -1763,7 +1865,7 @@ final class Parser {
     }
 
     /** Takes {@code style#id.role%option} apart and returns the style in it, if any. */
-    private static String parseStyle(Attrs attributes) {
+    private static String parseStyle(Attrs attributes, Reader reader) {
         String raw = attributes.str("1");
         if (raw.contains(" ") || raw.indexOf('.') < 0 && raw.indexOf('#') < 0 && raw.indexOf('%') < 0) {
             attributes.put("style", raw);
@@ -1771,6 +1873,7 @@ final class Parser {
         }
         String style = null;
         List<String> roles = new ArrayList<>();
+        boolean hasId = false;
         char kind = 0;
         StringBuilder accum = new StringBuilder();
         for (int i = 0; i <= raw.length(); i++) {
@@ -1781,10 +1884,22 @@ final class Parser {
             }
             String value = accum.toString();
             accum.setLength(0);
-            if (!value.isEmpty()) {
+            if (value.isEmpty()) {
+                if (kind != 0) {
+                    reader.log.warn(reader.cursorAtPrevLine(), "invalid empty "
+                            + (kind == '.' ? "role" : kind == '#' ? "id" : "option") + " detected in style attribute");
+                }
+            } else {
                 switch (kind) {
                     case '.' -> roles.add(value);
-                    case '#' -> attributes.put("id", value);
+                    case '#' -> {
+                        if (hasId) {
+                            reader.log.warn(
+                                    reader.cursorAtPrevLine(), "multiple ids detected in style attribute");
+                        }
+                        hasId = true;
+                        attributes.put("id", value);
+                    }
                     case '%' -> attributes.put(value + "-option", "");
                     default -> style = value;
                 }
@@ -1923,6 +2038,7 @@ final class Parser {
                 break;
             }
         }
+        ctx.closeTable();
         table.attributes.orSet("colcount", table.columns.size());
         if (Str.toInt(table.attributes.get("colcount")) != 0 && !explicit) {
             table.assignColumnWidths(null, List.of());

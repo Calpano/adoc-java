@@ -4,7 +4,7 @@
 #
 #   ruby render.rb LIB_DIR BASE_DIR < recorded.jsonl > rendered.jsonl
 #
-# The clock is fixed and the stylesheet linked, so that the same input gives the same output.
+# What it logs is kept too, at every level. The clock is fixed and the stylesheet linked, so that the same input gives the same output.
 ENV['SOURCE_DATE_EPOCH'] = '0'
 ENV['TZ'] = 'UTC'
 require 'json'
@@ -13,7 +13,9 @@ require 'timeout'
 lib, base = ARGV
 $LOAD_PATH.unshift lib
 require File.join(lib, 'asciidoctor.rb')
-Asciidoctor::LoggerManager.logger.level = Logger::FATAL
+LOG = Asciidoctor::LoggerManager.logger = Asciidoctor::MemoryLogger.new
+LOG.level = Logger::DEBUG
+LABELS = { WARN: 'WARNING', FATAL: 'FAILED' }
 
 def options_for rec, base
   kept = rec['options']
@@ -30,10 +32,12 @@ end
 
 $stdin.each_line do |line|
   rec = JSON.parse line
+  LOG.clear
   html = begin
     Timeout.timeout(20) { Asciidoctor.convert rec['source'], (options_for rec, base) }
   rescue StandardError, NotImplementedError, LoadError, Timeout::Error
     nil
   end
-  $stdout.puts JSON.generate('key' => rec['key'], 'html' => (String === html ? html : nil))
+  log = LOG.messages.map {|m| %(#{LABELS[m[:severity]] || m[:severity]}: #{String === m[:message] ? m[:message] : m[:message].inspect}) }
+  $stdout.puts JSON.generate('key' => rec['key'], 'html' => (String === html ? html : nil), 'log' => log)
 end

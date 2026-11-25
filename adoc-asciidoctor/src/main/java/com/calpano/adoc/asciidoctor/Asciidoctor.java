@@ -3,6 +3,7 @@ package com.calpano.adoc.asciidoctor;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /** AsciiDoc to HTML, exactly as Asciidoctor does it. */
 public final class Asciidoctor {
@@ -24,6 +25,35 @@ public final class Asciidoctor {
 
         public String number() {
             return number;
+        }
+    }
+
+    /** How bad it is. Asciidoctor's command line shows warnings and errors. */
+    public enum Severity {
+        DEBUG("DEBUG"),
+        INFO("INFO"),
+        WARN("WARNING"),
+        ERROR("ERROR");
+
+        private final String label;
+
+        Severity(String label) {
+            this.label = label;
+        }
+    }
+
+    /**
+     * Something Asciidoctor has to say about a document.
+     *
+     * @param location the file and line, as in {@code guide.adoc: line 12}, or {@code null} where
+     *     Asciidoctor does not know
+     */
+    public record Message(Severity severity, String location, String text) {
+
+        /** As Asciidoctor's command line prints it, after the {@code asciidoctor: }. */
+        @Override
+        public String toString() {
+            return severity.label + ": " + (location == null ? "" : location + ": ") + text;
         }
     }
 
@@ -55,6 +85,7 @@ public final class Asciidoctor {
      * @param backend {@code html5} or {@code xhtml5}, or {@code null} for what the document says
      * @param now the time to report, or {@code null} for the time it is
      * @param version which Asciidoctor to be
+     * @param log who to tell what there is to say about the document, at any severity, or {@code null}
      */
     public record Options(
             Map<String, Object> attributes,
@@ -64,30 +95,35 @@ public final class Asciidoctor {
             String doctype,
             String backend,
             Instant now,
-            Version version) {
+            Version version,
+            Consumer<Message> log) {
 
         public static Options defaults() {
-            return new Options(Map.of(), SafeMode.SECURE.level(), false, null, null, null, null, Version.MAIN);
+            return new Options(Map.of(), SafeMode.SECURE.level(), false, null, null, null, null, Version.MAIN, null);
         }
 
         public Options withAttributes(Map<String, Object> replacement) {
-            return new Options(replacement, safe, standalone, baseDir, doctype, backend, now, version);
+            return new Options(replacement, safe, standalone, baseDir, doctype, backend, now, version, log);
         }
 
         public Options withSafe(SafeMode mode) {
-            return new Options(attributes, mode.level(), standalone, baseDir, doctype, backend, now, version);
+            return new Options(attributes, mode.level(), standalone, baseDir, doctype, backend, now, version, log);
         }
 
         public Options withStandalone(boolean page) {
-            return new Options(attributes, safe, page, baseDir, doctype, backend, now, version);
+            return new Options(attributes, safe, page, baseDir, doctype, backend, now, version, log);
         }
 
         public Options withVersion(Version which) {
-            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, which);
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, which, log);
+        }
+
+        public Options withLog(Consumer<Message> sink) {
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, version, sink);
         }
 
         public Options withBaseDir(Path dir) {
-            return new Options(attributes, safe, standalone, dir, doctype, backend, now, version);
+            return new Options(attributes, safe, standalone, dir, doctype, backend, now, version, log);
         }
     }
 

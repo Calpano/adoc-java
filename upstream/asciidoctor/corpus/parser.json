@@ -80,6 +80,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 5: id assigned to anchor already in use: in-use"
     ]
   },
   {

@@ -269,6 +269,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: foobaz"
     ]
   },
   {
@@ -318,6 +321,9 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: forward"
     ]
   },
   {
@@ -540,6 +546,10 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: Forward",
+      "INFO: possible invalid reference: Forward"
     ]
   },
   {
@@ -1242,6 +1252,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"#tigers.adoc\">[tigers.adoc]</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers.adoc"
     ]
   },
   {
@@ -1365,6 +1378,10 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: DNE",
+      "INFO: possible invalid reference: DNE"
     ]
   },
   {
@@ -1423,6 +1440,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: foobaz"
     ]
   },
   {
@@ -2855,6 +2875,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"#https://example.com\">Example</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: https://example.com"
     ]
   },
   {
@@ -2965,6 +2988,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"#sections.d/first\">First Section</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: sections.d/first"
     ]
   },
   {
@@ -3008,6 +3034,9 @@
       "<div class=\"paragraph\">",
       "<p>See <a href=\"#\">Links and Stuff</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: "
     ]
   },
   {
@@ -3293,6 +3322,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"#tigers.adoc\">[tigers.adoc]</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers.adoc"
     ]
   },
   {
@@ -3762,6 +3794,9 @@
       "<div class=\"paragraph\">",
       "<p>See <a href=\"#\">[^top]</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: "
     ]
   },
   {
@@ -4141,6 +4176,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"#tigers#\">[tigers#]</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers#"
     ]
   },
   {
@@ -4853,6 +4891,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers"
     ]
   },
   {
@@ -5464,6 +5505,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers"
     ]
   },
   {
@@ -5644,6 +5688,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: foobaz"
     ]
   },
   {
@@ -5996,6 +6043,10 @@
       "<div class=\"title\"><a href=\"#DNE\">[DNE]</a></div>",
       "<p>paragraph text</p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: DNE",
+      "INFO: possible invalid reference: DNE"
     ]
   },
   {
@@ -6146,6 +6197,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers"
     ]
   },
   {
@@ -6297,6 +6351,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: tigers"
     ]
   },
   {
@@ -6311,6 +6368,9 @@
       "<div class=\"paragraph\">",
       "<p>see <a href=\"#C&#43;&#43;\">C&#43;&#43;</a>.</p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: C&#43;&#43;"
     ]
   },
   {
@@ -6517,6 +6577,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"#using-.net-web-services\">Using .NET web services</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: using-.net-web-services"
     ]
   },
   {

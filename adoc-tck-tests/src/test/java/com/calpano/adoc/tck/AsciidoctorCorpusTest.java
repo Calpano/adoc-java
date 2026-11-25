@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -42,7 +43,8 @@ class AsciidoctorCorpusTest {
     /** A directory to write what differs to, for a look at it. */
     private static final String DUMP = System.getProperty("corpus.dump");
 
-    private record Case(String key, String source, JsonNode options, String dir, String expected) {}
+    private record Case(String key, String source, JsonNode options, String dir, String expected,
+            List<String> expectedLog) {}
 
     private static final String HOME = System.getProperty("user.home");
 
@@ -138,14 +140,47 @@ class AsciidoctorCorpusTest {
                             lines(node.get("source")),
                             node.path("options"),
                             node.path("dir").asText("."),
-                            lines(html)));
+                            lines(html),
+                            log(node, version)));
                 }
             }
         }
         return cases;
     }
 
+    private static List<String> log(JsonNode node, String version) {
+        JsonNode log = node.has(version + "-log") ? node.get(version + "-log") : node.path("main-log");
+        List<String> messages = new ArrayList<>();
+        log.forEach(message -> messages.add(message.asText()));
+        return messages;
+    }
+
+    /** What Asciidoctor has to say about the same documents, at every level and in the same order. */
+    @ParameterizedTest
+    @ValueSource(strings = {"main", "release"})
+    void saysWhatAsciidoctorSays(String version) throws IOException {
+        String base = UPSTREAM.toAbsolutePath().normalize().toString();
+        Map<String, List<String>> theirs = new TreeMap<>();
+        Map<String, List<String>> ours = new TreeMap<>();
+        for (Case c : cases(version)) {
+            List<String> log = new ArrayList<>();
+            convert(c, version, message -> log.add(message.toString().replace(base, "{base}")));
+            if (!log.isEmpty()) {
+                ours.put(c.key(), log);
+            }
+            if (!c.expectedLog().isEmpty()) {
+                theirs.put(c.key(), c.expectedLog());
+            }
+        }
+        assertThat(theirs).as("the corpus is not silently empty").hasSizeGreaterThan(100);
+        assertThat(ours).isEqualTo(theirs);
+    }
+
     private static String convert(Case c, String version) {
+        return convert(c, version, null);
+    }
+
+    private static String convert(Case c, String version, Consumer<Asciidoctor.Message> log) {
         Map<String, Object> attributes = new LinkedHashMap<>();
         // What the corpus was rendered with: a fixed home, and no stylesheet inside the page.
         boolean page = c.options().path("standalone").asBoolean()
@@ -175,7 +210,8 @@ class AsciidoctorCorpusTest {
                         doctype.isMissingNode() ? null : doctype.asText(),
                         backend.isMissingNode() ? null : backend.asText(),
                         Instant.EPOCH,
-                        version.equals("main") ? Asciidoctor.Version.MAIN : Asciidoctor.Version.V2_0));
+                        version.equals("main") ? Asciidoctor.Version.MAIN : Asciidoctor.Version.V2_0,
+                        log));
     }
 
     private static String text(String html) {

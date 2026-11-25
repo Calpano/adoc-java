@@ -1126,6 +1126,10 @@
       "<a href=\"#_footnoteref_2\">2</a>. Opinions are my own.",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
     ]
   },
   {
@@ -1438,6 +1442,9 @@
       "<div class=\"paragraph\">",
       "<p>The section <a href=\"#page-break\">[page-break]</a> describes how to add a page break.</p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: page-break"
     ]
   },
   {
@@ -1460,6 +1467,9 @@
       "<div class=\"paragraph\">",
       "<p>The section <a href=\"#page-break\">Page break</a> describes how to add a page break.</p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: page-break"
     ]
   },
   {
@@ -1635,6 +1645,10 @@
       "<a href=\"#_footnoteref_1\">1</a>. Opinions are my own.",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
     ]
   },
   {
@@ -1646,6 +1660,10 @@
       "<div class=\"paragraph\">",
       "<p>A bold statement.<sup class=\"footnoteref red\" title=\"Unresolved footnote reference.\">[foobar]</sup></p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: found deprecated footnoteref macro: footnoteref:[foobar]; use footnote macro with target instead",
+      "WARNING: invalid footnote reference: foobar"
     ]
   },
   {

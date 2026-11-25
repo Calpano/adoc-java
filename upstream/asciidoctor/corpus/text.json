@@ -814,6 +814,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
     ]
   },
   {
@@ -998,6 +1001,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
     ]
   },
   {

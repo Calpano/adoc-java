@@ -31,6 +31,9 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: list item index: expected ii, got iii"
     ]
   },
   {
@@ -65,6 +68,9 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: list item index: expected II, got III"
     ]
   },
   {
@@ -269,6 +275,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "release-log": [
+      "WARNING: <stdin>: line 4: list item index: expected 1, got 7",
+      "WARNING: <stdin>: line 5: list item index: expected 2, got 8"
     ]
   },
   {
@@ -1023,6 +1033,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "release-log": [
+      "WARNING: <stdin>: line 3: list item index: expected I, got IV",
+      "WARNING: <stdin>: line 4: list item index: expected II, got V"
     ]
   },
   {
@@ -1176,6 +1190,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "release-log": [
+      "WARNING: <stdin>: line 3: list item index: expected 1, got 7",
+      "WARNING: <stdin>: line 4: list item index: expected 2, got 8"
     ]
   },
   {
@@ -1222,6 +1240,13 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 4: list item index: expected y, got z"
+    ],
+    "release-log": [
+      "WARNING: <stdin>: line 3: list item index: expected a, got x",
+      "WARNING: <stdin>: line 4: list item index: expected b, got z"
     ]
   },
   {

@@ -104,6 +104,7 @@ final class Rx {
     static final Pattern CELL_SPEC_END =
             rx("[ \\t]+(?:(\\d+(?:\\.\\d*)?|(?:\\d*\\.)?\\d+)([*+]))?([<^>](?:\\.[<^>]?)?|(?:[<^>]?\\.)?[<^>])?([a-z])?$");
     static final Pattern BLOCK_MEDIA_MACRO = rx("^(image|video|audio)::(\\S|\\S.*?\\S)\\[(.+)?\\]$");
+    static final Pattern CUSTOM_BLOCK_MACRO = rx("^(" + W + "[" + WORD + "\\-]*)::(|\\S|\\S.*?\\S)\\[(.+)?\\]$");
     static final Pattern BLOCK_TOC_MACRO = rx("^toc::\\[(.+)?\\]$");
     private static final String ID = "[" + ALPHA + "_:][" + WORD + "\\-:.]*";
     static final Pattern INLINE_ANCHOR =
@@ -187,11 +188,12 @@ final class Rx {
             return new Quoting(
                     quotes,
                     compat,
-                    rxm("((?:^|[^" + WORD + ";:\\\\])(?=(\\[)|\\+)|\\\\(?=\\[)|(?=\\\\\\+))(?:\\2(x-|" + inside
-                            + "+ x-)\\]|(?:" + attrs + ")?(?=(\\\\)?\\+))(\\5?(\\+|`)(\\S|\\S.*?\\S)\\7)(?!" + W + ")"),
+                    rxm("((?:^|[^" + WORD + ";:\\\\])(?=\\[|\\+)|\\\\(?=\\[)|(?=\\\\\\+))(?:(?<!\\\\)()\\[(x-|" + inside
+                            + "+ x-)\\](?=[+`])|(?:" + attrs + ")?(?=\\\\?\\+))((\\\\)?(\\+|`)(\\S|\\S.*?\\S)\\7)(?!" + W + ")"),
+                    // Ruby's version captures inside lookaheads, where Java keeps what an earlier attempt found.
                     // The old-style alternative [x-]`text` needs a backtick after the attributes.
                     rxm("(^|[^`" + WORD + "])(?:(\\Z)()|" + attrs
-                            + "(?:(?=(\\\\)))?)?(\\5?(`)([^`\\s]|[^`\\s].*?\\S)\\7)(?![`" + WORD + "])"),
+                            + "|(?!\\\\))((\\\\)?(`)([^`\\s]|[^`\\s].*?\\S)\\7)(?![`" + WORD + "])"),
                     rxm("(?:(?:(\\\\?)" + attrs + ")?(\\\\{0,2})(\\+\\+\\+?|\\$\\$)(.*?)\\4"
                             + "|(\\\\?)pass:([a-z]+(?:,[a-z-]+)*)?\\[(|.*?[^\\\\])\\])"));
         }

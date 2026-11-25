@@ -1,6 +1,9 @@
 package com.calpano.adoc.asciidoctor;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,18 +27,22 @@ final class PreprocessorReader extends Reader {
     private record Frame(
             List<String> lines, String file, String dir, String path, int lineno, Depth depth, boolean processLines) {}
 
-    private record Conditional(String target, boolean skip, boolean skipping) {}
+    private record Conditional(String name, String target, String expression, boolean skip, boolean skipping) {}
 
-    private record Tag(String name, boolean select) {}
+    private record Tag(String name, boolean select, int lineno) {}
 
     private final Document document;
     private final Deque<Frame> includeStack = new ArrayDeque<>();
     private final Deque<Conditional> conditionals = new ArrayDeque<>();
     private boolean skipping;
+    private Deque<Conditional> savedConditionals;
+    private Deque<Frame> savedIncludes;
+    private boolean savedSkipping;
+    private Depth savedDepth;
     private Depth maxDepth;
 
     PreprocessorReader(Document document, List<String> data, Cursor cursor) {
-        super(List.of(), cursor);
+        super(List.of(), cursor, document.log);
         this.document = document;
         List<String> prepared = new ArrayList<>(data);
         if (document.attributes.get("skip-front-matter") != null) {
@@ -70,11 +77,39 @@ final class PreprocessorReader extends Reader {
             return line;
         }
         if (includeStack.isEmpty()) {
-            conditionals.clear();
+            while (!conditionals.isEmpty()) {
+                Conditional open = conditionals.removeLast();
+                log.error(cursorAtPrevLine(), "detected unterminated preprocessor conditional directive: " + open.name()
+                        + "::" + orEmpty(open.target()) + "[" + orEmpty(open.expression()) + "]");
+            }
             return null;
         }
         popInclude();
         return peekLine(direct);
+    }
+
+    @Override
+    void save() {
+        super.save();
+        savedConditionals = new ArrayDeque<>(conditionals);
+        savedIncludes = new ArrayDeque<>(includeStack);
+        savedSkipping = skipping;
+        savedDepth = maxDepth;
+    }
+
+    @Override
+    void restoreSave() {
+        super.restoreSave();
+        conditionals.clear();
+        conditionals.addAll(savedConditionals);
+        includeStack.clear();
+        includeStack.addAll(savedIncludes);
+        skipping = savedSkipping;
+        maxDepth = savedDepth;
+    }
+
+    private static String orEmpty(String text) {
+        return text == null ? "" : text;
     }
 
     @Override
@@ -216,11 +251,18 @@ final class PreprocessorReader extends Reader {
         boolean noTarget = rawTarget.isEmpty();
         String target = rawTarget.toLowerCase(java.util.Locale.ROOT);
         Attrs attrs = document.attributes;
+        String malformed = "malformed preprocessor directive - ";
         if (name.equals("endif")) {
-            if (text == null && !conditionals.isEmpty()
-                    && (noTarget || target.equals(conditionals.peek().target()))) {
+            if (text != null) {
+                log.error(cursor(), malformed + "text not permitted: endif::" + target + "[" + text + "]");
+            } else if (conditionals.isEmpty()) {
+                log.error(cursor(), "unmatched preprocessor directive: endif::" + target + "[]");
+            } else if (noTarget || target.equals(conditionals.peek().target())) {
                 conditionals.pop();
                 skipping = !conditionals.isEmpty() && conditionals.peek().skipping();
+            } else {
+                log.error(cursor(), "mismatched preprocessor directive: endif::" + target + "[], expected endif::"
+                        + orEmpty(conditionals.peek().target()) + "[]");
             }
             return;
         }
@@ -237,6 +279,7 @@ final class PreprocessorReader extends Reader {
             switch (name) {
                 case "ifdef" -> {
                     if (noTarget) {
+                        log.error(cursor(), malformed + "missing target: ifdef::[" + orEmpty(text) + "]");
                         return;
                     }
                     skip = !(",".equals(delimiter)
@@ -247,6 +290,7 @@ final class PreprocessorReader extends Reader {
                 }
                 case "ifndef" -> {
                     if (noTarget) {
+                        log.error(cursor(), malformed + "missing target: ifndef::[" + orEmpty(text) + "]");
                         return;
                     }
                     skip = ",".equals(delimiter)
@@ -256,8 +300,15 @@ final class PreprocessorReader extends Reader {
                                     : attrs.has(target);
                 }
                 default -> {
-                    Matcher m = noTarget && text != null ? Rx.match(Rx.EVAL_EXPRESSION, Str.strip(text)) : null;
+                    if (!noTarget) {
+                        log.error(cursor(), malformed + "target not permitted: ifeval::" + target + "[" + orEmpty(text)
+                                + "]");
+                        return;
+                    }
+                    Matcher m = text != null ? Rx.match(Rx.EVAL_EXPRESSION, Str.strip(text)) : null;
                     if (m == null) {
+                        log.error(cursor(), malformed + (text == null ? "missing" : "invalid")
+                                + " expression: ifeval::[" + orEmpty(text) + "]");
                         return;
                     }
                     skip = !compare(value(m.group(1)), m.group(2), value(m.group(3)));
@@ -266,7 +317,7 @@ final class PreprocessorReader extends Reader {
         }
         if (name.equals("ifeval")) {
             skipping = skipping || skip;
-            conditionals.push(new Conditional(null, skip, skipping));
+            conditionals.push(new Conditional(name, null, text, skip, skipping));
         } else if (text != null) {
             if (!skipping && !skip) {
                 replaceNextLine(Str.rstrip(text));
@@ -277,7 +328,7 @@ final class PreprocessorReader extends Reader {
             }
         } else {
             skipping = skipping || skip;
-            conditionals.push(new Conditional(target, skip, skipping));
+            conditionals.push(new Conditional(name, target, null, skip, skipping));
         }
     }
 
@@ -334,6 +385,10 @@ final class PreprocessorReader extends Reader {
         };
     }
 
+    private boolean missesAttribute(String target) {
+        return document.subAttributes(target + " ", "drop-line", true).isEmpty();
+    }
+
     /** Whether the directive was dealt with; otherwise the line stays as it is. */
     private boolean include(String target, String attrlist) {
         String expanded = target;
@@ -342,10 +397,21 @@ final class PreprocessorReader extends Reader {
             String missing = document.attributes.str("attribute-missing", "skip");
             expanded = document.subAttributes(target, missing.equals("warn") ? "drop-line" : missing);
             if (expanded.isEmpty()) {
-                if (missing.equals("drop-line") && document.subAttributes(target + " ", "drop-line").isEmpty()
-                        || document.parseAttributes(attrlist, List.of(), null, true).get("optional-option") != null) {
+                String directive = ": include::" + target + "[" + list + "]";
+                if (missing.equals("drop-line") && missesAttribute(target)) {
+                    log.info(cursor(), "include dropped due to missing attribute" + directive);
+                    shift();
+                    return true;
+                }
+                boolean optional =
+                        document.parseAttributes(attrlist, List.of(), null, true).get("optional-option") != null;
+                String why = "include dropped " + (missing.equals("warn") && missesAttribute(target)
+                        ? "due to missing attribute" : "because resolved target is blank") + directive;
+                if (optional) {
+                    log.info(cursor(), "optional " + why);
                     shift();
                 } else {
+                    log.warn(cursor(), why);
                     replaceNextLine("Unresolved directive in " + path + " - include::" + target + "[" + list + "]");
                 }
                 return true;
@@ -355,35 +421,46 @@ final class PreprocessorReader extends Reader {
             linkInstead(expanded, attrlist);
             return true;
         }
-        if (maxDepth == null || includeStack.size() >= maxDepth.curr()) {
+        if (maxDepth == null) {
+            return false;
+        }
+        if (includeStack.size() >= maxDepth.curr()) {
+            log.error(cursor(), "maximum include depth of " + maxDepth.rel() + " exceeded");
             return false;
         }
         Attrs attrs = document.parseAttributes(attrlist, List.of(), null, true);
         if (Str.uriish(expanded)) {
+            if (document.hasAttr("allow-uri-read")) {
+                log.error(cursor(), "include uri not readable: " + expanded);
+            } else if (!document.v20) {
+                log.warn(cursor(), "cannot include contents of URI: " + expanded
+                        + " (allow-uri-read attribute not enabled)");
+            }
             linkInstead(expanded, attrlist);
             return true;
         }
-        String includePath = document.normalizeSystemPath(expanded, dir, null);
+        String includePath = document.normalizeSystemPath(expanded, dir, "include file");
         String unresolved = "Unresolved directive in " + path + " - include::" + expanded + "[" + list + "]";
         Path on = Path.of(includePath);
         if (!Files.isRegularFile(on)) {
             if (attrs.get("optional-option") != null) {
+                log.info(cursor(), "optional include dropped because include file not found: " + includePath);
                 shift();
             } else {
+                log.error(cursor(), "include file not found: " + includePath);
                 replaceNextLine(unresolved);
             }
             return true;
         }
-        String content;
+        List<String> all;
         try {
-            content = Files.readString(on, charset(attrs.str("encoding")));
+            all = rawLines(Files.readAllBytes(on), charset(attrs.str("encoding")));
         } catch (IOException unreadable) {
+            log.error(cursor(), "include file not readable: " + includePath);
             replaceNextLine(unresolved);
             return true;
         }
         String relative = document.paths.relativePath(includePath, document.baseDir);
-        shift();
-        List<String> all = rawLines(content);
         if (attrlist != null && attrs.has("lines") && lineNumbers(attrs.str("lines")) != null) {
             TreeSet<Integer> numbers = lineNumbers(attrs.str("lines"));
             boolean open = numbers.contains(Integer.MAX_VALUE);
@@ -396,21 +473,33 @@ final class PreprocessorReader extends Reader {
                     selected.add(all.get(n - 1));
                 }
             }
-            if (offset > 0) {
-                attrs.put("partial-option", "");
-                pushInclude(selected, includePath, relative, offset, attrs);
-            }
+            attrs.put("partial-option", "");
+            takeInclude(selected, includePath, relative, offset, attrs, unresolved);
         } else if (attrlist != null && !attrs.has("lines") && tags(attrs) != null) {
-            includeTags(all, tags(attrs), includePath, relative, attrs);
+            includeTags(all, tags(attrs), includePath, relative, attrs, unresolved);
         } else {
-            pushInclude(all, includePath, relative, 1, attrs);
+            takeInclude(all, includePath, relative, 1, attrs, unresolved);
         }
         return true;
     }
 
-    private static java.nio.charset.Charset charset(String name) {
+    /** Puts the selected lines in the place of the directive, unless there is one that is not text. */
+    private void takeInclude(
+            List<String> selected, String includePath, String relative, int offset, Attrs attrs, String unresolved) {
+        if (selected.contains(null)) {
+            log.error(cursor(), "include file not readable: " + includePath);
+            replaceNextLine(unresolved);
+            return;
+        }
+        shift();
+        if (offset > 0) {
+            pushInclude(selected, includePath, relative, offset, attrs);
+        }
+    }
+
+    private static Charset charset(String name) {
         try {
-            return name == null ? StandardCharsets.UTF_8 : java.nio.charset.Charset.forName(name);
+            return name == null ? StandardCharsets.UTF_8 : Charset.forName(name);
         } catch (IllegalArgumentException unknown) {
             return StandardCharsets.UTF_8;
         }
@@ -418,17 +507,30 @@ final class PreprocessorReader extends Reader {
 
     private void linkInstead(String target, String attrlist) {
         String to = target.contains(" ") ? "pass:c[" + target + "]" : target;
-        String attrs = document.compatMode
+        String attrs = (document.v20 ? document.hasAttr("compat-mode") : document.compatMode)
                 ? attrlist == null || document.v20 ? "" : attrlist
                 : "role=include" + (attrlist == null || document.v20 ? "" : "," + attrlist);
         replaceNextLine("link:" + to + "[" + attrs + "]");
     }
 
-    private static List<String> rawLines(String content) {
-        String text = content.startsWith("﻿") ? content.substring(1) : content;
-        List<String> lines = Str.splitAll(text, "\n");
-        if (text.endsWith("\n")) {
-            lines.removeLast();
+    /** The lines of a file; one that is not text in the charset is {@code null}, and harmless until selected. */
+    private static List<String> rawLines(byte[] content, Charset charset) {
+        List<String> lines = new ArrayList<>();
+        int start = content.length > 2 && content[0] == (byte) 0xEF && content[1] == (byte) 0xBB
+                        && content[2] == (byte) 0xBF
+                ? 3
+                : 0;
+        while (start < content.length) {
+            int end = start;
+            while (end < content.length && content[end] != '\n') {
+                end++;
+            }
+            try {
+                lines.add(charset.newDecoder().decode(ByteBuffer.wrap(content, start, end - start)).toString());
+            } catch (CharacterCodingException notText) {
+                lines.add(null);
+            }
+            start = end + 1;
         }
         return lines;
     }
@@ -474,7 +576,11 @@ final class PreprocessorReader extends Reader {
     }
 
     private void includeTags(
-            List<String> all, Map<String, Boolean> tags, String includePath, String relative, Attrs attrs) {
+            List<String> all, Map<String, Boolean> tags, String includePath, String relative, Attrs attrs,
+            String unresolved) {
+        Cursor at = cursor();
+        String of = " of include file: " + includePath;
+        Set<String> found = new HashSet<>();
         boolean baseSelect;
         Boolean wildcard = null;
         if (tags.containsKey("**")) {
@@ -502,7 +608,7 @@ final class PreprocessorReader extends Reader {
         int offset = 0;
         for (int n = 1; n <= all.size(); n++) {
             String line = all.get(n - 1);
-            Matcher m = line.contains("::") && line.contains("[]") ? Rx.match(Rx.TAG_DIRECTIVE, line) : null;
+            Matcher m = line != null && line.contains("::") && line.contains("[]") ? Rx.match(Rx.TAG_DIRECTIVE, line) : null;
             if (m != null) {
                 String tag = m.group(2);
                 if (m.group(1) != null) {
@@ -511,34 +617,49 @@ final class PreprocessorReader extends Reader {
                         active = stack.isEmpty() ? null : stack.getLast().name();
                         select = stack.isEmpty() ? baseSelect : stack.getLast().select();
                     } else if (tags.containsKey(tag)) {
-                        for (int i = stack.size() - 1; i >= 0; i--) {
-                            if (stack.get(i).name().equals(tag)) {
-                                stack.remove(i);
-                                break;
-                            }
+                        int i = stack.size() - 1;
+                        while (i >= 0 && !stack.get(i).name().equals(tag)) {
+                            i--;
+                        }
+                        if (i >= 0) {
+                            stack.remove(i);
+                            log.warn(at, "mismatched end tag (expected '" + active + "' but found '" + tag + "') at line "
+                                    + n + of);
+                        } else {
+                            log.warn(at, "unexpected end tag '" + tag + "' at line " + n + of);
                         }
                     }
                 } else if (tags.containsKey(tag)) {
                     select = tags.get(tag);
+                    if (select) {
+                        found.add(tag);
+                    }
                     active = tag;
-                    stack.add(new Tag(tag, select));
+                    stack.add(new Tag(tag, select, n));
                 } else if (wildcard != null) {
                     select = (active == null || select) && wildcard;
                     active = tag;
-                    stack.add(new Tag(tag, select));
+                    stack.add(new Tag(tag, select, n));
                 }
             } else if (select) {
                 offset = offset == 0 ? n : offset;
                 selected.add(line);
             }
         }
-        tags.values().removeIf(wanted -> !wanted);
-        if (offset > 0) {
-            if (!(baseSelect && !Boolean.FALSE.equals(wildcard) && tags.isEmpty())) {
-                attrs.put("partial-option", "");
-            }
-            pushInclude(selected, includePath, relative, offset, attrs);
+        for (Tag open : stack) {
+            log.warn(at, "detected unclosed tag '" + open.name() + "' starting at line " + open.lineno() + of);
         }
+        tags.values().removeIf(wanted -> !wanted);
+        List<String> missing = new ArrayList<>(tags.keySet());
+        missing.removeAll(found);
+        if (!missing.isEmpty()) {
+            log.warn(at, "tag" + (missing.size() > 1 ? "s" : "") + " '" + String.join(", ", missing)
+                    + "' not found in include file: " + includePath);
+        }
+        if (!(baseSelect && !Boolean.FALSE.equals(wildcard) && tags.isEmpty())) {
+            attrs.put("partial-option", "");
+        }
+        takeInclude(selected, includePath, relative, offset, attrs, unresolved);
     }
 
     private List<String> skipFrontMatter(List<String> data) {

@@ -72,7 +72,10 @@
     "source": [
       "include::fixtures/include-file.adoc[tag=no-such-tag]"
     ],
-    "main": []
+    "main": [],
+    "main-log": [
+      "WARNING: <stdin>: line 1: tag 'no-such-tag' not found in include file: {base}/test/fixtures/include-file.adoc"
+    ]
   },
   {
     "name": "should_replace_include_directive_that_references_missing_file_with_message",
@@ -150,6 +153,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/no-such-file.adoc"
     ]
   },
   {
@@ -273,6 +279,9 @@
     ],
     "main": [
       "a"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: unexpected end tag 'a' at line 4 of include file: {base}/test/fixtures/unexpected-end-tag.adoc"
     ]
   },
   {
@@ -318,6 +327,9 @@
       "<div class=\"paragraph\">",
       "<p>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</p>",
       "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc"
     ]
   },
   {
@@ -430,6 +442,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/{no-such-file}"
     ]
   },
   {
@@ -569,6 +584,9 @@
     ],
     "main": [
       "a"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: detected unclosed tag 'a' starting at line 2 of include file: {base}/test/fixtures/unclosed-tag.adoc"
     ]
   },
   {
@@ -589,6 +607,12 @@
       "<p>Unresolved directive in &lt;stdin&gt; - include::not-a-file.adoc<br>",
       "<a href=\"http://example.org/team.adoc\" class=\"bare\">http://example.org/team.adoc</a></p>",
       "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 4: include file not found: {base}/test/fixtures/not-a-file.adoc +\nhttp:/example.org/team.adoc"
+    ],
+    "release-log": [
+      "ERROR: <stdin>: line 4: include file not found: {base}/test/fixtures/not-a-file.adoc +\nhttp://example.org/team.adoc"
     ]
   },
   {
@@ -893,6 +917,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/no-such-file.adoc"
     ]
   },
   {
@@ -930,6 +957,9 @@
       "<div class=\"paragraph\">",
       "<p>include::[]</p>",
       "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 1: unknown name for block macro: include"
     ]
   },
   {
@@ -990,6 +1020,9 @@
     "main": [
       "a",
       "b"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: mismatched end tag (expected 'b' but found 'a') at line 5 of include file: {base}/test/fixtures/mismatched-end-tag.adoc"
     ]
   },
   {
@@ -1214,7 +1247,11 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://example.org/team.adoc\" class=\"bare include\">http://example.org/team.adoc</a></p>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: http://example.org/team.adoc (allow-uri-read attribute not enabled)"
+    ],
+    "release-log": []
   },
   {
     "name": "include_directive_selects_all_lines_except_tags_which_are_negated_when_value_only_contains_negated_tags",
@@ -1263,7 +1300,11 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://example.org/dist/info.adoc\" class=\"bare\">https://example.org/dist/info.adoc</a></p>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)"
+    ],
+    "release-log": []
   },
   {
     "name": "include_directive_selects_lines_inside_tags_when_value_of_tags_attribute_is_wildcard_and_tag_surrounds_content",
@@ -1835,6 +1876,9 @@
       "<div class=\"paragraph\">",
       "<p>include::include-file.adoc[]</p>",
       "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 3: unknown name for block macro: include"
     ]
   },
   {
@@ -1878,7 +1922,11 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://example.org/no such file.adoc\" class=\"bare include\">https://example.org/no such file.adoc</a></p>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/no such file.adoc (allow-uri-read attribute not enabled)"
+    ],
+    "release-log": []
   },
   {
     "name": "include_directive_ignores_lines_attribute_if_empty",
@@ -1931,7 +1979,10 @@
       "include::fixtures/include-file.adoc[tags=no-such-tag-b;no-such-tag-a]",
       "++++"
     ],
-    "main": []
+    "main": [],
+    "main-log": [
+      "WARNING: <stdin>: line 2: tags 'no-such-tag-b, no-such-tag-a' not found in include file: {base}/test/fixtures/include-file.adoc"
+    ]
   },
   {
     "name": "include_directive_is_disabled_when_max_include_depth_attribute_is_0",
@@ -1949,6 +2000,9 @@
       "<div class=\"paragraph\">",
       "<p>include::include-file.adoc[]</p>",
       "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 1: unknown name for block macro: include"
     ]
   },
   {
@@ -2401,7 +2455,11 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://example.org/dist/info.adoc\" class=\"bare include\">https://example.org/dist/info.adoc</a></p>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)"
+    ],
+    "release-log": []
   },
   {
     "name": "include_directive_does_not_select_lines_inside_tag_that_has_been_included_then_excluded",
@@ -2436,7 +2494,11 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://example.org/dist/info.adoc\" class=\"bare include\">https://example.org/dist/info.adoc</a></p>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)"
+    ],
+    "release-log": []
   },
   {
     "name": "include_directive_ignores_spaces_between_line_ranges_in_quoted_attribute_value",
@@ -2544,6 +2606,9 @@
       "<div class=\"paragraph\">",
       "<p>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</p>",
       "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc"
     ]
   }
 ]

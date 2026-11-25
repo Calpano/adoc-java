@@ -191,6 +191,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: partintro block can only be used when doctype is book and must be a child of a book part. Excluding block content."
     ]
   },
   {
@@ -461,6 +464,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: partintro block can only be used when doctype is book and must be a child of a book part. Excluding block content."
     ]
   },
   {
@@ -753,6 +759,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: abstract block cannot be used in a document without a doctitle when doctype is book. Excluding block content."
     ]
   },
   {
@@ -2573,6 +2582,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 2: unknown style for open block: foo"
     ]
   },
   {
@@ -2616,7 +2628,11 @@
       "alert(\"Hello, World!\")",
       "<sub>~</sub>~</p>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 7: unterminated open block"
+    ],
+    "release-log": []
   },
   {
     "name": "SourceCode.should_allow_source_style_to_be_specified_on_literal_block",
@@ -3567,7 +3583,11 @@
       "</div>",
       "</body>",
       "</html>"
-    ]
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 2: unknown style for open block: sidebar"
+    ],
+    "release-log": []
   },
   {
     "name": "OpenBlocks.can_nest_open_blocks_using_variant",
@@ -3816,6 +3836,9 @@
       "<div class=\"paragraph\">",
       "<p>before comment block</p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 3: unterminated comment block"
     ]
   },
   {
@@ -4004,6 +4027,9 @@
       "<div class=\"paragraph\">",
       "<p>supposed to be after sidebar block, except it got swallowed by block comment</p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 4: unterminated comment block"
     ]
   },
   {
@@ -4951,6 +4977,9 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 5: no callout found for <1>"
     ]
   },
   {
@@ -6216,6 +6245,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 3: unterminated example block"
     ]
   },
   {
@@ -6703,6 +6735,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 2: level 0 sections can only be used when doctype is book"
     ]
   },
   {
@@ -6783,6 +6818,9 @@
       "<span class=\"alt\">Alt Text</span>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: SVG does not exist or cannot be read: {base}/no-such-image.svg"
     ]
   },
   {
@@ -6832,6 +6870,9 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: bogus"
     ]
   },
   {
@@ -6905,7 +6946,10 @@
       "",
       "image::{bogus}[]"
     ],
-    "main": []
+    "main": [],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: bogus"
+    ]
   },
   {
     "name": "Images.can_convert_block_image_with_caption",
@@ -7486,7 +7530,11 @@
       "<img src=\"data:image/svg+xml;base64,invalid\" alt=\"svg\">",
       "</div>",
       "</div>"
-    ]
+    ],
+    "main-log": [
+      "WARNING: could not decode contents of SVG data URI: data:image/svg+xml;base64,invalid"
+    ],
+    "release-log": []
   },
   {
     "name": "Images.converts_to_alt_text_for_SVG_with_inline_option_set_if_SVG_cannot_be_read",
@@ -7507,6 +7555,12 @@
       "<span class=\"alt\">Alt Text</span>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: document.adoc: SVG does not exist or cannot be read: {base}/no-such-image.svg"
+    ],
+    "release-log": [
+      "WARNING: <stdin>: SVG does not exist or cannot be read: {base}/no-such-image.svg"
     ]
   },
   {
@@ -10215,6 +10269,9 @@
       "eof</pre>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 3: unterminated listing block"
     ]
   },
   {

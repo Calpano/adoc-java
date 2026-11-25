@@ -33,6 +33,10 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 8: callout list item index: expected 2, got 3",
+      "WARNING: <stdin>: line 8: no callout found for <2>"
     ]
   },
   {
@@ -146,6 +150,9 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 4: no callout found for <1>"
     ]
   },
   {
@@ -175,6 +182,9 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 4: no callout found for <1>"
     ]
   },
   {

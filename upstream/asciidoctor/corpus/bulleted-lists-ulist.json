@@ -4345,6 +4345,9 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 3: unterminated example block"
     ]
   },
   {

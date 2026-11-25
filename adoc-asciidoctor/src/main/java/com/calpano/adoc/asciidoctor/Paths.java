@@ -9,9 +9,11 @@ final class Paths {
     private record Parts(List<String> segments, String root) {}
 
     private final boolean v20;
+    private final Log log;
     private final String workingDir = System.getProperty("user.dir").replace('\\', '/');
 
-    Paths(boolean v20) {
+    Paths(boolean v20, Log log) {
+        this.log = log;
         this.v20 = v20;
     }
 
@@ -65,28 +67,39 @@ final class Paths {
 
     private String expand(String path) {
         Parts parts = partition(path, false);
-        return join(path.contains("..") ? climb(parts.segments(), 0) : parts.segments(), parts.root());
+        return join(path.contains("..") ? climb(parts.segments(), 0, null) : parts.segments(), parts.root());
     }
 
-    /** Resolves {@code ..}, never climbing above the first {@code keep} segments. */
-    private static List<String> climb(List<String> segments, int keep) {
+    /**
+     * Resolves {@code ..}, never climbing above the first {@code keep} segments.
+     *
+     * @param complaint what to say when it would have to, or {@code null} for nothing
+     */
+    private List<String> climb(List<String> segments, int keep, String complaint) {
         List<String> out = new ArrayList<>();
+        boolean warned = complaint == null;
         for (String segment : segments) {
             if (!segment.equals("..")) {
                 out.add(segment);
             } else if (out.size() > keep) {
                 out.removeLast();
+            } else if (!warned) {
+                log.warn(complaint);
+                warned = true;
             }
         }
         return out;
     }
 
-    String systemPath(String target, String start, String jail) {
+    /** @param name what the path is, for messages */
+    String systemPath(String target, String start, String jail, String name) {
+        String outside = name + " is outside of jail; recovering automatically";
         List<String> targetSegments = new ArrayList<>();
         if (target != null) {
             if (root(target)) {
                 String path = expand(target);
                 if (jail != null && descendsFrom(path, jail) < 0) {
+                    log.warn(outside);
                     List<String> all = new ArrayList<>(partition(jail, false).segments());
                     all.addAll(partition(path, false).segments());
                     return join(all, partition(jail, false).root());
@@ -118,10 +131,12 @@ final class Paths {
         resolved.addAll(targetSegments);
         List<String> jailSegments = jail == null ? List.of() : partition(jail, false).segments();
         if (resolved.contains("..")) {
-            resolved = climb(resolved, jailSegments.size());
+            resolved = climb(resolved, jailSegments.size(), jail == null
+                    ? null : name + " has illegal reference to ancestor of jail; recovering automatically");
         }
         String path = join(resolved, startParts.root());
         if (recheck && descendsFrom(path, jail) < 0) {
+            log.warn(outside);
             List<String> all = new ArrayList<>(jailSegments);
             all.addAll(targetSegments);
             return join(all, startParts.root());

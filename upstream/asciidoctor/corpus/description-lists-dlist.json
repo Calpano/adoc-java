@@ -1398,6 +1398,9 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: unresolved"
     ]
   },
   {
@@ -3933,6 +3936,9 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 4: id assigned to bibliography anchor already in use: Fowler"
     ]
   },
   {

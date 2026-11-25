@@ -66,7 +66,7 @@ class Block extends Node {
         }
         String custom = attributes.str("subs");
         if (custom != null) {
-            List<String> resolved = resolveSubs(custom, false, defaults);
+            List<String> resolved = resolveSubs(custom, false, defaults, context);
             subs = resolved == null ? new ArrayList<>() : new ArrayList<>(resolved);
         } else {
             subs = new ArrayList<>(defaults);

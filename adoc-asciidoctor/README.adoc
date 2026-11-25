@@ -11,6 +11,12 @@ MIT-licensed; its notice is in `src/main/resources/META-INF/LICENSE-asciidoctor`
 is asked with `document.v20` where it happens. When a release replaces 2.0.26, that goes.
 
 Not ported: extensions, custom converters and templates, highlighters that run on the server, the
-DocBook and man page backends, reading from the network, and log messages.
+DocBook and man page backends, and reading from the network.
 
-`AsciidoctorCorpusTest` in `adoc-tck-tests` measures it.
+Asciidoctor fails on a document that includes a file which is not text. We log that the file is not
+readable and go on.
+
+Messages go to `Options.log`, in Asciidoctor's words, at its severities and with its source locations.
+
+`AsciidoctorCorpusTest` in `adoc-tck-tests` measures it. `scripts/asciidoctor-fuzz/fuzz.sh` compares
+with Asciidoctor itself, over documents spliced together from the corpus.

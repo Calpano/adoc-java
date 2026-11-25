@@ -1190,6 +1190,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 5: dropping cells from incomplete row detected end of table"
     ]
   },
   {
@@ -1869,6 +1872,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 3: unterminated table block"
     ]
   },
   {
@@ -2303,6 +2309,9 @@
     "main": [
       "<table class=\"tableblock frame-all grid-all stretch\">",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 3: dropping cell because it exceeds specified number of columns"
     ]
   },
   {
@@ -2525,6 +2534,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 2: table missing leading separator; recovering automatically"
     ]
   },
   {
@@ -3177,6 +3189,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 3: dropping cell because it exceeds specified number of columns"
     ]
   },
   {
@@ -3273,6 +3288,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 3: dropping cell because it exceeds specified number of columns"
     ]
   },
   {
@@ -5406,6 +5424,9 @@
       "<div class=\"paragraph\">",
       "<p>eof</p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 9: unterminated example block"
     ]
   },
   {
@@ -6317,6 +6338,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 3: dropping cell because it exceeds specified number of columns"
     ]
   },
   {
@@ -8559,6 +8583,9 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 3: unclosed quote in CSV data; setting cell to empty"
     ]
   }
 ]

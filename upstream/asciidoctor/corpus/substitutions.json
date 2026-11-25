@@ -748,6 +748,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x^2\\$</p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: invalid substitution type for stem macro: bogus"
     ]
   },
   {
@@ -3330,6 +3333,9 @@
       "<div class=\"paragraph\">",
       "<p>++</p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: invalid substitution type for passthrough macro: bogus"
     ]
   },
   {
@@ -4460,6 +4466,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. Commentary on this sentence.",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: found deprecated footnoteref macro: footnoteref:[fn1,Commentary on this sentence.]; use footnote macro with target instead"
     ]
   },
   {
@@ -5076,6 +5085,9 @@
       "<div class=\"paragraph\">",
       "<p>Sentence text.<sup class=\"footnoteref red\" title=\"Unresolved footnote reference.\">[ex1]</sup></p>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: invalid footnote reference: ex1"
     ]
   },
   {
@@ -5462,6 +5474,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. <a href=\"#_install\">install</a>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: _install"
     ]
   },
   {
@@ -5967,6 +5982,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. <a href=\"#_install\">install</a>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: _install"
     ]
   },
   {

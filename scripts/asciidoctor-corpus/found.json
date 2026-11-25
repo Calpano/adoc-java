@@ -1,0 +1,112 @@
+[
+  {
+    "name": "untitled-manpage-page",
+    "source": "text",
+    "options": {
+      "standalone": true,
+      "doctype": "manpage"
+    }
+  },
+  {
+    "name": "anchor-in-text-folded-into-list-item",
+    "source": ". one\n[[tigers]]Tigers roam here.\n\nsee <<tigers>>\n\n[[tigers]]Twice.",
+    "options": {}
+  },
+  {
+    "name": "anchor-with-escaped-bracket-used-twice",
+    "source": "text\nanchor:foo[b[a\\]r]about\nanchor:foo[b[a\\]r]about",
+    "options": {}
+  },
+  {
+    "name": "conditional-open-when-manpage-header-is-reread",
+    "source": "Section Title\nifdef::asciidoctor[]\n-------------\nendif::[]\ntext",
+    "options": {
+      "doctype": "manpage"
+    }
+  },
+  {
+    "name": "escaped-old-monospace-after-a-bracket",
+    "source": "[[tigers,\"Tigers roam\"]]Tigers roam here.\n\\[x-]`foo +bar+ baz`",
+    "options": {}
+  },
+  {
+    "name": "single-slash-is-no-comment",
+    "source": "* item\n\n/\n== Section\n\ntext",
+    "options": {}
+  },
+  {
+    "name": "author-is-substituted-after-first-name",
+    "source": "= T\n{counter:x} is not {counter:x}\n\ntext",
+    "options": {
+      "standalone": true
+    }
+  },
+  {
+    "name": "image-title-is-converted-late",
+    "source": "[#p1]\n.<<DNE>>\nimage::a.png[]",
+    "options": {}
+  },
+  {
+    "name": "missing-image-in-2.0-inline-svg",
+    "source": "= T\n:data-uri:\n\nimage::no.svg[opts=inline]\n\nimage::no.svg[opts=interactive,fallback=no.png]",
+    "options": {
+      "safe": 1
+    }
+  },
+  {
+    "name": "secure-include-in-compat-mode",
+    "source": "Title\n=====\n\n:compat-mode!:\n\ninclude::a.adoc[]",
+    "options": {}
+  },
+  {
+    "name": "style-attribute-mistakes",
+    "source": "[#a#b.]\ntext\n\n[%]\ntext",
+    "options": {}
+  },
+  {
+    "name": "autowidth-columns-too-wide",
+    "source": "[cols=\"60,60,~\"]\n|===\n|a |b |c\n|===",
+    "options": {}
+  },
+  {
+    "name": "cell-dropped-after-blank-lines",
+    "source": "[cols=1]\n|===\n2+a|\n\n* x\n|===",
+    "options": {}
+  },
+  {
+    "name": "table-format-unknown",
+    "source": "[format=xsv]\n|===\n|a\n|===",
+    "options": {}
+  },
+  {
+    "name": "content-outside-of-partintro",
+    "source": "= T\n:doctype: book\n\n= Part\n\n[partintro]\n--\nintro\n--\n\nmore\n\n== Chapter",
+    "options": {}
+  },
+  {
+    "name": "manpage-without-name",
+    "source": "= cmd(1)\n\n== NAME\n\ntext",
+    "options": {
+      "doctype": "manpage"
+    }
+  },
+  {
+    "name": "include-outside-of-jail",
+    "source": "include::../../../no.adoc[]",
+    "options": {
+      "safe": 1
+    }
+  },
+  {
+    "name": "include-attribute-missing",
+    "source": "include::{no}.adoc[]\n\n:attribute-missing: warn\n\ninclude::{no}.adoc[]\n\ninclude::{no}.adoc[opts=optional]\n\n:attribute-missing: drop-line\n\ninclude::{no}.adoc[]\n\n:attribute-missing: drop\n\ninclude::{no}[]",
+    "options": {
+      "safe": 1
+    }
+  },
+  {
+    "name": "callout-list-then-taken-id",
+    "source": "----\na <1>\n----\n[#x]\n<1> one\n<2> two\n\n[#x]\ntext",
+    "options": {}
+  }
+]

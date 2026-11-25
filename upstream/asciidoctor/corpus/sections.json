@@ -4043,6 +4043,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 7: id assigned to section already in use: install"
     ]
   },
   {
@@ -4332,6 +4335,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 6: id assigned to section already in use: _do_not_repeat_yourself"
     ]
   },
   {
@@ -5337,6 +5343,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 7: id assigned to block already in use: install"
     ]
   },
   {
@@ -5541,6 +5550,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: skipping reference to missing attribute: missing"
     ]
   },
   {
@@ -6950,6 +6962,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 7: section title out of sequence: expected level 1, got level 2"
     ]
   },
   {
@@ -8384,6 +8399,10 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 7: invalid part, must have at least one section (e.g., chapter, appendix, etc.)",
+      "ERROR: <stdin>: line 8: invalid part, must have at least one section (e.g., chapter, appendix, etc.)"
     ]
   },
   {
@@ -10289,6 +10308,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 4: level 0 sections can only be used when doctype is book"
     ]
   },
   {
@@ -10886,6 +10908,9 @@
       "<pre></pre>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: unterminated listing block"
     ]
   },
   {
@@ -10982,6 +11007,10 @@
       "</div>",
       "</blockquote>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: unterminated quote block",
+      "WARNING: <stdin>: line 2: unterminated listing block"
     ]
   },
   {
@@ -11349,6 +11378,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: unterminated listing block"
     ]
   },
   {
@@ -13001,6 +13033,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 7: level 0 sections can only be used when doctype is book"
     ]
   },
   {
@@ -13596,6 +13631,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 8: invalid part, must have at least one section (e.g., chapter, appendix, etc.)"
     ]
   },
   {
@@ -14018,6 +14056,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 7: level 0 sections can only be used when doctype is book"
     ]
   },
   {
@@ -14717,6 +14758,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 14: colophon sections do not support nested sections",
+      "ERROR: <stdin>: line 21: dedication sections do not support nested sections",
+      "ERROR: <stdin>: line 50: glossary sections do not support nested sections",
+      "ERROR: <stdin>: line 57: bibliography sections do not support nested sections"
     ]
   },
   {
@@ -14742,6 +14789,9 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 5: section title out of sequence: expected level 3, got level 4"
     ]
   },
   {
@@ -14824,6 +14874,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 19: glossary sections do not support nested sections",
+      "ERROR: <stdin>: line 26: bibliography sections do not support nested sections"
     ]
   },
   {
@@ -14846,6 +14900,9 @@
       "<p>content</p>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 4: section title out of sequence: expected levels 0 or 1, got level 2"
     ]
   },
   {
@@ -14886,6 +14943,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 5: section title out of sequence: expected level 2, got level 3"
     ]
   },
   {
@@ -15055,7 +15115,11 @@
       "</div>",
       "</body>",
       "</html>"
-    ]
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 2: level 0 sections can only be used when doctype is book"
+    ],
+    "release-log": []
   },
   {
     "name": "Levels.DocumentTitleLevel0.document_title_with_multiline_syntax_cannot_begin_with_a_dot",
@@ -15130,6 +15194,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: unterminated example block"
     ]
   },
   {
@@ -15209,6 +15276,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: unterminated example block"
     ]
   },
   {
@@ -15850,6 +15920,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 2: unterminated example block"
     ]
   },
   {

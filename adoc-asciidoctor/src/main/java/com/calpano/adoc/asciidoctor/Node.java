@@ -152,7 +152,7 @@ abstract class Node {
     }
 
     private String dataUri(String target, String dirKey) {
-        String path = normalizeSystemPath(target, assetDir(dirKey), null);
+        String path = normalizeSystemPath(target, assetDir(dirKey), "image");
         String ext = Str.extname(target, null, document.v20);
         String format = !document.v20
                 ? imageFormat(path)
@@ -163,13 +163,15 @@ abstract class Node {
         try {
             return "data:" + type + ";base64," + Base64.getEncoder().encodeToString(Files.readAllBytes(Path.of(path)));
         } catch (IOException unreadable) {
+            document.log.warn("image to embed not found or not readable: " + path);
             return "data:" + type + ";base64,";
         }
     }
 
-    String normalizeSystemPath(String target, String start, String jail) {
+    /** @param name what the path is, for messages */
+    String normalizeSystemPath(String target, String start, String name) {
         String from = start;
-        String within = jail;
+        String within = null;
         if (document.safe < Document.SAFE) {
             if (from == null) {
                 from = document.baseDir;
@@ -178,9 +180,9 @@ abstract class Node {
             }
         } else {
             from = from == null ? document.baseDir : from;
-            within = within == null ? document.baseDir : within;
+            within = document.baseDir;
         }
-        return document.paths.systemPath(target, from, within);
+        return document.paths.systemPath(target, from, within, name);
     }
 
     String normalizeWebPath(String target, String start, boolean preserveUri) {
@@ -189,21 +191,38 @@ abstract class Node {
                 : document.paths.webPath(target, start);
     }
 
-    /** The text of a file, normalised line by line when asked to, or {@code null}. */
-    String readAsset(String path, boolean normalize) {
+    /**
+     * The text of a file, normalised line by line when asked to, or {@code null}.
+     *
+     * @param label what it is, for the message when it cannot be read; {@code null} for no message
+     */
+    String readAsset(String path, boolean normalize, String label) {
         try {
             String text = Files.readString(Path.of(path), StandardCharsets.UTF_8);
             return normalize ? String.join("\n", Str.sourceLines(text, true)) : text;
         } catch (IOException unreadable) {
+            if (label != null) {
+                String docfile = (document.v20 ? this : document).attr("docfile", "<stdin>");
+                document.log.warn(docfile + ": " + label + " does not exist or cannot be read: " + path);
+            }
             return null;
         }
     }
 
-    String readContents(String target, String start, boolean normalize) {
+    String readContents(String target, String start, boolean normalize, String label, boolean warnIfEmpty) {
         if (Str.uriish(target) || start != null && Str.uriish(start)) {
+            String uri = Str.uriish(target) ? target : document.paths.webPath(target, start);
+            document.log.warn(document.hasAttr("allow-uri-read")
+                    ? "could not retrieve contents of " + label + " at URI: " + uri
+                    : "cannot retrieve contents of " + label + " at URI: " + uri + " (allow-uri-read attribute not enabled)");
             return null;
         }
-        return readAsset(normalizeSystemPath(target, start, null), normalize);
+        String path = normalizeSystemPath(target, start, label);
+        String contents = readAsset(path, normalize, label);
+        if (warnIfEmpty && contents != null && contents.isEmpty()) {
+            document.log.warn("contents of " + label + " is empty: " + path);
+        }
+        return contents;
     }
 
     // ------------------------------------------------------------------ substitutions
@@ -237,7 +256,10 @@ abstract class Node {
                 case "macros" -> subMacros(text);
                 case "callouts" -> subCallouts(text);
                 case "post_replacements" -> subPostReplacements(text);
-                default -> text;
+                default -> {
+                    document.log.warn("unknown substitution type " + sub);
+                    yield text;
+                }
             };
         }
         if (restore) {
@@ -326,6 +348,11 @@ abstract class Node {
 
     /** @param missing what to do about a missing attribute, or {@code null} for what the document says */
     String subAttributes(String source, String missing) {
+        return subAttributes(source, missing, false);
+    }
+
+    /** @param quiet whether to say nothing about a line that is dropped */
+    String subAttributes(String source, String missing, boolean quiet) {
         Attrs docAttrs = document.attributes;
         boolean[] drop = new boolean[2]; // a line, an empty line
         String text = Rx.gsub(Rx.ATTRIBUTE_REFERENCE, source, m -> {
@@ -366,8 +393,15 @@ abstract class Node {
                     yield DEL;
                 }
                 case "drop-line" -> {
+                    if (!quiet) {
+                        document.log.info("dropping line containing reference to missing attribute: " + key);
+                    }
                     drop[0] = true;
                     yield CAN;
+                }
+                case "warn" -> {
+                    document.log.warn("skipping reference to missing attribute: " + key);
+                    yield m.group();
                 }
                 default -> m.group();
             };
@@ -881,12 +915,16 @@ abstract class Node {
         }
         if (target != null) {
             refid = fragment;
+            checkReference(refid);
         } else if (path != null) {
             if (toSource && (path.equals(document.attributes.str("docname"))
                     || Boolean.TRUE.equals(document.catalog.includes.get(path)))) {
                 refid = fragment;
                 path = null;
                 target = fragment == null ? "#" : "#" + fragment;
+                if (fragment != null) {
+                    checkReference(fragment);
+                }
             } else {
                 refid = path;
                 path = document.attributes.str("relfileprefix", "") + path
@@ -902,10 +940,14 @@ abstract class Node {
         } else if (document.compatMode || document.catalog.refs.containsKey(fragment)) {
             refid = fragment;
             target = "#" + fragment;
+            checkReference(refid);
         } else {
             String resolved = fragment.contains(" ") || !fragment.toLowerCase(Locale.ROOT).equals(fragment)
                     ? document.resolveId(fragment)
                     : null;
+            if (resolved == null) {
+                document.log.info("possible invalid reference: " + fragment);
+            }
             fragment = resolved == null ? fragment : resolved;
             refid = fragment;
             target = "#" + fragment;
@@ -914,6 +956,12 @@ abstract class Node {
         attrs.put("fragment", fragment);
         attrs.put("refid", refid);
         return new Inline(this, "anchor", linkText, "xref", attrs).target(target).convert();
+    }
+
+    private void checkReference(String refid) {
+        if (!document.catalog.refs.containsKey(refid)) {
+            document.log.info("possible invalid reference: " + refid);
+        }
     }
 
     private String footnote(MatchResult m) {
@@ -929,6 +977,10 @@ abstract class Node {
             String[] parts = m.group(3).split(",", 2);
             noteId = parts[0];
             content = parts.length > 1 ? parts[1] : null;
+            if (!document.compatMode) {
+                document.log.warn("found deprecated footnoteref macro: " + m.group()
+                        + "; use footnote macro with target instead");
+            }
         } else {
             noteId = m.group(2);
             content = m.group(3);
@@ -950,6 +1002,7 @@ abstract class Node {
                 document.catalog.footnotes.add(new Document.Footnote(index, noteId, content));
                 type = "ref";
             } else {
+                document.log.warn("invalid footnote reference: " + noteId);
                 type = "xref";
                 target = noteId;
                 content = noteId;
@@ -1032,7 +1085,7 @@ abstract class Node {
                 if (type.equals("latexmath") && content.startsWith("$") && content.endsWith("$")) {
                     content = content.length() < 2 ? "" : content.substring(1, content.length() - 1);
                 }
-                return keep(content, m.group(2) == null ? BASIC_SUBS : resolvePassSubs(m.group(2)), type, null);
+                return keep(content, m.group(2) == null ? BASIC_SUBS : resolvePassSubs(m.group(2), "stem macro"), type, null);
             });
         }
         return text;
@@ -1046,7 +1099,7 @@ abstract class Node {
             }
             return keep(
                     normalizeText(m.group(8), false, true),
-                    m.group(7) == null ? null : resolvePassSubs(m.group(7)), null, null);
+                    m.group(7) == null ? null : resolvePassSubs(m.group(7), "passthrough macro"), null, null);
         }
         String attrlist = m.group(2);
         String escapes = m.group(3);
@@ -1089,8 +1142,8 @@ abstract class Node {
         boolean compat = document.compatMode;
         String preceding = m.group(1);
         String attrlist = m.group(4) != null ? m.group(4) : m.group(3);
-        boolean escaped = m.group(5) != null;
-        String quotedText = m.group(6);
+        String quotedText = m.group(5);
+        boolean escaped = m.group(6) != null;
         String mark = m.group(7);
         String content = m.group(8);
         boolean oldForced = !compat && attrlist != null && (attrlist.equals("x-") || attrlist.endsWith(" x-"));
@@ -1129,6 +1182,7 @@ abstract class Node {
         return Rx.gsub(PASS_SLOT, source, m -> {
             int key = Integer.parseInt(m.group(1));
             if (key >= passthroughs.size()) {
+                document.log.error("unresolved passthrough detected: " + source);
                 return "??pass??";
             }
             Pass pass = passthroughs.get(key);
@@ -1144,12 +1198,16 @@ abstract class Node {
 
     // ------------------------------------------------------------------ which substitutions
 
-    List<String> resolvePassSubs(String subs) {
-        return resolveSubs(subs, true, null);
+    List<String> resolvePassSubs(String subs, String subject) {
+        return resolveSubs(subs, true, null, subject);
     }
 
-    /** {@code null} when the list says nothing at all. */
-    List<String> resolveSubs(String source, boolean inline, List<String> defaults) {
+    /**
+     * {@code null} when the list says nothing at all.
+     *
+     * @param subject what the substitutions are for, for the message about those that do not exist
+     */
+    List<String> resolveSubs(String source, boolean inline, List<String> defaults, String subject) {
         if (Str.empty(source)) {
             return null;
         }
@@ -1192,12 +1250,19 @@ abstract class Node {
             return null;
         }
         List<String> out = new ArrayList<>();
+        List<String> invalid = new ArrayList<>();
         for (String candidate : candidates) {
             boolean known = SUB_GROUPS.containsKey(candidate) || NORMAL_SUBS.contains(candidate)
                     || !inline && candidate.equals("callouts");
-            if (known && !out.contains(candidate)) {
+            if (!known) {
+                invalid.add(candidate);
+            } else if (!out.contains(candidate)) {
                 out.add(candidate);
             }
+        }
+        if (!invalid.isEmpty()) {
+            document.log.warn("invalid substitution type" + (invalid.size() > 1 ? "s" : "") + " for " + subject + ": "
+                    + String.join(", ", invalid));
         }
         return out;
     }

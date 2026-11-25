@@ -12,6 +12,9 @@
       "<div class=\"paragraph\">",
       "<p>bar</p>",
       "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 2: unknown style for paragraph: foo"
     ]
   },
   {

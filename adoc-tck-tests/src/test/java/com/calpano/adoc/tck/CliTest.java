@@ -116,6 +116,25 @@ class CliTest {
     }
 
     @Test
+    @DisplayName("what there is to say about a document goes to stderr, as Asciidoctor says it")
+    void messages(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "= T\n\n<<no>>\n\ninclude::no.adoc[]\n");
+        Run run = run("html", file.toString());
+        assertThat(run.status).isZero();
+        assertThat(run.err).isEqualTo("asciidoctor: ERROR: doc.adoc: line 5: include file not found: "
+                + dir.toAbsolutePath().resolve("no.adoc") + System.lineSeparator());
+        assertThat(run("html", "-v", file.toString()).err).contains("asciidoctor: INFO: possible invalid reference: no");
+        Run quiet = run("html", "-q", "--failure-level", "error", file.toString());
+        assertThat(quiet.err).isEmpty();
+        assertThat(quiet.out).as("written all the same").contains("Unresolved directive");
+        assertThat(quiet.status).isEqualTo(1);
+        assertThat(run("html", "--failure-level", "bad", file.toString()).status).isEqualTo(2);
+        assertThat(run("html", "--profile", "eclipse", "-q", "--failure-level", "WARN", file.toString()))
+                .satisfies(other -> assertThat(other.err).isEmpty())
+                .satisfies(other -> assertThat(other.status).isEqualTo(1));
+    }
+
+    @Test
     @DisplayName("a document knows its own name, and attributes from outside reach its references")
     void references(@TempDir Path dir) throws IOException {
         Path file = write(dir, "xref:doc.adoc#x[me] xref:other.adoc[it]\n");

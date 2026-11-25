@@ -80,7 +80,10 @@ final class Table extends Block {
             int base = widthBase;
             if (!auto.isEmpty()) {
                 Object autowidth = 0;
-                if (base <= 100) {
+                if (base > 100) {
+                    document.log.warn("total column width must not exceed 100% when using autowidth columns; got " + base
+                            + "%");
+                } else {
                     autowidth = number((100.0 - base) / auto.size());
                     base = 100;
                 }
@@ -160,9 +163,12 @@ final class Table extends Block {
         private Document inner;
         private boolean anchorDeferred;
         private Object[] again;
+        /** Where it starts, which for AsciiDoc is after the blank lines. */
+        Reader.Cursor cursor;
 
         Cell(Column column, String source, Attrs spec, Reader.Cursor cursor) {
             super(column, "table_cell", "compound");
+            this.cursor = cursor;
             String cellStyle = null;
             boolean inHeader = false;
             if (column != null) {
@@ -198,6 +204,7 @@ final class Table extends Block {
                     if (text.startsWith("\n")) {
                         while (text.startsWith("\n")) {
                             text = text.substring(1);
+                            this.cursor = this.cursor.advance(1);
                         }
                     } else {
                         text = Str.lstrip(text);
@@ -216,7 +223,7 @@ final class Table extends Block {
                 asciidoc = true;
             }
             if (asciidoc) {
-                nested(cursor);
+                nested(this.cursor);
                 subs = null;
             } else if (literal) {
                 contentModel = "verbatim";
@@ -272,7 +279,7 @@ final class Table extends Block {
         private void catalogAnchor() {
             Matcher m = text.startsWith("[[") ? Rx.match(Rx.LEADING_INLINE_ANCHOR, text) : null;
             if (m != null) {
-                Parser.catalogInlineAnchor(m.group(1), m.group(2), this);
+                Parser.catalogInlineAnchor(m.group(1), m.group(2), this, cursor);
             }
         }
 
@@ -322,14 +329,18 @@ final class Table extends Block {
         private int columnVisits;
         private List<Cell> row = new ArrayList<>();
         private int linenum = -1;
+        private final Reader.Cursor start;
 
         Context(Reader reader, Table table, Attrs attributes) {
             this.reader = reader;
             this.table = table;
-            reader.mark();
+            start = reader.mark();
             String xsv = attributes.str("format");
             String psv = table.document.isNested() ? "!sv" : "psv";
             if (xsv == null || !List.of("psv", "csv", "dsv", "tsv").contains(xsv)) {
+                if (attributes.has("format")) {
+                    reader.log.error(reader.cursorAtPrevLine(), "illegal table format: " + (xsv == null ? "" : xsv));
+                }
                 format = "psv";
                 xsv = psv;
             } else if (xsv.equals("tsv")) {
@@ -403,6 +414,7 @@ final class Table extends Block {
                 buffer = "";
                 spec = cellspecs.isEmpty() ? null : cellspecs.removeFirst();
                 if (spec == null) {
+                    reader.log.error(start, "table missing leading separator; recovering automatically");
                     spec = new Attrs();
                 } else if (spec.get("repeatcol") != null) {
                     repeat = (Integer) spec.remove("repeatcol");
@@ -413,6 +425,10 @@ final class Table extends Block {
                 spec = null;
                 if (format.equals("csv") && text.contains("\"")) {
                     if (text.startsWith("\"") && text.endsWith("\"")) {
+                        if (text.length() < 2) {
+                            reader.log.error(
+                                    reader.cursorAtPrevLine(), "unclosed quote in CSV data; setting cell to empty");
+                        }
                         text = text.length() < 2
                                 ? ""
                                 : Str.squeeze(Str.strip(text.substring(1, text.length() - 1)), '"');
@@ -456,10 +472,20 @@ final class Table extends Block {
                         ? 0
                         : Integer.compare(columnVisits + activeRowspans.getFirst(), colcount);
                 if (status > -1 && (colcount != -1 || linenum > 0 || eol && i == repeat)) {
+                    if (status > 0) {
+                        reader.log.error(cell.cursor, "dropping cell because it exceeds specified number of columns");
+                    }
                     closeRow(status > 0);
                 }
             }
             cellOpen = false;
+        }
+
+        void closeTable() {
+            if (columnVisits != 0) {
+                reader.log.error(
+                        reader.cursorBeforeMark(), "dropping cells from incomplete row detected end of table");
+            }
         }
 
         private void closeRow(boolean drop) {

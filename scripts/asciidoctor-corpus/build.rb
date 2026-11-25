@@ -59,16 +59,20 @@ when 'prepare'
       emit['doctest', %(#{File.basename file, '.adoc'}.#{name}), source, {}, '.'] unless source.empty?
     end
   end
+  # What we found ourselves to be different once; see scripts/asciidoctor-fuzz.
+  (JSON.parse File.read File.join __dir__, 'found.json').each {|c| emit['found', c['name'], c['source'], c['options'], '.'] }
   warn %(left out: #{dropped.map {|k, v| "#{k} #{v}" }.join ', '})
 when 'merge'
   prepared, main, release, out, base = ARGV
-  html = [main, release].map {|f| (File.foreach f).to_h {|l| r = JSON.parse l; [r['key'], r['html']] } }
+  rendered = [main, release].map {|f| (File.foreach f).to_h {|l| r = JSON.parse l; [r['key'], r] } }
   base = File.realpath base
+  log_of = ->(r) { r['log'].map {|m| m.gsub base, '{base}' } }
   groups = Hash.new {|h, k| h[k] = [] }
   skipped = 0
   (File.foreach prepared).each do |line|
     rec = JSON.parse line
-    m, r = html.map {|h| h[rec['key']] }
+    both = rendered.map {|h| h[rec['key']] }
+    m, r = both.map {|h| h['html'] }
     if m.nil? || m.include?(base)
       skipped += 1
       next
@@ -81,11 +85,14 @@ when 'merge'
     entry['main'] = m.split "\n", -1
     # Only where the versions differ; null where the release cannot convert it.
     entry['release'] = r && (r.split "\n", -1) unless r == m
+    main_log, release_log = both.map(&log_of)
+    entry['main-log'] = main_log unless main_log.empty?
+    entry['release-log'] = release_log unless release_log == main_log
     groups[group] << entry
   end
   FileUtils.rm_rf out
   FileUtils.mkdir_p out
   groups.sort.each {|group, entries| File.write File.join(out, "#{group}.json"), JSON.pretty_generate(entries) + "\n" }
   all = groups.values.flatten
-  puts %(#{all.size} cases in #{groups.size} files; #{all.count {|e| e.key? 'release' }} differ between main and release; #{skipped} without usable output)
+  puts %(#{all.size} cases in #{groups.size} files; #{all.count {|e| e.key? 'release' }} differ between main and release; #{all.count {|e| e.key? 'main-log' }} log something; #{skipped} without usable output)
 end

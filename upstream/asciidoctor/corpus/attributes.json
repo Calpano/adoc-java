@@ -2487,6 +2487,9 @@
       "<div class=\"paragraph\">",
       "<p>Line 1: This line should appear in the output.</p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: bogus-attribute"
     ]
   },
   {
@@ -2649,6 +2652,9 @@
       "<p>This is",
       "all there is.</p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: foobarbaz"
     ]
   },
   {
@@ -2828,6 +2834,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 3: unterminated comment block"
     ]
   },
   {
@@ -3239,6 +3248,9 @@
       "<div class=\"paragraph\">",
       "<p></p>",
       "</div>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: foo"
     ]
   },
   {
@@ -3692,6 +3704,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: version"
     ]
   },
   {
@@ -4937,6 +4952,9 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "main-log": [
+      "INFO: dropping line containing reference to missing attribute: version"
     ]
   },
   {

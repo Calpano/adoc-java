@@ -215,7 +215,7 @@ final class Html5Converter {
                 result.add("<link rel=\"stylesheet\" href=\""
                         + node.normalizeWebPath(stylesheet, node.attr("stylesdir"), true) + "\"" + slash + ">");
             } else {
-                String css = node.readContents(stylesheet, node.attr("stylesdir"), false);
+                String css = node.readContents(stylesheet, node.attr("stylesdir"), false, "stylesheet", false);
                 result.add("<style>\n" + (css == null ? "" : css) + "\n</style>");
             }
         }
@@ -245,7 +245,7 @@ final class Html5Converter {
             result.add("<div id=\"header\"" + maxWidth + ">");
             boolean manpage = node.doctype.equals("manpage");
             if (manpage) {
-                result.add("<h1>" + node.doctitle(false, false) + " Manual Page</h1>");
+                result.add("<h1>" + orEmpty(node.doctitle(false, false)) + " Manual Page</h1>");
             } else if (node.header != null) {
                 if (!node.notitle()) {
                     result.add("<h1>" + node.header.title() + "</h1>");
@@ -384,7 +384,7 @@ final class Html5Converter {
         String attrs = id(node) + (v20 || node.role() == null ? "" : " class=\"" + node.role() + "\"");
         if (node.doctype.equals("manpage")) {
             if (!node.notitle()) {
-                result.add("<h1" + attrs + ">" + node.doctitle(false, false) + " Manual Page</h1>");
+                result.add("<h1" + attrs + ">" + orEmpty(node.doctitle(false, false)) + " Manual Page</h1>");
             }
             if (node.hasAttr("manpurpose")) {
                 result.add(manname(node));
@@ -706,13 +706,23 @@ final class Html5Converter {
         return "<" + tag + id(node) + " class=\"" + classes(node.style, node.role()) + "\">" + node.title() + "</" + tag + ">";
     }
 
+    private boolean isSvg(Node node, String target, String src) {
+        return node.document.safe < Document.SECURE && (v20
+                ? node.isAttr("format", "svg") || target.contains(".svg")
+                : "svg".equals(node.imageFormat(src)));
+    }
+
+    /** Where the image is, or {@code null} where 2.0 asks later or not at all, as the messages tell. */
+    private String source(Node node, String target) {
+        return v20 && isSvg(node, target, null) && (node.option("inline") || node.option("interactive"))
+                ? null
+                : node.imageUri(target, "imagesdir");
+    }
+
     /** The {@code img}, {@code object} or {@code svg} of an image. */
     private String picture(Node node, String target, String src, String alt, String attrs) {
         String img = "<img src=\"" + src + "\" alt=\"" + encode(alt) + "\"" + attrs + slash + ">";
-        boolean isSvg = v20
-                ? node.isAttr("format", "svg") || target.contains(".svg")
-                : "svg".equals(node.imageFormat(src));
-        if (!isSvg || node.document.safe >= Document.SECURE) {
+        if (!isSvg(node, target, src)) {
             return img;
         }
         if (node.option("inline")) {
@@ -724,7 +734,8 @@ final class Html5Converter {
                     ? "<img src=\"" + node.imageUri(node.attr("fallback", ""), "imagesdir") + "\" alt=\"" + encode(alt) + "\""
                             + attrs + slash + ">"
                     : "<span class=\"alt\">" + alt + "</span>";
-            return "<object type=\"image/svg+xml\" data=\"" + src + "\"" + attrs + ">" + fallback + "</object>";
+            return "<object type=\"image/svg+xml\" data=\""
+                    + (src == null ? node.imageUri(target, "imagesdir") : src) + "\"" + attrs + ">" + fallback + "</object>";
         }
         return img;
     }
@@ -741,17 +752,18 @@ final class Html5Converter {
     private String svg(Node node, String target) {
         String svg;
         if (v20) {
-            svg = node.readContents(target, node.document.attr("imagesdir"), true);
+            svg = node.readContents(target, node.document.attr("imagesdir"), true, "SVG", true);
         } else if (target.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, target)) {
             try {
                 byte[] bytes = java.util.Base64.getMimeDecoder().decode(target.substring(target.indexOf(',') + 1));
                 // A decoder of its own, because String would replace what is not UTF-8.
                 svg = Str.rstrip(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString());
             } catch (IllegalArgumentException | CharacterCodingException broken) {
+                node.document.log.warn("could not decode contents of SVG data URI: " + target);
                 return null;
             }
         } else {
-            svg = node.readContents(target, null, true);
+            svg = node.readContents(target, null, true, "SVG", true);
         }
         if (Str.empty(svg)) {
             return null;
@@ -780,7 +792,7 @@ final class Html5Converter {
 
     private String image(Block node) {
         String target = node.attr("target", "");
-        String src = node.imageUri(target, "imagesdir");
+        String src = source(node, target);
         String img = picture(node, target, src, node.alt(), attribute(node, "width") + attribute(node, "height"));
         img = linked(node, src, img);
         return "<div" + id(node) + " class=\"" + classes(
@@ -908,6 +920,8 @@ final class Html5Converter {
     private String open(Block node) {
         if ("abstract".equals(node.style)) {
             if (node.parent == node.document && node.document.doctype.equals("book")) {
+                node.document.log.warn("abstract block cannot be used in a document without a doctitle when doctype is "
+                        + "book. Excluding block content.");
                 return "";
             }
             return "<div" + id(node) + " class=\"quoteblock abstract" + role(node) + "\">\n" + title(node)
@@ -915,6 +929,8 @@ final class Html5Converter {
         }
         if ("partintro".equals(node.style)
                 && (node.level > 0 || !node.parent.context.equals("section") || !node.document.doctype.equals("book"))) {
+            node.document.log.error("partintro block can only be used when doctype is book and must be a child of a book "
+                    + "part. Excluding block content.");
             return "";
         }
         return "<div" + id(node) + " class=\"openblock"
@@ -1209,7 +1225,7 @@ final class Html5Converter {
                 img = "[" + node.alt() + "&#93;";
             }
         } else {
-            src = node.imageUri(target, "imagesdir");
+            src = source(node, target);
             img = picture(node, target, src, node.alt(), size);
         }
         img = linked(node, src, img);

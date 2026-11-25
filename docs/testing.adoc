@@ -54,9 +54,16 @@ toc::[]
 | `AsciidoctorCorpusTest`
 | How much of our HTML is Asciidoctor's, byte for byte, over the documents of Asciidoctor's own test
   suite, against its `main` branch and its latest release. What does not match yet is listed, and the
-  list can only get shorter. `scripts/sync-asciidoctor.sh` makes the corpus.
+  list can only get shorter. `scripts/sync-asciidoctor.sh` makes the corpus. That we log what
+  Asciidoctor logs on them, in the same order and with the same lines.
 | Extensions, custom converters, templates, server-side highlighters, DocBook and man pages, which
   are left out of the corpus.
+
+| `scripts/asciidoctor-fuzz/fuzz.sh`
+| The same over documents spliced together at random from the corpus, against Asciidoctor itself. Not
+  part of the build; run it when the pins move or the engine changes, and add what it finds to
+  `scripts/asciidoctor-corpus/found.json`.
+| Whatever the fragments do not contain.
 
 | `AsciidoctorDiffTest`
 | That our reading of a table is Asciidoctor's reading of it, by running the real Asciidoctor and

@@ -28,6 +28,10 @@ final class Callouts {
         return id;
     }
 
+    boolean contains(int ordinal) {
+        return current().stream().anyMatch(callout -> callout.ordinal() == ordinal);
+    }
+
     private List<Callout> current() {
         return lists.get(listIndex - 1);
     }

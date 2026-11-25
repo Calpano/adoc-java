@@ -1,0 +1,632 @@
+[
+  {
+    "name": "untitled-manpage-page",
+    "options": {
+      "standalone": true,
+      "doctype": "manpage"
+    },
+    "source": [
+      "text"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"manpage\">",
+      "<div id=\"header\">",
+      "<h1> Manual Page</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"manpage\">",
+      "<div id=\"header\">",
+      "<h1> Manual Page</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
+  },
+  {
+    "name": "anchor-in-text-folded-into-list-item",
+    "source": [
+      ". one",
+      "[[tigers]]Tigers roam here.",
+      "",
+      "see <<tigers>>",
+      "",
+      "[[tigers]]Twice."
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>one",
+      "<a id=\"tigers\"></a>Tigers roam here.</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>see <a href=\"#tigers\">[tigers]</a></p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a id=\"tigers\"></a>Twice.</p>",
+      "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 6: id assigned to anchor already in use: tigers"
+    ]
+  },
+  {
+    "name": "anchor-with-escaped-bracket-used-twice",
+    "source": [
+      "text",
+      "anchor:foo[b[a\\]r]about",
+      "anchor:foo[b[a\\]r]about"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>text",
+      "<a id=\"foo\"></a>about",
+      "<a id=\"foo\"></a>about</p>",
+      "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 1: id assigned to anchor already in use: foo"
+    ]
+  },
+  {
+    "name": "conditional-open-when-manpage-header-is-reread",
+    "options": {
+      "doctype": "manpage"
+    },
+    "source": [
+      "Section Title",
+      "ifdef::asciidoctor[]",
+      "-------------",
+      "endif::[]",
+      "text"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_title_2\">Section Title</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ]
+  },
+  {
+    "name": "escaped-old-monospace-after-a-bracket",
+    "source": [
+      "[[tigers,\"Tigers roam\"]]Tigers roam here.",
+      "\\[x-]`foo +bar+ baz`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a id=\"tigers\"></a>Tigers roam here.",
+      "[x-]<code>foo bar baz</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "single-slash-is-no-comment",
+    "source": [
+      "* item",
+      "",
+      "/",
+      "== Section",
+      "",
+      "text"
+    ],
+    "main": [
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>item</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>/",
+      "== Section</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "author-is-substituted-after-first-name",
+    "options": {
+      "standalone": true
+    },
+    "source": [
+      "= T",
+      "{counter:x} is not {counter:x}",
+      "",
+      "text"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<meta name=\"author\" content=\"5 is not 6\">",
+      "<title>T</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>T</h1>",
+      "<div class=\"details\">",
+      "<span id=\"author\" class=\"author\">3 is not 4</span><br>",
+      "</div>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<meta name=\"author\" content=\"5 is not 6\">",
+      "<title>T</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>T</h1>",
+      "<div class=\"details\">",
+      "<span id=\"author\" class=\"author\">3 is not 4</span><br>",
+      "</div>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "image-title-is-converted-late",
+    "source": [
+      "[#p1]",
+      ".<<DNE>>",
+      "image::a.png[]"
+    ],
+    "main": [
+      "<div id=\"p1\" class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"a.png\" alt=\"a\">",
+      "</div>",
+      "<div class=\"title\">Figure 1. <a href=\"#DNE\">[DNE]</a></div>",
+      "</div>"
+    ],
+    "main-log": [
+      "INFO: possible invalid reference: DNE",
+      "INFO: possible invalid reference: DNE"
+    ]
+  },
+  {
+    "name": "missing-image-in-2.0-inline-svg",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "= T",
+      ":data-uri:",
+      "",
+      "image::no.svg[opts=inline]",
+      "",
+      "image::no.svg[opts=interactive,fallback=no.png]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<span class=\"alt\">no</span>",
+      "</div>",
+      "</div>",
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<object type=\"image/svg+xml\" data=\"data:image/svg+xml;base64,\"><img src=\"data:image/png;base64,\" alt=\"no\"></object>",
+      "</div>",
+      "</div>"
+    ],
+    "main-log": [
+      "WARNING: image to embed not found or not readable: {base}/no.svg",
+      "WARNING: image to embed not found or not readable: {base}/no.svg",
+      "WARNING: image to embed not found or not readable: {base}/no.png"
+    ],
+    "release-log": [
+      "WARNING: <stdin>: SVG does not exist or cannot be read: {base}/no.svg",
+      "WARNING: image to embed not found or not readable: {base}/no.png",
+      "WARNING: image to embed not found or not readable: {base}/no.svg"
+    ]
+  },
+  {
+    "name": "secure-include-in-compat-mode",
+    "source": [
+      "Title",
+      "=====",
+      "",
+      ":compat-mode!:",
+      "",
+      "include::a.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"a.adoc\" class=\"bare\">a.adoc</a></p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"a.adoc\" class=\"bare include\">a.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "style-attribute-mistakes",
+    "source": [
+      "[#a#b.]",
+      "text",
+      "",
+      "[%]",
+      "text"
+    ],
+    "main": [
+      "<div id=\"b\" class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 0: multiple ids detected in style attribute",
+      "WARNING: <stdin>: line 0: invalid empty role detected in style attribute",
+      "WARNING: <stdin>: line 3: invalid empty option detected in style attribute"
+    ]
+  },
+  {
+    "name": "autowidth-columns-too-wide",
+    "source": [
+      "[cols=\"60,60,~\"]",
+      "|===",
+      "|a |b |c",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "<col>",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">a</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">b</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">c</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "<col>",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">a</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">b</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">c</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "main-log": [
+      "WARNING: total column width must not exceed 100% when using autowidth columns; got 120%"
+    ]
+  },
+  {
+    "name": "cell-dropped-after-blank-lines",
+    "source": [
+      "[cols=1]",
+      "|===",
+      "2+a|",
+      "",
+      "* x",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 5: dropping cell because it exceeds specified number of columns"
+    ]
+  },
+  {
+    "name": "table-format-unknown",
+    "source": [
+      "[format=xsv]",
+      "|===",
+      "|a",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"100%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">a</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 100%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">a</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 2: illegal table format: xsv"
+    ]
+  },
+  {
+    "name": "content-outside-of-partintro",
+    "source": [
+      "= T",
+      ":doctype: book",
+      "",
+      "= Part",
+      "",
+      "[partintro]",
+      "--",
+      "intro",
+      "--",
+      "",
+      "more",
+      "",
+      "== Chapter"
+    ],
+    "main": [
+      "<h1 id=\"_part\" class=\"sect0\">Part</h1>",
+      "<div class=\"openblock partintro\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>intro</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_chapter\">Chapter</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 11: illegal block content outside of partintro block"
+    ]
+  },
+  {
+    "name": "manpage-without-name",
+    "options": {
+      "doctype": "manpage"
+    },
+    "source": [
+      "= cmd(1)",
+      "",
+      "== NAME",
+      "",
+      "text"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_name_2\">NAME</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 3: non-conforming name section body"
+    ]
+  },
+  {
+    "name": "include-outside-of-jail",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "include::../../../no.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::../../../no.adoc[]</p>",
+      "</div>"
+    ],
+    "main-log": [
+      "WARNING: include file has illegal reference to ancestor of jail; recovering automatically",
+      "ERROR: <stdin>: line 1: include file not found: {base}/no.adoc"
+    ]
+  },
+  {
+    "name": "include-attribute-missing",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "include::{no}.adoc[]",
+      "",
+      ":attribute-missing: warn",
+      "",
+      "include::{no}.adoc[]",
+      "",
+      "include::{no}.adoc[opts=optional]",
+      "",
+      ":attribute-missing: drop-line",
+      "",
+      "include::{no}.adoc[]",
+      "",
+      ":attribute-missing: drop",
+      "",
+      "include::{no}[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::{no}.adoc[]</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::{no}.adoc[]</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::[]</p>",
+      "</div>"
+    ],
+    "main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/{no}.adoc",
+      "INFO: dropping line containing reference to missing attribute: no",
+      "WARNING: <stdin>: line 5: include dropped due to missing attribute: include::{no}.adoc[]",
+      "INFO: dropping line containing reference to missing attribute: no",
+      "INFO: <stdin>: line 7: optional include dropped due to missing attribute: include::{no}.adoc[opts=optional]",
+      "INFO: dropping line containing reference to missing attribute: no",
+      "INFO: <stdin>: line 11: include dropped due to missing attribute: include::{no}.adoc[]",
+      "WARNING: <stdin>: line 15: include dropped because resolved target is blank: include::{no}[]",
+      "WARNING: skipping reference to missing attribute: no"
+    ]
+  },
+  {
+    "name": "callout-list-then-taken-id",
+    "source": [
+      "----",
+      "a <1>",
+      "----",
+      "[#x]",
+      "<1> one",
+      "<2> two",
+      "",
+      "[#x]",
+      "text"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>a <b class=\"conum\">(1)</b></pre>",
+      "</div>",
+      "</div>",
+      "<div id=\"x\" class=\"colist arabic\">",
+      "<ol>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "<div id=\"x\" class=\"paragraph\">",
+      "<p>text</p>",
+      "</div>"
+    ],
+    "main-log": [
+      "WARNING: <stdin>: line 6: no callout found for <2>",
+      "WARNING: <stdin>: line 9: id assigned to block already in use: x"
+    ]
+  }
+]

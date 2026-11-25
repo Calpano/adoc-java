@@ -8,7 +8,17 @@ import java.util.function.Predicate;
 /** {@code reader.rb}: hands out lines, and takes them back. */
 class Reader {
 
-    record Cursor(String file, String dir, String path, int lineno) {}
+    record Cursor(String file, String dir, String path, int lineno) {
+
+        Cursor advance(int lines) {
+            return new Cursor(file, dir, path, lineno + lines);
+        }
+
+        @Override
+        public String toString() {
+            return path + ": line " + lineno;
+        }
+    }
 
     /** The options of {@link #readLinesUntil}. */
     static final class Until {
@@ -20,6 +30,9 @@ class Reader {
         boolean readLastLine;
         boolean skipLineComments;
         boolean skipProcessing;
+        /** What a missing terminator leaves open, for the message about it; {@code null} for no message. */
+        String open;
+        boolean openedAtMark;
 
         static Until terminator(String terminator) {
             Until until = new Until();
@@ -35,6 +48,13 @@ class Reader {
 
         Until continuation() {
             breakOnListContinuation = true;
+            return this;
+        }
+
+        /** @param atMark whether the block starts at the mark, rather than here */
+        Until block(String name, boolean atMark) {
+            open = name;
+            openedAtMark = atMark;
             return this;
         }
 
@@ -73,10 +93,12 @@ class Reader {
     int lookAhead;
     boolean processLines = true;
     boolean unescapeNextLine;
+    final Log log;
     private Cursor mark;
     private Object[] saved;
 
-    Reader(List<String> data, Cursor cursor) {
+    Reader(List<String> data, Cursor cursor, Log log) {
+        this.log = log;
         if (cursor == null) {
             dir = ".";
             path = "<stdin>";
@@ -94,10 +116,6 @@ class Reader {
         }
         lines = new ArrayList<>(data);
         Collections.reverse(lines);
-    }
-
-    Reader(List<String> data) {
-        this(data, null);
     }
 
     boolean hasMoreLines() {
@@ -207,7 +225,8 @@ class Reader {
                 if (next.length() <= 3 || !Str.uniform(next, '/')) {
                     break;
                 }
-                readLinesUntil(Until.terminator(next).skipFirst().readLast().skipProcessing(true), null);
+                readLinesUntil(Until.terminator(next).skipFirst().readLast().skipProcessing(true)
+                        .block("comment", false), null);
             } else {
                 shift();
             }
@@ -234,6 +253,7 @@ class Reader {
             restoreProcessLines = true;
         }
         String terminator = options.terminator;
+        Cursor start = cursor();
         boolean lineRead = false;
         boolean lineRestored = false;
         if (options.skipFirstLine) {
@@ -273,6 +293,9 @@ class Reader {
                 lookAhead--;
             }
         }
+        if (terminator != null && options.open != null && !terminator.equals(line)) {
+            log.warn(options.openedAtMark ? cursorAtMark() : start, "unterminated " + options.open + " block");
+        }
         return result;
     }
 
@@ -302,14 +325,31 @@ class Reader {
         return new Cursor(file, dir, path, lineno);
     }
 
+    Cursor cursorAtLine(int line) {
+        return new Cursor(file, dir, path, line);
+    }
+
+    Cursor cursorAtPrevLine() {
+        return cursorAtLine(lineno - 1);
+    }
+
+    Cursor cursorAtMark() {
+        return mark == null ? cursor() : mark;
+    }
+
+    void restoreMark(Cursor at) {
+        mark = at;
+    }
+
     Cursor cursorBeforeMark() {
         return mark == null
                 ? new Cursor(file, dir, path, lineno - 1)
                 : new Cursor(mark.file(), mark.dir(), mark.path(), mark.lineno() - 1);
     }
 
-    void mark() {
+    Cursor mark() {
         mark = cursor();
+        return mark;
     }
 
     void save() {

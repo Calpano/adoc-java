@@ -72,6 +72,7 @@ final class Document extends Block {
     final Asciidoctor.Options options;
     final Document parentDocument;
     final Paths paths;
+    final Log log;
     final Catalog catalog;
     final String baseDir;
     boolean compatMode;
@@ -128,6 +129,7 @@ final class Document extends Block {
             safe = parent.safe;
             outfilesuffix = parent.outfilesuffix;
             paths = parent.paths;
+            log = parent.log;
             converter = parent.converter;
             syntaxHighlighter = parent.syntaxHighlighter;
         } else {
@@ -136,7 +138,8 @@ final class Document extends Block {
             options.attributes().forEach(this::override);
             safe = options.safe();
             compatMode = v20 ? overrides.containsKey("compat-mode") : truthy(overrides.get("compat-mode"));
-            paths = new Paths(v20);
+            log = new Log(options.log());
+            paths = new Paths(v20, log);
         }
         standalone = parent == null && options.standalone();
         if (parent == null) {
@@ -235,7 +238,7 @@ final class Document extends Block {
             if (!doctype.equals("article")) {
                 updateDoctypeAttributes("article");
             }
-            reader = new Reader(lines, cursor);
+            reader = new Reader(lines, cursor, log);
             Parser.parse(reader, this);
             restoreAttributes();
             parsed = true;
@@ -532,9 +535,15 @@ final class Document extends Block {
         parse();
         if (doctype.equals("inline")) {
             Block block = blocks.isEmpty() ? header : blocks.getFirst();
-            return block == null || block.contentModel.equals("compound") || block.contentModel.equals("empty")
-                    ? ""
-                    : block.content();
+            if (block == null) {
+                return "";
+            }
+            if (block.contentModel.equals("compound") || block.contentModel.equals("empty")) {
+                log.warn("no inline candidate; use the inline doctype to convert a single paragragh, verbatim, "
+                        + "or raw block");
+                return "";
+            }
+            return block.content();
         }
         return standalone ? converter.document(this) : converter.embedded(this);
     }
@@ -568,18 +577,18 @@ final class Document extends Block {
         String file = "docinfo" + (location.equals("head") ? "" : "-" + location) + outfilesuffix;
         String dir = attributes.str("docinfodir");
         List<String> docinfoSubs = attributes.has("docinfosubs")
-                ? resolveSubs(attributes.str("docinfosubs"), false, null)
+                ? resolveSubs(attributes.str("docinfosubs"), false, null, "docinfo")
                 : List.of("attributes");
         List<String> content = new ArrayList<>();
         if (which.contains("shared") || which.contains("shared-" + location)) {
-            String text = readAsset(normalizeSystemPath(file, dir, null), true);
+            String text = readAsset(normalizeSystemPath(file, dir, "path"), true, null);
             if (text != null) {
                 content.add(applySubs(text, docinfoSubs));
             }
         }
         String docname = attributes.str("docname");
         if (!Str.empty(docname) && (which.contains("private") || which.contains("private-" + location))) {
-            String text = readAsset(normalizeSystemPath(docname + "-" + file, dir, null), true);
+            String text = readAsset(normalizeSystemPath(docname + "-" + file, dir, "path"), true, null);
             if (text != null) {
                 content.add(applySubs(text, docinfoSubs));
             }
@@ -591,7 +600,7 @@ final class Document extends Block {
         Matcher m = Rx.match(Rx.ATTRIBUTE_ENTRY_PASS, given);
         String value;
         if (m != null) {
-            value = m.group(1) == null ? m.group(2) : applySubs(m.group(2), resolvePassSubs(m.group(1)));
+            value = m.group(1) == null ? m.group(2) : applySubs(m.group(2), resolvePassSubs(m.group(1), "passthrough macro"));
         } else {
             value = applySubs(given, HEADER_SUBS);
         }
