@@ -26,4 +26,5 @@ rm -rf "$OUT" && mkdir -p "$OUT/grammars" "$OUT/styles"
 python3 -I "$ROOT_DIR/scripts/grammars/collect.py" "$WORK/package" \
   "$WORK/tm4e/org.eclipse.tm4e.language_pack/syntaxes" "$OUT"
 ruby -rrouge -e 'Rouge::Theme.registry.each {|name, theme| File.write File.join(ARGV[0], "#{name}.css"), theme.render(scope: "pre.rouge") }
+  File.write File.join(ARGV[0], "..", "styles.txt"), Rouge::Theme.registry.keys.sort.join("\n") + "\n"
   puts "#{Rouge::Theme.registry.size} styles of Rouge #{Rouge.version}"' "$OUT/styles"

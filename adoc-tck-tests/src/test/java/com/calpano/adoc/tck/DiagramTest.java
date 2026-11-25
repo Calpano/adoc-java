@@ -50,6 +50,27 @@ class DiagramTest {
     }
 
     @Test
+    @DisplayName("Mermaid, by a command that is told what to do, in the page, and by a server")
+    void mermaid() throws IOException {
+        Path mmdc = Files.writeString(dir.resolve("mmdc"), """
+                #!/bin/sh
+                while [ $# -gt 0 ]; do case "$1" in -i) in="$2";; -o) out="$2";; esac; shift; done
+                (echo '<svg width="40" height="20">'; cat "$in"; echo '</svg>') > "$out"
+                """);
+        assumeThat(mmdc.toFile().setExecutable(true)).isTrue();
+        assertThat(convert(":mmdc: " + mmdc + "\n\n.T\n[mermaid,m,svg,scale=2]\n----\ngraph TD; A-->B\n----\n"))
+                .contains("<img src=\"img/m.svg\" alt=\"m\" width=\"40\" height=\"20\">", "Figure 1. T");
+        assertThat(new String(image("m.svg"), java.nio.charset.StandardCharsets.UTF_8)).contains("graph TD; A-->B");
+        assertThat(log).isEmpty();
+        assertThat(convert("[mermaid,format=client]\n----\nA-->B\n----\n", Asciidoctor.SafeMode.SECURE))
+                .contains("<pre class=\"mermaid\">\nA--&gt;B\n</pre>");
+        assertThat(convert(":kroki-server-url: https://kroki.example\n\n[mermaid]\n----\nA-->B\n----\n"))
+                .containsPattern("<img src=\"https://kroki.example/mermaid/svg/[\\w-]+=*\" alt=\"Diagram\">");
+        assertThat(convert(":mmdc: none\n\n[mermaid,x]\n----\nA\n----\n"))
+                .containsAnyOf("Could not find the 'mmdc' executable", "img/x.png");
+    }
+
+    @Test
     @DisplayName("a PlantUML block becomes an image")
     void plantUml() throws IOException {
         assertThat(convert(".My diagram\n[plantuml,seq]\n----\nAlice -> Bob: hi\n----\n"))

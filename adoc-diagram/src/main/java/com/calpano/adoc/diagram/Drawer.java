@@ -16,5 +16,10 @@ interface Drawer {
     /** The code with everything it includes, which is what tells whether a drawing is still current. */
     String prepare(Source source, String code) throws IOException;
 
+    /** Whether it makes the drawing larger itself when there is a scale. */
+    default boolean scales() {
+        return false;
+    }
+
     byte[] draw(Source source, String code, String format) throws IOException;
 }

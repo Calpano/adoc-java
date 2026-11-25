@@ -1,0 +1,15 @@
+{
+  "name": "adoc-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AsciiDoc to HTML, DocBook and man pages, as Asciidoctor does it",
+  "main": "target/js/adoc.js",
+  "files": ["target/js"],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  }
+}

@@ -4,8 +4,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -91,13 +89,13 @@ final class PlantUml implements Drawer {
     private static List<String> config(Source source) throws IOException {
         String given = source.documentAttr("plantumlconfig");
         given = given == null ? source.attr("config") : given;
-        return given == null ? List.of() : Files.readAllLines(source.baseDir().resolve(given));
+        return given == null ? List.of() : List.of(Disk.text(Disk.resolve(source.baseDir(), given)).split("\\R"));
     }
 
-    private static List<Diagram> diagrams(Source source, String code, List<String> config, Path dir) throws IOException {
+    private static List<Diagram> diagrams(Source source, String code, List<String> config, String dir) throws IOException {
         String includes = source.attr("includedir");
         if (includes != null) {
-            System.setProperty("plantuml.include.path", source.baseDir().resolve(includes).toString());
+            System.setProperty("plantuml.include.path", Disk.resolve(source.baseDir(), includes));
         }
         List<Diagram> diagrams = new ArrayList<>();
         for (BlockUml block : new BlockUmlBuilder(
@@ -105,7 +103,7 @@ final class PlantUml implements Drawer {
                         StandardCharsets.UTF_8,
                         Defines.createEmpty(),
                         new StringReader(code),
-                        new SFile(dir.toString()),
+                        new SFile(dir),
                         "<input>")
                 .getBlockUmls()) {
             diagrams.add(block.getDiagram());
@@ -140,10 +138,10 @@ final class PlantUml implements Drawer {
         if (!prepared) {
             config.addAll(config(source));
         }
-        Path dot = options.containsKey("smetana") ? null : source.command("dot", "graphvizdot", "dot");
+        String dot = options.containsKey("smetana") ? null : source.command("dot", "graphvizdot", "dot");
         synchronized (LOCK) {
             GraphvizUtils.setLocalImageLimit(Integer.parseInt(options.get("size_limit")));
-            GraphvizRuntimeEnvironment.getInstance().setDotExecutable(dot == null ? null : dot.toString());
+            GraphvizRuntimeEnvironment.getInstance().setDotExecutable(dot);
             try {
                 for (Diagram diagram : diagrams(source, code, config, source.baseDir())) {
                     check("image generation", diagram);

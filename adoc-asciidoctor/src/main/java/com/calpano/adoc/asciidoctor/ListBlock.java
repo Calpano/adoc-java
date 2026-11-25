@@ -70,7 +70,7 @@ public final class ListBlock extends Block {
         Item(ListBlock list, String text) {
             super(list, "list_item", "compound");
             this.text = text;
-            this.subs = new ArrayList<>(NORMAL_SUBS);
+            this.subs = NORMAL_SUBS;
         }
 
         public boolean hasText() {

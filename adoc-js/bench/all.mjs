@@ -10,6 +10,9 @@ const run = (engine, workload, ...flags) => {
     { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   return JSON.parse(out.trim().split('\n').pop());
 };
+const once = (engine, workload, ...flags) => execFileSync(process.execPath,
+  [...flags, fileURLToPath(new URL('once.mjs', import.meta.url)), engine, workload],
+  { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
 const fits = (engine, workload, size) => {
   try {
     execFileSync(process.execPath, ['--expose-gc', `--max-old-space-size=${size}`, bench, engine, workload, '1'],
@@ -29,6 +32,16 @@ for (const workload of workloads) {
       const middle = Math.floor((low + high) / 8) * 4;
       if (fits(engine, workload, middle)) high = middle; else low = middle;
     }
-    console.log(JSON.stringify({ ...result, leastOldSpaceMB: high }));
+    const rssOnce = [1, 2, 3].map(() => +once(engine, workload).match(/RSS (\d+)/)[1]).sort((a, b) => a - b)[1];
+    // Each collection is a whole one here, so what is left is what is needed.
+    const trace = once(engine, workload, '--gc-global', '--max-semi-space-size=1', '--trace-gc');
+    let live = 0, allocated = 0, last = 0;
+    for (const [, before, after] of trace.matchAll(/ ([\d.]+) \([\d.]+\) -> ([\d.]+) \([\d.]+\) MB/g)) {
+      live = Math.max(live, +after);
+      allocated += before - last;
+      last = +after;
+    }
+    console.log(JSON.stringify({ ...result, leastOldSpaceMB: high, rssOnceMB: rssOnce, peakLiveMB: live,
+      allocatedMB: Math.round(allocated) }));
   }
 }

@@ -1,8 +1,6 @@
 package com.calpano.adoc.diagram;
 
 import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -20,7 +18,7 @@ record Image(byte[] bytes, Double width, Double height) {
         if (!format.equals("svg")) {
             return png(bytes);
         }
-        String text = new String(bytes, StandardCharsets.UTF_8);
+        String text = Disk.fromUtf8(bytes);
         return svg(optimise ? COMMENT.matcher(text).replaceAll("") : text);
     }
 
@@ -28,8 +26,15 @@ record Image(byte[] bytes, Double width, Double height) {
         if (bytes.length < 24 || (bytes[0] & 0xFF) != 0x89 || bytes[1] != 'P') {
             throw new IOException("Invalid PNG signature");
         }
-        ByteBuffer header = ByteBuffer.wrap(bytes, 16, 8);
-        return new Image(bytes, (double) header.getInt(), (double) header.getInt());
+        return new Image(bytes, number(bytes, 16), number(bytes, 20));
+    }
+
+    private static double number(byte[] bytes, int at) {
+        double number = 0;
+        for (int i = at; i < at + 4; i++) {
+            number = number * 256 + (bytes[i] & 0xFF);
+        }
+        return number;
     }
 
     private static Image svg(String text) throws IOException {
@@ -56,10 +61,15 @@ record Image(byte[] bytes, Double width, Double height) {
             more.append(" preserveAspectRatio=\"xMidYMid meet\"");
         }
         if (viewBox == null && width != null) {
-            more.append(" viewBox=\"0 0 ").append(width).append(' ').append(height).append('"');
+            more.append(" viewBox=\"0 0 ").append(decimal(width)).append(' ').append(decimal(height)).append('"');
         }
         String patched = new StringBuilder(text).insert(root.end() - 1, more).toString();
-        return new Image(patched.getBytes(StandardCharsets.UTF_8), width, height);
+        return new Image(Disk.utf8(patched), width, height);
+    }
+
+    /** As Ruby and Java have it, with a point. */
+    private static String decimal(double number) {
+        return number == Math.rint(number) ? (long) number + ".0" : String.valueOf(number);
     }
 
     private static String attribute(String tag, String name) {

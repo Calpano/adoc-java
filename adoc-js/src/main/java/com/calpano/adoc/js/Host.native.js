@@ -13,6 +13,27 @@ Host.names = function(map) {
   return Array.from(map.keys());
 };
 
+Host.at = function(array, index) {
+  return array[index];
+};
+
+Host.set = function(array, index, value) {
+  array[index] = value;
+};
+
+Host.indexOfEven = function(array, value) {
+  for (let i = 0; i < array.length; i += 2) {
+    if (array[i] === value) {
+      return i;
+    }
+  }
+  return -1;
+};
+
+Host.even = function(array) {
+  return array.filter((it, i) => i % 2 === 0);
+};
+
 Host.escape = function(text) {
   return /[&<>]/.test(text) ? text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') : text;
 };

@@ -263,7 +263,7 @@ public final class Table extends Block {
                 subs = null;
             } else if (literal) {
                 contentModel = "verbatim";
-                subs = new ArrayList<>(BASIC_SUBS);
+                subs = BASIC_SUBS;
             } else {
                 if (normal) {
                     if (inHeader) {
@@ -273,7 +273,7 @@ public final class Table extends Block {
                     }
                 }
                 contentModel = "simple";
-                subs = new ArrayList<>(NORMAL_SUBS);
+                subs = NORMAL_SUBS;
             }
             style = cellStyle;
         }

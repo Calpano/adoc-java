@@ -84,7 +84,7 @@ public final class TextMate implements Highlighter, Extensions.Provider {
             List<Token> tokens = null;
             if (grammar != null) {
                 try {
-                    var found = grammar.tokenizeLine(line, state, PATIENCE);
+                    var found = grammar.tokenizeLine(countable(line), state, PATIENCE);
                     state = found.getRuleStack();
                     tokens = tokens(line, found.getTokens());
                 } catch (RuntimeException | StackOverflowError e) {
@@ -95,6 +95,23 @@ public final class TextMate implements Highlighter, Extensions.Provider {
             result.add(tokens != null ? tokens : line.isEmpty() ? List.of() : List.of(new Token(null, line)));
         }
         return result;
+    }
+
+    /**
+     * The line as TM4E counts it right: a character outside the basic plane, which is two in Java, makes it say
+     * wrong places from there on. What stands for it is a letter or a sign, as it is, twice.
+     */
+    private static String countable(String line) {
+        StringBuilder out = null;
+        for (int i = 0; i + 1 < line.length(); i++) {
+            if (Character.isSurrogatePair(line.charAt(i), line.charAt(i + 1))) {
+                out = out == null ? new StringBuilder(line) : out;
+                char stand = Character.isLetter(line.codePointAt(i)) ? '\u4e00' : '\u2603';
+                out.setCharAt(i, stand);
+                out.setCharAt(i + 1, stand);
+            }
+        }
+        return out == null ? line : out.toString();
     }
 
     private static List<Token> tokens(String line, IToken[] found) {

@@ -9,9 +9,7 @@ import com.calpano.adoc.asciidoctor.Inline;
 import com.calpano.adoc.asciidoctor.Node;
 import com.calpano.adoc.asciidoctor.Nodes;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -20,7 +18,7 @@ import java.util.regex.Pattern;
 
 /**
  * Diagrams in documents, as asciidoctor-diagram has them: the blocks and macros {@code plantuml},
- * {@code salt} and {@code graphviz}.
+ * {@code salt}, {@code graphviz} and {@code mermaid}.
  *
  * <p>The images go where asciidoctor-diagram puts them, and so does the cache, which knows the same
  * file names. A document that is not trusted, at {@code SECURE}, gets no drawings: PlantUML and
@@ -28,6 +26,10 @@ import java.util.regex.Pattern;
  */
 public final class Diagrams implements Extensions.Provider {
 
+    /** The format of Mermaid that leaves the drawing to the page. */
+    private static final String CLIENT = "client";
+
+    private static final String CLIENT_CODE = "<pre class=\"mermaid\">";
     private static final Pattern NUMBER = Pattern.compile("([0-9]+(?:\\.[0-9]+)?)");
 
     @Override
@@ -40,9 +42,11 @@ public final class Diagrams implements Extensions.Provider {
         register(extensions, "plantuml", new PlantUml("uml"));
         register(extensions, "salt", new PlantUml("salt"));
         register(extensions, "graphviz", new Graphviz());
+        register(extensions, "mermaid", new Mermaid());
+        extensions.postprocessor(Diagrams::withScript);
     }
 
-    private static void register(Extensions extensions, String type, Drawer drawer) {
+    static void register(Extensions extensions, String type, Drawer drawer) {
         extensions.block(type, (parent, reader, attributes) ->
                         block(type, drawer, parent, reader.readLines(), null, attributes, 2))
                 .contexts("listing", "literal", "open")
@@ -55,8 +59,8 @@ public final class Diagrams implements Extensions.Provider {
                 .positional("format");
     }
 
-    private static Path file(Node parent, String target) {
-        return Path.of(parent.normalizeSystemPath(parent.subAttributes(target, "warn"), null, "path"));
+    private static String file(Node parent, String target) {
+        return parent.normalizeSystemPath(parent.subAttributes(target, "warn"), null, "path");
     }
 
     private static Inline inline(String type, Drawer drawer, Node parent, String target, Attrs attributes) {
@@ -72,7 +76,7 @@ public final class Diagrams implements Extensions.Provider {
 
     /** @param positional how many attributes by position there are, of those that have a name */
     private static Block block(
-            String type, Drawer drawer, Block parent, List<String> lines, Path file, Attrs given, int positional) {
+            String type, Drawer drawer, Block parent, List<String> lines, String file, Attrs given, int positional) {
         Attrs attributes = new Attrs();
         given.forEach((name, value) -> attributes.put(name.toLowerCase(Locale.ROOT), value));
         for (int i = positional + 1; given.get(String.valueOf(i)) != null; i++) {
@@ -83,11 +87,18 @@ public final class Diagrams implements Extensions.Provider {
         String code = "";
         try {
             code = source.parent().applySubs(file == null ? String.join("\n", lines) : text(file), subs(source));
+            String format = (String) attributes.remove("format");
+            format = format != null ? format : source.globalAttr("format");
+            if (type.equals("mermaid") && CLIENT.equals(format == null && !Disk.present() ? CLIENT : format)) {
+                return client(source, code);
+            }
+            String server = source.documentAttr("kroki-server-url");
+            if (server != null) {
+                return titled(served(source, server, code, format == null ? "svg" : format), attributes);
+            }
             if (!Source.trusted(parent)) {
                 throw new IOException("the document is not trusted to draw");
             }
-            String format = (String) attributes.remove("format");
-            format = format != null ? format : source.globalAttr("format");
             format = format != null ? format : drawer.formats().getFirst();
             if (!drawer.formats().contains(format)) {
                 throw new IOException(type + " does not support output format " + format);
@@ -98,11 +109,9 @@ public final class Diagrams implements Extensions.Provider {
             Block block = format.endsWith("txt")
                     ? literal(drawer, source, prepared, format)
                     : image(drawer, source, code, prepared, format);
-            if (title != null) {
-                block.setTitle(title.toString());
-                block.assignCaption(caption == null ? null : caption.toString(), "figure");
-            }
-            return block;
+            attributes.put("title", title);
+            attributes.put("caption", caption);
+            return titled(block, attributes);
         } catch (IOException | RuntimeException failed) {
             if ("abort".equals(source.globalAttr("on-error"))) {
                 throw new IllegalStateException(failed.getMessage(), failed);
@@ -113,15 +122,64 @@ public final class Diagrams implements Extensions.Provider {
         }
     }
 
-    private static String text(Path file) throws IOException {
-        if (!Files.isRegularFile(file)) {
+    private static Block titled(Block block, Attrs attributes) {
+        String title = attributes.str("title");
+        if (title != null) {
+            block.setTitle(title);
+            block.assignCaption(attributes.str("caption"), "figure");
+        }
+        return block;
+    }
+
+    /** The code, for Mermaid to draw in the page. */
+    private static Block client(Source source, String code) {
+        String escaped = code.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        String title = source.attributes().str("title");
+        String html = "<div" + (source.attr("id") == null ? "" : " id=\"" + source.attr("id") + "\"")
+                + " class=\"imageblock mermaid-diagram" + (source.attributes().str("role") == null
+                        ? "" : " " + source.attributes().str("role")) + "\">\n<div class=\"content\">\n"
+                + CLIENT_CODE + "\n" + escaped + "\n</pre>\n</div>"
+                + (title == null ? "" : "\n<div class=\"title\">" + source.parent().applySubs(title) + "</div>")
+                + "\n</div>";
+        return Nodes.block(source.parent(), "pass", List.of(html.split("\n", -1)), new Attrs());
+    }
+
+    /** The page with what draws, when it has something to draw. */
+    private static String withScript(Document document, String output) {
+        int body = output.lastIndexOf("\n</body>");
+        if (body < 0 || !output.contains(CLIENT_CODE)) {
+            return output;
+        }
+        return output.substring(0, body) + "\n<script type=\"module\">\nimport mermaid from '"
+                + document.attr("mermaid-url", "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")
+                + "'\nmermaid.initialize({ startOnLoad: true })\n</script>" + output.substring(body);
+    }
+
+    /** An image that a Kroki server draws, when somebody looks at the page. */
+    private static Block served(Source source, String server, String code, String format) {
+        String encoded = Disk.base64(Disk.deflate(Disk.utf8(code))).replace('+', '-').replace('/', '_');
+        Attrs attributes = new Attrs(source.attributes());
+        attributes.remove("title");
+        attributes.remove("caption");
+        attributes.put("target", (server.endsWith("/") ? server : server + "/")
+                + (source.type().equals("salt") ? "plantuml" : source.type()) + "/" + format + "/" + encoded);
+        if (attributes.str("alt") == null) {
+            attributes.put("alt", "Diagram");
+        }
+        return Nodes.block(source.parent(), "image", List.of(), attributes);
+    }
+
+    private static String text(String file) throws IOException {
+        if (!Disk.isFile(file)) {
             throw new IOException("No such file or directory - " + file);
         }
-        return String.join("\n", lines(Asciidoctor.decode(Files.readAllBytes(file))));
+        return String.join("\n", lines(Disk.text(file)));
     }
 
     private static List<String> lines(String text) {
-        return text.lines().map(String::stripTrailing).toList();
+        List<String> lines = new ArrayList<>(List.of(text.split("\r?\n")));
+        lines.replaceAll(String::stripTrailing);
+        return lines;
     }
 
     private static List<String> subs(Source source) {
@@ -132,7 +190,7 @@ public final class Diagrams implements Extensions.Provider {
 
     private static Block literal(Drawer drawer, Source source, String code, String format) throws IOException {
         source.attributes().remove("target");
-        String text = new String(drawer.draw(source, code, format), StandardCharsets.UTF_8);
+        String text = Disk.fromUtf8(drawer.draw(source, code, format));
         return Nodes.block(source.parent(), "literal", lines(text), source.attributes());
     }
 
@@ -144,10 +202,12 @@ public final class Diagrams implements Extensions.Provider {
             throws IOException {
         Block parent = source.parent();
         Document document = parent.document();
-        Attrs attributes = source.attributes();
         String checksum = source.checksum(code);
         String content = source.checksum(prepared);
         String name = source.imageName(checksum) + "." + format;
+        if (!Disk.present()) {
+            return embedded(drawer, source, prepared, format);
+        }
 
         String outDir = document.resolvePath(source.inherited("outdir"), null);
         String given = source.inherited("imagesoutdir");
@@ -157,56 +217,35 @@ public final class Diagrams implements Extensions.Provider {
         String cacheDir = source.globalAttr("cachedir") != null
                 ? document.resolvePath(source.globalAttr("cachedir"), null)
                 : document.resolvePath(".asciidoctor/diagram", outDir);
-        Path file = Path.of(parent.normalizeSystemPath(name, imagesDir, "path"));
-        Path record = Path.of(parent.normalizeSystemPath(name + ".cache", cacheDir, "path"));
+        String file = parent.normalizeSystemPath(name, imagesDir, "path");
+        String record = parent.normalizeSystemPath(name + ".cache", cacheDir, "path");
         boolean caches = !source.globalOption("nocache");
-        Path drawn = caches && source.globalOption("cache-images")
-                ? Path.of(parent.normalizeSystemPath(name, cacheDir, "path")) : file;
+        String drawn = caches && source.globalOption("cache-images")
+                ? parent.normalizeSystemPath(name, cacheDir, "path") : file;
 
-        Cache cache = caches && Files.isRegularFile(record) ? Cache.parse(Files.readString(record)) : null;
+        Cache cache = caches && Disk.isFile(record) ? Cache.parse(Disk.text(record)) : null;
         boolean current = cache != null
-                && Files.isRegularFile(drawn)
+                && Disk.isFile(drawn)
                 && checksum.equals(cache.checksum())
                 && content.equals(cache.content())
                 && Cache.json(drawer.options(source)).equals(cache.options())
-                && (source.file() == null || Files.getLastModifiedTime(source.file())
-                        .compareTo(Files.getLastModifiedTime(drawn)) <= 0);
+                && (source.file() == null || Disk.modified(source.file()) <= Disk.modified(drawn));
         if (!current) {
             Image image = Image.of(drawer.draw(source, prepared, format), format, !source.globalOption("nooptimise"));
-            Files.createDirectories(drawn.getParent());
-            Files.write(drawn, image.bytes());
+            Disk.write(drawn, image.bytes());
             cache = new Cache(
                     checksum, Cache.json(drawer.options(source)), image.width(), image.height(), content);
             if (caches) {
-                Files.createDirectories(record.getParent());
-                Files.writeString(record, cache.toString());
+                Disk.write(record, Disk.utf8(cache.toString()));
             } else {
-                Files.deleteIfExists(record);
+                Disk.delete(record);
             }
         }
-        if (!drawn.equals(file) && (!current || !Files.exists(file))) {
-            Files.createDirectories(file.getParent());
-            Files.copy(drawn, file, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        if (!drawn.equals(file) && (!current || !Disk.isFile(file))) {
+            Disk.copy(drawn, file);
         }
-
-        Matcher scale = attributes.str("scale") == null ? null : NUMBER.matcher(attributes.str("scale"));
-        double factor = scale != null && scale.find() ? Double.parseDouble(scale.group(1)) : 1;
-        if (document.backend().contains("html")) {
-            attributes.remove("scale");
-            size(attributes, "width", cache.width(), factor);
-            size(attributes, "height", cache.height(), factor);
-        }
-        Block block = Nodes.block(parent, "image", List.of(), attributes);
+        Block block = block(drawer, source, format, cache.width(), cache.height());
         Attrs own = block.attributes();
-        if (own.str("alt") == null) {
-            String target = own.str("target");
-            own.put("alt", target == null ? "Diagram" : stem(target).replace('_', ' ').replace('-', ' '));
-        }
-        own.put("alt", own.str("alt").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"));
-        String scaled = own.str("scaledwidth");
-        if (scaled != null && !scaled.isEmpty() && Character.isDigit(scaled.charAt(scaled.length() - 1))) {
-            own.put("scaledwidth", scaled + "%");
-        }
         boolean absolute = source.documentAttr("data-uri") != null;
         if (format.equals("svg")) {
             String kind = block.option("inline")
@@ -219,10 +258,43 @@ public final class Diagrams implements Extensions.Provider {
                 absolute |= kind.equals("inline");
             }
         }
-        own.put("target", absolute ? file.toString() : name);
+        own.put("target", absolute ? file : name);
         if (!absolute && source.globalAttr("autoimagesdir") != null) {
-            String dir = Path.of(outDir).relativize(file.getParent()).toString().replace('\\', '/');
+            String dir = Disk.relative(file.substring(0, file.lastIndexOf('/')), outDir);
             own.put("imagesdir", dir.isEmpty() ? "." : dir);
+        }
+        return block;
+    }
+
+    /** The drawing within the page, where there are no files. */
+    private static Block embedded(Drawer drawer, Source source, String prepared, String format) throws IOException {
+        Image image = Image.of(drawer.draw(source, prepared, format), format, !source.globalOption("nooptimise"));
+        Block block = block(drawer, source, format, image.width(), image.height());
+        block.attributes().put("target", "data:image/" + (format.equals("svg") ? "svg+xml" : format) + ";base64,"
+                + Disk.base64(image.bytes()));
+        return block;
+    }
+
+    /** The block, without where the image is. */
+    private static Block block(Drawer drawer, Source source, String format, Double width, Double height) {
+        Attrs attributes = source.attributes();
+        Matcher scale = attributes.str("scale") == null ? null : NUMBER.matcher(attributes.str("scale"));
+        double factor = !drawer.scales() && scale != null && scale.find() ? Double.parseDouble(scale.group(1)) : 1;
+        if (source.parent().document().backend().contains("html")) {
+            attributes.remove("scale");
+            size(attributes, "width", width, factor);
+            size(attributes, "height", height, factor);
+        }
+        Block block = Nodes.block(source.parent(), "image", List.of(), attributes);
+        Attrs own = block.attributes();
+        if (own.str("alt") == null) {
+            String target = own.str("target");
+            own.put("alt", target == null ? "Diagram" : stem(target).replace('_', ' ').replace('-', ' '));
+        }
+        own.put("alt", own.str("alt").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"));
+        String scaled = own.str("scaledwidth");
+        if (scaled != null && !scaled.isEmpty() && Character.isDigit(scaled.charAt(scaled.length() - 1))) {
+            own.put("scaledwidth", scaled + "%");
         }
         return block;
     }

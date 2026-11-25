@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,848 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,850 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -73,7 +73,7 @@ $ java -jar adoc-cli/target/adoc-all.jar adoc doc.adoc      # re-emit, byte for 
 $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
 ----
 
-`-o FILE` writes there. `-r asciidoctor-diagram` draws the PlantUML, Salt and Graphviz diagrams of the document.
+`-o FILE` writes there. `-r asciidoctor-diagram` draws the PlantUML, Salt, Graphviz and Mermaid diagrams of the document.
 With `portable-text`, `--stored doc.json` keeps the keys of the Portable Text that the AsciiDoc was written from.
 `-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
 locations in the JSON, `--standalone` makes a whole HTML page. `--sanitize` keeps scripts out of the
@@ -118,7 +118,7 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 
 |Extensions in Ruby, custom converters and templates
 |Loaded with `-r`, or given to the API.
-|Extensions are written in Java, against xref:adoc-asciidoctor/README.adoc[the same kinds of extension points]. `-r asciidoctor-diagram` draws PlantUML, Salt and Graphviz; the other diagrams of asciidoctor-diagram are missing. A converter is a Java class too, given to `Options.withConverter`. Templates are missing.
+|Extensions are written in Java, against xref:adoc-asciidoctor/README.adoc[the same kinds of extension points]. `-r asciidoctor-diagram` draws PlantUML, Salt, Graphviz and Mermaid; the other diagrams of asciidoctor-diagram are missing. A converter is a Java class too, given to `Options.withConverter`. Templates are missing.
 |===
 
 [[differences-same-input]]
@@ -144,6 +144,7 @@ Where Asciidoctor aborts because a target is no valid URI, adoc-java logs that i
 The HTML, the names of the images and the messages are those of asciidoctor-diagram 3.2.1, and a PNG is the same for the same version of PlantUML.
 An SVG has its attributes in another order.
 A change in an included file is noticed, and a document at `SECURE` is not drawn.
+Beyond asciidoctor-diagram, `mermaid-format: client` leaves Mermaid to the page, and `kroki-server-url` makes images of a Kroki server of all diagrams.
 
 .Letters new in Unicode
 Ruby's character tables are newer than those of Java 25 and disagree with them on about 4,700 characters.
@@ -211,7 +212,7 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |`adoc-asg` |Projection onto the official ASG. The only code allowed to drop information.
 |`adoc-html` |Model to HTML, for the `eclipse` profile.
 |`adoc-asciidoctor` |AsciiDoc to HTML exactly as Asciidoctor does it. A parser of its own.
-|`adoc-diagram` |PlantUML, Salt and Graphviz diagrams, as an extension of `adoc-asciidoctor`.
+|`adoc-diagram` |PlantUML, Salt, Graphviz and Mermaid diagrams, as an extension of `adoc-asciidoctor`.
 |`adoc-highlight` |Colours for source code, from TextMate grammars, as an extension of `adoc-asciidoctor`.
 |`portable-text-java` |Portable Text: model, JSON and schemas. Zero dependencies, and no AsciiDoc.
 |`adoc-portable-text` |AsciiDoc to Portable Text and back, with `adoc-asciidoctor`.

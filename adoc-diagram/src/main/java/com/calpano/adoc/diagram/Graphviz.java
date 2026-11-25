@@ -1,10 +1,6 @@
 package com.calpano.adoc.diagram;
 
 import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -32,36 +28,15 @@ final class Graphviz implements Drawer {
 
     @Override
     public byte[] draw(Source source, String code, String format) throws IOException {
-        Path dot = source.command("dot", "graphvizdot", "dot");
-        if (dot == null) {
-            throw new IOException("Could not find the 'dot' executable in PATH; add it to the PATH or specify its location "
-                    + "using the 'graphvizdot' document attribute");
+        String dot = source.requiredCommand("dot", "graphvizdot", "dot");
+        List<String> command = new ArrayList<>(List.of(dot, "-T" + format));
+        if (source.attr("layout") != null) {
+            command.add("-K" + source.attr("layout"));
         }
-        Path image = Files.createTempFile("dot", "." + format);
-        Path messages = Files.createTempFile("dot", ".log");
-        try {
-            List<String> command = new ArrayList<>(List.of(dot.toString(), "-o" + image, "-T" + format));
-            if (source.attr("layout") != null) {
-                command.add("-K" + source.attr("layout"));
-            }
-            Process process = new ProcessBuilder(command)
-                    .directory(source.baseDir().toFile())
-                    .redirectErrorStream(true)
-                    .redirectOutput(messages.toFile())
-                    .start();
-            try (OutputStream in = process.getOutputStream()) {
-                in.write(code.getBytes(StandardCharsets.UTF_8));
-            }
-            if (process.waitFor() != 0) {
-                throw new IOException("dot failed: " + Files.readString(messages));
-            }
-            return Files.readAllBytes(image);
-        } catch (InterruptedException interrupted) {
-            Thread.currentThread().interrupt();
-            throw new IOException(interrupted);
-        } finally {
-            Files.deleteIfExists(image);
-            Files.deleteIfExists(messages);
+        Disk.Result result = Disk.run(command, source.baseDir(), Map.of(), Disk.utf8(code));
+        if (result.status() != 0) {
+            throw new IOException("dot failed: " + result.messages());
         }
+        return result.out();
     }
 }

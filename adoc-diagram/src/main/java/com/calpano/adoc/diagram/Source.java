@@ -3,23 +3,17 @@ package com.calpano.adoc.diagram;
 import com.calpano.adoc.asciidoctor.Attrs;
 import com.calpano.adoc.asciidoctor.Block;
 import com.calpano.adoc.asciidoctor.Node;
-import java.io.File;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
+import java.io.IOException;
 
 /**
  * A diagram in a document: its attributes, and where it is.
  *
- * @param type {@code plantuml}, {@code salt} or {@code graphviz}
+ * @param type {@code plantuml}, {@code salt}, {@code graphviz} or {@code mermaid}
  * @param parent where the diagram is
  * @param attributes the attributes of the block or macro; what is used up is taken out
  * @param file the file it is in, or {@code null}
  */
-record Source(String type, Block parent, Attrs attributes, Path file) {
+record Source(String type, Block parent, Attrs attributes, String file) {
 
     /** The attribute here, or with the type in front on the document. */
     String attr(String name) {
@@ -52,12 +46,12 @@ record Source(String type, Block parent, Attrs attributes, Path file) {
     }
 
     /** Where the paths in the diagram start. */
-    Path baseDir() {
+    String baseDir() {
         if (file != null) {
-            return file.getParent();
+            return file.substring(0, file.lastIndexOf('/'));
         }
         String docdir = documentAttr("docdir");
-        return Path.of(docdir == null ? "" : docdir).toAbsolutePath().normalize();
+        return Disk.absolute(docdir == null ? "" : docdir);
     }
 
     /** What the image is called, without its extension. */
@@ -69,45 +63,48 @@ record Source(String type, Block parent, Attrs attributes, Path file) {
         if (file == null) {
             return "diag-" + checksum;
         }
-        String name = file.getFileName().toString();
+        String name = file.substring(file.lastIndexOf('/') + 1);
         int dot = name.lastIndexOf('.');
         return dot > 0 ? name.substring(0, dot) : name;
     }
 
     String checksum(String code) {
-        try {
-            MessageDigest md5 = MessageDigest.getInstance("MD5");
-            md5.update(code.getBytes(StandardCharsets.UTF_8));
-            attributes.forEach((name, value) -> {
-                md5.update(name.getBytes(StandardCharsets.UTF_8));
-                if (value != null) {
-                    md5.update(value.toString().getBytes(StandardCharsets.UTF_8));
-                }
-            });
-            return type + "-md5-" + HexFormat.of().formatHex(md5.digest());
-        } catch (NoSuchAlgorithmException impossible) {
-            throw new IllegalStateException(impossible);
-        }
+        StringBuilder all = new StringBuilder(code);
+        attributes.forEach((name, value) -> {
+            all.append(name);
+            if (value != null) {
+                all.append(value);
+            }
+        });
+        return type + "-md5-" + Disk.md5(all.toString());
     }
 
     /** An executable that an attribute names, or that is on the {@code PATH}; {@code null} for none. */
-    Path command(String name, String... attributeNames) {
+    String command(String name, String... attributeNames) {
         for (String attributeName : attributeNames) {
             String given = documentAttr(attributeName);
-            if (given != null && Files.isExecutable(Path.of(given).toAbsolutePath())) {
-                return Path.of(given).toAbsolutePath();
+            if (given != null && !given.isEmpty() && Disk.isExecutable(Disk.absolute(given))) {
+                return Disk.absolute(given);
             }
         }
-        String path = System.getenv("PATH");
-        for (String dir : path == null ? new String[0] : path.split(File.pathSeparator)) {
-            for (String candidate : new String[] {name, name + ".exe"}) {
-                Path executable = Path.of(dir, candidate);
-                if (Files.isRegularFile(executable) && Files.isExecutable(executable)) {
-                    return executable;
+        String path = Disk.env("PATH");
+        for (String dir : path == null ? new String[0] : path.split(Disk.pathSeparator())) {
+            for (String candidate : new String[] {name, name + ".exe", name + ".cmd"}) {
+                if (!dir.isEmpty() && Disk.isExecutable(dir + "/" + candidate)) {
+                    return dir + "/" + candidate;
                 }
             }
         }
         return null;
+    }
+
+    String requiredCommand(String name, String... attributeNames) throws IOException {
+        String command = command(name, attributeNames);
+        if (command == null) {
+            throw new IOException("Could not find the '" + name + "' executable in PATH; add it to the PATH or specify its "
+                    + "location using the '" + attributeNames[0] + "' document attribute");
+        }
+        return command;
     }
 
     static boolean trusted(Node node) {

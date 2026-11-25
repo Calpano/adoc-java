@@ -32,7 +32,7 @@ public final class Adoc {
      */
     public static String convert(
             String source, String[] attributes, int safe, boolean standalone, String baseDir, String doctype,
-            String backend, double now, double modified, String version, Log log) {
+            String backend, double now, double modified, String version, Log log, Registry registry) {
         Map<String, Object> given = new LinkedHashMap<>();
         for (int i = 0; i < attributes.length; i += 2) {
             String value = attributes[i + 1];
@@ -50,6 +50,9 @@ public final class Adoc {
                 .withVersion(version.equals("2.0")
                         ? Asciidoctor.Version.V2_0
                         : version.equals("next") ? Asciidoctor.Version.NEXT : Asciidoctor.Version.MAIN);
+        if (registry != null) {
+            options = options.withExtensions(registry.extensions());
+        }
         if (log != null) {
             options = options.withLog(it -> log.message(it.severity().name(), it.location(), it.text()));
         }

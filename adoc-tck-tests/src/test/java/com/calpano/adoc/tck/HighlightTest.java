@@ -168,6 +168,13 @@ class HighlightTest {
     }
 
     @Test
+    @DisplayName("characters outside the basic plane are not cut in two, nor is what follows them")
+    void supplementary() {
+        assertThat(new TextMate().tokens("<b>\ud83d\udca1 \ud835\udc9c</b>", "html").getFirst())
+                .extracting(Highlighter.Token::text).containsExactly("<b>", "\ud83d\udca1 \ud835\udc9c", "</b>");
+    }
+
+    @Test
     @DisplayName("a language that is not known, and none at all, stay plain")
     void unknownLanguage() {
         assertThat(convert("[source,nope]\n----\nint <1>\n----\n")).contains("<code data-lang=\"nope\">int <b class");

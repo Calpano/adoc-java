@@ -35,11 +35,42 @@
               <executable>java</executable>
               <arguments>
                 <argument>${project.basedir}/Sources.java</argument>
-                <argument>${project.basedir}/../adoc-asciidoctor/src/main</argument>
+                <argument>${project.basedir}/../adoc-asciidoctor/src/main,${project.basedir}/../adoc-diagram/src/main,${project.basedir}/../adoc-highlight/src/main</argument>
                 <argument>${project.basedir}/overlay</argument>
                 <argument>${project.basedir}/src/main/java</argument>
                 <argument>${project.build.directory}/sources</argument>
               </arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>wrap</id>
+            <phase>prepare-package</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>java</executable>
+              <arguments>
+                <argument>${project.basedir}/Wrap.java</argument>
+                <argument>${project.build.directory}/js/adoc.js</argument>
+              </arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <!-- What the highlighter reads, next to adoc.js. -->
+          <execution>
+            <id>highlight</id>
+            <phase>process-classes</phase>
+            <goals><goal>copy-resources</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/js</outputDirectory>
+              <resources>
+                <resource><directory>src/main/js</directory></resource>
+                <resource><directory>../adoc-highlight/src/main/resources/com/calpano/adoc/highlight</directory></resource>
+              </resources>
             </configuration>
           </execution>
         </executions>

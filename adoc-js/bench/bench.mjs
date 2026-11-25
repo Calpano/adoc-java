@@ -2,30 +2,13 @@
 //   node --expose-gc bench.mjs ENGINE WORKLOAD [SECONDS]
 // WORKLOAD is "corpus", the documents of Asciidoctor's tests; "book", one long document made of this project's own;
 // "hello", a line; or a file with {"source": ...} on each line. Prints one line of JSON.
-import { readdirSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { PerformanceObserver } from 'node:perf_hooks';
 
 const [name, workload, seconds = '8'] = process.argv.slice(2);
-const root = fileURLToPath(new URL('../..', import.meta.url));
 const { ENGINES } = await import('./engines.mjs');
+const { documents } = await import('./workloads.mjs');
 
-function documents() {
-  if (workload === 'hello') return ['Hello *world*!'];
-  if (workload === 'corpus') {
-    return readdirSync(root + 'upstream/asciidoctor/corpus').sort().flatMap(file =>
-      JSON.parse(readFileSync(`${root}upstream/asciidoctor/corpus/${file}`, 'utf8')).map(it => it.source.join('\n')));
-  }
-  if (workload === 'book') {
-    const own = ['README.adoc', 'plan.adoc', ...readdirSync(root + 'docs').filter(it => it.endsWith('.adoc')).sort().map(it => 'docs/' + it)]
-      .map(file => readFileSync(root + file, 'utf8').replace(/^(=+ )/gm, '=$1'));
-    const all = own.join('\n\n');
-    return ['= Book\n:toc:\n\n' + Array.from({ length: Math.ceil(1.5e6 / all.length) }, () => all).join('\n\n')];
-  }
-  return readFileSync(workload, 'utf8').trimEnd().split('\n').map(it => JSON.parse(it).source);
-}
-
-const sources = documents();
+const sources = documents(workload);
 const characters = sources.reduce((sum, it) => sum + it.length, 0);
 const options = { safe: 20, standalone: false, attributes: {} };
 let gcTime = 0;

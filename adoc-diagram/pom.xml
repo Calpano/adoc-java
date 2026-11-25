@@ -10,7 +10,7 @@
   </parent>
   <artifactId>adoc-diagram</artifactId>
   <name>adoc-diagram</name>
-  <description>Diagrams in documents, as asciidoctor-diagram draws them: PlantUML, Salt and Graphviz.</description>
+  <description>Diagrams in documents, as asciidoctor-diagram draws them: PlantUML, Salt, Graphviz and Mermaid.</description>
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
     <!-- The build of PlantUML that is under the MIT licence. -->

@@ -1,5 +1,6 @@
 package com.calpano.adoc.js;
 
+import com.calpano.adoc.js.jre.NativeArray;
 import com.calpano.adoc.js.jre.NativeMap;
 import jsinterop.annotations.JsMethod;
 
@@ -14,6 +15,20 @@ public final class Host {
 
     @JsMethod
     public static native String[] names(NativeMap map);
+
+    @JsMethod
+    public static native Object at(NativeArray array, int index);
+
+    @JsMethod
+    public static native void set(NativeArray array, int index, Object value);
+
+    /** Where something is at an even place, or -1. */
+    @JsMethod
+    public static native int indexOfEven(NativeArray array, Object value);
+
+    /** What is at even places. */
+    @JsMethod
+    public static native String[] even(NativeArray array);
 
     @JsMethod
     public static native String escape(String text);

@@ -7,7 +7,8 @@ It writes what Asciidoctor writes, in HTML, DocBook and man pages, with the same
 .Build and use it
 [source,console]
 ----
-$ mvn -Pjs -pl adoc-js package    # writes adoc-js/target/js/adoc.js
+$ mvn -Pjs -pl adoc-js package            # writes adoc-js/target/js/
+$ cd adoc-js && npm install --ignore-scripts && npm test
 ----
 
 [source,javascript]
@@ -22,8 +23,68 @@ const html = globalThis.adoc.convert('= Title\n\nHello *world*.', {
 });
 ----
 
-The other options are `baseDir`, `doctype`, `backend`, `now`, `modified` and `version`, which is `main`, `2.0` or `next`; see `entry.js`.
+The other options are `baseDir`, `doctype`, `backend`, `now`, `modified` and `version`, which is `main`, `2.0` or `next`; and those below.
 `convert` is not asynchronous.
+
+[[extensions]]
+== Extensions
+
+They are written as for Asciidoctor.js, without `async`, and given to `convert`, as functions that register them:
+
+[source,javascript]
+----
+const shout = registry => registry.block('shout', function () {
+  this.onContext('paragraph');
+  this.process((parent, reader, attrs) =>
+    this.createBlock(parent, 'paragraph', reader.getLines().map(l => l.toUpperCase()), attrs));
+});
+adoc.convert('[shout]\nhello', { extensions: [shout] });
+----
+
+There are `block`, `blockMacro`, `inlineMacro`, `preprocessor`, `treeProcessor`, `postprocessor`, `docinfoProcessor` and `includeProcessor`.
+`registry.js` has what a definition can say, and `nodes.js` what nodes and readers can do.
+That is the part of Asciidoctor.js's API that extensions mostly use, and not all of it; an existing extension may need changes.
+`adoc.Extensions.create()` makes a registry to use more than once.
+
+[[diagrams]]
+== Diagrams
+
+[source,javascript]
+----
+adoc.convert(source, { diagrams: true, safe: 'safe' });
+adoc.convert(source, { diagrams: { plantuml: (code, format) => svg }, safe: 'safe' }); // <1>
+----
+<1> With a function that draws, such as one with a library in JavaScript.
+It gives the text of an SVG, or bytes, and may not wait.
+
+The blocks and macros are `plantuml`, `salt`, `graphviz` and `mermaid`, with the HTML, file names and cache of asciidoctor-diagram, as `adoc-diagram` has them.
+
+Node.js:: Draws with the commands `plantuml`, or `java` with `DIAGRAM_PLANTUML_CLASSPATH`, `dot` and `mmdc`.
+A change in a file that a PlantUML diagram includes is not noticed.
+Browsers:: Mermaid is left to the page, which draws it with Mermaid; a standalone page loads that from the URL in `mermaid-url`.
+PlantUML and Graphviz need a function that draws, or a server.
+
+Everywhere, `mermaid-format: client` leaves Mermaid to the page.
+With `kroki-server-url`, all diagrams are images from that Kroki server, which is then sent the diagram by whoever looks at the page.
+
+[[highlighting]]
+== Source code in colours
+
+[source,javascript]
+----
+import './adoc.js';
+import { createHighlighter } from './highlight.mjs';
+
+const highlighter = await createHighlighter();      // 55 ms, for all languages
+adoc.convert(source, {
+  highlighter, safe: 'safe', attributes: { 'source-highlighter': 'rouge' },
+});
+----
+
+It has the grammars, styles and HTML of `adoc-highlight`, and the packages `vscode-textmate` and `vscode-oniguruma`, of which Eclipse TM4E is a version in Java.
+Of 2,591 pieces of code, from documents and the demos of Rouge, 2,589 have the same tokens as on the JVM.
+`languages` and `styles` say which to be ready for.
+In a browser, a bundler has to find the packages, and `wasm` has to be what is in `onig.wasm`.
 
 [[compare]]
 == Compared with Asciidoctor.js
@@ -65,11 +126,11 @@ Megabytes of AsciiDoc per second, once warm, on one thread; in brackets, on the 
 |===
 |Documents |adoc.js |Asciidoctor.js 4.3.0 |Asciidoctor.js 3.0.4
 
-|Asciidoctor's own tests, 2,496 of 87 characters on average |4.2 (1.3) |2.2 (1.0) |0.6 (0.5)
-|One document of 1.6 MB |15.9 (8.0) |8.2 (5.7) |3.1 (2.8)
-|3,330 real documents, 24.6 MB |17.2 (14.5) |8.9 (8.0) |2.9 (2.9)
-|CPU seconds for the real documents, all threads |1.7 |3.5 |9.5
-|Loading it, and the first line converted |11 ms |24 ms |63 ms
+|Asciidoctor's own tests, 2,496 of 87 characters on average |4.1 (1.3) |2.2 (1.1) |0.6 (0.5)
+|One document of 1.6 MB |15.6 (7.6) |7.7 (5.5) |2.9 (2.6)
+|3,330 real documents, 24.6 MB |17.4 (14.4) |8.4 (7.8) |2.8 (2.8)
+|CPU seconds for the real documents, all threads |1.7 |3.7 |9.8
+|Loading it, and the first line converted |12 ms |25 ms |68 ms
 |===
 
 [[memory]]
@@ -79,19 +140,27 @@ Megabytes of AsciiDoc per second, once warm, on one thread; in brackets, on the 
 |===
 |What |adoc.js |Asciidoctor.js 4.3.0 |Asciidoctor.js 3.0.4
 
-|Heap, once loaded |1.6 MB |3.1 MB |7.4 MB
-|Most resident memory: Asciidoctor's tests |127 MB |238 MB |273 MB
-|Most resident memory: one document of 1.6 MB |322 MB |293 MB |280 MB
-|Most resident memory: real documents |260 MB |324 MB |306 MB
-|Least old space that is enough: Asciidoctor's tests |12 MB |12 MB |20 MB
-|Least old space that is enough: one document of 1.6 MB |44 MB |36 MB |52 MB
+|Heap, once loaded |1.9 MB |3.2 MB |7.4 MB
+|Live at the most: Asciidoctor's tests |8 MB |9 MB |14 MB
+|Live at the most: one document of 1.6 MB |31 MB |33 MB |43 MB
+|Live at the most: real documents |53 MB |51 MB |58 MB
+|Allocated: one document of 1.6 MB |180 MB |586 MB |519 MB
+|Resident at the most, converted once: one document of 1.6 MB |159 MB |164 MB |203 MB
+|Resident at the most, converted once: real documents |246 MB |453 MB |480 MB
+|Resident at the most, again and again: one document of 1.6 MB |320 MB |293 MB |286 MB
+|Resident at the most, again and again: real documents |264 MB |324 MB |308 MB
+|Least old space that is enough: one document of 1.6 MB |40 MB |36 MB |52 MB
 |Least old space that is enough: real documents |60 MB |56 MB |64 MB
-|File for browsers, and with gzip |352 KB, 108 KB |1,003 KB, 230 KB |747 KB, 201 KB
+|File for browsers, and with gzip |394 KB, 122 KB |1,003 KB, 230 KB |747 KB, 201 KB
 |===
 
-So it uses less memory for many documents, and somewhat more than 4.3.0 for a long one.
-Resident memory says as much about when Node.js collects garbage as about what is needed.
-The file for browsers of 4.3.0 is not minified, the others are; `adoc.js` has no API for extensions, which the others have.
+What is live is what is left after a collection of all there is, at the time when that is the most.
+By that, the engines need about the same: most of it is text, the source and what is made of it.
+
+For a long document that is converted again and again, the most resident memory is higher with `adoc.js`, although it needs no more and allocates a third.
+It makes less garbage, and so V8 collects less often, and lets more of it lie about; with `--max-semi-space-size=1`, it was 150 MB against 212 MB.
+
+The file for browsers of 4.3.0 is not minified, the others are.
 
 .Measured with
 Node.js 26.12.0 on an Apple M4 Max, embedded HTML at the safe mode `secure`, the one in the middle of three runs.
@@ -114,12 +183,16 @@ What a space is, where lines end, and what is at the start of the last, empty li
 * `Platform`, which has all that the engine needs of the JVM, is replaced by the one in `overlay/`, over `Host.native.js`.
 * `getFirst` and the like, which lists have since Java 21, become calls of `Lists`.
 
+Of `adoc-diagram`, `Disk` and `PlantUml` are replaced in the same way.
+`Attrs`, the map that every node has, is replaced by a smaller one.
+`Wrap.java` puts the result into a function, because Closure's names would be those of the page.
+
+`String.chars` compiles, and fails when it is called.
 The plugin takes sources from one directory only, ignores `<defines>` for JavaScript, and has the faults that dalog's notes on it list.
 
 [[limits]]
 == What is missing
 
-* Extensions, diagrams and highlighting on the server: the entry does not publish the API for them.
 * `allow-uri-read`: the network cannot be read without waiting, and the engine does not wait.
 * Files in a browser.
 * A reference to a group that took no part in a match fails in Java and succeeds in JavaScript.

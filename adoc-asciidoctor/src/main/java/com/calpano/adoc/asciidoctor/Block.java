@@ -12,9 +12,10 @@ public class Block extends Node {
             "table-caption");
 
     String contentModel = "compound";
-    final List<Block> blocks = new ArrayList<>();
-    List<String> subs = new ArrayList<>();
-    List<String> lines = new ArrayList<>();
+    final List<Block> blocks;
+    /** Shared with other blocks, so it is replaced and not changed. */
+    List<String> subs = List.of();
+    List<String> lines = List.of();
     String title;
     private String convertedTitle;
     String caption;
@@ -27,6 +28,8 @@ public class Block extends Node {
 
     Block(Node parent, String context, String contentModel, List<String> source, Attrs attributes) {
         super(parent, context, attributes);
+        // A document has many cells, and none of them has blocks.
+        blocks = context.equals("table_cell") ? List.of() : new ArrayList<>();
         if (contentModel != null) {
             this.contentModel = contentModel;
         }
@@ -67,11 +70,12 @@ public class Block extends Node {
         String custom = attributes.str("subs");
         if (custom != null) {
             List<String> resolved = resolveSubs(custom, false, defaults, context);
-            subs = resolved == null ? new ArrayList<>() : new ArrayList<>(resolved);
+            subs = resolved == null ? List.of() : resolved;
         } else {
-            subs = new ArrayList<>(defaults);
+            subs = defaults;
         }
         if (context.equals("listing") && "source".equals(style) && document.codeFormat != null) {
+            subs = new ArrayList<>(subs);
             subs.replaceAll(sub -> sub.equals("specialcharacters") ? "highlight" : sub);
         }
     }

@@ -357,7 +357,7 @@ public final class Main {
                                   from reading files; otherwise that is included.
                   -o FILE         write there instead of to standard output
                   -r NAME         for html: use an extension. asciidoctor-diagram draws plantuml,
-                                  salt and graphviz blocks and macros; others are found on the
+                                  salt, graphviz and mermaid blocks and macros; others are found on the
                                   classpath. Not with --sanitize.
                   -q, --quiet     no messages about the document
                   -v, --verbose   all of them, rather than warnings and errors

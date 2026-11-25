@@ -537,8 +537,8 @@ final class Parser {
                             } else if (block.contentModel.equals("simple")) {
                                 block.contentModel = "compound";
                                 block.add(new Block(block, "paragraph", "simple", block.lines, null).withSubs(block.subs));
-                                block.lines.clear();
-                                block.subs.clear();
+                                block.lines = List.of();
+                                block.subs = List.of();
                             }
                         } else if (section.blocks.size() == 1) {
                             Block first = section.blocks.getFirst();
@@ -947,6 +947,7 @@ final class Parser {
         block.attributes.putAll(attributes);
         block.commitSubs();
         if (block.subs.contains("callouts") && !catalogCallouts(block.source(), document)) {
+            block.subs = new ArrayList<>(block.subs);
             block.subs.remove("callouts");
         }
         return block;

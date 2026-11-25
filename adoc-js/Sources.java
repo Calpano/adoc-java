@@ -3,9 +3,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
- * Copies the engine's sources for J2CL: {@code java Sources.java MAIN OVERLAY JS OUT}.
+ * Copies the engine's sources for J2CL: {@code java Sources.java MODULES OVERLAY JS OUT}, with the directories of
+ * modules separated by commas.
  *
  * <p>J2CL has no regular expressions, paths or instants, so what is imported of these comes from
  * {@code com.calpano.adoc.js.jre} instead. Files in the overlay replace those of the same name. Files that the
@@ -20,29 +22,29 @@ public class Sources {
             "java.time.Instant", "com.calpano.adoc.js.jre.Instant");
 
     public static void main(String[] args) throws IOException {
-        Path main = Path.of(args[0]);
+        List<Path> modules = Stream.of(args[0].split(",")).map(Path::of).toList();
         Path overlay = Path.of(args[1]);
         Path js = Path.of(args[2]);
         Path out = Path.of(args[3]);
         Path engine = Path.of("com/calpano/adoc/asciidoctor");
-        Files.createDirectories(out.resolve(engine));
-        try (var files = Files.list(main.resolve("java").resolve(engine))) {
-            for (Path file : files.toList()) {
-                Path replaced = overlay.resolve(engine).resolve(file.getFileName());
-                String source = Files.readString(Files.exists(replaced) ? replaced : file);
-                for (var it : IMPORTS.entrySet()) {
-                    source = source.replace(it.getKey(), it.getValue());
+        Path highlight = Path.of("com/calpano/adoc/highlight");
+        for (Path module : modules) {
+            Path java = module.resolve("java");
+            for (Path file : files(java)) {
+                Path name = java.relativize(file);
+                // Of the highlighter, only what does not depend on TM4E.
+                if (!Files.exists(overlay.resolve(name)) && (!name.startsWith(highlight) || name.endsWith("Scopes.java"))) {
+                    write(out.resolve(name), translated(Files.readString(file)));
                 }
-                write(out.resolve(engine).resolve(file.getFileName()), withoutJava21(source));
             }
         }
-        try (var files = Files.walk(js)) {
-            for (Path file : files.filter(Files::isRegularFile).toList()) {
-                Path copy = out.resolve(js.relativize(file));
-                Files.createDirectories(copy.getParent());
-                write(copy, Files.readString(file));
-            }
+        for (Path file : files(overlay)) {
+            write(out.resolve(overlay.relativize(file)), translated(Files.readString(file)));
         }
+        for (Path file : files(js)) {
+            write(out.resolve(js.relativize(file)), Files.readString(file));
+        }
+        Path main = modules.getFirst();
         StringBuilder resources = new StringBuilder("package com.calpano.adoc.asciidoctor;\n\n/** Made by Sources. */\n"
                 + "final class Resources {\n\n    private Resources() {}\n\n    static String get(String name) {\n        switch (name) {\n");
         for (String name : List.of("asciidoctor-default.css", "asciidoctor-2.0.css")) {
@@ -59,10 +61,23 @@ public class Sources {
         write(out.resolve(engine).resolve("Resources.java"), resources.toString());
     }
 
+    private static List<Path> files(Path dir) throws IOException {
+        try (var files = Files.walk(dir)) {
+            return files.filter(Files::isRegularFile).toList();
+        }
+    }
+
+    private static String translated(String source) {
+        for (var it : IMPORTS.entrySet()) {
+            source = source.replace(it.getKey(), it.getValue());
+        }
+        return withoutJava21(source);
+    }
+
     /** What came into the libraries after those that J2CL has. */
     private static String withoutJava21(String source) {
         return source
-                .replaceAll("([A-Za-z][\\w.]*)\\.(getFirst|getLast|removeFirst|removeLast)\\(\\)",
+                .replaceAll("([A-Za-z][\\w.]*(?:\\(\\))?)\\.(getFirst|getLast|removeFirst|removeLast)\\(\\)",
                         "com.calpano.adoc.js.jre.Lists.$2($1)")
                 .replaceAll("\\.addFirst\\(", ".add(0, ")
                 .replaceAll("\\.toList\\(\\)", ".collect(java.util.stream.Collectors.toList())");
@@ -83,6 +98,7 @@ public class Sources {
 
     /** Only when it differs, so that what is built from it is kept. */
     private static void write(Path file, String text) throws IOException {
+        Files.createDirectories(file.getParent());
         if (!Files.exists(file) || !Files.readString(file).equals(text)) {
             Files.writeString(file, text);
         }

@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Which class of Pygments and Rouge a TextMate scope is. */
-final class Scopes {
+public final class Scopes {
 
     /** Of two that match, the longer one counts. An empty class ends the search: what is in there is plain. */
     private static final Map<String, String> KINDS = new LinkedHashMap<>();
@@ -193,11 +193,16 @@ final class Scopes {
     private Scopes() {}
 
     private static void kinds(String table) {
-        table.lines().forEach(line -> KINDS.put(line.split(" ")[0], line.split(" ")[1].replace("$", "")));
+        for (String line : table.split("\n")) {
+            KINDS.put(line.split(" ")[0], line.split(" ")[1].replace("$", ""));
+        }
     }
 
-    /** @param scopes from the outside to the inside, as TextMate has them */
-    static String kind(List<String> scopes) {
+    /**
+     * @param scopes from the outside to the inside, as TextMate has them
+     * @return {@code null} for nothing in particular
+     */
+    public static String kind(List<String> scopes) {
         for (int i = scopes.size() - 1; i >= 0; i--) {
             for (String scope = scopes.get(i); !scope.isEmpty();
                     scope = scope.substring(0, Math.max(0, scope.lastIndexOf('.')))) {
