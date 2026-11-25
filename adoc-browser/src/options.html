@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adoc Browser Preview: options</title>
+<link rel="stylesheet" href="css/options.css">
+<script type="module" src="options.js"></script>
+</head>
+<body>
+<h1>adoc Browser Preview</h1>
+<p>
+  Shows AsciiDoc files as Asciidoctor renders them: open one, in this browser.
+  The button in the toolbar, or <kbd>Alt+Shift+R</kbd>, switches between the rendered document and its source.
+  Options are saved as you change them.
+</p>
+
+<div id="file-access" class="hint" hidden>
+  <strong>Local files are not shown yet.</strong>
+  Check <em>Allow access to file URLs</em> in <button type="button" data-open="extension">the details of this extension</button>.
+</div>
+
+<fieldset>
+  <legend>AsciiDoc</legend>
+  <label for="attributes">Attributes</label>
+  <input id="attributes" type="text" spellcheck="false" placeholder="toc=left icons! source-highlighter=rouge">
+  <p class="help">
+    Names and values, separated by spaces. <code>name!</code> unsets one, and <code>name=value@</code> lets the document
+    decide. Put a value that has spaces into double quotes. <code>allow-uri-read</code> lets documents include files of
+    other sites.
+  </p>
+  <label for="safe">Safe mode</label>
+  <select id="safe">
+    <option value="unsafe">unsafe</option>
+    <option value="safe">safe</option>
+    <option value="server">server</option>
+    <option value="secure">secure</option>
+  </select>
+  <p class="help">
+    What documents may read: in <em>unsafe</em>, any file of their own site, or of this computer if they are on it; in
+    <em>safe</em>, only what is in their own directory or below; in <em>secure</em>, nothing.
+    Scripts in a document do not run in any mode.
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>Files</legend>
+  <p>Shown are <code>.adoc</code> and <code>.asciidoc</code>, and</p>
+  <label class="check"><input id="allowAd" type="checkbox"> <code>.ad</code></label>
+  <label class="check"><input id="allowAsc" type="checkbox"> <code>.asc</code></label>
+  <label class="check"><input id="allowTxt" type="checkbox"> <code>.txt</code></label>
+</fieldset>
+
+<fieldset>
+  <legend>Look for changes</legend>
+  <label for="pollRemote">Of files from the web, every</label>
+  <select id="pollRemote" data-seconds></select>
+  <label for="pollLocal">Of local files, every</label>
+  <select id="pollLocal" data-seconds></select>
+  <p class="help">Included files count too. A tab that is in the background does not look.</p>
+</fieldset>
+
+<fieldset>
+  <legend>Diagrams</legend>
+  <label class="check"><input id="diagrams" type="checkbox"> Draw diagrams with a Kroki server</label>
+  <label for="krokiServer">Server</label>
+  <input id="krokiServer" type="url" spellcheck="false" placeholder="https://kroki.io">
+  <p class="help">
+    The text of each diagram is sent to this server. <code>https://kroki.io</code> is a free public one, and you can run
+    your own.
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>Style sheet</legend>
+  <label for="theme">Theme</label>
+  <select id="theme"></select>
+  <button id="remove-theme" type="button" hidden>Remove</button>
+  <label for="add-theme">Add a style sheet of your own</label>
+  <input id="add-theme" type="file" accept=".css,text/css">
+  <p class="help">
+    A document can choose one with <code>:stylesheet: name</code>, and a link with <code>?stylesheet=name</code>.
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>Script</legend>
+  <div id="user-scripts" class="hint" hidden>
+    <strong>Scripts cannot run yet.</strong>
+    Check <em>Allow User Scripts</em> in <button type="button" data-open="extension">the details of this extension</button>.
+  </div>
+  <label for="script">Run in each document</label>
+  <select id="script"></select>
+  <button id="remove-script" type="button" hidden>Remove</button>
+  <label for="add-script">Add a script of your own</label>
+  <input id="add-script" type="file" accept=".js,text/javascript,application/javascript">
+  <label for="scriptWhen">Run it</label>
+  <select id="scriptWhen">
+    <option value="after">after the document is shown</option>
+    <option value="before">before the document is shown</option>
+  </select>
+</fieldset>
+<p id="status" role="status"></p>
+</body>
+</html>

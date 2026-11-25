@@ -269,6 +269,7 @@ xref:adoc-js/README.adoc#compare[The module's README] has more numbers, how they
 |`portable-text-java` |Portable Text: model, JSON and schemas. Zero dependencies, and no AsciiDoc.
 |`adoc-portable-text` |AsciiDoc to Portable Text and back, with `adoc-asciidoctor`.
 |`adoc-js` |`adoc-asciidoctor` as JavaScript, by J2CL, and how it compares with Asciidoctor.js. Built with `-Pjs`.
+|`adoc-browser` |A Chrome extension that shows AsciiDoc files, with `adoc-js`. Built with Node.js.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

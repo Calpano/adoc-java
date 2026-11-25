@@ -1,0 +1,20 @@
+{
+  "name": "adoc-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A Chrome extension that shows AsciiDoc as HTML, with adoc.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node test/smoke/smoke.mjs"
+  },
+  "optionalDependencies": {
+    "font-awesome": "4.7.0",
+    "gemoji": "8.1.0",
+    "mathjax": "3.2.2",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  }
+}

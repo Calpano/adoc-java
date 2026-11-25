@@ -1,0 +1,2 @@
+/* Over asciidoctor.css: dark, whatever the system prefers; dark.css is always on. */
+body { -webkit-font-smoothing: auto; }

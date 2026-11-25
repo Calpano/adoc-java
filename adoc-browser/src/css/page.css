@@ -1,0 +1,4 @@
+/* For all themes: what comes from the extension itself. */
+svg.adoc-chart { max-width: 100%; height: auto; }
+.emoji { line-height: 1; vertical-align: -.1em; }
+mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; }

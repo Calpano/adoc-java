@@ -1,0 +1,251 @@
+= adoc-browser
+:toc:
+:experimental:
+
+A Chrome extension, "adoc Browser Preview", that shows AsciiDoc files as HTML in the place of their source.
+It does what the extension https://chromewebstore.google.com/detail/iaalpfgpbocpdfblpnhhgllgbdbchmia[Asciidoctor.js Live Preview] does, with xref:../adoc-js/README.adoc[`adoc.js`] instead of Asciidoctor.js, and therefore renders as Asciidoctor does.
+It is written anew: no code, style sheet or picture of the original is in it, and it is not a project of Asciidoctor's.
+
+[[build]]
+== Build and use it
+
+.Build it
+[source,console]
+----
+$ mvn -Pjs -pl adoc-js -am package -DskipTests     # writes adoc-js/target/js/
+$ cd adoc-browser
+$ npm install --ignore-scripts                     # optional, see below
+$ npm run build                                    # writes dist/, which is the extension
+$ npm test
+----
+
+.Load it into Chrome
+. Open `chrome://extensions`, and switch on "Developer mode".
+. "Load unpacked", and choose `adoc-browser/dist`.
+. For local files, switch on "Allow access to file URLs" in the details of the extension.
+. For scripts of your own, switch on "Allow User Scripts" there too.
+
+Chrome 130 or later is needed, and 135 for scripts of one's own.
+
+The build is a plain script for Node.js, without a bundler, and needs no package.
+Four features use one, and are left out where `npm install` has not been run.
+The build copies files of these packages, and runs nothing of them.
+
+.What the packages are for
+[cols="1,2,1",options="header"]
+|===
+|Feature |Package |License
+
+|Source code in colours |`vscode-textmate` 9.3.2 and `vscode-oniguruma` 2.0.1, as `adoc-js` uses them |MIT
+|Formulas |`mathjax` 3.2.2 |Apache 2.0
+|Font icons |`font-awesome` 4.7.0, which is the version that Asciidoctor's pages use |OFL 1.1 and MIT
+|Emojis |`gemoji` 8.1.0, for their names |MIT
+|===
+
+[[features]]
+== Features
+
+The original was taken as it is in version 4.1.0: its manifest, its options page, its README and changelog, and its behaviour.
+
+.Compared with the original
+[cols="3,1,4",options="header"]
+|===
+|Feature of the original |Here |Notes
+
+|Shows `.adoc` and `.asciidoc`, from `http`, `https` and `file`, also with a query or a fragment
+|yes
+|Only what the server sends as text; pages of sites that show AsciiDoc themselves, such as GitHub, are left alone, as in the original.
+
+|`.ad`, `.asc` and `.txt`, when allowed in the options
+|yes
+|
+
+|Button that switches rendering on and off, kbd:[Alt+Shift+R]
+|yes
+|With "off" on the button. All tabs follow, rather than the one in front.
+
+|Looks for changes every 1, 2, 3, 5 or 8 seconds or never, for local and remote files apart; not in hidden tabs
+|yes
+|A change in an included file counts too, and a change of the options applies at once. The place in the document stays.
+
+|Render selection, in the context menu
+|yes
+|Also for text in a field. Such text reads no files.
+
+|Export as HTML, in the context menu and with kbd:[Alt+Shift+E]
+|yes
+|A standalone page, as `asciidoctor` writes it.
+
+|Custom attributes
+|yes
+|A value with spaces can be in double quotes.
+
+|Attributes in the query, such as `doc.adoc?toc=left`
+|partly
+|Not those that say what is read or where data is sent, see <<security>>.
+
+|Safe mode, `safe` by default
+|yes
+|
+
+|Includes
+|yes
+|All of Asciidoctor's: tags, lines, level offsets, nesting, attributes in targets. See <<includes>>.
+
+|Diagrams by a Kroki server, off by default, with a server of one's choice
+|mostly
+|Blocks, and block macros that name a file, of all types of Kroki; inline macros for PlantUML, Salt, Graphviz and Mermaid only. With the options `inline` and `interactive`, it is an image all the same.
+
+|Charts: `chart::data.csv[line]` and `[chart]`
+|yes
+|Line and bar charts, drawn as SVG while converting. Colours and axes look otherwise.
+
+|Emojis: `emoji:heart[2x]`
+|yes
+|1,913 names, which are those of GitHub. They are characters, and no site is asked for images, unless `emoji-pattern` is set. `emoji-webfont` is ignored.
+
+|Syntax highlighting, with highlight.js, whatever `source-highlighter` says
+|yes
+|With the TextMate grammars and the styles of xref:../adoc-highlight/README.adoc[`adoc-highlight`], whatever `source-highlighter` says; `rouge-style` chooses the style. `highlightjs-languages` is ignored.
+
+|Formulas with MathJax: AsciiMath, LaTeX, `eqnums`
+|yes
+|As SVG, without MathJax's menu. A change of `eqnums` shows when the page is loaded again.
+
+|13 themes, dark with the system in the default one
+|4 themes
+|`asciidoctor`, which is the style sheet that Asciidoctor puts into its pages, and `plain`, `serif` and `night`, which are ours. All are dark with the system. The others are work of others, and have not been copied.
+
+|Style sheets of one's own, `:stylesheet:` and `?stylesheet=` to choose one
+|yes
+|
+
+|A script of one's own, before or after rendering
+|yes
+|Runs apart from the page, by Chrome's user scripts, and needs "Allow User Scripts". See <<security>>.
+
+|Font icons
+|yes
+|
+
+|Title, authors, revision, table of contents at the side, `max-width`, `favicon`, `noheader`
+|yes
+|
+
+|References to other documents lead to their source
+|yes
+|With the extension that the document itself has.
+
+|Messages in the console
+|yes
+|
+
+|Quickstart page when installed
+|instead
+|The options open.
+
+|LiveReload detected on the page
+|no
+|It is for pages with scripts, and there are none here.
+
+|Firefox, Safari, Opera, Edge
+|no
+|Chrome and its relatives only, and tested only in Chrome for Testing.
+|===
+
+[[includes]]
+== Includes
+
+The engine does not wait, and a browser reads nothing without waiting.
+So the document is converted, the files that the engine has asked for are fetched, and it is converted again, until there is nothing left to ask for.
+There is no second parser that guesses what is included: conditions, attributes, tags and the jail of the safe mode are the engine's.
+A document with three levels of includes is converted four times, at some 15 MB a second.
+
+.What a document can read
+[cols="1,3",options="header"]
+|===
+|Safe mode |What
+
+|`unsafe` |Files of the same site, or local files if the document is one.
+|`safe`, `server` |Those in its own directory or below. As with Asciidoctor, `../x.adoc` is taken for `x.adoc`, with a message.
+|`secure` |Nothing. An include is a link.
+|===
+
+With `allow-uri-read` in the attributes of the options, documents read other sites as well, but never local files from the web.
+A document, or a link to one, cannot set it.
+
+Other files that a document names are read in the same way: images with `opts=inline`, CSV files, diagrams, docinfo.
+
+`{docdir}` is the path of the directory, without the site; that is good for files and for images.
+
+[[security]]
+== Security
+
+A document is not trusted.
+Whoever can put a text on a server must not be able to run a script there only because somebody has this extension.
+
+.How that is kept
+* The HTML is sanitized before it is shown. Allowed are lists of elements, attributes and schemes of addresses; scripts, handlers of events, forms, objects and frames are gone, apart from frames of the players that the video macro knows. What is checked are the nodes that are shown: they are not turned into text and parsed again.
+* The page gets a policy that forbids scripts, objects, forms and `base`. Should the sanitizer miss something, it does not run.
+* Converting is done in the service worker of the extension, which no page reaches. A page can ask it for its own document, and for nothing else; the address is the one that Chrome says the page has.
+* The extension has a page for selected text, which is sanitized in the same way and has a policy of its own.
+* No file of the extension can be read by pages, and neither can the options.
+* Nothing is loaded from the network but what the document itself names, and diagrams from the Kroki server if they are switched on. The server is the one in the options; a document cannot choose another one.
+
+.Why not a sandboxed frame
+A frame with an origin of its own can show no local images, and relative links, fragments, printing and the back button would have to be made anew.
+The document stays a document of its site, as with the original, and sanitizing is what makes that bearable.
+The original sets what it has converted as `innerHTML`, so that handlers such as `onerror` can run.
+
+.What is left
+* Images of other sites are loaded, and their servers see that. A document can put the value of an attribute into the address of an image, and an attribute can come from an included file. That is one more reason for the jail of `safe`, and against `unsafe` for documents of others.
+* Files of the same site are fetched with its cookies, as the browser itself would; those of other sites without any. If a site answers with a redirection to another one, the answer is thrown away.
+* Style sheets in a document, in `<style>`, are kept. They can change how the page looks, and load images.
+* An exported file is what Asciidoctor would write, and not sanitized. Open it as you would any HTML file of that author.
+* A script of one's own can change the page as it likes. It runs in a world of its own, which neither the page nor the policy reaches, and which does not see variables of the page. In the page for selected text, it does not run.
+
+.What the permissions are for
+[cols="1,3"]
+|===
+|All sites, and files |Includes can have any name, and be on any site that a document is on.
+|`activeTab`, `scripting` |To read what is selected, and to put MathJax into a page that has formulas.
+|`contextMenus` |The two entries.
+|`storage` |The options.
+|`userScripts` |Scripts of one's own.
+|===
+
+Nothing is collected, and nothing is sent to anybody but the servers above.
+
+[[how]]
+== How it is made
+
+`src/lib`:: What needs no browser: which addresses are AsciiDoc, the options, the files, converting, reloading. `npm test` has tests for that, with the real engine.
+`src/page`:: What is in a page. The build joins some of these modules to the content script, which cannot be a module.
+`src/background.js`:: The service worker.
+`build.mjs`, `icon.mjs`:: Write `dist/`, with the manifest, and draw the icon.
+
+`adoc.js` takes the file system of Node.js from `globalThis.process`.
+While it is loaded, `engine-before.js` puts something there that has only what `files.js` knows.
+An option for that in `adoc.js` would be better.
+
+[[smoke]]
+.A test in a browser
+[source,console]
+----
+$ npm run smoke          # or: node test/smoke/smoke.mjs DIRECTORY, to keep the screenshots
+----
+
+It starts a browser with a new profile and the extension, and a server, and goes through the features above, attacks on the sanitizer, and local files.
+It wants Chromium or Chrome for Testing, such as Playwright installs, or the one that `CHROME` names, as Chrome itself no longer takes extensions from the command line.
+It does without Playwright itself.
+Without the optional packages, the steps that need them fail.
+
+[[limits]]
+== What is missing
+
+* What the table above says.
+* A site that sends AsciiDoc as a download: Chrome saves it, and no extension is asked.
+* Sites with a policy that forbids images, such as `raw.githubusercontent.com`, show none. The rest works.
+* The same for a style sheet of one's own that imports another one, on sites that forbid that.
+* Documents are read as UTF-8, or UTF-16 with a mark, whatever the server says.
+* At most 500 files are read for a document, of 16 MB each.

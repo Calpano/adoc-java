@@ -1,0 +1,12 @@
+/* Over asciidoctor.css: the fonts of the system, and little colour. */
+body, h1, h2, h3, #toctitle, .sidebarblock > .content > .title, h4, h5, h6, p, .subheader, .admonitionblock td.content > .title,
+.audioblock > .title, .exampleblock > .title, .imageblock > .title, .listingblock > .title, .literalblock > .title,
+.stemblock > .title, .openblock > .title, .paragraph > .title, .quoteblock > .title, table.tableblock > .title,
+.verseblock > .title, .videoblock > .title, .dlist > .title, .olist > .title, .ulist > .title, .qlist > .title,
+.hdlist > .title { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+code, kbd, pre, samp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+h1, h2, h3, #toctitle, .sidebarblock > .content > .title, h4, h5, h6, .title { color: inherit !important; font-weight: 600; font-style: normal; }
+h2 { border-bottom: 1px solid #8884; padding-bottom: .2em; }
+.sect1 + .sect1 { border-top: 0; }
+a { color: #0b5fb5; }
+.paragraph.lead > p, #preamble > .sectionbody > [class="paragraph"]:first-of-type p { font-size: inherit; }

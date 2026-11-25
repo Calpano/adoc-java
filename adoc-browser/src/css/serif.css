@@ -1,0 +1,10 @@
+/* Over asciidoctor.css: for reading long texts, and for print. */
+body, h1, h2, h3, #toctitle, .sidebarblock > .content > .title, h4, h5, h6, p, li, td.content, dd {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+h1, h2, h3, #toctitle, .sidebarblock > .content > .title, h4, h5, h6, .title { color: inherit !important; }
+#header, #content, #footnotes, #footer { max-width: 44rem; }
+#content { font-size: 1.1rem; }
+.paragraph > p { text-align: justify; hyphens: auto; }
+.sect1 + .sect1 { border-top: 0; }
+a { color: #7a2318; }
