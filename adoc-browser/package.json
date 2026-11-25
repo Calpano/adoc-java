@@ -4,13 +4,18 @@
   "private": true,
   "type": "module",
   "description": "A Chrome extension that shows AsciiDoc as HTML, with adoc.js",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs",
     "smoke": "node test/smoke/smoke.mjs"
   },
   "optionalDependencies": {
+    "@fontsource-variable/noto-sans-mono": "5.3.0",
+    "@fontsource-variable/noto-serif": "5.3.0",
+    "@fontsource-variable/open-sans": "5.3.0",
     "font-awesome": "4.7.0",
     "gemoji": "8.1.0",
     "mathjax": "3.2.2",

@@ -107,6 +107,15 @@ export async function start(chrome, profile, extension) {
         }
         return result.value;
       },
+      /** The fonts that the text of an element is drawn with, which need not be those that a style sheet names. */
+      async drawnWith(selector) {
+        await send('DOM.enable', {}, sessionId);
+        await send('CSS.enable', {}, sessionId);
+        const { root } = await send('DOM.getDocument', {}, sessionId);
+        const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector }, sessionId);
+        const { fonts } = await send('CSS.getPlatformFontsForNode', { nodeId }, sessionId);
+        return fonts.map(it => `${it.familyName}${it.isCustomFont ? '' : ' of the system'}`);
+      },
       async shot(scheme) {
         await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] }, sessionId);
         await sleep(200);

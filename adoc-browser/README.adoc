@@ -38,6 +38,7 @@ The build copies files of these packages, and runs nothing of them.
 
 |Source code in colours |`vscode-textmate` 9.3.2 and `vscode-oniguruma` 2.0.1, as `adoc-js` uses them |MIT
 |Formulas |`mathjax` 3.2.2 |Apache 2.0
+|The fonts of Asciidoctor's style sheet |`noto-serif`, `open-sans` and `noto-sans-mono` of `@fontsource-variable` 5.3.0. Asciidoctor's pages get them from Google; here no site is asked. Those for the letters of a document are loaded, unless it has `:webfonts!:`; what else `webfonts` says is ignored. |OFL 1.1
 |Font icons |`font-awesome` 4.7.0, which is the version that Asciidoctor's pages use |OFL 1.1 and MIT
 |Emojis |`gemoji` 8.1.0, for their names |MIT
 |===

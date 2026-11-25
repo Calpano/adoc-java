@@ -17,7 +17,7 @@ test('a page', async () => {
   assert.match(body, /x a \/d\n/);
   assert.match(body, /<a href="b.adoc">b<\/a>/);
   assert.doesNotMatch(body, /Last updated/);
-  assert.deepEqual(info, { stem: true, eqnums: 'ams', stylesheet: 'serif.css', fontIcons: true, highlightCss: null });
+  assert.deepEqual(info, { stem: true, eqnums: 'ams', stylesheet: 'serif.css', fontIcons: true, webFonts: true, highlightCss: null });
 });
 
 test('attributes of the options and the address', async () => {

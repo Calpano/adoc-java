@@ -101,6 +101,20 @@ export function withoutFonts(css) {
   return css.replace(/@font-face\s*\{[^}]*\}/g, '');
 }
 
+/** The faces in a style sheet of Fontsource: what is in a family, by which letters. */
+export function facesOf(css, family) {
+  return [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, face]) => {
+    const value = name => new RegExp(`${name}:\\s*([^;]+);`).exec(face)[1].trim();
+    return {
+      family, style: value('font-style'), weight: value('font-weight'), range: value('unicode-range'),
+      file: /url\(\.\/files\/([^)]+)\)/.exec(face)[1],
+    };
+  });
+}
+
+/** The fonts that the style sheet of Asciidoctor is made for. */
+const FONTS = { 'noto-serif': 'Noto Serif', 'open-sans': 'Open Sans', 'noto-sans-mono': 'Noto Sans Mono' };
+
 function build() {
   const engineDir = join(HERE, '../adoc-js/target/js');
   const modules = join(HERE, 'node_modules');
@@ -125,7 +139,7 @@ function build() {
   copy(join(src, 'lib'), 'lib');
   copy(join(src, 'css'), 'css');
   ['background.js', 'options.html', 'preview.html'].forEach(it => copy(join(src, it), it));
-  write('content.js', joined(['lib/urls.js', 'page/sanitize.js', 'page/show.js', 'page/content.js'], it => text(join(src, it))));
+  write('content.js', joined(['lib/urls.js', 'lib/fonts.js', 'page/sanitize.js', 'page/show.js', 'page/content.js'], it => text(join(src, it))));
   for (const name of ['sanitize', 'show', 'preview', 'options']) {
     write(`${name}.js`, text(join(src, `page/${name}.js`)).replaceAll("'../lib/", "'./lib/"));
   }
@@ -135,7 +149,8 @@ function build() {
   write('css/asciidoctor.css', defaultStylesheet(globalThis.adoc));
 
   const features = {
-    highlighting: has('vscode-textmate', 'vscode-oniguruma'), math: has('mathjax'), fontAwesome: has('font-awesome'), emojis: has('gemoji'),
+    highlighting: has('vscode-textmate', 'vscode-oniguruma'), math: has('mathjax'), fontAwesome: has('font-awesome'),
+    fonts: has(...Object.keys(FONTS).map(it => `@fontsource-variable/${it}`)), emojis: has('gemoji'),
   };
   if (features.highlighting) {
     for (const name of ['vscode-textmate', 'vscode-oniguruma']) {
@@ -162,6 +177,21 @@ function build() {
     copy(join(modules, 'font-awesome/fonts/fontawesome-webfont.woff2'), 'vendor/fontawesome-webfont.woff2');
     copy(join(modules, 'font-awesome/README.md'), 'vendor/licenses/font-awesome.txt');
   }
+  const faces = [];
+  if (features.fonts) {
+    for (const [name, family] of Object.entries(FONTS)) {
+      const dir = join(modules, '@fontsource-variable', name);
+      for (const sheet of ['wght.css', 'wght-italic.css'].filter(it => existsSync(join(dir, it)))) {
+        faces.push(...facesOf(text(join(dir, sheet)), family));
+      }
+      copy(join(dir, 'LICENSE'), `vendor/licenses/${name}.txt`);
+    }
+    faces.forEach(({ family, file }) => {
+      const name = Object.keys(FONTS).find(it => FONTS[it] === family);
+      copy(join(modules, '@fontsource-variable', name, 'files', file), `vendor/fonts/${file}`);
+    });
+  }
+  write('vendor/fonts.js', `export const FONTS = ${JSON.stringify(faces)};\n`);
   if (features.emojis) {
     copy(join(modules, 'gemoji/license'), 'vendor/licenses/gemoji.txt');
   }

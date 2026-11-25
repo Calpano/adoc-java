@@ -119,7 +119,7 @@ export async function convert({ source, url, settings, features, engine, fetchFi
       extensions: [
         registry => registry.treeProcessor(function () {
           this.process(document => {
-            for (const name of ['stem', 'eqnums', 'stylesheet', 'source-highlighter', 'rouge-style', 'textmate-style', 'icons']) {
+            for (const name of ['stem', 'eqnums', 'stylesheet', 'source-highlighter', 'rouge-style', 'textmate-style', 'icons', 'webfonts']) {
               info[name] = document.getAttribute(name);
             }
           });
@@ -174,6 +174,7 @@ export async function convert({ source, url, settings, features, engine, fetchFi
     eqnums: EQNUMS.includes(eqnums) ? eqnums : 'ams',
     stylesheet: info.stylesheet || null,
     fontIcons: info.icons === 'font',
+    webFonts: isSet(info.webfonts),
     highlightCss: highlighting && isSet(info['source-highlighter']) ? highlightCss(highlighting, info) : null,
   };
   return result;

@@ -1,9 +1,11 @@
 /** Puts what the service worker has converted into a page. */
+import { neededFonts } from '../lib/fonts.js';
 import { PLAYERS, isSafeMedia, sanitize } from './sanitize.js';
 
 const sheets = new Map();
 let imported = [];
 let fontLoaded = false;
+const fontsLoaded = new Set();
 let mathLoaded = null;
 
 /** Nothing in the page may run, not even what sanitize has missed. What belongs to the extension runs elsewhere. */
@@ -68,8 +70,23 @@ async function loadIcons(ask) {
     fontLoaded = true;
     const { font } = await ask({ type: 'icons' });
     // A font that a script has is no matter of the site's policy.
-    document.fonts.add(new FontFace('FontAwesome', Uint8Array.from(atob(font), it => it.charCodeAt(0))));
+    document.fonts.add(new FontFace('FontAwesome', bytesOf(font)));
   }
+}
+
+const bytesOf = base64 => Uint8Array.from(atob(base64), it => it.charCodeAt(0));
+
+/** Loads those fonts that the text needs. */
+async function loadFonts(fonts, text, ask) {
+  await Promise.all(neededFonts(fonts, text).filter(it => !fontsLoaded.has(it.file)).map(async it => {
+    fontsLoaded.add(it.file);
+    const { font, error } = await ask({ type: 'font', file: it.file });
+    if (error) {
+      throw new Error(error);
+    }
+    const { family, style, weight, range } = it;
+    document.fonts.add(new FontFace(family, bytesOf(font), { style, weight, unicodeRange: range }));
+  }));
 }
 
 async function typeset(eqnums, loadMath) {
@@ -128,6 +145,11 @@ export async function show(result, ask, loadMath) {
   sanitize(page.body, result.base);
   forbidScripts();
   setHead(page);
+  if (result.fonts?.length) {
+    // Before the text is there, so that it does not change when they come.
+    await Promise.race([loadFonts(result.fonts, page.body.textContent, ask).catch(console.error),
+      new Promise(resolve => setTimeout(resolve, 1000))]);
+  }
   setStyles(result.styles);
   const { scrollX, scrollY } = globalThis;
   const again = document.body.dataset.adocBrowser === 'shown';

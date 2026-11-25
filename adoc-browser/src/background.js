@@ -8,6 +8,7 @@ import { EMOJIS } from './vendor/emojis.js';
 import { Highlighting, convert } from './lib/convert.js';
 import { fetchFile, fetchSource } from './lib/fetch.js';
 import { render } from './lib/reload.js';
+import { FONTS } from './vendor/fonts.js';
 import { THEMES, normalize, themeOf } from './lib/settings.js';
 import { exportName, isAsciiDoc, matchPatterns, withoutFragment } from './lib/urls.js';
 
@@ -85,6 +86,10 @@ async function styles(info, chosen) {
   return sheets;
 }
 
+async function hasAsciidoctorFonts(info, chosen) {
+  return ['asciidoctor', 'night'].includes(themeOf(info.stylesheet, chosen, await customThemes()));
+}
+
 const engineOptions = { features, engine: globalThis.adoc };
 
 async function answer(result, chosen) {
@@ -94,6 +99,8 @@ async function answer(result, chosen) {
     messages: result.messages,
     styles: await styles(result.info, chosen),
     fontIcons: result.info.fontIcons && FEATURES.fontAwesome,
+    // Those of Asciidoctor, which its pages get from Google.
+    fonts: result.info.webFonts && await hasAsciidoctorFonts(result.info, chosen) ? FONTS : [],
     stem: result.info.stem && FEATURES.math,
     eqnums: result.info.eqnums,
     script: chosen.script ? chosen.scriptWhen : null,
@@ -163,12 +170,23 @@ async function loadMath(sender) {
 }
 
 async function iconFont() {
-  const bytes = new Uint8Array(await ownBytes('vendor/fontawesome-webfont.woff2'));
+  return { font: await base64('vendor/fontawesome-webfont.woff2') };
+}
+
+async function font(file) {
+  if (!FONTS.some(it => it.file === file)) {
+    throw new Error('no such font');
+  }
+  return { font: await base64(`vendor/fonts/${file}`) };
+}
+
+async function base64(file) {
+  const bytes = new Uint8Array(await ownBytes(file));
   let text = '';
   for (let at = 0; at < bytes.length; at += 8192) {
     text += String.fromCharCode(...bytes.subarray(at, at + 8192));
   }
-  return { font: btoa(text) };
+  return btoa(text);
 }
 
 const ANSWERS = {
@@ -177,6 +195,7 @@ const ANSWERS = {
   script: runScript,
   math: loadMath,
   icons: iconFont,
+  font: (sender, request) => font(request.file),
 };
 
 chrome.runtime.onMessage.addListener((request, sender, respond) => {

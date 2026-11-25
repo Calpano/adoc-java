@@ -206,6 +206,10 @@ try {
     assert.ok(await main.run("getComputedStyle(document.body).fontFamily.includes('Noto Serif')"), 'the theme');
     assert.equal(await main.run('document.compatMode'), 'CSS1Compat');
   });
+  await step('the fonts of Asciidoctor', async () => {
+    assert.match((await main.drawnWith('#content .paragraph p')).join(), /^Noto Serif(,Noto Serif)*(,Apple Color Emoji of the system)?$/);
+    assert.match((await main.drawnWith('h1')).join(), /^Open Sans(?!.*system)/);
+  });
   await step('code has colours', async () => {
     assert.equal(await text(main, 'pre.rouge .kd, pre.rouge .k, pre.rouge .kc'), 'public');
     assert.notEqual(await main.run("getComputedStyle(document.querySelector('pre.rouge span')).color"), await main.run("getComputedStyle(document.querySelector('pre.rouge')).color"));
@@ -316,6 +320,7 @@ try {
     const page = await browser.open(`${SITE}/d/strict.adoc`);
     await shown(page);
     assert.equal(await text(page, 'h1'), 'Strict');
+    assert.match((await page.drawnWith('h1')).join(), /^Open Sans/, 'whatever the policy says of fonts');
     assert.ok(await page.run("getComputedStyle(document.body).fontFamily.includes('Noto Serif')"));
     await until('the font', () => page.run("[...document.fonts].some(it => it.family === 'FontAwesome' && it.status === 'loaded')"));
     await page.close();
