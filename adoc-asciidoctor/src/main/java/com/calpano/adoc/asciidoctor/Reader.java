@@ -1,0 +1,347 @@
+package com.calpano.adoc.asciidoctor;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Predicate;
+
+/** {@code reader.rb}: hands out lines, and takes them back. */
+class Reader {
+
+    record Cursor(String file, String dir, String path, int lineno) {}
+
+    /** The options of {@link #readLinesUntil}. */
+    static final class Until {
+        String terminator;
+        boolean breakOnBlankLines;
+        boolean breakOnListContinuation;
+        boolean skipFirstLine;
+        boolean preserveLastLine;
+        boolean readLastLine;
+        boolean skipLineComments;
+        boolean skipProcessing;
+
+        static Until terminator(String terminator) {
+            Until until = new Until();
+            until.terminator = terminator;
+            return until;
+        }
+
+        static Until blank() {
+            Until until = new Until();
+            until.breakOnBlankLines = true;
+            return until;
+        }
+
+        Until continuation() {
+            breakOnListContinuation = true;
+            return this;
+        }
+
+        Until skipFirst() {
+            skipFirstLine = true;
+            return this;
+        }
+
+        Until preserveLast() {
+            preserveLastLine = true;
+            return this;
+        }
+
+        Until readLast() {
+            readLastLine = true;
+            return this;
+        }
+
+        Until skipComments(boolean skip) {
+            skipLineComments = skip;
+            return this;
+        }
+
+        Until skipProcessing(boolean skip) {
+            skipProcessing = skip;
+            return this;
+        }
+    }
+
+    String file;
+    String dir;
+    String path;
+    int lineno;
+    /** The lines to come, the next one last. */
+    List<String> lines;
+    int lookAhead;
+    boolean processLines = true;
+    boolean unescapeNextLine;
+    private Cursor mark;
+    private Object[] saved;
+
+    Reader(List<String> data, Cursor cursor) {
+        if (cursor == null) {
+            dir = ".";
+            path = "<stdin>";
+            lineno = 1;
+        } else {
+            file = cursor.file();
+            if (file != null) {
+                dir = cursor.dir() == null ? Str.dirname(file) : cursor.dir();
+                path = cursor.path() == null ? Str.basename(file, false) : cursor.path();
+            } else {
+                dir = cursor.dir() == null ? "." : cursor.dir();
+                path = cursor.path() == null ? "<stdin>" : cursor.path();
+            }
+            lineno = cursor.lineno();
+        }
+        lines = new ArrayList<>(data);
+        Collections.reverse(lines);
+    }
+
+    Reader(List<String> data) {
+        this(data, null);
+    }
+
+    boolean hasMoreLines() {
+        if (lines.isEmpty()) {
+            lookAhead = 0;
+            return false;
+        }
+        return true;
+    }
+
+    boolean isEmpty() {
+        return !hasMoreLines();
+    }
+
+    boolean nextLineEmpty() {
+        return Str.empty(peekLine());
+    }
+
+    final String peekLine() {
+        return peekLine(false);
+    }
+
+    String peekLine(boolean direct) {
+        while (true) {
+            String next = lines.isEmpty() ? null : lines.getLast();
+            if (direct || lookAhead > 0) {
+                return unescapeNextLine ? next.substring(1) : next;
+            }
+            if (next == null) {
+                lookAhead = 0;
+                return null;
+            }
+            String line = processLine(next);
+            if (line != null) {
+                return line;
+            }
+        }
+    }
+
+    List<String> peekLines(int count, boolean direct) {
+        int oldLookAhead = lookAhead;
+        List<String> result = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            String line = direct ? shift() : readLine();
+            if (line == null) {
+                if (direct) {
+                    lineno--;
+                }
+                break;
+            }
+            result.add(line);
+        }
+        if (!result.isEmpty()) {
+            unshiftAll(result);
+            if (direct) {
+                lookAhead = oldLookAhead;
+            }
+        }
+        return result;
+    }
+
+    String readLine() {
+        return lookAhead > 0 || hasMoreLines() ? shift() : null;
+    }
+
+    List<String> readLines() {
+        List<String> all = new ArrayList<>();
+        while (hasMoreLines()) {
+            all.add(shift());
+        }
+        return all;
+    }
+
+    boolean advance() {
+        return shift() != null;
+    }
+
+    void replaceNextLine(String replacement) {
+        shift();
+        unshift(replacement);
+    }
+
+    /** How many blank lines were skipped, or {@code null} when there is nothing left. */
+    Integer skipBlankLines() {
+        if (isEmpty()) {
+            return null;
+        }
+        int skipped = 0;
+        String next;
+        while ((next = peekLine()) != null) {
+            if (!next.isEmpty()) {
+                return skipped;
+            }
+            shift();
+            skipped++;
+        }
+        return null;
+    }
+
+    void skipCommentLines() {
+        if (isEmpty()) {
+            return;
+        }
+        String next;
+        while ((next = peekLine()) != null && !next.isEmpty() && next.startsWith("//")) {
+            if (next.startsWith("///")) {
+                if (next.length() <= 3 || !Str.uniform(next, '/')) {
+                    break;
+                }
+                readLinesUntil(Until.terminator(next).skipFirst().readLast().skipProcessing(true), null);
+            } else {
+                shift();
+            }
+        }
+    }
+
+    List<String> skipLineComments() {
+        List<String> comments = new ArrayList<>();
+        if (isEmpty()) {
+            return comments;
+        }
+        String next;
+        while ((next = peekLine()) != null && !next.isEmpty() && next.startsWith("//")) {
+            comments.add(shift());
+        }
+        return comments;
+    }
+
+    List<String> readLinesUntil(Until options, Predicate<String> breakOn) {
+        List<String> result = new ArrayList<>();
+        boolean restoreProcessLines = false;
+        if (processLines && options.skipProcessing) {
+            processLines = false;
+            restoreProcessLines = true;
+        }
+        String terminator = options.terminator;
+        boolean lineRead = false;
+        boolean lineRestored = false;
+        if (options.skipFirstLine) {
+            shift();
+        }
+        String line;
+        while ((line = readLine()) != null) {
+            boolean stop;
+            if (terminator != null) {
+                stop = line.equals(terminator);
+            } else {
+                stop = options.breakOnBlankLines && line.isEmpty();
+                if (!stop && options.breakOnListContinuation && lineRead && line.equals("+")) {
+                    options.preserveLastLine = true;
+                    stop = true;
+                }
+                stop = stop || breakOn != null && breakOn.test(line);
+            }
+            if (stop) {
+                if (options.readLastLine) {
+                    result.add(line);
+                }
+                if (options.preserveLastLine) {
+                    unshift(line);
+                    lineRestored = true;
+                }
+                break;
+            }
+            if (!(options.skipLineComments && line.startsWith("//") && !line.startsWith("///"))) {
+                result.add(line);
+                lineRead = true;
+            }
+        }
+        if (restoreProcessLines) {
+            processLines = true;
+            if (lineRestored && terminator == null) {
+                lookAhead--;
+            }
+        }
+        return result;
+    }
+
+    String shift() {
+        lineno++;
+        if (lookAhead != 0) {
+            lookAhead--;
+        }
+        return lines.isEmpty() ? null : lines.removeLast();
+    }
+
+    void unshift(String line) {
+        lineno--;
+        lookAhead++;
+        lines.add(line);
+    }
+
+    void unshiftAll(List<String> restore) {
+        lineno -= restore.size();
+        lookAhead += restore.size();
+        for (int i = restore.size() - 1; i >= 0; i--) {
+            lines.add(restore.get(i));
+        }
+    }
+
+    Cursor cursor() {
+        return new Cursor(file, dir, path, lineno);
+    }
+
+    Cursor cursorBeforeMark() {
+        return mark == null
+                ? new Cursor(file, dir, path, lineno - 1)
+                : new Cursor(mark.file(), mark.dir(), mark.path(), mark.lineno() - 1);
+    }
+
+    void mark() {
+        mark = cursor();
+    }
+
+    void save() {
+        saved = new Object[] {file, dir, path, lineno, new ArrayList<>(lines), lookAhead, processLines, unescapeNextLine, mark};
+    }
+
+    @SuppressWarnings("unchecked")
+    void restoreSave() {
+        if (saved == null) {
+            return;
+        }
+        file = (String) saved[0];
+        dir = (String) saved[1];
+        path = (String) saved[2];
+        lineno = (Integer) saved[3];
+        lines = (List<String>) saved[4];
+        lookAhead = (Integer) saved[5];
+        processLines = (Boolean) saved[6];
+        unescapeNextLine = (Boolean) saved[7];
+        mark = (Cursor) saved[8];
+        saved = null;
+    }
+
+    void discardSave() {
+        saved = null;
+    }
+
+    /** The line to hand out, or {@code null} when it was consumed and the next one is to be tried. */
+    String processLine(String line) {
+        if (processLines) {
+            lookAhead++;
+        }
+        return line;
+    }
+}

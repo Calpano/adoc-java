@@ -1,9 +1,12 @@
 package com.calpano.adoc.cli;
 
+import com.calpano.adoc.asciidoctor.Asciidoctor;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.asg.UnsupportedAsgNodeException;
 import com.calpano.adoc.generator.AdocWriter;
 import com.calpano.adoc.html.HtmlConverter;
+import com.calpano.adoc.html.HtmlSanitizer;
+import com.calpano.adoc.html.PassthroughHtml;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.IncludeResolver;
@@ -85,11 +88,15 @@ public final class Main {
         // others want the resolved one, because a graph and a page are about what it means.
         // With --process it writes the resolved one too, which flattens includes -- the visible
         // part of resolving, since the generator still emits each node's own source text.
-        boolean resolve = !"adoc".equals(command) || options.process;
+        boolean resolve = "json".equals(command)
+                || "html".equals(command) && options.eclipse
+                || options.process;
         Document document = parsed;
+        Map<String, String> attributes = Map.of();
         if (resolve) {
             Processor.Result result = Processor.run(parsed, processorOptions(options));
             document = result.document();
+            attributes = result.attributes();
             result.warnings().forEach(warning -> err.println("warning: " + warning));
         }
 
@@ -97,9 +104,11 @@ public final class Main {
             switch (command) {
                 case "adoc" -> out.print(AdocWriter.render(document));
                 case "json" -> out.println(json(document, options));
-                case "html" -> out.print(options.standalone
-                        ? HtmlConverter.page(document)
-                        : HtmlConverter.convert(document));
+                case "html" -> out.print(!options.eclipse
+                        ? asciidoctor(source, options)
+                        : options.standalone
+                        ? HtmlConverter.page(document, htmlOptions(options, attributes))
+                        : HtmlConverter.convert(document, htmlOptions(options, attributes)));
                 default -> throw new IllegalStateException(command);
             }
         } catch (UnsupportedAsgNodeException refused) {
@@ -129,6 +138,53 @@ public final class Main {
         IncludeResolver resolver =
                 options.noIncludes ? IncludeResolver.none() : IncludeResolver.filesystem();
         return new Processor.Options(options.attributes, resolver);
+    }
+
+    /** What Asciidoctor would print. Its command line trusts the document, and so does this one. */
+    private static String asciidoctor(String source, Options options) {
+        Map<String, Object> attributes = new LinkedHashMap<>(options.attributes);
+        Path dir = null;
+        if (!"-".equals(options.file)) {
+            Path file = Path.of(options.file).toAbsolutePath().normalize();
+            String name = file.getFileName().toString();
+            int dot = name.lastIndexOf('.');
+            dir = file.getParent();
+            attributes.put("docfile", file.toString());
+            attributes.put("docdir", dir.toString());
+            attributes.put("docname", dot > 0 ? name.substring(0, dot) : name);
+            attributes.put("docfilesuffix", dot > 0 ? name.substring(dot) : "");
+        }
+        Asciidoctor.Options how = Asciidoctor.Options.defaults()
+                .withAttributes(attributes)
+                .withBaseDir(dir)
+                .withStandalone(options.standalone)
+                .withSafe(options.noIncludes || options.sanitize
+                        ? Asciidoctor.SafeMode.SECURE
+                        : Asciidoctor.SafeMode.UNSAFE);
+        String html = Asciidoctor.convert(source, how);
+        if (options.sanitize) {
+            html = options.standalone ? sanitizedPage(html) : HtmlSanitizer.sanitize(html);
+        }
+        return html.endsWith("\n") ? html : html + "\n";
+    }
+
+    /** The page's title and the sanitized inside of its body; nothing else of its head is kept. */
+    private static String sanitizedPage(String page) {
+        int title = page.indexOf("<title>");
+        int titleEnd = page.indexOf("</title>", title);
+        int body = page.indexOf('>', page.indexOf("\n<body", titleEnd)) + 1;
+        int bodyEnd = page.lastIndexOf("</body>");
+        return "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n<title>"
+                + HtmlSanitizer.sanitize(page.substring(title + 7, titleEnd)).replaceAll("<[^>]*>", "")
+                + "</title>\n</head>\n<body>"
+                + HtmlSanitizer.sanitize(page.substring(body, bodyEnd))
+                + "</body>\n</html>";
+    }
+
+    private static HtmlConverter.Options htmlOptions(
+            Options options, Map<String, String> attributes) {
+        return new HtmlConverter.Options(
+                options.sanitize ? PassthroughHtml.SANITIZED : PassthroughHtml.RAW, attributes);
     }
 
     private static String read(String file) throws IOException {
@@ -161,6 +217,12 @@ public final class Main {
                   --locations     include source locations in the JSON
                   --compact       JSON on one line
                   --standalone    a whole HTML page rather than a fragment
+                  --profile NAME  for html: asciidoctor, the default, writes what Asciidoctor writes;
+                                  eclipse renders the document the Eclipse specification describes.
+                                  The JSON is always the latter's.
+                  --sanitize      no scripts in the HTML, whatever the document says: for input you
+                                  do not trust. With --profile eclipse, add --no-includes to keep it
+                                  from reading files; otherwise that is included.
 
                 Exit status: 0 written, 1 the document could not be, 2 the command line was wrong.
                 """);
@@ -174,6 +236,8 @@ public final class Main {
         private boolean locations;
         private boolean compact;
         private boolean standalone;
+        private boolean sanitize;
+        private boolean eclipse;
         private final Map<String, String> attributes = new LinkedHashMap<>();
 
         static Options of(String[] args) {
@@ -187,6 +251,14 @@ public final class Main {
                     case "--locations" -> options.locations = true;
                     case "--compact" -> options.compact = true;
                     case "--standalone" -> options.standalone = true;
+                    case "--sanitize" -> options.sanitize = true;
+                    case "--profile" -> {
+                        String name = i + 1 < args.length ? args[++i] : "";
+                        if (!List.of("asciidoctor", "eclipse").contains(name)) {
+                            throw new IllegalArgumentException("--profile needs asciidoctor or eclipse");
+                        }
+                        options.eclipse = name.equals("eclipse");
+                    }
                     case "-a" -> {
                         if (i + 1 >= args.length) {
                             throw new IllegalArgumentException("-a needs NAME=VALUE");

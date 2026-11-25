@@ -1,0 +1,14 @@
+= Asciidoctor corpus
+
+Asciidoctor has no golden corpus: its tests carry their inputs inside Ruby code and check parts of
+the output. `scripts/sync-asciidoctor.sh` makes one from them. Nothing here is edited by hand.
+
+.Contents
+`corpus/`:: One JSON file per area. A case has its `source`, the `options` the test used, the HTML of
+Asciidoctor's `main` branch and, only where it differs, the HTML of its latest `release`.
+`test/fixtures/`:: The files that cases include.
+`pinned-commits.txt`:: The versions. `scripts/sync-asciidoctor.sh --latest` moves them.
+
+Inputs come from Asciidoctor's test suite and from asciidoctor-doctest, both MIT-licensed; see
+`LICENSE`. The clock is fixed at 1970 and the stylesheet is linked, so that a rebuild gives the same
+files.

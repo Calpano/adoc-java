@@ -1,0 +1,387 @@
+[
+  {
+    "name": "should_not_skip_front_matter_by_default",
+    "source": [
+      "---",
+      "layout: post",
+      "title: Document Title",
+      "author: username",
+      "tags: [ first, second ]",
+      "---",
+      "= Document Title",
+      "Author Name",
+      "",
+      "preamble",
+      ""
+    ],
+    "main": [
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>layout: post",
+      "title: Document Title",
+      "author: username",
+      "tags: [ first, second ]",
+      "---",
+      "= Document Title",
+      "Author Name</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>preamble</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_skip_front_matter_in_include_file_if_skip_front_matter_option_is_set_on_include_directiv",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "....",
+      "include::fixtures/with-front-matter.adoc[opts=skip-front-matter]",
+      "...."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>content</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>---",
+      "name: value",
+      "---",
+      "content</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "should_prepare_and_normalize_lines_from_String_data",
+    "source": [
+      " ",
+      "first line",
+      "second line",
+      "third line",
+      " "
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line",
+      "second line",
+      "third line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_skip_front_matter_in_include_file_if_skip_front_matter_attribute_is_set",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "....",
+      "include::fixtures/with-front-matter.adoc[]",
+      "...."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>---",
+      "name: value",
+      "---",
+      "content</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>---",
+      "name: value",
+      "---",
+      "content</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "should_clean_CRLF_from_end_of_lines",
+    "source": [
+      "source\r",
+      "with\r",
+      "CRLF\r",
+      "line endings\r",
+      ""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>source",
+      "with",
+      "CRLF",
+      "line endings</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_clean_CRLF_from_end_of_lines-2",
+    "source": [
+      "source",
+      "with",
+      "CRLF",
+      "line endings"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>source",
+      "with",
+      "CRLF",
+      "line endings</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_clean_CRLF_from_end_of_lines-3",
+    "source": [
+      "source\r",
+      "with\r",
+      "CRLF\r",
+      "line endings\r"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>source",
+      "with",
+      "CRLF",
+      "line endings</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_skip_front_matter_if_ending_delimiter_is_not_found",
+    "options": {
+      "attributes": {
+        "skip-front-matter": ""
+      }
+    },
+    "source": [
+      "---",
+      "title: Document Title",
+      "tags: [ first, second ]",
+      "= Document Title",
+      "Author Name",
+      "",
+      "preamble",
+      ""
+    ],
+    "main": [
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>title: Document Title",
+      "tags: [ first, second ]",
+      "= Document Title",
+      "Author Name</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>preamble</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_drop_all_lines_if_all_lines_are_empty",
+    "source": [
+      "",
+      " ",
+      "",
+      " "
+    ],
+    "main": []
+  },
+  {
+    "name": "should_skip_TOML_front_matter_if_specified_by_skip_front_matter_attribute",
+    "options": {
+      "attributes": {
+        "skip-front-matter": ""
+      }
+    },
+    "source": [
+      "+++",
+      "layout = 'post'",
+      "title = 'Document Title'",
+      "author = 'username'",
+      "tags = ['first', 'second']",
+      "+++",
+      "= Document Title",
+      "Author Name",
+      "",
+      "preamble",
+      ""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>preamble</p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p>",
+      "layout = 'post'",
+      "title = 'Document Title'",
+      "author = 'username'",
+      "tags = ['first', 'second']",
+      "",
+      "= Document Title",
+      "Author Name</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>preamble</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_skip_front_matter_if_specified_by_skip_front_matter_attribute",
+    "options": {
+      "attributes": {
+        "skip-front-matter": ""
+      }
+    },
+    "source": [
+      "---",
+      "layout: post",
+      "title: Document Title",
+      "author: username",
+      "tags: [ first, second ]",
+      "---",
+      "= Document Title",
+      "Author Name",
+      "",
+      "preamble",
+      ""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>preamble</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_prepare_and_normalize_lines_from_Array_data",
+    "source": [
+      "",
+      "first line",
+      "second line",
+      "third line",
+      ""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line",
+      "second line",
+      "third line</p>",
+      "</div>"
+    ]
+  }
+]

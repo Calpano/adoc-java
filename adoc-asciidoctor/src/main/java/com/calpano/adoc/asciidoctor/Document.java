@@ -1,0 +1,751 @@
+package com.calpano.adoc.asciidoctor;
+
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+
+/** {@code document.rb}. */
+final class Document extends Block {
+
+    static final int SAFE = 1;
+    static final int SERVER = 10;
+    static final int SECURE = 20;
+    static final String VERSION = "2.1.0.alpha.0";
+    static final List<String> ASCIIDOC_EXTENSIONS = List.of(".adoc", ".asciidoc", ".asc", ".ad", ".txt");
+
+    private static final Map<String, String> DEFAULT_ATTRIBUTES = map(
+            "appendix-caption", "Appendix", "appendix-refsig", "Appendix", "caution-caption", "Caution",
+            "chapter-refsig", "Chapter", "example-caption", "Example", "figure-caption", "Figure",
+            "important-caption", "Important", "last-update-label", "Last updated", "note-caption", "Note",
+            "part-refsig", "Part", "prewrap", "", "sectids", "", "section-refsig", "Section", "table-caption",
+            "Table", "tip-caption", "Tip", "toc-placement", "auto", "toc-title", "Table of Contents",
+            "untitled-label", "Untitled", "version-label", "Version", "warning-caption", "Warning");
+    static final Map<String, String> INTRINSIC_ATTRIBUTES = map(
+            "startsb", "[", "endsb", "]", "vbar", "|", "caret", "^", "asterisk", "*", "tilde", "~", "plus", "&#43;",
+            "backslash", "\\", "backtick", "`", "blank", "", "empty", "", "sp", " ", "two-colons", "::",
+            "two-semicolons", ";;", "nbsp", "&#160;", "deg", "&#176;", "zwsp", "&#8203;", "quot", "&#34;", "apos",
+            "&#39;", "lsquo", "&#8216;", "rsquo", "&#8217;", "ldquo", "&#8220;", "rdquo", "&#8221;", "wj", "&#8288;",
+            "brvbar", "&#166;", "pp", "&#43;&#43;", "cpp", "C&#43;&#43;", "cxx", "C&#43;&#43;", "amp", "&", "lt", "<",
+            "gt", ">");
+
+    private static Map<String, String> map(String... entries) {
+        Map<String, String> map = new LinkedHashMap<>();
+        for (int i = 0; i < entries.length; i += 2) {
+            map.put(entries[i], entries[i + 1]);
+        }
+        return map;
+    }
+
+    record Footnote(Object index, String id, String text) {}
+
+    record Author(String name, String email) {}
+
+    /** An attribute entry in the body, kept with the block below it and replayed on conversion. */
+    record AttributeEntry(String name, Object value) {}
+
+    static final class Catalog {
+        final Map<String, Node> refs;
+        final List<Footnote> footnotes = new ArrayList<>();
+        final Callouts callouts;
+        final Map<String, Boolean> includes;
+
+        Catalog(Catalog parent) {
+            refs = parent == null ? new LinkedHashMap<>() : parent.refs;
+            callouts = parent == null ? new Callouts() : parent.callouts;
+            includes = parent == null ? new HashMap<>() : parent.includes;
+        }
+    }
+
+    final int safe;
+    final Asciidoctor.Options options;
+    final Document parentDocument;
+    final Paths paths;
+    final Catalog catalog;
+    final String baseDir;
+    boolean compatMode;
+    String backend;
+    String doctype;
+    String outfilesuffix;
+    Html5Converter converter;
+    SyntaxHighlighter syntaxHighlighter;
+    Section header;
+    private final boolean standalone;
+    private final Map<String, Object> overrides;
+    final Set<String> modified = new HashSet<>();
+    private final Map<String, Object> counters = new HashMap<>();
+    private Attrs headerAttributes;
+    private Map<String, String> reftexts;
+    private boolean parsed;
+    private final Integer maxAttributeValueSize;
+    private final Reader reader;
+
+    Document(String source, Asciidoctor.Options options) {
+        this(Str.sourceLines(source, true), options, null, null);
+    }
+
+    /** The document in an AsciiDoc table cell, which is parsed at once. */
+    Document(List<String> lines, Document parent, Reader.Cursor cursor) {
+        this(lines, parent.options, parent, cursor);
+    }
+
+    private Document(List<String> lines, Asciidoctor.Options options, Document parent, Reader.Cursor cursor) {
+        super(null, "document", "compound");
+        this.document = this;
+        this.options = options;
+        this.parentDocument = parent;
+        Attrs attrs = attributes;
+        String parentDoctype = null;
+        if (parent != null) {
+            catalog = new Catalog(parent.catalog);
+            overrides = new LinkedHashMap<>(parent.overrides);
+            overrides.putAll(parent.attributes);
+            overrides.remove("compat-mode");
+            compatMode = parent.compatMode;
+            if (compatMode) {
+                attrs.put("compat-mode", "");
+            }
+            Object inherited = overrides.remove("doctype");
+            parentDoctype = inherited == null ? "article" : inherited.toString();
+            overrides.remove("notitle");
+            overrides.remove("showtitle");
+            overrides.remove("toc");
+            Object placement = overrides.remove("toc-placement");
+            attrs.put("toc-placement", placement == null ? "auto" : placement);
+            overrides.remove("toc-position");
+            safe = parent.safe;
+            outfilesuffix = parent.outfilesuffix;
+            paths = parent.paths;
+            converter = parent.converter;
+            syntaxHighlighter = parent.syntaxHighlighter;
+        } else {
+            catalog = new Catalog(null);
+            overrides = new LinkedHashMap<>();
+            options.attributes().forEach(this::override);
+            safe = options.safe();
+            compatMode = truthy(overrides.get("compat-mode"));
+            paths = new Paths();
+        }
+        standalone = parent == null && options.standalone();
+        if (parent == null) {
+            attrs.put("attribute-undefined", "drop-line");
+            attrs.put("attribute-missing", "skip");
+            attrs.putAll(DEFAULT_ATTRIBUTES);
+        }
+        if (standalone) {
+            overrides.put("embedded", null);
+            attrs.put("copycss", "");
+            attrs.put("iconfont-remote", "");
+            attrs.put("stylesheet", "");
+            attrs.put("webfonts", "");
+        } else {
+            overrides.put("embedded", "");
+            List<String> order = new ArrayList<>(overrides.keySet());
+            if (overrides.containsKey("showtitle") && order.indexOf("showtitle") > order.indexOf("notitle")) {
+                overrides.put("notitle", opposite(overrides.get("showtitle")));
+            } else if (overrides.containsKey("notitle")) {
+                overrides.put("showtitle", opposite(overrides.get("notitle")));
+            } else {
+                attrs.put("notitle", "");
+            }
+        }
+        overrides.put("asciidoctor", "");
+        overrides.put("asciidoctor-version", VERSION);
+        String safeName = safe >= SECURE ? "secure" : safe >= SERVER ? "server" : safe >= SAFE ? "safe" : "unsafe";
+        overrides.put("safe-mode-name", safeName);
+        overrides.put("safe-mode-" + safeName, "");
+        overrides.put("safe-mode-level", safe);
+        orSet("max-include-depth", 64);
+        orSet("allow-uri-read", null);
+        if (overrides.containsKey("numbered")) {
+            overrides.put("sectnums", overrides.remove("numbered"));
+        }
+        if (overrides.containsKey("hardbreaks")) {
+            overrides.put("hardbreaks-option", overrides.remove("hardbreaks"));
+        }
+        if (parent != null) {
+            baseDir = parent.baseDir;
+            overrides.put("docdir", baseDir);
+        } else if (options.baseDir() != null) {
+            baseDir = options.baseDir().toAbsolutePath().normalize().toString().replace('\\', '/');
+            overrides.put("docdir", baseDir);
+        } else if (truthy(overrides.get("docdir"))) {
+            baseDir = overrides.get("docdir").toString();
+        } else {
+            baseDir = System.getProperty("user.dir").replace('\\', '/');
+            overrides.put("docdir", baseDir);
+        }
+        if (parent == null && options.backend() != null) {
+            overrides.put("backend", options.backend());
+        }
+        if (parent == null && options.doctype() != null) {
+            overrides.put("doctype", options.doctype());
+        }
+        if (safe >= SERVER) {
+            orSet("copycss", null);
+            orSet("source-highlighter", null);
+            orSet("backend", "html5");
+            if (parent == null && truthy(overrides.get("docfile"))) {
+                String docfile = overrides.get("docfile").toString();
+                String docdir = overrides.get("docdir").toString();
+                overrides.put("docfile", docfile.length() > docdir.length() ? docfile.substring(docdir.length() + 1) : null);
+            }
+            overrides.put("docdir", "");
+            orSet("user-home", ".");
+            if (safe >= SECURE) {
+                overrides.putIfAbsent("max-attribute-value-size", overrides.containsKey("max-attribute-value-size")
+                        ? overrides.get("max-attribute-value-size") : 4096);
+                if (!overrides.containsKey("linkcss")) {
+                    overrides.put("linkcss", "");
+                }
+                orSet("icons", null);
+            }
+        } else {
+            orSet("user-home", System.getProperty("user.home"));
+        }
+        orSet("max-attribute-value-size", null);
+        Object size = overrides.get("max-attribute-value-size");
+        maxAttributeValueSize = size == null ? null : Math.abs(Str.toInt(size));
+        overrides.entrySet().removeIf(entry -> {
+            Object val = entry.getValue();
+            if (truthy(val)) {
+                boolean soft = val instanceof String s && s.endsWith("@");
+                attrs.put(entry.getKey(), soft ? Str.chop((String) val) : val);
+                return soft;
+            }
+            attrs.remove(entry.getKey());
+            return Boolean.FALSE.equals(val);
+        });
+        if (parent != null) {
+            backend = attrs.str("backend");
+            doctype = parentDoctype;
+            attrs.put("doctype", doctype);
+            if (!doctype.equals("article")) {
+                updateDoctypeAttributes("article");
+            }
+            reader = new Reader(lines, cursor);
+            Parser.parse(reader, this);
+            restoreAttributes();
+            parsed = true;
+        } else {
+            doctype = attrs.orSet("doctype", "article").toString();
+            updateBackendAttributes(attrs.str("backend", "html5"), true);
+            attrs.orSet("stylesdir", ".");
+            attrs.orSet("iconsdir", attrs.str("imagesdir", "./images") + "/icons");
+            fillDatetime();
+            reader = new PreprocessorReader(
+                    this, lines, new Reader.Cursor(attrs.str("docfile"), baseDir, null, 1));
+        }
+    }
+
+    private static boolean truthy(Object value) {
+        return value != null && !Boolean.FALSE.equals(value);
+    }
+
+    private static Object opposite(Object value) {
+        return value == null ? "" : Boolean.FALSE.equals(value) ? "@" : "@".equals(value) ? Boolean.FALSE : null;
+    }
+
+    private void orSet(String name, Object value) {
+        if (!truthy(overrides.get(name))) {
+            overrides.put(name, value);
+        }
+    }
+
+    /** One attribute from outside: {@code name!} unsets, {@code name@} lets the document change it. */
+    private void override(String name, Object given) {
+        String key = name;
+        Object val = given;
+        if (key.endsWith("@")) {
+            if (key.startsWith("!")) {
+                key = key.substring(1, key.length() - 1);
+                val = false;
+            } else if (key.endsWith("!@")) {
+                key = key.substring(0, key.length() - 2);
+                val = false;
+            } else {
+                key = Str.chop(key);
+                val = (val == null ? "" : val) + "@";
+            }
+        } else if (key.startsWith("!")) {
+            key = key.substring(1);
+            val = "@".equals(val) ? false : null;
+        } else if (key.endsWith("!")) {
+            key = Str.chop(key);
+            val = "@".equals(val) ? false : null;
+        }
+        overrides.put(key.toLowerCase(java.util.Locale.ROOT), val);
+    }
+
+    Document parse() {
+        if (!parsed) {
+            Parser.parse(reader, this);
+            restoreAttributes();
+            parsed = true;
+        }
+        return this;
+    }
+
+    Object counter(String name, String seed) {
+        if (parentDocument != null) {
+            return parentDocument.counter(name, seed);
+        }
+        boolean locked = attributeLocked(name);
+        Object current = locked ? counters.get(name) : null;
+        if (current == null) {
+            current = attributes.get(name);
+        }
+        Object next;
+        if (current != null && !current.toString().isEmpty()) {
+            next = Str.nextval(current);
+        } else if (seed != null) {
+            next = String.valueOf(Str.toInt(seed)).equals(seed) ? (Object) Str.toInt(seed) : seed;
+        } else {
+            next = 1;
+        }
+        counters.put(name, next);
+        if (!locked) {
+            attributes.put(name, next);
+        }
+        return next;
+    }
+
+    Object incrementAndStoreCounter(String name, Block block) {
+        Object value = counter(name, null);
+        saveTo(block.attributes, name, value);
+        return value;
+    }
+
+    @SuppressWarnings("unchecked")
+    static void saveTo(Attrs attrs, String name, Object value) {
+        ((List<AttributeEntry>) attrs.computeIfAbsent(":attribute_entries", k -> new ArrayList<AttributeEntry>()))
+                .add(new AttributeEntry(name, value));
+    }
+
+    /** Whether the id was still free. */
+    boolean register(String refId, Node ref) {
+        return catalog.refs.putIfAbsent(refId, ref) == null;
+    }
+
+    Footnote footnote(String noteId) {
+        return catalog.footnotes.stream().filter(note -> noteId.equals(note.id())).findFirst().orElse(null);
+    }
+
+    String resolveId(String text) {
+        if (reftexts != null) {
+            return reftexts.get(text);
+        }
+        Map<String, String> found = new HashMap<>();
+        if (parsed) {
+            reftexts = found;
+            new ArrayList<>(catalog.refs.entrySet())
+                    .forEach(entry -> found.putIfAbsent(entry.getValue().xreftext(null), entry.getKey()));
+            return found.get(text);
+        }
+        // While this looks, a title may ask the same question; it then sees what is known so far.
+        reftexts = found;
+        try {
+            for (Map.Entry<String, Node> entry : new ArrayList<>(catalog.refs.entrySet())) {
+                String reftext = entry.getValue().xreftext(null);
+                if (text.equals(reftext)) {
+                    return entry.getKey();
+                }
+                found.putIfAbsent(reftext, entry.getKey());
+            }
+            return null;
+        } finally {
+            reftexts = null;
+        }
+    }
+
+    @Override
+    boolean hasSections() {
+        return nextSectionIndex > 0;
+    }
+
+    boolean isMultipart() {
+        if (!doctype.equals("book")) {
+            return false;
+        }
+        for (Section section : sections()) {
+            if (section.level == 0) {
+                return true;
+            }
+            if (!section.special) {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    boolean isNested() {
+        return parentDocument != null;
+    }
+
+    @Override
+    boolean hasTitle() {
+        return title != null;
+    }
+
+    @Override
+    String title() {
+        return doctitle(false, false);
+    }
+
+    void setDocTitle(String value) {
+        if (header == null) {
+            header = new Section(this, 0);
+            header.sectname = "header";
+        }
+        header.setTitle(value);
+    }
+
+    String doctitle(boolean sanitize, boolean useFallback) {
+        String val = attributes.str("title");
+        if (val == null) {
+            Section first = header != null ? header : sections().stream().findFirst().orElse(null);
+            if (first != null) {
+                val = first.title();
+            } else if (useFallback) {
+                val = attributes.str("untitled-label");
+            }
+            if (val == null) {
+                return null;
+            }
+        }
+        return sanitize && val.contains("<")
+                ? Str.strip(Str.squeeze(Rx.XML_SANITIZE.matcher(val).replaceAll(""), ' '))
+                : val;
+    }
+
+    @Override
+    String xreftext(String xrefstyle) {
+        String value = reftext();
+        return Str.empty(value) ? title() : value;
+    }
+
+    List<Author> authors() {
+        List<Author> authors = new ArrayList<>();
+        if (attributes.has("author")) {
+            authors.add(new Author(attributes.str("author", ""), attributes.str("email")));
+            for (int i = 2; i <= Str.toInt(attributes.get("authorcount")); i++) {
+                authors.add(new Author(attributes.str("author_" + i, ""), attributes.str("email_" + i)));
+            }
+        }
+        return authors;
+    }
+
+    boolean notitle() {
+        return attributes.has("notitle");
+    }
+
+    Attrs finalizeHeader(Attrs unrooted, boolean valid) {
+        unrooted.remove(":attribute_entries");
+        saveAttributes();
+        if (!valid) {
+            unrooted.put("invalid-header", true);
+        }
+        return unrooted;
+    }
+
+    @SuppressWarnings("unchecked")
+    void playbackAttributes(Attrs block) {
+        Object entries = block.get(":attribute_entries");
+        if (entries == null) {
+            return;
+        }
+        for (AttributeEntry entry : (List<AttributeEntry>) entries) {
+            if (entry.value() == null) {
+                attributes.remove(entry.name());
+            } else {
+                attributes.put(entry.name(), entry.value());
+            }
+        }
+    }
+
+    void restoreAttributes() {
+        if (parentDocument == null) {
+            catalog.callouts.rewind();
+        }
+        attributes.clear();
+        attributes.putAll(headerAttributes);
+    }
+
+    /** The value as it was set, or {@code null} when the attribute is locked. */
+    String setAttribute(String name, String given) {
+        if (attributeLocked(name)) {
+            return null;
+        }
+        String value = given.isEmpty() ? given : attributeValueSubs(given);
+        if (headerAttributes != null) {
+            attributes.put(name, value);
+            return value;
+        }
+        switch (name) {
+            case "backend" -> updateBackendAttributes(value, modified.remove("htmlsyntax") && value.equals(backend));
+            case "compat-mode" -> {
+                compatMode = true;
+                attributes.put(name, value);
+            }
+            case "doctype" -> updateDoctypeAttributes(value);
+            default -> attributes.put(name, value);
+        }
+        modified.add(name);
+        return value;
+    }
+
+    boolean deleteAttribute(String name) {
+        if (attributeLocked(name)) {
+            return false;
+        }
+        attributes.remove(name);
+        if (headerAttributes == null) {
+            modified.add(name);
+            if (name.equals("compat-mode")) {
+                compatMode = false;
+            }
+        }
+        return true;
+    }
+
+    boolean attributeLocked(String name) {
+        return overrides.containsKey(name);
+    }
+
+    @Override
+    String convert() {
+        parse();
+        if (doctype.equals("inline")) {
+            Block block = blocks.isEmpty() ? header : blocks.getFirst();
+            return block == null || block.contentModel.equals("compound") || block.contentModel.equals("empty")
+                    ? ""
+                    : block.content();
+        }
+        return standalone ? converter.document(this) : converter.embedded(this);
+    }
+
+    @Override
+    String content() {
+        attributes.remove("title");
+        return super.content();
+    }
+
+    String docinfo(String location) {
+        if (safe >= SECURE) {
+            return "";
+        }
+        String value = attributes.str("docinfo");
+        List<String> which = null;
+        if (Str.empty(value)) {
+            if (attributes.has("docinfo2")) {
+                which = List.of("private", "shared");
+            } else if (attributes.has("docinfo1")) {
+                which = List.of("shared");
+            } else if (value != null) {
+                which = List.of("private");
+            }
+        } else {
+            which = Arrays.stream(value.split(",")).map(Str::strip).toList();
+        }
+        if (which == null) {
+            return "";
+        }
+        String file = "docinfo" + (location.equals("head") ? "" : "-" + location) + outfilesuffix;
+        String dir = attributes.str("docinfodir");
+        List<String> docinfoSubs = attributes.has("docinfosubs")
+                ? resolveSubs(attributes.str("docinfosubs"), false, null)
+                : List.of("attributes");
+        List<String> content = new ArrayList<>();
+        if (which.contains("shared") || which.contains("shared-" + location)) {
+            String text = readAsset(normalizeSystemPath(file, dir, null), true);
+            if (text != null) {
+                content.add(applySubs(text, docinfoSubs));
+            }
+        }
+        String docname = attributes.str("docname");
+        if (!Str.empty(docname) && (which.contains("private") || which.contains("private-" + location))) {
+            String text = readAsset(normalizeSystemPath(docname + "-" + file, dir, null), true);
+            if (text != null) {
+                content.add(applySubs(text, docinfoSubs));
+            }
+        }
+        return String.join("\n", content);
+    }
+
+    private String attributeValueSubs(String given) {
+        Matcher m = Rx.match(Rx.ATTRIBUTE_ENTRY_PASS, given);
+        String value;
+        if (m != null) {
+            value = m.group(1) == null ? m.group(2) : applySubs(m.group(2), resolvePassSubs(m.group(1)));
+        } else {
+            value = applySubs(given, HEADER_SUBS);
+        }
+        return maxAttributeValueSize == null ? value : limit(value, maxAttributeValueSize);
+    }
+
+    private static String limit(String text, int max) {
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        if (bytes.length <= max) {
+            return text;
+        }
+        int end = max;
+        while (end > 0 && (bytes[end] & 0xC0) == 0x80) {
+            end--;
+        }
+        return new String(bytes, 0, end, StandardCharsets.UTF_8);
+    }
+
+    private void saveAttributes() {
+        Attrs attrs = attributes;
+        if (!attrs.has("doctitle")) {
+            String doctitle = doctitle(false, false);
+            if (doctitle != null) {
+                attrs.put("doctitle", doctitle);
+            }
+        }
+        if (id == null) {
+            id = attrs.str("css-signature");
+        }
+        String toc = attrs.remove("toc2") != null ? "left" : attrs.str("toc");
+        if (toc != null) {
+            String placement = attrs.has("toc-placement") ? attrs.str("toc-placement") : "macro";
+            String position = placement != null && !placement.equals("auto") ? placement : attrs.str("toc-position");
+            if (!toc.isEmpty() || !Str.empty(position)) {
+                String where = Str.empty(position) ? toc.isEmpty() ? "left" : toc : position;
+                attrs.put("toc", "");
+                attrs.put("toc-placement", "auto");
+                boolean side = true;
+                switch (where) {
+                    case "left", "<", "&lt;" -> attrs.put("toc-position", "left");
+                    case "right", ">", "&gt;" -> attrs.put("toc-position", "right");
+                    case "top", "^" -> attrs.put("toc-position", "top");
+                    case "bottom", "v" -> attrs.put("toc-position", "bottom");
+                    case "preamble", "macro" -> {
+                        attrs.put("toc-position", "content");
+                        attrs.put("toc-placement", where);
+                        side = false;
+                    }
+                    default -> {
+                        attrs.remove("toc-position");
+                        side = false;
+                    }
+                }
+                if (side) {
+                    attrs.orSet("toc-class", "toc2");
+                }
+            }
+        }
+        String icons = attrs.str("icons");
+        if (icons != null && !attrs.has("icontype") && !icons.isEmpty() && !icons.equals("font")) {
+            attrs.put("icons", "");
+            if (!icons.equals("image")) {
+                attrs.put("icontype", icons);
+            }
+        }
+        if (compatMode && attrs.has("language")) {
+            attrs.put("source-language", attrs.get("language"));
+        }
+        if (parentDocument == null) {
+            String highlighter = attrs.str("source-highlighter");
+            if (highlighter != null && attrs.get(highlighter + "-unavailable") == null) {
+                syntaxHighlighter = SyntaxHighlighter.of(highlighter);
+            }
+            outfilesuffix = attrs.str("outfilesuffix");
+            if (truthy(overrides.get("sectnums"))) {
+                overrides.remove("sectnums");
+            }
+        }
+        headerAttributes = new Attrs(attrs);
+    }
+
+    private void fillDatetime() {
+        Attrs attrs = attributes;
+        Instant instant = options.now();
+        ZonedDateTime now = instant == null ? ZonedDateTime.now() : instant.atZone(ZoneOffset.UTC);
+        String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        String time = now.format(DateTimeFormatter.ofPattern("HH:mm:ss "))
+                + (now.getOffset().getTotalSeconds() == 0 ? "UTC" : now.format(DateTimeFormatter.ofPattern("xx")));
+        for (String kind : List.of("local", "doc")) {
+            String given = attrs.str(kind + "date");
+            if (given != null) {
+                attrs.orSet(kind + "year", given.indexOf('-') == 4 ? given.substring(0, 4) : null);
+            } else {
+                attrs.put(kind + "date", date);
+                attrs.orSet(kind + "year", String.valueOf(now.getYear()));
+            }
+            attrs.orSet(kind + "time", time);
+            attrs.orSet(kind + "datetime", attrs.str(kind + "date") + " " + attrs.str(kind + "time"));
+        }
+    }
+
+    private void updateBackendAttributes(String given, boolean init) {
+        if (!init && given.equals(backend)) {
+            return;
+        }
+        Attrs attrs = attributes;
+        String name = given.contains(":") ? given.substring(given.indexOf(':') + 1) : given;
+        if (name.startsWith("xhtml")) {
+            attrs.put("htmlsyntax", "xml");
+            name = name.substring(1);
+        } else if (name.startsWith("html")) {
+            attrs.orSet("htmlsyntax", "html");
+        }
+        // HTML is all this can do, so any other backend stays what it was.
+        name = "html5";
+        if (backend != null) {
+            attrs.remove("backend-" + backend);
+            attrs.remove("backend-" + backend + "-doctype-" + doctype);
+        }
+        attrs.put("backend-" + name + "-doctype-" + doctype, "");
+        attrs.put("doctype-" + doctype, "");
+        attrs.put("backend-" + name, "");
+        backend = name;
+        attrs.put("backend", name);
+        converter = new Html5Converter("xml".equals(attrs.str("htmlsyntax")));
+        attrs.put("htmlsyntax", "xml".equals(attrs.str("htmlsyntax")) ? "xml" : "html");
+        if (init) {
+            attrs.orSet("outfilesuffix", ".html");
+        } else if (!attributeLocked("outfilesuffix")) {
+            attrs.put("outfilesuffix", ".html");
+        }
+        attrs.put("filetype", "html");
+        attrs.put("filetype-html", "");
+        attrs.put("basebackend-html-doctype-" + doctype, "");
+        attrs.put("basebackend-html", "");
+        attrs.put("basebackend", "html");
+    }
+
+    private void updateDoctypeAttributes(String name) {
+        if (name.equals(doctype)) {
+            return;
+        }
+        Attrs attrs = attributes;
+        String basebackend = attrs.str("basebackend");
+        attrs.remove("doctype-" + doctype);
+        if (backend != null) {
+            attrs.remove("backend-" + backend + "-doctype-" + doctype);
+            attrs.put("backend-" + backend + "-doctype-" + name, "");
+        }
+        if (basebackend != null) {
+            attrs.remove("basebackend-" + basebackend + "-doctype-" + doctype);
+            attrs.put("basebackend-" + basebackend + "-doctype-" + name, "");
+        }
+        attrs.put("doctype-" + name, "");
+        doctype = name;
+        attrs.put("doctype", name);
+    }
+
+    static String stemType(String name) {
+        return "latexmath".equals(name) || "latex".equals(name) || "tex".equals(name) ? "latexmath" : "asciimath";
+    }
+}

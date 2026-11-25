@@ -1,0 +1,2212 @@
+[
+  {
+    "name": "Custom.should_log_debug_message_if_paragraph_style_is_unknown_and_debug_level_is_enabled",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[foo]",
+      "bar"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>bar</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Special.should_process_preprocessor_conditional_in_paragraph_content",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "ifdef::asciidoctor-version[]",
+      "[sidebar]",
+      "First line of sidebar.",
+      "ifdef::backend[The backend is {backend}.]",
+      "Last line of sidebar.",
+      "endif::[]"
+    ],
+    "main": [
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "First line of sidebar.",
+      "The backend is html5.",
+      "Last line of sidebar.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Special.note_multiline_syntax",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[NOTE]",
+      "This is a winner."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_multiline_syntax-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[TIP]",
+      "This is a winner."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_multiline_syntax-3",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[IMPORTANT]",
+      "This is a winner."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_multiline_syntax-4",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[WARNING]",
+      "This is a winner."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_multiline_syntax-5",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[CAUTION]",
+      "This is a winner."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a winner.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_block_syntax",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[NOTE]",
+      "====",
+      "This is a winner.",
+      "===="
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_block_syntax-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[TIP]",
+      "====",
+      "This is a winner.",
+      "===="
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_block_syntax-3",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[IMPORTANT]",
+      "====",
+      "This is a winner.",
+      "===="
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_block_syntax-4",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[WARNING]",
+      "====",
+      "This is a winner.",
+      "===="
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_block_syntax-5",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[CAUTION]",
+      "====",
+      "This is a winner.",
+      "===="
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a winner.</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_inline_syntax",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "NOTE: This is important, fool!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_inline_syntax-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "TIP: This is important, fool!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_inline_syntax-3",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "IMPORTANT: This is important, fool!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_inline_syntax-4",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "WARNING: This is important, fool!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.note_inline_syntax-5",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "CAUTION: This is important, fool!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is important, fool!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Literal.literal_paragraph_terminates_at_block_attribute_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      " literal text",
+      "[normal]",
+      "normal text"
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal text</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>normal text</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.source_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[source]",
+      "use the source, luke!"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code>use the source, luke!</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.should_read_content_below_literal_style_verbatim",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[literal]",
+      "image::not-an-image-block[]"
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>image::not-an-image-block[]</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.literal_paragraph_terminates_at_list_continuation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      " literal text",
+      "+"
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal text</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.listing_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[listing]",
+      "this text is a listing"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>this text is a listing</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.literal_paragraph_terminates_at_block_delimiter",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      " literal text",
+      "--",
+      "normal text",
+      "--"
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal text</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"openblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>normal text</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.literal_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[literal]",
+      "this text is literally literal"
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>this text is literally literal</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.single_line_literal_paragraphs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "you know what?",
+      "",
+      " LITERALS",
+      "",
+      " ARE LITERALLY",
+      "",
+      " AWESOME!"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>you know what?</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>LITERALS</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>ARE LITERALLY</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>AWESOME!</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.source_code_paragraph_with_language",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[source, perl]",
+      "die 'zomg perl is tough';"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-perl\" data-lang=\"perl\">die 'zomg perl is tough';</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Literal.multi_line_literal_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Install instructions:",
+      "",
+      " yum install ruby rubygems",
+      " gem install asciidoctor",
+      "",
+      "You're good to go!"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Install instructions:</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>yum install ruby rubygems",
+      "gem install asciidoctor</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>You&#8217;re good to go!</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.does_not_treat_wrapped_line_as_a_list_item",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "paragraph",
+      ". wrapped line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>paragraph",
+      ". wrapped line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.should_add_a_hardbreak_at_end_of_each_line_when_hardbreaks_option_is_set",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[%hardbreaks]",
+      "read",
+      "my",
+      "lips"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>read<br>",
+      "my<br>",
+      "lips</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.normal_paragraph_should_honor_specialchars_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[subs=\"specialchars\"]",
+      "*<Hey Jude>*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>*&lt;Hey Jude&gt;*</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.does_not_treat_wrapped_line_as_a_block_title",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "paragraph",
+      ".wrapped line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>paragraph",
+      ".wrapped line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.normal_paragraph_should_honor_explicit_subs_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[subs=\"specialcharacters\"]",
+      "*<Hey Jude>*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>*&lt;Hey Jude&gt;*</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.normal_paragraph_terminates_at_list_continuation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "normal text",
+      "+"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>normal text</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.interprets_normal_paragraph_style_as_normal_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[normal]",
+      "Normal paragraph.",
+      "Nothing special."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Normal paragraph.",
+      "Nothing special.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.should_associate_block_title_with_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ".Titled",
+      "Paragraph.",
+      "",
+      "Winning."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<div class=\"title\">Titled</div>",
+      "<p>Paragraph.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Winning.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.should_treat_plain_text_separated_by_blank_lines_as_paragraphs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Plain text for the win!",
+      "",
+      "Yep. Text. Plain and simple."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Plain text for the win!</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Yep. Text. Plain and simple.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.should_be_able_to_toggle_hardbreaks_by_setting_hardbreaks_option_on_document",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ":hardbreaks-option:",
+      "",
+      "make",
+      "it",
+      "so",
+      "",
+      ":!hardbreaks:",
+      "",
+      "roll",
+      "it",
+      "back"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>make<br>",
+      "it<br>",
+      "so</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>roll",
+      "it",
+      "back</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.normal_paragraph_terminates_at_block_delimiter",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "normal text",
+      "--",
+      "text in open block",
+      "--"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>normal text</p>",
+      "</div>",
+      "<div class=\"openblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>text in open block</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.normal_paragraph_terminates_at_block_attribute_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "normal text",
+      "[literal]",
+      "literal text"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>normal text</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal text</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.removes_indentation_from_literal_paragraph_marked_as_normal",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[normal]",
+      "  Normal paragraph.",
+      "    Nothing special.",
+      "  Last line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Normal paragraph.",
+      "  Nothing special.",
+      "Last line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.normal_style_turns_literal_paragraph_into_normal_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[normal]",
+      " normal paragraph,",
+      " despite the leading indent"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>normal paragraph,",
+      "despite the leading indent</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Normal.no_duplicate_block_before_next_section",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Title",
+      "",
+      "Preamble",
+      "",
+      "== First Section",
+      "",
+      "Paragraph 1",
+      "",
+      "Paragraph 2",
+      "",
+      "== Second Section",
+      "",
+      "Last words"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Title</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Title</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>Preamble</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_first_section\">First Section</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>Paragraph 1</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Paragraph 2</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_second_section\">Second Section</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>Last words</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Title</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Title</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>Preamble</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_first_section\">First Section</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>Paragraph 1</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Paragraph 2</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_second_section\">Second Section</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>Last words</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Special.StyledParagraphs.should_convert_open_paragraph_to_open_block",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[open]",
+      "Make it what you want."
+    ],
+    "main": [
+      "<div class=\"openblock\">",
+      "<div class=\"content\">",
+      "Make it what you want.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Special.InlineDoctype.should_only_format_and_output_text_in_first_paragraph_when_doctype_is_inline",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "http://asciidoc.org[AsciiDoc] is a _lightweight_ markup language...",
+      "",
+      "ignored"
+    ],
+    "main": [
+      "<a href=\"http://asciidoc.org\">AsciiDoc</a> is a <em>lightweight</em> markup language&#8230;&#8203;"
+    ]
+  },
+  {
+    "name": "Quote.should_perform_normal_subs_on_a_verse_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[verse]",
+      "_GET /groups/link:#group-id[\\{group-id\\}]_"
+    ],
+    "main": [
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\"><em>GET /groups/<a href=\"#group-id\">{group-id}</a></em></pre>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quote.quote_paragraph_terminates_at_list_continuation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[quote]",
+      "A famouse quote.",
+      "+"
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "A famouse quote.",
+      "</blockquote>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quote.verse_paragraph",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[verse]",
+      "Famous verse."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">Famous verse.</pre>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">Famous verse.</pre>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Quote.quote_paragraph_should_honor_explicit_subs_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[subs=\"specialcharacters\"]",
+      "[quote]",
+      "*Hey Jude*"
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "*Hey Jude*",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quote.single_line_quote_paragraph",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[quote]",
+      "Famous quote."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "Famous quote.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "Famous quote.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  }
+]

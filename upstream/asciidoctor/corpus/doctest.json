@@ -1,0 +1,5075 @@
+[
+  {
+    "name": "admonition.note",
+    "source": [
+      "NOTE: This is a note."
+    ],
+    "main": [
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a note.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.note-with-title",
+    "source": [
+      ".Title of note",
+      "NOTE: This is a note with title."
+    ],
+    "main": [
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"title\">Title of note</div>",
+      "This is a note with title.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.note-with-id-and-role",
+    "source": [
+      "[#note-1.yellow]",
+      "NOTE: This is a note with id and role."
+    ],
+    "main": [
+      "<div id=\"note-1\" class=\"admonitionblock note yellow\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a note with id and role.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.note-block",
+    "source": [
+      "[NOTE]",
+      "====",
+      "This is a note with complex content.",
+      "",
+      "* It contains a list.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a note with complex content.</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>It contains a list.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.tip",
+    "source": [
+      "TIP: This is a tip."
+    ],
+    "main": [
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a tip.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.tip-with-title",
+    "source": [
+      ".Title of tip",
+      "TIP: This is a tip with title."
+    ],
+    "main": [
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"title\">Title of tip</div>",
+      "This is a tip with title.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.tip-with-id-and-role",
+    "source": [
+      "[#tip-1.blue]",
+      "TIP: This is a tip with id and role."
+    ],
+    "main": [
+      "<div id=\"tip-1\" class=\"admonitionblock tip blue\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a tip with id and role.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.tip-block",
+    "source": [
+      "[TIP]",
+      "====",
+      "This is a tip with complex content.",
+      "",
+      "* It contains a list.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a tip with complex content.</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>It contains a list.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.important",
+    "source": [
+      "IMPORTANT: This is an important notice."
+    ],
+    "main": [
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is an important notice.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.important-with-title",
+    "source": [
+      ".Title of important notice",
+      "IMPORTANT: This is an important notice with title."
+    ],
+    "main": [
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"title\">Title of important notice</div>",
+      "This is an important notice with title.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.important-with-id-and-role",
+    "source": [
+      "[#important-1.red]",
+      "IMPORTANT: This is an important notice with id and role."
+    ],
+    "main": [
+      "<div id=\"important-1\" class=\"admonitionblock important red\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is an important notice with id and role.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.important-block",
+    "source": [
+      "[IMPORTANT]",
+      "====",
+      "This is an important notice with complex content.",
+      "",
+      "* It contains a list.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an important notice with complex content.</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>It contains a list.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.caution",
+    "source": [
+      "CAUTION: This is a caution."
+    ],
+    "main": [
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a caution.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.caution-with-title",
+    "source": [
+      ".Title of caution",
+      "CAUTION: This is a caution with title."
+    ],
+    "main": [
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"title\">Title of caution</div>",
+      "This is a caution with title.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.caution-with-id-and-role",
+    "source": [
+      "[#caution-1.red]",
+      "CAUTION: This is a caution with id and role."
+    ],
+    "main": [
+      "<div id=\"caution-1\" class=\"admonitionblock caution red\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a caution with id and role.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.caution-block",
+    "source": [
+      "[CAUTION]",
+      "====",
+      "This is a caution with complex content.",
+      "",
+      "* It contains a list.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a caution with complex content.</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>It contains a list.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.warning",
+    "source": [
+      "WARNING: This is a warning."
+    ],
+    "main": [
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a warning.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.warning-with-title",
+    "source": [
+      ".Title of warning",
+      "WARNING: This is a warning with title."
+    ],
+    "main": [
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"title\">Title of warning</div>",
+      "This is a warning with title.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.warning-with-id-and-role",
+    "source": [
+      "[#warning-1.red]",
+      "WARNING: This is a warning with id and role."
+    ],
+    "main": [
+      "<div id=\"warning-1\" class=\"admonitionblock warning red\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "This is a warning with id and role.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "admonition.warning-block",
+    "source": [
+      "[WARNING]",
+      "====",
+      "This is a warning with complex content.",
+      "",
+      "* It contains a list.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is a warning with complex content.</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>It contains a list.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "audio.basic",
+    "source": [
+      "audio::ocean_waves.mp3[]"
+    ],
+    "main": [
+      "<div class=\"audioblock\">",
+      "<div class=\"content\">",
+      "<audio src=\"ocean_waves.mp3\" controls>",
+      "Your browser does not support the audio tag.",
+      "</audio>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "audio.with-all-options",
+    "source": [
+      "audio::ocean_waves.mp3[options=\"autoplay, nocontrols, loop\"]"
+    ],
+    "main": [
+      "<div class=\"audioblock\">",
+      "<div class=\"content\">",
+      "<audio src=\"ocean_waves.mp3\" autoplay loop>",
+      "Your browser does not support the audio tag.",
+      "</audio>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "audio.with-title",
+    "source": [
+      ".Waves!",
+      "audio::ocean_waves.mp3[]"
+    ],
+    "main": [
+      "<div class=\"audioblock\">",
+      "<div class=\"title\">Waves!</div>",
+      "<div class=\"content\">",
+      "<audio src=\"ocean_waves.mp3\" controls>",
+      "Your browser does not support the audio tag.",
+      "</audio>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "audio.with-id-and-role",
+    "source": [
+      "[#ocean.wave]",
+      "audio::ocean_waves.mp3[]"
+    ],
+    "main": [
+      "<div id=\"ocean\" class=\"audioblock wave\">",
+      "<div class=\"content\">",
+      "<audio src=\"ocean_waves.mp3\" controls>",
+      "Your browser does not support the audio tag.",
+      "</audio>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.basic",
+    "source": [
+      "Asciidoctor:: An implementation of the AsciiDoc processor in Ruby.",
+      "Asciidoc::",
+      "  A text document format for writing notes, documentation, articles, books,",
+      "  ebooks, slideshows, web pages, man pages and blogs."
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Asciidoctor</dt>",
+      "<dd>",
+      "<p>An implementation of the AsciiDoc processor in Ruby.</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Asciidoc</dt>",
+      "<dd>",
+      "<p>A text document format for writing notes, documentation, articles, books,",
+      "ebooks, slideshows, web pages, man pages and blogs.</p>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.basic-block",
+    "source": [
+      "About::",
+      "* An implementation of the AsciiDoc processor in Ruby.",
+      "* Fast text processor and publishing toolchain.",
+      "",
+      "Authors::",
+      "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.",
+      "+",
+      "AsciiDoc was started by Stuart Rackham."
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">About</dt>",
+      "<dd>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>An implementation of the AsciiDoc processor in Ruby.</p>",
+      "</li>",
+      "<li>",
+      "<p>Fast text processor and publishing toolchain.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Authors</dt>",
+      "<dd>",
+      "<p>Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.</p>",
+      "<div class=\"paragraph\">",
+      "<p>AsciiDoc was started by Stuart Rackham.</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.basic-missing-description",
+    "source": [
+      "Definition without a description::"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Definition without a description</dt>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.basic-with-title",
+    "source": [
+      ".Asciidoctor",
+      "License:: MIT"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<div class=\"title\">Asciidoctor</div>",
+      "<dl>",
+      "<dt class=\"hdlist1\">License</dt>",
+      "<dd>",
+      "<p>MIT</p>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.basic-with-id-and-role",
+    "source": [
+      "[#licenses.open]",
+      "License:: MIT"
+    ],
+    "main": [
+      "<div id=\"licenses\" class=\"dlist open\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">License</dt>",
+      "<dd>",
+      "<p>MIT</p>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.qanda",
+    "source": [
+      "[qanda]",
+      "What is Asciidoctor?::",
+      "  An implementation of the AsciiDoc processor in Ruby.",
+      "What is the answer to the Ultimate Question?:: 42"
+    ],
+    "main": [
+      "<div class=\"qlist qanda\">",
+      "<ol>",
+      "<li>",
+      "<p><em>What is Asciidoctor?</em></p>",
+      "<p>An implementation of the AsciiDoc processor in Ruby.</p>",
+      "</li>",
+      "<li>",
+      "<p><em>What is the answer to the Ultimate Question?</em></p>",
+      "<p>42</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.qanda-block",
+    "source": [
+      "[qanda]",
+      "What is Asciidoctor?::",
+      "* An implementation of the AsciiDoc processor in Ruby.",
+      "* Fast text processor and publishing toolchain.",
+      "",
+      "Who is behind Asciidoctor?::",
+      "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.",
+      "+",
+      "AsciiDoc was started by Stuart Rackham."
+    ],
+    "main": [
+      "<div class=\"qlist qanda\">",
+      "<ol>",
+      "<li>",
+      "<p><em>What is Asciidoctor?</em></p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>An implementation of the AsciiDoc processor in Ruby.</p>",
+      "</li>",
+      "<li>",
+      "<p>Fast text processor and publishing toolchain.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "<li>",
+      "<p><em>Who is behind Asciidoctor?</em></p>",
+      "<p>Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.</p>",
+      "<div class=\"paragraph\">",
+      "<p>AsciiDoc was started by Stuart Rackham.</p>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.qanda-missing-answer",
+    "source": [
+      "[qanda]",
+      "Who knows the answer?::"
+    ],
+    "main": [
+      "<div class=\"qlist qanda\">",
+      "<ol>",
+      "<li>",
+      "<p><em>Who knows the answer?</em></p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.qanda-with-title",
+    "source": [
+      "[qanda]",
+      ".The most important questions",
+      "What is the answer to the Ultimate Question?:: 42"
+    ],
+    "main": [
+      "<div class=\"qlist qanda\">",
+      "<div class=\"title\">The most important questions</div>",
+      "<ol>",
+      "<li>",
+      "<p><em>What is the answer to the Ultimate Question?</em></p>",
+      "<p>42</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.qanda-with-id-and-role",
+    "source": [
+      "[qanda, id=faq, role=galaxy]",
+      "What is the answer to the Ultimate Question?:: 42"
+    ],
+    "main": [
+      "<div id=\"faq\" class=\"qlist qanda galaxy\">",
+      "<ol>",
+      "<li>",
+      "<p><em>What is the answer to the Ultimate Question?</em></p>",
+      "<p>42</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.horizontal",
+    "source": [
+      "[horizontal]",
+      "Hard drive:: Permanent storage for operating system and/or user files.",
+      "RAM:: Temporarily stores information the CPU uses during operation."
+    ],
+    "main": [
+      "<div class=\"hdlist\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Hard drive",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Permanent storage for operating system and/or user files.</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "RAM",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Temporarily stores information the CPU uses during operation.</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.horizontal-with-dimensions",
+    "source": [
+      "[horizontal, labelwidth=\"20\", itemwidth=\"50%\"]",
+      "Hard drive:: Permanent storage for operating system and/or user files.",
+      "RAM:: Temporarily stores information the CPU uses during operation."
+    ],
+    "main": [
+      "<div class=\"hdlist\">",
+      "<table>",
+      "<colgroup>",
+      "<col width=\"20%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Hard drive",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Permanent storage for operating system and/or user files.</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "RAM",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Temporarily stores information the CPU uses during operation.</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"hdlist\">",
+      "<table>",
+      "<colgroup>",
+      "<col style=\"width: 20%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Hard drive",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Permanent storage for operating system and/or user files.</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "RAM",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Temporarily stores information the CPU uses during operation.</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.horizontal-with-title",
+    "source": [
+      "[horizontal]",
+      ".Computer terminology for noobs",
+      "Hard drive:: Permanent storage for operating system and/or user files.",
+      "RAM:: Temporarily stores information the CPU uses during operation."
+    ],
+    "main": [
+      "<div class=\"hdlist\">",
+      "<div class=\"title\">Computer terminology for noobs</div>",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Hard drive",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Permanent storage for operating system and/or user files.</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "RAM",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Temporarily stores information the CPU uses during operation.</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.horizontal-with-id-and-role",
+    "source": [
+      "[horizontal, id=computer, role=terms]",
+      "Hard drive:: Permanent storage for operating system and/or user files.",
+      "RAM:: Temporarily stores information the CPU uses during operation."
+    ],
+    "main": [
+      "<div id=\"computer\" class=\"hdlist terms\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Hard drive",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Permanent storage for operating system and/or user files.</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "RAM",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Temporarily stores information the CPU uses during operation.</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "dlist.mixed",
+    "source": [
+      "Operating Systems::",
+      "  Linux:::",
+      "    . Fedora",
+      "      * Desktop",
+      "    . Ubuntu",
+      "      * Desktop",
+      "      * Server",
+      "  BSD:::",
+      "    . FreeBSD",
+      "    . NetBSD",
+      "",
+      "Cloud Providers::",
+      "  PaaS:::",
+      "    . OpenShift",
+      "    . CloudBees",
+      "  IaaS:::",
+      "    . Amazon EC2",
+      "    . Rackspace"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Operating Systems</dt>",
+      "<dd>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Linux</dt>",
+      "<dd>",
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>Fedora</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Desktop</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "<li>",
+      "<p>Ubuntu</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Desktop</p>",
+      "</li>",
+      "<li>",
+      "<p>Server</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">BSD</dt>",
+      "<dd>",
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>FreeBSD</p>",
+      "</li>",
+      "<li>",
+      "<p>NetBSD</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Cloud Providers</dt>",
+      "<dd>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">PaaS</dt>",
+      "<dd>",
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>OpenShift</p>",
+      "</li>",
+      "<li>",
+      "<p>CloudBees</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">IaaS</dt>",
+      "<dd>",
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>Amazon EC2</p>",
+      "</li>",
+      "<li>",
+      "<p>Rackspace</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "document.title",
+    "source": [
+      "= The Dangerous and Thrilling Documentation Chronicles"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.title-with-author",
+    "source": [
+      "= The Dangerous and Thrilling Documentation Chronicles",
+      "Kismet Rainbow Chameleon <kismet@asciidoctor.org>"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.title-with-author-no-email",
+    "source": [
+      "= The Dangerous and Thrilling Documentation Chronicles",
+      "Kismet Rainbow Chameleon"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.title-with-multiple-authors",
+    "source": [
+      "= The Dangerous and Thrilling Documentation Chronicles",
+      "Kismet Rainbow Chameleon <kismet@asciidoctor.org>; Lazarus het_Draeke <lazarus@asciidoctor.org>"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.title-with-revnumber",
+    "source": [
+      "= Document Title",
+      "Kismet Chameleon",
+      "v1.0"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.title-with-revdate",
+    "source": [
+      "= Document Title",
+      "Kismet Chameleon",
+      "v1.0, 2013-10-02"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.title-with-revremark",
+    "source": [
+      "= Document Title",
+      "Kismet Chameleon",
+      "v1.0, October 2, 2013: First incarnation"
+    ],
+    "main": []
+  },
+  {
+    "name": "document.footnotes",
+    "source": [
+      "The hail-and-rainbow protocol can be initiated at five levels: double, tertiary, supernumerary,",
+      "supermassive, and apocalyptic party.footnote:[The double hail-and-rainbow level makes my toes tingle.]",
+      "A bold statement.footnoteref:[disclaimer,Opinions are my own.]",
+      "",
+      "Another outrageous statement.footnoteref:[disclaimer]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The hail-and-rainbow protocol can be initiated at five levels: double, tertiary, supernumerary,",
+      "supermassive, and apocalyptic party.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>",
+      "A bold statement.<sup class=\"footnote\" id=\"_footnote_disclaimer\">[<a id=\"_footnoteref_2\" class=\"footnote\" href=\"#_footnotedef_2\" title=\"View footnote.\">2</a>]</sup></p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Another outrageous statement.<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_2\" title=\"View footnote.\">2</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. The double hail-and-rainbow level makes my toes tingle.",
+      "</div>",
+      "<div class=\"footnote\" id=\"_footnotedef_2\">",
+      "<a href=\"#_footnoteref_2\">2</a>. Opinions are my own.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "document.toc-title",
+    "source": [
+      "= Document Title",
+      ":toc:",
+      ":toc-title: Table of Adventures",
+      "",
+      "== Cavern Glow"
+    ],
+    "main": [
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\">Table of Adventures</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_cavern_glow\">Cavern Glow</a></li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_cavern_glow\">Cavern Glow</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "embedded.title",
+    "source": [
+      ":showtitle:",
+      "= The Dangerous and Thrilling Documentation Chronicles"
+    ],
+    "main": [
+      "<h1>The Dangerous and Thrilling Documentation Chronicles</h1>",
+      ""
+    ]
+  },
+  {
+    "name": "example.basic",
+    "source": [
+      "====",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"exampleblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "example.with-title",
+    "source": [
+      ".Sample document",
+      "====",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.",
+      "",
+      "The document header is useful, but not required.",
+      "===="
+    ],
+    "main": [
+      "<div class=\"exampleblock\">",
+      "<div class=\"title\">Example 1. Sample document</div>",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>The document header is useful, but not required.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "example.with-id-and-role",
+    "source": [
+      "[#lorem.ipsum]",
+      "====",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.",
+      "===="
+    ],
+    "main": [
+      "<div id=\"lorem\" class=\"exampleblock ipsum\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "floating_title.level1",
+    "source": [
+      "[discrete]",
+      "== Discrete Title Level 1"
+    ],
+    "main": [
+      "<h2 id=\"_discrete_title_level_1\" class=\"discrete\">Discrete Title Level 1</h2>"
+    ]
+  },
+  {
+    "name": "floating_title.level2",
+    "source": [
+      "[discrete]",
+      "=== Discrete Title Level 2"
+    ],
+    "main": [
+      "<h3 id=\"_discrete_title_level_2\" class=\"discrete\">Discrete Title Level 2</h3>"
+    ]
+  },
+  {
+    "name": "floating_title.level3",
+    "source": [
+      "[discrete]",
+      "==== Discrete Title Level 3"
+    ],
+    "main": [
+      "<h4 id=\"_discrete_title_level_3\" class=\"discrete\">Discrete Title Level 3</h4>"
+    ]
+  },
+  {
+    "name": "floating_title.level4",
+    "source": [
+      "[discrete]",
+      "===== Discrete Title Level 4"
+    ],
+    "main": [
+      "<h5 id=\"_discrete_title_level_4\" class=\"discrete\">Discrete Title Level 4</h5>"
+    ]
+  },
+  {
+    "name": "floating_title.level5",
+    "source": [
+      "[discrete]",
+      "====== Discrete Title Level 5"
+    ],
+    "main": [
+      "<h6 id=\"_discrete_title_level_5\" class=\"discrete\">Discrete Title Level 5</h6>"
+    ]
+  },
+  {
+    "name": "floating_title.with-custom-id",
+    "source": [
+      "[discrete, id=flying]",
+      "== Discrete Title Level 1"
+    ],
+    "main": [
+      "<h2 id=\"flying\" class=\"discrete\">Discrete Title Level 1</h2>"
+    ]
+  },
+  {
+    "name": "floating_title.with-roles",
+    "source": [
+      "[discrete.flying.circus]",
+      "=== Discrete Title Level 2"
+    ],
+    "main": [
+      "<h3 id=\"_discrete_title_level_2\" class=\"discrete flying circus\">Discrete Title Level 2</h3>"
+    ]
+  },
+  {
+    "name": "image.basic",
+    "source": [
+      "image::sunset.jpg[]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"sunset\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-alt-text",
+    "source": [
+      "image::sunset.jpg[Shining sun]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"Shining sun\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-align",
+    "source": [
+      "image::sunset.jpg[align=\"center\"]"
+    ],
+    "main": [
+      "<div class=\"imageblock text-center\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"sunset\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-float",
+    "source": [
+      "image::sunset.jpg[float=\"right\"]"
+    ],
+    "main": [
+      "<div class=\"imageblock right\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"sunset\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-dimensions",
+    "source": [
+      "image::sunset.jpg[Shining sun, 300, 200]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"Shining sun\" width=\"300\" height=\"200\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-link",
+    "source": [
+      "image::sunset.jpg[link=\"http://www.flickr.com/photos/javh/5448336655\"]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<a class=\"image\" href=\"http://www.flickr.com/photos/javh/5448336655\"><img src=\"sunset.jpg\" alt=\"sunset\"></a>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-title",
+    "source": [
+      ".A mountain sunset",
+      "image::sunset.jpg[]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"sunset\">",
+      "</div>",
+      "<div class=\"title\">Figure 1. A mountain sunset</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-id",
+    "source": [
+      "[[img-sunset]]",
+      "image::sunset.jpg[]"
+    ],
+    "main": [
+      "<div id=\"img-sunset\" class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"sunset\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "image.with-roles",
+    "source": [
+      "image::sunset.jpg[role=\"right text-center\"]"
+    ],
+    "main": [
+      "<div class=\"imageblock right text-center\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"sunset\">",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.ref",
+    "source": [
+      "[[bookmark-a]] Inline anchors make arbitrary content referenceable."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a id=\"bookmark-a\"></a> Inline anchors make arbitrary content referenceable.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.xref",
+    "source": [
+      "The section <<page-break>> describes how to add a page break."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The section <a href=\"#page-break\">[page-break]</a> describes how to add a page break.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.xref-interdoc",
+    "source": [
+      "The section <<manual.adoc#page-break>> describes how to add a page break."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The section <a href=\"manual.html#page-break\">manual.html</a> describes how to add a page break.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.xref-with-text",
+    "source": [
+      "The section <<page-break, Page break>> describes how to add a page break."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The section <a href=\"#page-break\">Page break</a> describes how to add a page break.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.xref-resolved-text",
+    "source": [
+      "Refer to <<Section A>>.",
+      "",
+      "== Section A"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Refer to <a href=\"#_section_a\">Section A</a>.</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_a\">Section A</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.xref-reftext",
+    "source": [
+      "Refer to <<install>>.",
+      "",
+      "[#install, reftext=\"Installation Procedure\"]",
+      "== Installation"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Refer to <a href=\"#install\">Installation Procedure</a>.</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"install\">Installation</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.link",
+    "source": [
+      "http://www.asciidoctor.org"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://www.asciidoctor.org\" class=\"bare\">http://www.asciidoctor.org</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.link-with-text",
+    "source": [
+      "irc://irc.freenode.org/#asciidoctor[Asciidoctor IRC channel]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"irc://irc.freenode.org/#asciidoctor\">Asciidoctor IRC channel</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.link-with-target-blank",
+    "source": [
+      "link:view-source:asciidoctor.org[Asciidoctor homepage^]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"view-source:asciidoctor.org\" target=\"_blank\" rel=\"noopener\">Asciidoctor homepage</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_anchor.link-with-role",
+    "source": [
+      ":linkattrs:",
+      "http://discuss.asciidoctor.org/[*mailing list*, role=\"green\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://discuss.asciidoctor.org/\" class=\"green\"><strong>mailing list</strong></a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_break.plus-sign",
+    "source": [
+      "Rubies are red, +",
+      "Topazes are blue."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Rubies are red,<br>",
+      "Topazes are blue.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_break.hardbreaks",
+    "source": [
+      "[%hardbreaks]",
+      "Ruby is red.",
+      "Java is black."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Ruby is red.<br>",
+      "Java is black.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_button.basic",
+    "source": [
+      ":experimental:",
+      "btn:[OK]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><b class=\"button\">OK</b></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_callout.basic",
+    "source": [
+      "[source]",
+      "----",
+      "\"Hello world!\" // <1>",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code>\"Hello world!\" // <b class=\"conum\">(1)</b></code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_footnote.basic",
+    "source": [
+      "Apocalyptic party.footnote:[The double hail-and-rainbow level makes my toes tingle.]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Apocalyptic party.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. The double hail-and-rainbow level makes my toes tingle.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_footnote.xref",
+    "source": [
+      "A bold statement.footnoteref:[disclaimer,Opinions are my own.]",
+      "Another outrageous statement.footnoteref:[disclaimer]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>A bold statement.<sup class=\"footnote\" id=\"_footnote_disclaimer\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>",
+      "Another outrageous statement.<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Opinions are my own.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_footnote.xref-unresolved",
+    "source": [
+      "A bold statement.footnoteref:[foobar]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>A bold statement.<sup class=\"footnoteref red\" title=\"Unresolved footnote reference.\">[foobar]</sup></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.image",
+    "source": [
+      "image:linux.svg[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"linux.svg\" alt=\"linux\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.image-with-alt-text",
+    "source": [
+      "image:linux.svg[Tux]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"linux.svg\" alt=\"Tux\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.image-with-dimensions",
+    "source": [
+      "image:linux.svg[Tux, 25, 35]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"linux.svg\" alt=\"Tux\" width=\"25\" height=\"35\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.image-with-float",
+    "source": [
+      "image:linux.svg[float=\"right\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image right\"><img src=\"linux.svg\" alt=\"linux\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.image-with-link",
+    "source": [
+      "image:linux.svg[link=\"http://inkscape.org/doc/examples/tux.svg\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"http://inkscape.org/doc/examples/tux.svg\"><img src=\"linux.svg\" alt=\"linux\"></a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.image-with-role",
+    "source": [
+      "image:linux.svg[role=\"black\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image black\"><img src=\"linux.svg\" alt=\"linux\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon",
+    "source": [
+      ":icons:",
+      "icon:tags[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\">[tags&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon-with-dimensions",
+    "source": [
+      ":icons:",
+      "icon:tags[height=25, width=35]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\">[tags&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon-with-float",
+    "source": [
+      ":icons:",
+      "icon:heart[float=\"right\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon right\">[heart&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon-with-link",
+    "source": [
+      ":icons:",
+      "icon:download[link=\"http://rubygems.org/downloads/asciidoctor-1.5.2.gem\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><a class=\"image\" href=\"http://rubygems.org/downloads/asciidoctor-1.5.2.gem\">[download&#93;</a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon-with-title",
+    "source": [
+      ":icons:",
+      "icon:heart[title=\"I <3 Asciidoctor\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\">[heart&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon-with-role",
+    "source": [
+      ":icons:",
+      "icon:tags[role=\"blue\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon blue\">[tags&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_image.icon-no-icons",
+    "source": [
+      "icon:tags[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\">[tags&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_kbd.basic",
+    "source": [
+      ":experimental:",
+      "kbd:[F11]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><kbd>F11</kbd></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_kbd.keyseq",
+    "source": [
+      ":experimental:",
+      "kbd:[Ctrl+Shift+N]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_menu.menu",
+    "source": [
+      ":experimental:",
+      "menu:File[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><b class=\"menuref\">File</b></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_menu.menuitem",
+    "source": [
+      ":experimental:",
+      "menu:File[Save]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_menu.submenu",
+    "source": [
+      ":experimental:",
+      "menu:View[Zoom > Reset]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">View</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Zoom</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Reset</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.basic",
+    "source": [
+      "[why]#chunky bacon#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"why\">chunky bacon</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.emphasis",
+    "source": [
+      "_chunky bacon_"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em>chunky bacon</em></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.emphasis-with-role",
+    "source": [
+      "[why]_chunky bacon_"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em class=\"why\">chunky bacon</em></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.strong",
+    "source": [
+      "*chunky bacon*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>chunky bacon</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.strong-with-role",
+    "source": [
+      "[why]*chunky bacon*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong class=\"why\">chunky bacon</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.monospaced",
+    "source": [
+      "`hello world!`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>hello world!</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.monospaced-with-role",
+    "source": [
+      "[why]`hello world!`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code class=\"why\">hello world!</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.superscript",
+    "source": [
+      "^super^chunky bacon"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><sup>super</sup>chunky bacon</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.superscript-with-role",
+    "source": [
+      "[why]^super^chunky bacon"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><sup class=\"why\">super</sup>chunky bacon</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.subscript",
+    "source": [
+      "~sub~chunky bacon"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><sub>sub</sub>chunky bacon</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.subscript-with-role",
+    "source": [
+      "[why]~sub~chunky bacon"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><sub class=\"why\">sub</sub>chunky bacon</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.mark",
+    "source": [
+      "#chunky bacon#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><mark>chunky bacon</mark></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.double",
+    "source": [
+      "\"`chunky bacon`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;chunky bacon&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.double-with-role",
+    "source": [
+      "[why]\"`chunky bacon`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"why\">&#8220;chunky bacon&#8221;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.single",
+    "source": [
+      "'`chunky bacon`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;chunky bacon&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.single-with-role",
+    "source": [
+      "[why]'`chunky bacon`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"why\">&#8216;chunky bacon&#8217;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.asciimath",
+    "source": [
+      "asciimath:[sqrt(4) = 2]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$sqrt(4) = 2\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.latexmath",
+    "source": [
+      "latexmath:[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.with-id",
+    "source": [
+      "[#why]_chunky bacon_"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em id=\"why\">chunky bacon</em></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "inline_quoted.mixed-monospace-bold-italic",
+    "source": [
+      "`*_monospace bold italic phrase_*` and le``**__tt__**``ers"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code><strong><em>monospace bold italic phrase</em></strong></code> and le<code><strong><em>tt</em></strong></code>ers</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.basic",
+    "source": [
+      "----",
+      "echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.basic-with-title",
+    "source": [
+      ".Reading user input",
+      "----",
+      "echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"title\">Reading user input</div>",
+      "<div class=\"content\">",
+      "<pre>echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.basic-nowrap",
+    "source": [
+      "[options=\"nowrap\"]",
+      "----",
+      "ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\"",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"nowrap\">ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\"</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.basic-with-id-and-role",
+    "source": [
+      "[#code.example]",
+      "----",
+      "echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"",
+      "----"
+    ],
+    "main": [
+      "<div id=\"code\" class=\"listingblock example\">",
+      "<div class=\"content\">",
+      "<pre>echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.source",
+    "source": [
+      "[source]",
+      "----",
+      "5.times do",
+      "  print \"Odelay!\"",
+      "end",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code>5.times do",
+      "  print \"Odelay!\"",
+      "end</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.source-with-title",
+    "source": [
+      "[source]",
+      ".Odelay!",
+      "----",
+      "5.times do",
+      "  print \"Odelay!\"",
+      "end",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"title\">Odelay!</div>",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code>5.times do",
+      "  print \"Odelay!\"",
+      "end</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.source-with-language",
+    "source": [
+      "[source, ruby]",
+      "----",
+      "5.times do",
+      "  print \"Odelay!\"",
+      "end",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-ruby\" data-lang=\"ruby\">5.times do",
+      "  print \"Odelay!\"",
+      "end</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "listing.source-nowrap",
+    "source": [
+      "[source, java, options=\"nowrap\"]",
+      "----",
+      "public class ApplicationConfigurationProvider extends HttpConfigurationProvider {",
+      "",
+      "   public Configuration getConfiguration(ServletContext context) {",
+      "      return ConfigurationBuilder.begin()",
+      "               .addRule()",
+      "               .when(Direction.isInbound().and(Path.matches(\"/{path}\")))",
+      "               .perform(Log.message(Level.INFO, \"Client requested path: {path}\"))",
+      "               .where(\"path\").matches(\".*\");",
+      "   }",
+      "}",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight nowrap\"><code class=\"language-java\" data-lang=\"java\">public class ApplicationConfigurationProvider extends HttpConfigurationProvider {",
+      "",
+      "   public Configuration getConfiguration(ServletContext context) {",
+      "      return ConfigurationBuilder.begin()",
+      "               .addRule()",
+      "               .when(Direction.isInbound().and(Path.matches(\"/{path}\")))",
+      "               .perform(Log.message(Level.INFO, \"Client requested path: {path}\"))",
+      "               .where(\"path\").matches(\".*\");",
+      "   }",
+      "}</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "literal.basic",
+    "source": [
+      "....",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      "...."
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "literal.with-title",
+    "source": [
+      ".Die again?",
+      "....",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      "...."
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"title\">Die again?</div>",
+      "<div class=\"content\">",
+      "<pre>error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "literal.with-id-and-role",
+    "source": [
+      "[#error.fatal]",
+      "....",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      "...."
+    ],
+    "main": [
+      "<div id=\"error\" class=\"literalblock fatal\">",
+      "<div class=\"content\">",
+      "<pre>error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "literal.nowrap",
+    "source": [
+      "[options=\"nowrap\"]",
+      "....",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      "...."
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"nowrap\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.basic",
+    "source": [
+      ". Step 1",
+      ". Step 2",
+      ". Step 3"
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>Step 1</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 2</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 3</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.with-start",
+    "source": [
+      "[start=6]",
+      ". Step 1",
+      ". Step 2",
+      ". Step 3"
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\" start=\"6\">",
+      "<li>",
+      "<p>Step 1</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 2</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 3</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.with-reversed",
+    "source": [
+      "[%reversed]",
+      ". Step 1",
+      ". Step 2",
+      ". Step 3"
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\" reversed>",
+      "<li>",
+      "<p>Step 1</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 2</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 3</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.with-numeration-styles",
+    "source": [
+      "[decimal]",
+      ". level 1",
+      "[upperalpha]",
+      ".. level 2",
+      "[loweralpha]",
+      "... level 3",
+      "[lowerroman]",
+      ".... level 4",
+      "[lowergreek]",
+      "..... level 5"
+    ],
+    "main": [
+      "<div class=\"olist decimal\">",
+      "<ol class=\"decimal\">",
+      "<li>",
+      "<p>level 1</p>",
+      "<div class=\"olist upperalpha\">",
+      "<ol class=\"upperalpha\" type=\"A\">",
+      "<li>",
+      "<p>level 2</p>",
+      "<div class=\"olist loweralpha\">",
+      "<ol class=\"loweralpha\" type=\"a\">",
+      "<li>",
+      "<p>level 3</p>",
+      "<div class=\"olist lowerroman\">",
+      "<ol class=\"lowerroman\" type=\"i\">",
+      "<li>",
+      "<p>level 4</p>",
+      "<div class=\"olist lowergreek\">",
+      "<ol class=\"lowergreek\">",
+      "<li>",
+      "<p>level 5</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.with-title",
+    "source": [
+      ".Steps",
+      ". Step 1",
+      ". Step 2",
+      ". Step 3"
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<div class=\"title\">Steps</div>",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>Step 1</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 2</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 3</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.with-id-and-role",
+    "source": [
+      "[#steps.green]",
+      ". Step 1",
+      ". Step 2",
+      ". Step 3"
+    ],
+    "main": [
+      "<div id=\"steps\" class=\"olist arabic green\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>Step 1</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 2</p>",
+      "</li>",
+      "<li>",
+      "<p>Step 3</p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.max-nesting",
+    "source": [
+      ". level 1",
+      ".. level 2",
+      "... level 3",
+      ".... level 4",
+      "..... level 5",
+      ".. level 2"
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>level 1</p>",
+      "<div class=\"olist loweralpha\">",
+      "<ol class=\"loweralpha\" type=\"a\">",
+      "<li>",
+      "<p>level 2</p>",
+      "<div class=\"olist lowerroman\">",
+      "<ol class=\"lowerroman\" type=\"i\">",
+      "<li>",
+      "<p>level 3</p>",
+      "<div class=\"olist upperalpha\">",
+      "<ol class=\"upperalpha\" type=\"A\">",
+      "<li>",
+      "<p>level 4</p>",
+      "<div class=\"olist upperroman\">",
+      "<ol class=\"upperroman\" type=\"I\">",
+      "<li>",
+      "<p>level 5</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "<li>",
+      "<p>level 2</p>",
+      "</li>",
+      "</ol>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "olist.complex-content",
+    "source": [
+      ". Every list item has at least one paragraph of content,",
+      "  which may be wrapped, even using a hanging indent.",
+      "+",
+      "Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.",
+      "+",
+      "list continuation:: a plus sign (`{plus}`) on a line by itself",
+      "",
+      ". A literal paragraph does not require a list continuation.",
+      "",
+      " $ gem install asciidoctor"
+    ],
+    "main": [
+      "<div class=\"olist arabic\">",
+      "<ol class=\"arabic\">",
+      "<li>",
+      "<p>Every list item has at least one paragraph of content,",
+      "which may be wrapped, even using a hanging indent.</p>",
+      "<div class=\"paragraph\">",
+      "<p>Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.</p>",
+      "</div>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">list continuation</dt>",
+      "<dd>",
+      "<p>a plus sign (<code>&#43;</code>) on a line by itself</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</li>",
+      "<li>",
+      "<p>A literal paragraph does not require a list continuation.</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>$ gem install asciidoctor</pre>",
+      "</div>",
+      "</div>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "open.basic",
+    "source": [
+      "--",
+      "An open block can be an anonymous container,",
+      "or it can masquerade as any other block.",
+      "--"
+    ],
+    "main": [
+      "<div class=\"openblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An open block can be an anonymous container,",
+      "or it can masquerade as any other block.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "open.basic-with-title",
+    "source": [
+      ".An open block",
+      "--",
+      "An open block can be an anonymous container,",
+      "or it can masquerade as any other block.",
+      "--"
+    ],
+    "main": [
+      "<div class=\"openblock\">",
+      "<div class=\"title\">An open block</div>",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An open block can be an anonymous container,",
+      "or it can masquerade as any other block.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "open.basic-with-id-and-role",
+    "source": [
+      "[#open.example]",
+      "--",
+      "An open block can be an anonymous container,",
+      "or it can masquerade as any other block.",
+      "--"
+    ],
+    "main": [
+      "<div id=\"open\" class=\"openblock example\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An open block can be an anonymous container,",
+      "or it can masquerade as any other block.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "open.abstract",
+    "source": [
+      "[abstract]",
+      "--",
+      "This is an abstract quote block.",
+      "--"
+    ],
+    "main": [
+      "<div class=\"quoteblock abstract\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This is an abstract quote block.</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "open.abstract-with-title",
+    "source": [
+      "[abstract]",
+      ".Abstract title is abstract",
+      "--",
+      "This is an abstract quote block.",
+      "Who knows what it really means?",
+      "--"
+    ],
+    "main": [
+      "<div class=\"quoteblock abstract\">",
+      "<div class=\"title\">Abstract title is abstract</div>",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This is an abstract quote block.",
+      "Who knows what it really means?</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "open.abstract-with-id-and-role",
+    "source": [
+      "[abstract, id=\"open\", role=\"example\"]",
+      "--",
+      "This is an abstract quote block.",
+      "Who knows what it really means?",
+      "--"
+    ],
+    "main": [
+      "<div id=\"open\" class=\"quoteblock abstract example\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This is an abstract quote block.",
+      "Who knows what it really means?</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "outline.basic",
+    "source": [
+      "= Document Title",
+      ":toc:",
+      "",
+      "== Section 1",
+      "",
+      "== Section 2",
+      "",
+      "=== Section 2.1",
+      "",
+      "==== Section 2.1.1",
+      "",
+      "== Section 3"
+    ],
+    "main": [
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_section_1\">Section 1</a></li>",
+      "<li><a href=\"#_section_2\">Section 2</a>",
+      "<ul class=\"sectlevel2\">",
+      "<li><a href=\"#_section_2_1\">Section 2.1</a></li>",
+      "</ul>",
+      "</li>",
+      "<li><a href=\"#_section_3\">Section 3</a></li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_1\">Section 1</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_2\">Section 2</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_2_1\">Section 2.1</h3>",
+      "<div class=\"sect3\">",
+      "<h4 id=\"_section_2_1_1\">Section 2.1.1</h4>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_3\">Section 3</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "outline.toclevels",
+    "source": [
+      "= Document Title",
+      ":toc:",
+      ":toclevels: 1",
+      "",
+      "== Section 1",
+      "",
+      "=== Section 1.1",
+      "",
+      "==== Section 1.1.1",
+      "",
+      "== Section 2"
+    ],
+    "main": [
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_section_1\">Section 1</a></li>",
+      "<li><a href=\"#_section_2\">Section 2</a></li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_1\">Section 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_1_1\">Section 1.1</h3>",
+      "<div class=\"sect3\">",
+      "<h4 id=\"_section_1_1_1\">Section 1.1.1</h4>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_2\">Section 2</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "outline.numbered",
+    "source": [
+      "= Document Title",
+      ":toc:",
+      ":numbered:",
+      "",
+      "== Section 1",
+      "",
+      ":numbered!:",
+      "",
+      "== Unnumbered Section",
+      "",
+      ":numbered:",
+      "",
+      "== Section 2",
+      "",
+      "=== Section 2.1",
+      "",
+      "== Section 3"
+    ],
+    "main": [
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_section_1\">1. Section 1</a></li>",
+      "<li><a href=\"#_unnumbered_section\">Unnumbered Section</a></li>",
+      "<li><a href=\"#_section_2\">2. Section 2</a>",
+      "<ul class=\"sectlevel2\">",
+      "<li><a href=\"#_section_2_1\">2.1. Section 2.1</a></li>",
+      "</ul>",
+      "</li>",
+      "<li><a href=\"#_section_3\">3. Section 3</a></li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_1\">1. Section 1</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_unnumbered_section\">Unnumbered Section</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_2\">2. Section 2</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_2_1\">2.1. Section 2.1</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_3\">3. Section 3</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "outline.sectnumlevels",
+    "source": [
+      "= Document Title",
+      ":toc:",
+      ":toclevels: 3",
+      ":numbered:",
+      ":sectnumlevels: 1",
+      "",
+      "== Section 1",
+      "",
+      "=== Section 1.1",
+      "",
+      "==== Section 1.1.1",
+      "",
+      "== Section 2"
+    ],
+    "main": [
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_section_1\">1. Section 1</a>",
+      "<ul class=\"sectlevel2\">",
+      "<li><a href=\"#_section_1_1\">Section 1.1</a>",
+      "<ul class=\"sectlevel3\">",
+      "<li><a href=\"#_section_1_1_1\">Section 1.1.1</a></li>",
+      "</ul>",
+      "</li>",
+      "</ul>",
+      "</li>",
+      "<li><a href=\"#_section_2\">2. Section 2</a></li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_1\">1. Section 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_1_1\">Section 1.1</h3>",
+      "<div class=\"sect3\">",
+      "<h4 id=\"_section_1_1_1\">Section 1.1.1</h4>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_2\">2. Section 2</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "page_break.basic",
+    "source": [
+      "Text on the first page",
+      "",
+      "<<<",
+      "",
+      "was breaked!"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Text on the first page</p>",
+      "</div>",
+      "<div class=\"page-break\"></div>",
+      "<div class=\"paragraph\">",
+      "<p>was breaked!</p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p>Text on the first page</p>",
+      "</div>",
+      "<div style=\"page-break-after: always;\"></div>",
+      "<div class=\"paragraph\">",
+      "<p>was breaked!</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "paragraph.basic",
+    "source": [
+      "Paragraphs don't require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.",
+      "",
+      "To begin a new paragraph, separate it by at least one blank line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>To begin a new paragraph, separate it by at least one blank line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "paragraph.with-title",
+    "source": [
+      ".Paragraphs",
+      "Paragraphs don't require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.",
+      "",
+      "To begin a new paragraph, separate it by at least one blank line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<div class=\"title\">Paragraphs</div>",
+      "<p>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>To begin a new paragraph, separate it by at least one blank line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "paragraph.with-id-and-role",
+    "source": [
+      "[#para-1.red]",
+      "Paragraphs don't require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text."
+    ],
+    "main": [
+      "<div id=\"para-1\" class=\"paragraph red\">",
+      "<p>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "pass.basic",
+    "source": [
+      "++++",
+      "<p>Allons-y!</p>",
+      "image:tiger.png[]",
+      "++++"
+    ],
+    "main": [
+      "<p>Allons-y!</p>",
+      "image:tiger.png[]"
+    ]
+  },
+  {
+    "name": "preamble.basic",
+    "source": [
+      "= The Dangerous and Thrilling Documentation Chronicles",
+      "",
+      "This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.",
+      "",
+      "== Cavern Glow",
+      "The river rages through the cavern, rattling its content."
+    ],
+    "main": [
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_cavern_glow\">Cavern Glow</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>The river rages through the cavern, rattling its content.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "preamble.toc-placement-preamble",
+    "source": [
+      "= The Dangerous and Thrilling Documentation Chronicles",
+      ":toc: preamble",
+      "",
+      "This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.",
+      "",
+      "== Cavern Glow",
+      "The river rages through the cavern, rattling its content."
+    ],
+    "main": [
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_cavern_glow\">Cavern Glow</a></li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_cavern_glow\">Cavern Glow</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>The river rages through the cavern, rattling its content.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "quote.basic",
+    "source": [
+      "[quote]",
+      "Four score and seven years ago our fathers brought forth",
+      "on this continent a new nation..."
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "Four score and seven years ago our fathers brought forth",
+      "on this continent a new nation&#8230;&#8203;",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "quote.with-attribution",
+    "source": [
+      "[quote, Albert Einstein]",
+      "A person who never made a mistake never tried anything new."
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "A person who never made a mistake never tried anything new.",
+      "</blockquote>",
+      "<div class=\"attribution\">",
+      "&#8212; Albert Einstein",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "quote.with-attribution-and-citetitle",
+    "source": [
+      "[quote, Captain James T. Kirk, Star Trek IV: The Voyage Home]",
+      "Everybody remember where we parked."
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "Everybody remember where we parked.",
+      "</blockquote>",
+      "<div class=\"attribution\">",
+      "&#8212; Captain James T. Kirk<br>",
+      "<cite>Star Trek IV: The Voyage Home</cite>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "quote.with-title",
+    "source": [
+      ".After landing the cloaked Klingon bird of prey in Golden Gate park:",
+      "[quote]",
+      "Everybody remember where we parked."
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<div class=\"title\">After landing the cloaked Klingon bird of prey in Golden Gate park:</div>",
+      "<blockquote>",
+      "Everybody remember where we parked.",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "quote.with-id-and-role",
+    "source": [
+      "[quote, id=\"parking\", role=\"startrek\"]",
+      "Everybody remember where we parked."
+    ],
+    "main": [
+      "<div id=\"parking\" class=\"quoteblock startrek\">",
+      "<blockquote>",
+      "Everybody remember where we parked.",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "quote.block",
+    "source": [
+      "____",
+      "Dennis: Come and see the violence inherent in the system. Help! Help! I'm being repressed!",
+      "",
+      "King Arthur: Bloody peasant!",
+      "",
+      "Dennis: Oh, what a giveaway! Did you hear that? Did you hear that, eh? That's what I'm on about! Did you see him repressing me? You saw him, Didn't you?",
+      "____"
+    ],
+    "main": [
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>Dennis: Come and see the violence inherent in the system. Help! Help! I&#8217;m being repressed!</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>King Arthur: Bloody peasant!</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Dennis: Oh, what a giveaway! Did you hear that? Did you hear that, eh? That&#8217;s what I&#8217;m on about! Did you see him repressing me? You saw him, Didn&#8217;t you?</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.level1",
+    "source": [
+      "== Section Level 1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_level_1\">Section Level 1</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.level2",
+    "source": [
+      "=== Section Level 2"
+    ],
+    "main": [
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_level_2\">Section Level 2</h3>",
+      "",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.level3",
+    "source": [
+      "==== Section Level 3"
+    ],
+    "main": [
+      "<div class=\"sect3\">",
+      "<h4 id=\"_section_level_3\">Section Level 3</h4>",
+      "",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.level4",
+    "source": [
+      "===== Section Level 4"
+    ],
+    "main": [
+      "<div class=\"sect4\">",
+      "<h5 id=\"_section_level_4\">Section Level 4</h5>",
+      "",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.level5",
+    "source": [
+      "====== Section Level 5"
+    ],
+    "main": [
+      "<div class=\"sect5\">",
+      "<h6 id=\"_section_level_5\">Section Level 5</h6>",
+      "",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.max-nesting",
+    "source": [
+      "== Section Level 1",
+      "",
+      "=== Section Level 2",
+      "",
+      "==== Section Level 3",
+      "",
+      "===== Section Level 4",
+      "",
+      "====== Section Level 5",
+      "",
+      "=== Section Level 2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_level_1\">Section Level 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_level_2\">Section Level 2</h3>",
+      "<div class=\"sect3\">",
+      "<h4 id=\"_section_level_3\">Section Level 3</h4>",
+      "<div class=\"sect4\">",
+      "<h5 id=\"_section_level_4\">Section Level 4</h5>",
+      "<div class=\"sect5\">",
+      "<h6 id=\"_section_level_5\">Section Level 5</h6>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_section_level_2_2\">Section Level 2</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.with-custom-id",
+    "source": [
+      "[#foo]",
+      "== Section Title"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"foo\">Section Title</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.with-roles",
+    "source": [
+      "[.center.red]",
+      "== Section Title"
+    ],
+    "main": [
+      "<div class=\"sect1 center red\">",
+      "<h2 id=\"_section_title\">Section Title</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.sectanchors",
+    "source": [
+      ":sectanchors:",
+      "== Title with anchor"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_title_with_anchor\"><a class=\"anchor\" href=\"#_title_with_anchor\"></a>Title with anchor</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.sectlinks",
+    "source": [
+      ":sectlinks:",
+      "== Linked title"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_linked_title\"><a class=\"link\" href=\"#_linked_title\">Linked title</a></h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.sectanchors-and-sectlinks",
+    "source": [
+      ":sectanchors:",
+      ":sectlinks:",
+      "== Linked title with anchor"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_linked_title_with_anchor\"><a class=\"anchor\" href=\"#_linked_title_with_anchor\"></a><a class=\"link\" href=\"#_linked_title_with_anchor\">Linked title with anchor</a></h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.numbered",
+    "source": [
+      ":numbered:",
+      "== Introduction to Asciidoctor",
+      "",
+      "== Quick Starts",
+      "",
+      "=== Usage",
+      "",
+      "==== Using the Command Line Interface",
+      "",
+      "===== Processing Your Content",
+      "",
+      "=== Syntax",
+      "",
+      "== Terms and Concepts"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_introduction_to_asciidoctor\">1. Introduction to Asciidoctor</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_quick_starts\">2. Quick Starts</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_usage\">2.1. Usage</h3>",
+      "<div class=\"sect3\">",
+      "<h4 id=\"_using_the_command_line_interface\">2.1.1. Using the Command Line Interface</h4>",
+      "<div class=\"sect4\">",
+      "<h5 id=\"_processing_your_content\">Processing Your Content</h5>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_syntax\">2.2. Syntax</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_terms_and_concepts\">3. Terms and Concepts</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "section.numbered-sectnumlevels-1",
+    "source": [
+      ":numbered:",
+      ":sectnumlevels: 1",
+      "== Introduction to Asciidoctor",
+      "",
+      "== Quick Starts",
+      "",
+      "=== Usage",
+      "",
+      "==== Using the Command Line Interface",
+      "",
+      "=== Syntax",
+      "",
+      "== Terms and Concepts"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_introduction_to_asciidoctor\">1. Introduction to Asciidoctor</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_quick_starts\">2. Quick Starts</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_usage\">Usage</h3>",
+      "<div class=\"sect3\">",
+      "<h4 id=\"_using_the_command_line_interface\">Using the Command Line Interface</h4>",
+      "",
+      "</div>",
+      "</div>",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_syntax\">Syntax</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_terms_and_concepts\">3. Terms and Concepts</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "sidebar.basic",
+    "source": [
+      "****",
+      "AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.",
+      "****"
+    ],
+    "main": [
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "sidebar.with-title",
+    "source": [
+      ".AsciiDoc history",
+      "****",
+      "AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.",
+      "****"
+    ],
+    "main": [
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "<div class=\"title\">AsciiDoc history</div>",
+      "<div class=\"paragraph\">",
+      "<p>AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "sidebar.with-id-and-role",
+    "source": [
+      "[#origin.center]",
+      "****",
+      "AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.",
+      "****"
+    ],
+    "main": [
+      "<div id=\"origin\" class=\"sidebarblock center\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "stem.asciimath",
+    "source": [
+      ":stem: asciimath",
+      "[stem]",
+      "++++",
+      "sqrt(4) = 2",
+      "++++"
+    ],
+    "main": [
+      "<div class=\"stemblock\">",
+      "<div class=\"content\">",
+      "\\$sqrt(4) = 2\\$",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "stem.latexmath",
+    "source": [
+      ":stem: latexmath",
+      "[stem]",
+      "++++",
+      "C = \\alpha + \\beta Y^{\\gamma} + \\epsilon",
+      "++++"
+    ],
+    "main": [
+      "<div class=\"stemblock\">",
+      "<div class=\"content\">",
+      "\\[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\]",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "stem.with-title",
+    "source": [
+      ":stem:",
+      "[stem]",
+      ".Equation",
+      "++++",
+      "sqrt(4) = 2",
+      "++++"
+    ],
+    "main": [
+      "<div class=\"stemblock\">",
+      "<div class=\"title\">Equation</div>",
+      "<div class=\"content\">",
+      "\\$sqrt(4) = 2\\$",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "stem.with-id-and-role",
+    "source": [
+      ":stem:",
+      "[stem, id=\"sqrt\", role=\"right\"]",
+      "++++",
+      "sqrt(4) = 2",
+      "++++"
+    ],
+    "main": [
+      "<div id=\"sqrt\" class=\"stemblock right\">",
+      "<div class=\"content\">",
+      "\\$sqrt(4) = 2\\$",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "table.basic",
+    "source": [
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "| Cell in column 1, row 2 | Cell in column 2, row 2",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-frame-sides",
+    "source": [
+      "[frame=sides]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-sides grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-sides grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-grid-cols",
+    "source": [
+      "[grid=cols]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-cols stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-cols stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-float",
+    "source": [
+      "[float=left]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch left\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch left\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-width",
+    "source": [
+      "[width=80]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all\" width=\"80%\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all\" style=\"width: 80%;\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-autowidth",
+    "source": [
+      "[options=\"autowidth\"]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all fit-content\">",
+      "<colgroup>",
+      "<col>",
+      "<col>",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-autowidth-and-width",
+    "source": [
+      "[options=\"autowidth\", width=80]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all\" width=\"80%\">",
+      "<colgroup>",
+      "<col>",
+      "<col>",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all\" style=\"width: 80%;\">",
+      "<colgroup>",
+      "<col>",
+      "<col>",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-title",
+    "source": [
+      ".Table FTW!",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<caption class=\"title\">Table 1. Table FTW!</caption>",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<caption class=\"title\">Table 1. Table FTW!</caption>",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-id-and-role",
+    "source": [
+      "[#tabular.center]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table id=\"tabular\" class=\"tableblock frame-all grid-all stretch center\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table id=\"tabular\" class=\"tableblock frame-all grid-all stretch center\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-header",
+    "source": [
+      "[options=\"header\"]",
+      "|===",
+      "| Name of Column 1 | Name of Column 2",
+      "",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "| Cell in column 1, row 2 | Cell in column 2, row 2",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<thead>",
+      "<tr>",
+      "<th class=\"tableblock halign-left valign-top\">Name of Column 1</th>",
+      "<th class=\"tableblock halign-left valign-top\">Name of Column 2</th>",
+      "</tr>",
+      "</thead>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<thead>",
+      "<tr>",
+      "<th class=\"tableblock halign-left valign-top\">Name of Column 1</th>",
+      "<th class=\"tableblock halign-left valign-top\">Name of Column 2</th>",
+      "</tr>",
+      "</thead>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-footer",
+    "source": [
+      "[options=\"footer\"]",
+      "|===",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1",
+      "| Cell in column 1, row 2 | Cell in column 2, row 2",
+      "| Footer in column 1, row 3 | Footer in column 2, row 3",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"50%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "<tfoot>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Footer in column 1, row 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Footer in column 2, row 3</p></td>",
+      "</tr>",
+      "</tfoot>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 50%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "<tfoot>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Footer in column 1, row 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Footer in column 2, row 3</p></td>",
+      "</tr>",
+      "</tfoot>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-cols-width",
+    "source": [
+      "[cols=\"50,20,30\"]",
+      "|===",
+      "|Cell in column 1, row 1",
+      "|Cell in column 2, row 1",
+      "|Cell in column 3, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"50%\">",
+      "<col width=\"20%\">",
+      "<col width=\"30%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 50%;\">",
+      "<col style=\"width: 20%;\">",
+      "<col style=\"width: 30%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-cols-halign",
+    "source": [
+      "[cols=\"<,^,>\"]",
+      "|===",
+      "|Cell in column 1, row 1",
+      "|Cell in column 2, row 1",
+      "|Cell in column 3, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3334%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-center valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-right valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3334%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-center valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-right valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-cols-valign",
+    "source": [
+      "[cols=\".<,.^,.>\"]",
+      "|===",
+      "|Cell in column 1, row 1",
+      "|Cell in column 2, row 1",
+      "|Cell in column 3, row 1",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3334%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-middle\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-bottom\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3334%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-middle\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-bottom\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.with-cols-styles",
+    "source": [
+      "[cols=\"a,e,h,l,m,s\"]",
+      "|===",
+      "|image::sunset.jpg[AsciiDoc content]",
+      "|Emphasized text",
+      "|Styled like a header",
+      "|Literal block",
+      "|Monospaced text",
+      "|Strong text",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"16.6666%\">",
+      "<col width=\"16.6666%\">",
+      "<col width=\"16.6666%\">",
+      "<col width=\"16.6666%\">",
+      "<col width=\"16.6666%\">",
+      "<col width=\"16.667%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><div class=\"content\"><div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"AsciiDoc content\">",
+      "</div>",
+      "</div></div></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\"><em>Emphasized text</em></p></td>",
+      "<th class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Styled like a header</p></th>",
+      "<td class=\"tableblock halign-left valign-top\"><div class=\"literal\"><pre>Literal block</pre></div></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\"><code>Monospaced text</code></p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\"><strong>Strong text</strong></p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 16.6666%;\">",
+      "<col style=\"width: 16.6666%;\">",
+      "<col style=\"width: 16.6666%;\">",
+      "<col style=\"width: 16.6666%;\">",
+      "<col style=\"width: 16.6666%;\">",
+      "<col style=\"width: 16.667%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><div class=\"content\"><div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"sunset.jpg\" alt=\"AsciiDoc content\">",
+      "</div>",
+      "</div></div></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\"><em>Emphasized text</em></p></td>",
+      "<th class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Styled like a header</p></th>",
+      "<td class=\"tableblock halign-left valign-top\"><div class=\"literal\"><pre>Literal block</pre></div></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\"><code>Monospaced text</code></p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\"><strong>Strong text</strong></p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.colspan",
+    "source": [
+      "|===",
+      "",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1 | Cell in column 3, row 1",
+      "",
+      "2+|Content in a single cell that spans columns 1 and 3 | Cell in column 3, row 1",
+      "",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3334%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\" colspan=\"2\"><p class=\"tableblock\">Content in a single cell that spans columns 1 and 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3334%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\" colspan=\"2\"><p class=\"tableblock\">Content in a single cell that spans columns 1 and 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.rowspan",
+    "source": [
+      "|===",
+      "",
+      "| Cell in column 1, row 1 | Cell in column 2, row 1 | Cell in column 3, row 1",
+      "",
+      ".2+|Content in a single cell that spans rows 2 and 3",
+      "",
+      "| Cell in column 2, row 2 | Cell in column 3, row 2",
+      "",
+      "| Cell in column 2, row 3 | Cell in column 3, row 3",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3334%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\" rowspan=\"2\"><p class=\"tableblock\">Content in a single cell that spans rows 2 and 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 2</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 3</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3334%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 1, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 1</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\" rowspan=\"2\"><p class=\"tableblock\">Content in a single cell that spans rows 2 and 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 2</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 2</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 2, row 3</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Cell in column 3, row 3</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.cell-with-paragraphs",
+    "source": [
+      "|===",
+      "",
+      "|Single paragraph on row 1",
+      "",
+      "|First paragraph on row 2",
+      "",
+      "Second paragraph on row 2",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"100%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Single paragraph on row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">First paragraph on row 2</p>",
+      "<p class=\"tableblock\">Second paragraph on row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 100%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Single paragraph on row 1</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">First paragraph on row 2</p>",
+      "<p class=\"tableblock\">Second paragraph on row 2</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "table.aligns-per-cell",
+    "source": [
+      "[cols=\"3\"]",
+      "|===",
+      "^|Prefix the +{vbar}+ with +{caret}+ to center content horizontally",
+      "<|Prefix the +{vbar}+ with +<+ to align the content to the left horizontally",
+      ">|Prefix the +{vbar}+ with +>+ to align the content to the right horizontally",
+      "",
+      ".^|Prefix the +{vbar}+ with a +.+ and +{caret}+ to center the content in the cell vertically",
+      ".<|Prefix the +{vbar}+ with a +.+ and +<+ to align the content to the top of the cell",
+      ".>|Prefix the +{vbar}+ with a +.+ and +>+ to align the content to the bottom of the cell",
+      "",
+      "3+^.^|This content spans three columns (+3{plus}+) and is centered horizontally (+{caret}+) and vertically (+.{caret}+) within the cell.",
+      "",
+      "|==="
+    ],
+    "main": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3333%\">",
+      "<col width=\"33.3334%\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-center valign-top\"><p class=\"tableblock\">Prefix the {vbar} with {caret} to center content horizontally</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Prefix the {vbar} with &lt; to align the content to the left horizontally</p></td>",
+      "<td class=\"tableblock halign-right valign-top\"><p class=\"tableblock\">Prefix the {vbar} with &gt; to align the content to the right horizontally</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-middle\"><p class=\"tableblock\">Prefix the {vbar} with a . and {caret} to center the content in the cell vertically</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Prefix the {vbar} with a . and &lt; to align the content to the top of the cell</p></td>",
+      "<td class=\"tableblock halign-left valign-bottom\"><p class=\"tableblock\">Prefix the {vbar} with a . and &gt; to align the content to the bottom of the cell</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-center valign-middle\" colspan=\"3\"><p class=\"tableblock\">This content spans three columns (3{plus}) and is centered horizontally ({caret}) and vertically (.{caret}) within the cell.</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ],
+    "release": [
+      "<table class=\"tableblock frame-all grid-all stretch\">",
+      "<colgroup>",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3333%;\">",
+      "<col style=\"width: 33.3334%;\">",
+      "</colgroup>",
+      "<tbody>",
+      "<tr>",
+      "<td class=\"tableblock halign-center valign-top\"><p class=\"tableblock\">Prefix the {vbar} with {caret} to center content horizontally</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Prefix the {vbar} with &lt; to align the content to the left horizontally</p></td>",
+      "<td class=\"tableblock halign-right valign-top\"><p class=\"tableblock\">Prefix the {vbar} with &gt; to align the content to the right horizontally</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-left valign-middle\"><p class=\"tableblock\">Prefix the {vbar} with a . and {caret} to center the content in the cell vertically</p></td>",
+      "<td class=\"tableblock halign-left valign-top\"><p class=\"tableblock\">Prefix the {vbar} with a . and &lt; to align the content to the top of the cell</p></td>",
+      "<td class=\"tableblock halign-left valign-bottom\"><p class=\"tableblock\">Prefix the {vbar} with a . and &gt; to align the content to the bottom of the cell</p></td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"tableblock halign-center valign-middle\" colspan=\"3\"><p class=\"tableblock\">This content spans three columns (3{plus}) and is centered horizontally ({caret}) and vertically (.{caret}) within the cell.</p></td>",
+      "</tr>",
+      "</tbody>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "thematic_break.basic",
+    "source": [
+      "'''"
+    ],
+    "main": [
+      "<hr>"
+    ]
+  },
+  {
+    "name": "toc.in-preamble",
+    "source": [
+      "= Document Title",
+      ":toc: macro",
+      "",
+      "toc::[]",
+      "",
+      "== The Ravages of Writing",
+      "",
+      "=== A Recipe for Potion"
+    ],
+    "main": [
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\" class=\"title\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_the_ravages_of_writing\">The Ravages of Writing</a>",
+      "<ul class=\"sectlevel2\">",
+      "<li><a href=\"#_a_recipe_for_potion\">A Recipe for Potion</a></li>",
+      "</ul>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_the_ravages_of_writing\">The Ravages of Writing</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_a_recipe_for_potion\">A Recipe for Potion</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "toc.with-title",
+    "source": [
+      "= Document Title",
+      ":toc: macro",
+      "",
+      "== Introduction",
+      "",
+      "toc::[title=\"Table of Adventures\"]",
+      "",
+      "== The Ravages of Writing"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_introduction\">Introduction</h2>",
+      "<div class=\"sectionbody\">",
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\" class=\"title\">Table of Adventures</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_introduction\">Introduction</a></li>",
+      "<li><a href=\"#_the_ravages_of_writing\">The Ravages of Writing</a></li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_the_ravages_of_writing\">The Ravages of Writing</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "toc.with-levels",
+    "source": [
+      "= Document Title",
+      ":toc: macro",
+      "",
+      "== Introduction",
+      "",
+      "toc::[levels=1]",
+      "",
+      "== The Ravages of Writing",
+      "",
+      "=== A Recipe for Potion"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_introduction\">Introduction</h2>",
+      "<div class=\"sectionbody\">",
+      "<div id=\"toc\" class=\"toc\">",
+      "<div id=\"toctitle\" class=\"title\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_introduction\">Introduction</a></li>",
+      "<li><a href=\"#_the_ravages_of_writing\">The Ravages of Writing</a></li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_the_ravages_of_writing\">The Ravages of Writing</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_a_recipe_for_potion\">A Recipe for Potion</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "toc.with-id-and-role",
+    "source": [
+      "= Document Title",
+      ":toc: macro",
+      "",
+      "== Introduction",
+      "",
+      "toc::[id=\"mytoc\", role=\"taco\"]",
+      "",
+      "== The Ravages of Writing"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_introduction\">Introduction</h2>",
+      "<div class=\"sectionbody\">",
+      "<div id=\"mytoc\" class=\"taco\">",
+      "<div id=\"mytoctitle\" class=\"title\">Table of Contents</div>",
+      "<ul class=\"sectlevel1\">",
+      "<li><a href=\"#_introduction\">Introduction</a></li>",
+      "<li><a href=\"#_the_ravages_of_writing\">The Ravages of Writing</a></li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_the_ravages_of_writing\">The Ravages of Writing</h2>",
+      "<div class=\"sectionbody\">",
+      "",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "toc.doc-without-sections",
+    "source": [
+      "= Document Title",
+      ":toc: macro",
+      "",
+      "toc::[]"
+    ],
+    "main": [
+      "<!-- toc disabled -->"
+    ]
+  },
+  {
+    "name": "ulist.basic",
+    "source": [
+      "* Edgar Allen Poe",
+      "* Sheri S. Tepper",
+      "* Bill Bryson"
+    ],
+    "main": [
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Edgar Allen Poe</p>",
+      "</li>",
+      "<li>",
+      "<p>Sheri S. Tepper</p>",
+      "</li>",
+      "<li>",
+      "<p>Bill Bryson</p>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ulist.with-title",
+    "source": [
+      ".Writers",
+      "* Edgar Allen Poe",
+      "* Sheri S. Tepper",
+      "* Bill Bryson"
+    ],
+    "main": [
+      "<div class=\"ulist\">",
+      "<div class=\"title\">Writers</div>",
+      "<ul>",
+      "<li>",
+      "<p>Edgar Allen Poe</p>",
+      "</li>",
+      "<li>",
+      "<p>Sheri S. Tepper</p>",
+      "</li>",
+      "<li>",
+      "<p>Bill Bryson</p>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ulist.with-id-and-role",
+    "source": [
+      "[#authors.green]",
+      "* Edgar Allen Poe",
+      "* Sheri S. Tepper",
+      "* Bill Bryson"
+    ],
+    "main": [
+      "<div id=\"authors\" class=\"ulist green\">",
+      "<ul>",
+      "<li>",
+      "<p>Edgar Allen Poe</p>",
+      "</li>",
+      "<li>",
+      "<p>Sheri S. Tepper</p>",
+      "</li>",
+      "<li>",
+      "<p>Bill Bryson</p>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ulist.max-nesting",
+    "source": [
+      "* level 1",
+      "** level 2",
+      "*** level 3",
+      "**** level 4",
+      "***** level 5",
+      "** level 2"
+    ],
+    "main": [
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>level 1</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>level 2</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>level 3</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>level 4</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>level 5</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "<li>",
+      "<p>level 2</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ulist.complex-content",
+    "source": [
+      "* Every list item has at least one paragraph of content,",
+      "  which may be wrapped, even using a hanging indent.",
+      "+",
+      "Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.",
+      "+",
+      "list continuation:: a plus sign (`{plus}`) on a line by itself",
+      "",
+      "* A literal paragraph does not require a list continuation.",
+      "",
+      " $ gem install asciidoctor"
+    ],
+    "main": [
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Every list item has at least one paragraph of content,",
+      "which may be wrapped, even using a hanging indent.</p>",
+      "<div class=\"paragraph\">",
+      "<p>Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.</p>",
+      "</div>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">list continuation</dt>",
+      "<dd>",
+      "<p>a plus sign (<code>&#43;</code>) on a line by itself</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</li>",
+      "<li>",
+      "<p>A literal paragraph does not require a list continuation.</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>$ gem install asciidoctor</pre>",
+      "</div>",
+      "</div>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ulist.checklist",
+    "source": [
+      "- [*] checked",
+      "- [x] also checked",
+      "- [ ] not checked",
+      "-     normal list item"
+    ],
+    "main": [
+      "<div class=\"ulist checklist\">",
+      "<ul class=\"checklist\">",
+      "<li>",
+      "<p>&#10003; checked</p>",
+      "</li>",
+      "<li>",
+      "<p>&#10003; also checked</p>",
+      "</li>",
+      "<li>",
+      "<p>&#10063; not checked</p>",
+      "</li>",
+      "<li>",
+      "<p>normal list item</p>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "verse.basic",
+    "source": [
+      "[verse]",
+      "The fog comes",
+      "on little cat feet."
+    ],
+    "main": [
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">The fog comes",
+      "on little cat feet.</pre>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "verse.basic-with-attribution",
+    "source": [
+      "[verse, Carl Sandburg]",
+      "The fog comes",
+      "on little cat feet."
+    ],
+    "main": [
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">The fog comes",
+      "on little cat feet.</pre>",
+      "<div class=\"attribution\">",
+      "&#8212; Carl Sandburg",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "verse.basic-with-attribution-and-citetitle",
+    "source": [
+      "[verse, Carl Sandburg, two lines from the poem Fog]",
+      "The fog comes",
+      "on little cat feet."
+    ],
+    "main": [
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">The fog comes",
+      "on little cat feet.</pre>",
+      "<div class=\"attribution\">",
+      "&#8212; Carl Sandburg<br>",
+      "<cite>two lines from the poem Fog</cite>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "verse.basic-with-title",
+    "source": [
+      "[verse]",
+      ".Poetry",
+      "The fog comes",
+      "on little cat feet."
+    ],
+    "main": [
+      "<div class=\"verseblock\">",
+      "<div class=\"title\">Poetry</div>",
+      "<pre class=\"content\">The fog comes",
+      "on little cat feet.</pre>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "verse.basic-with-id-and-role",
+    "source": [
+      "[verse, id=\"sandburg\", role=\"center\"]",
+      "The fog comes",
+      "on little cat feet."
+    ],
+    "main": [
+      "<div id=\"sandburg\" class=\"verseblock center\">",
+      "<pre class=\"content\">The fog comes",
+      "on little cat feet.</pre>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "verse.block",
+    "source": [
+      "[verse]",
+      "____",
+      "The fog comes",
+      "on little cat feet.",
+      "",
+      "It sits looking",
+      "over harbor and city",
+      "on silent haunches",
+      "and then moves on.",
+      "____"
+    ],
+    "main": [
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">The fog comes",
+      "on little cat feet.",
+      "",
+      "It sits looking",
+      "over harbor and city",
+      "on silent haunches",
+      "and then moves on.</pre>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.basic",
+    "source": [
+      "video::video_file.mp4[]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-poster",
+    "source": [
+      "video::video_file.mp4[poster=\"sunset.jpg\"]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4\" poster=\"sunset.jpg\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-dimensions",
+    "source": [
+      "video::video_file.mp4[width=640, height=480]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4\" width=\"640\" height=\"480\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-start",
+    "source": [
+      "video::video_file.mp4[start=10]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4#t=10\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-end",
+    "source": [
+      "video::video_file.mp4[end=60]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4#t=,60\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-options",
+    "source": [
+      "video::video_file.mp4[options=\"autoplay, loop, nocontrols\"]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4\" autoplay loop>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-title",
+    "source": [
+      ".Must watch!",
+      "video::video_file.mp4[]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"title\">Must watch!</div>",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "video.with-id-and-role",
+    "source": [
+      "video::video_file.mp4[id=\"lindsey\", role=\"watch\"]"
+    ],
+    "main": [
+      "<div id=\"lindsey\" class=\"videoblock watch\">",
+      "<div class=\"content\">",
+      "<video src=\"video_file.mp4\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ]
+  }
+]

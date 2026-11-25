@@ -1,0 +1,2234 @@
+[
+  {
+    "name": "ItemWithTextInline.folds_text_from_inline_description_and_line_following_comment_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "// comment",
+      "continued"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1",
+      "continued</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.appends_literal_line_offset_by_blank_line_as_block_and_appends_line_after_continuation_as_block_if_item_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "  literal",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.line_attached_by_continuation_offset_by_line_comment_is_appended_as_paragraph_if_term_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "// comment",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.appends_literal_line_attached_by_continuation_as_block_if_item_has_inline_description_followed_by_ruler",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "+",
+      "  literal",
+      "",
+      "'''"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<hr>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.line_comment_offset_by_blank_line_divides_lists_because_item_has_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "//",
+      "",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.folds_text_from_inline_description_and_subsequent_indented_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== List",
+      "",
+      "term1:: def1",
+      "  continued"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_list\">List</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1",
+      "continued</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.line_offset_by_blank_line_breaks_list_if_term_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "detached"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>detached</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.appends_literal_line_offset_by_blank_line_as_block_if_item_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "  literal"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.appends_list_if_item_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "* one",
+      "* two",
+      "* three"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "<li>",
+      "<p>three</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.line_attached_by_continuation_is_appended_as_paragraph_if_term_has_inline_description_followed_by_detached_block",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "+",
+      "para",
+      "",
+      "****",
+      "detached",
+      "****"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>detached</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.appends_line_after_continuation_as_block_and_literal_line_offset_by_blank_line_as_block_if_item_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "+",
+      "para",
+      "",
+      "  literal"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.ruler_offset_by_blank_line_divides_lists_because_item_has_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "'''",
+      "",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<hr>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.nested_term_with_description_does_not_consume_following_heading",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term::",
+      "  def",
+      "  nestedterm;;",
+      "    nesteddef",
+      "",
+      "Detached",
+      "~~~~~~~~"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term</dt>",
+      "<dd>",
+      "<p>def</p>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">nestedterm</dt>",
+      "<dd>",
+      "<p>nesteddef</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"sect2\">",
+      "<h3 id=\"_detached\">Detached</h3>",
+      "",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.folds_text_from_inline_description_and_subsequent_lines",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "continued",
+      "continued"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1",
+      "continued",
+      "continued</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.folds_text_from_inline_description_and_subsequent_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "continued"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1",
+      "continued</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.line_attached_by_continuation_offset_by_blank_line_is_appended_as_paragraph_if_term_has_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.line_attached_by_continuation_is_appended_as_paragraph_if_term_has_inline_description_followed_by_detached_paragraph",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "+",
+      "para",
+      "",
+      "detached"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>detached</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "ItemWithTextInline.block_title_offset_by_blank_line_divides_lists_and_becomes_title_of_second_list_because_item_has_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1:: def1",
+      "",
+      ".title",
+      "",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"dlist\">",
+      "<div class=\"title\">title</div>",
+      "<dl>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_line_as_paragraph_if_attached_by_continuation_following_blank_line_and_line_comment_when_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "// comment",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_indented_list_to_first_term_that_is_attached_by_a_continuation_and_adjacent_to_second_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "label 1::",
+      "  description 1",
+      "+",
+      "  * one",
+      "  * two",
+      "  * three",
+      "label 2::",
+      "  description 2",
+      "",
+      "paragraph"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">label 1</dt>",
+      "<dd>",
+      "<p>description 1</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "<li>",
+      "<p>three</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">label 2</dt>",
+      "<dd>",
+      "<p>description 2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>paragraph</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_of_subsequent_line_and_appends_following_literal_line_offset_by_blank_line_as_block_if_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "def1",
+      "",
+      "  literal",
+      "",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.first_continued_line_associated_with_nested_list_item_and_second_continued_line_associated_with_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "* one",
+      "+",
+      "nested list para",
+      "",
+      "+",
+      "term1 para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "<div class=\"paragraph\">",
+      "<p>nested list para</p>",
+      "</div>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>term1 para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_first_line_after_blank_line_and_immediately_preceding_next_item",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "def1",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.multiple_block_attribute_lines_above_nested_list_does_not_break_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Operating Systems::",
+      "[[variants]]",
+      "[horizontal]",
+      "  Linux::: Fedora",
+      "  BSD::: OpenBSD",
+      "",
+      "Cloud Providers::",
+      "  PaaS::: OpenShift",
+      "  IaaS::: AWS"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Operating Systems</dt>",
+      "<dd>",
+      "<div id=\"variants\" class=\"hdlist\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Linux",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Fedora</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "BSD",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>OpenBSD</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Cloud Providers</dt>",
+      "<dd>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">PaaS</dt>",
+      "<dd>",
+      "<p>OpenShift</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">IaaS</dt>",
+      "<dd>",
+      "<p>AWS</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.block_attribute_lines_above_nested_list_with_style_does_not_break_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "TODO List::",
+      "* get groceries",
+      "Grocery List::",
+      "[square]",
+      "* bread",
+      "* milk",
+      "* lettuce"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">TODO List</dt>",
+      "<dd>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>get groceries</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Grocery List</dt>",
+      "<dd>",
+      "<div class=\"ulist square\">",
+      "<ul class=\"square\">",
+      "<li>",
+      "<p>bread</p>",
+      "</li>",
+      "<li>",
+      "<p>milk</p>",
+      "</li>",
+      "<li>",
+      "<p>lettuce</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_section_title_offset_by_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "== Another Section"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>== Another Section</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_ruler_offset_by_blank_line_and_line_comment",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "// comment",
+      "'''"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>'''</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_ruler_offset_by_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "'''"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>'''</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.paragraph_offset_by_blank_lines_does_not_break_list_if_label_does_not_have_inline_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "def1",
+      "",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_ruler_and_the_line_following_it_offset_by_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "'''",
+      "continued"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>'''",
+      "continued</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_first_line_after_blank_lines",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "",
+      "def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.block_attribute_line_above_paragraph_that_breaks_a_dlist_is_not_duplicated",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term:: desc",
+      "[.rolename]",
+      "detached"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term</dt>",
+      "<dd>",
+      "<p>desc</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"paragraph rolename\">",
+      "<p>detached</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_admonition_offset_by_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "NOTE: def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>NOTE: def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_of_first_literal_line_offset_by_blank_line_appends_subsequent_literals_offset_by_blank_line_as_blocks",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "  def1",
+      "",
+      "  literal",
+      "",
+      "",
+      "  literal"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_title_offset_by_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      ".def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>.def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.literal_line_attached_by_continuation_swallows_adjacent_line_that_looks_like_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "  literal",
+      "notnestedterm:::",
+      "+",
+      "  literal",
+      "notnestedterm:::"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>  literal",
+      "notnestedterm:::</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>  literal",
+      "notnestedterm:::</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_line_attached_by_continuation_as_block_if_item_has_no_inline_description_followed_by_block",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "para",
+      "",
+      "....",
+      "literal",
+      "...."
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_first_line_after_comment_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "// comment",
+      "def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.block_anchor_line_breaks_list_even_when_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "[[id]]",
+      "detached"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "</dl>",
+      "</div>",
+      "<div id=\"id\" class=\"paragraph\">",
+      "<p>detached</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_literal_line_attached_by_continuation_as_block_if_item_has_no_inline_description_followed_by_ruler",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "  literal",
+      "",
+      "'''"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<hr>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.line_attached_by_continuation_offset_by_blank_line_is_appended_as_paragraph_if_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_line_following_comment_line_offset_by_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "// comment",
+      "def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_subsequent_indented_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "  def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.line_attached_by_continuation_is_appended_as_paragraph_if_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.delimited_block_breaks_list_even_when_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "====",
+      "detached",
+      "===="
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "</dl>",
+      "</div>",
+      "<div class=\"exampleblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>detached</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.block_attribute_lines_above_nested_horizontal_list_does_not_break_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Operating Systems::",
+      "[horizontal]",
+      "  Linux::: Fedora",
+      "  BSD::: OpenBSD",
+      "",
+      "Cloud Providers::",
+      "  PaaS::: OpenShift",
+      "  IaaS::: AWS"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Operating Systems</dt>",
+      "<dd>",
+      "<div class=\"hdlist\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Linux",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Fedora</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "BSD",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>OpenBSD</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Cloud Providers</dt>",
+      "<dd>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">PaaS</dt>",
+      "<dd>",
+      "<p>OpenShift</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">IaaS</dt>",
+      "<dd>",
+      "<p>AWS</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_indented_line_after_blank_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "  def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_list_and_paragraph_block_when_line_following_list_attached_by_continuation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "* one",
+      "* two",
+      "* three",
+      "",
+      "+",
+      "para"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "<li>",
+      "<p>three</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_from_subsequent_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.attached_styled_paragraph_does_not_break_on_adjacent_nested_description_list_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "term1:: def",
+      "+",
+      "[quote]",
+      "more description",
+      "not a term::: def"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def</p>",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "more description",
+      "not a term::: def",
+      "</blockquote>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_list_if_item_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "* one",
+      "* two",
+      "* three"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "<li>",
+      "<p>three</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.multiple_block_attribute_lines_separated_by_empty_line_above_nested_list_does_not_break_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Operating Systems::",
+      "[[variants]]",
+      "",
+      "[horizontal]",
+      "",
+      "  Linux::: Fedora",
+      "  BSD::: OpenBSD",
+      "",
+      "Cloud Providers::",
+      "  PaaS::: OpenShift",
+      "  IaaS::: AWS"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">Operating Systems</dt>",
+      "<dd>",
+      "<div id=\"variants\" class=\"hdlist\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "Linux",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>Fedora</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "BSD",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>OpenBSD</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">Cloud Providers</dt>",
+      "<dd>",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">PaaS</dt>",
+      "<dd>",
+      "<p>OpenShift</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">IaaS</dt>",
+      "<dd>",
+      "<p>AWS</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_indented_list_to_first_term_that_is_adjacent_to_second_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "label 1::",
+      "  description 1",
+      "",
+      "  * one",
+      "  * two",
+      "  * three",
+      "label 2::",
+      "  description 2",
+      "",
+      "paragraph"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">label 1</dt>",
+      "<dd>",
+      "<p>description 1</p>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "<li>",
+      "<p>three</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">label 2</dt>",
+      "<dd>",
+      "<p>description 2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>paragraph</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.block_attribute_line_above_paragraph_breaks_list_even_when_term_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "[verse]",
+      "detached"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "</dl>",
+      "</div>",
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">detached</pre>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_block_attached_by_continuation_but_not_subsequent_block_not_attached_by_continuation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "....",
+      "literal",
+      "....",
+      "....",
+      "detached",
+      "...."
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>detached</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.block_attribute_line_above_delimited_block_that_breaks_a_dlist_is_not_duplicated",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term:: desc",
+      "[.rolename]",
+      "----",
+      "detached",
+      "----"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term</dt>",
+      "<dd>",
+      "<p>desc</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<div class=\"listingblock rolename\">",
+      "<div class=\"content\">",
+      "<pre>detached</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_line_attached_by_continuation_as_block_if_item_has_no_inline_description_followed_by_ruler",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "para",
+      "",
+      "'''"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"paragraph\">",
+      "<p>para</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "<hr>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.attached_paragraph_does_not_break_on_adjacent_nested_description_list_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "term1:: def",
+      "+",
+      "more description",
+      "not a term::: def"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def</p>",
+      "<div class=\"paragraph\">",
+      "<p>more description",
+      "not a term::: def</p>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_literal_line_attached_by_continuation_as_block_if_item_has_no_inline_description",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "+",
+      "  literal"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>literal</pre>",
+      "</div>",
+      "</div>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.appends_list_to_first_term_when_followed_immediately_by_second_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "* one",
+      "* two",
+      "* three",
+      "term2:: def2"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>one</p>",
+      "</li>",
+      "<li>",
+      "<p>two</p>",
+      "</li>",
+      "<li>",
+      "<p>three</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">term2</dt>",
+      "<dd>",
+      "<p>def2</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.attached_paragraph_is_terminated_by_adjacent_sibling_description_list_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "term1:: def",
+      "+",
+      "more description",
+      "not a term:: def"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>def</p>",
+      "<div class=\"paragraph\">",
+      "<p>more description</p>",
+      "</div>",
+      "</dd>",
+      "<dt class=\"hdlist1\">not a term</dt>",
+      "<dd>",
+      "<p>def</p>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "LabelWithoutTextOnSameLine.folds_text_that_looks_like_title_offset_by_blank_line_and_line_comment",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Lists",
+      "",
+      "term1::",
+      "",
+      "// comment",
+      ".def1"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_lists\">Lists</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term1</dt>",
+      "<dd>",
+      "<p>.def1</p>",
+      "</dd>",
+      "</dl>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  }
+]

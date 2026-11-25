@@ -15,6 +15,7 @@
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-parser</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asg</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-generator</artifactId></dependency>
+    <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-html</artifactId></dependency>
     <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>  </dependencies>
   <build>

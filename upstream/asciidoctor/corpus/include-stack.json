@@ -1,0 +1,17 @@
+[
+  {
+    "name": "PreprocessorReader_push_include_method_should_set_path_from_file_automatically_if_not_specified",
+    "source": [
+      "a",
+      "b",
+      "c"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>a",
+      "b",
+      "c</p>",
+      "</div>"
+    ]
+  }
+]

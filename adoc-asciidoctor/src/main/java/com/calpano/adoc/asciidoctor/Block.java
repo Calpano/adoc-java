@@ -1,0 +1,230 @@
+package com.calpano.adoc.asciidoctor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/** {@code abstract_block.rb} and {@code block.rb}. */
+class Block extends Node {
+
+    static final Map<String, String> CAPTION_ATTRIBUTES = Map.of(
+            "example", "example-caption", "figure", "figure-caption", "listing", "listing-caption", "table",
+            "table-caption");
+
+    String contentModel = "compound";
+    final List<Block> blocks = new ArrayList<>();
+    List<String> subs = new ArrayList<>();
+    List<String> lines = new ArrayList<>();
+    String title;
+    private String convertedTitle;
+    String caption;
+    String numeral;
+    String style;
+    Integer level;
+    private List<String> defaultSubs;
+    int nextSectionIndex;
+    int nextSectionOrdinal = 1;
+
+    Block(Node parent, String context, String contentModel, List<String> source, Attrs attributes) {
+        super(parent, context, attributes);
+        if (contentModel != null) {
+            this.contentModel = contentModel;
+        }
+        if (source != null) {
+            lines = new ArrayList<>(source);
+        }
+        if (context.equals("document") || context.equals("section")) {
+            level = 0;
+        } else if (parent instanceof Block block) {
+            level = block.level;
+        }
+    }
+
+    Block(Node parent, String context, String contentModel) {
+        this(parent, context, contentModel, null, null);
+    }
+
+    /** Substitutions taken from another block, rather than from what this one is. */
+    Block withSubs(List<String> given) {
+        defaultSubs = new ArrayList<>(given);
+        attributes.remove("subs");
+        commitSubs();
+        return this;
+    }
+
+    void commitSubs() {
+        List<String> defaults = defaultSubs;
+        if (defaults == null) {
+            switch (contentModel) {
+                case "simple" -> defaults = NORMAL_SUBS;
+                case "verbatim" -> defaults = context.equals("verse") ? NORMAL_SUBS : VERBATIM_SUBS;
+                case "raw" -> defaults = context.equals("stem") ? BASIC_SUBS : List.of();
+                default -> {
+                    return;
+                }
+            }
+        }
+        String custom = attributes.str("subs");
+        if (custom != null) {
+            List<String> resolved = resolveSubs(custom, false, defaults);
+            subs = resolved == null ? new ArrayList<>() : new ArrayList<>(resolved);
+        } else {
+            subs = new ArrayList<>(defaults);
+        }
+    }
+
+    String convert() {
+        document.playbackAttributes(attributes);
+        return document.converter.block(this);
+    }
+
+    String content() {
+        return switch (contentModel) {
+            case "compound" -> {
+                List<String> parts = new ArrayList<>();
+                for (Block block : blocks) {
+                    String part = block.convert();
+                    parts.add(part == null ? "" : part);
+                }
+                yield String.join("\n", parts);
+            }
+            case "simple" -> applySubs(String.join("\n", lines), subs);
+            case "verbatim", "raw" -> {
+                List<String> result = Str.lines(applySubs(String.join("\n", lines), subs));
+                if (result.size() < 2) {
+                    yield result.isEmpty() ? "" : result.getFirst();
+                }
+                while (!result.isEmpty() && Str.rstrip(result.getFirst()).isEmpty()) {
+                    result.removeFirst();
+                }
+                while (!result.isEmpty() && Str.rstrip(result.getLast()).isEmpty()) {
+                    result.removeLast();
+                }
+                yield String.join("\n", result);
+            }
+            default -> "";
+        };
+    }
+
+    String source() {
+        return String.join("\n", lines);
+    }
+
+    void add(Block block) {
+        if (block instanceof Section section && this instanceof Section) {
+            assignNumeral(section);
+        } else if (block instanceof Section section && this instanceof Document) {
+            assignNumeral(section);
+        }
+        if (block.parent != this) {
+            block.parent = this;
+            block.document = document;
+        }
+        blocks.add(block);
+    }
+
+    List<Section> sections() {
+        List<Section> sections = new ArrayList<>();
+        for (Block block : blocks) {
+            if (block instanceof Section section) {
+                sections.add(section);
+            }
+        }
+        return sections;
+    }
+
+    boolean hasSections() {
+        return false;
+    }
+
+    String alt() {
+        String text = attributes.str("alt");
+        if (text == null) {
+            return "";
+        }
+        String safe = subSpecialchars(text);
+        return text.equals(attributes.str("default-alt")) ? safe : subReplacements(safe);
+    }
+
+    String caption() {
+        return caption;
+    }
+
+    String captionedTitle() {
+        return (caption == null ? "" : caption) + title();
+    }
+
+    String title() {
+        if (convertedTitle == null && title != null) {
+            convertedTitle = applySubs(title);
+        }
+        return convertedTitle;
+    }
+
+    boolean hasTitle() {
+        return title != null;
+    }
+
+    void setTitle(String value) {
+        convertedTitle = null;
+        title = value;
+    }
+
+    /** The title in the quotes the reference style asks for. */
+    String quotedTitle() {
+        return subQuotes(document.compatMode ? "``%s''" : "\"`%s`\"").replace("%s", title());
+    }
+
+    @Override
+    String xreftext(String xrefstyle) {
+        String value = reftext();
+        if (!Str.empty(value)) {
+            return value;
+        }
+        if (xrefstyle != null && title != null && !Str.empty(caption)) {
+            String captionAttribute = CAPTION_ATTRIBUTES.get(context);
+            String prefix = numeral != null && captionAttribute != null ? document.attributes.str(captionAttribute) : null;
+            String label = prefix == null ? Str.chomp(caption, ". ") : prefix + " " + numeral;
+            if (xrefstyle.equals("full")) {
+                return label + ", " + quotedTitle();
+            }
+            return xrefstyle.equals("short") ? label : title();
+        }
+        return title();
+    }
+
+    void assignCaption(String value, String captionContext) {
+        if (caption != null || title == null) {
+            return;
+        }
+        caption = value != null ? value : document.attributes.str("caption");
+        if (caption != null) {
+            return;
+        }
+        String name = CAPTION_ATTRIBUTES.get(captionContext);
+        String prefix = name == null ? null : document.attributes.str(name);
+        if (prefix != null) {
+            numeral = String.valueOf(document.incrementAndStoreCounter(captionContext + "-number", this));
+            caption = prefix + " " + numeral + ". ";
+        }
+    }
+
+    void assignNumeral(Section section) {
+        section.index = nextSectionIndex++;
+        if (section.numbered == null) {
+            return;
+        }
+        if ("appendix".equals(section.sectname)) {
+            section.numeral = String.valueOf(document.counter("appendix-number", "A"));
+            String label = document.attributes.str("appendix-caption");
+            section.caption = label == null ? section.numeral + ". " : label + " " + section.numeral + ": ";
+        } else if ("chapter".equals(section.sectname) || section.numbered.equals("chapter")) {
+            section.numeral = String.valueOf(document.counter("chapter-number", "1"));
+        } else {
+            section.numeral = "part".equals(section.sectname)
+                    ? Str.toRoman(nextSectionOrdinal)
+                    : String.valueOf(nextSectionOrdinal);
+            nextSectionOrdinal++;
+        }
+    }
+}

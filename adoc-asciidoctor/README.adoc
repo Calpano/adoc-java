@@ -1,0 +1,13 @@
+= adoc-asciidoctor
+
+A Java port of Asciidoctor's reader, parser, substitutions and HTML 5 converter. It follows the Ruby
+code closely, class by class, because the goal is the same HTML down to the byte, and Asciidoctor's
+results come from the order in which it does things.
+
+Ported from the commit named in `../upstream/asciidoctor/pinned-commits.txt`. Asciidoctor is
+MIT-licensed; its notice is in `src/main/resources/META-INF/LICENSE-asciidoctor`.
+
+Not ported: extensions, custom converters and templates, highlighters that run on the server, the
+DocBook and man page backends, reading from the network, and log messages.
+
+`AsciidoctorCorpusTest` in `adoc-tck-tests` measures it.

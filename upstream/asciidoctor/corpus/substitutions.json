@@ -1,0 +1,6096 @@
+[
+  {
+    "name": "Dispatcher.apply_subs_should_not_modify_string_directly",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "<html> -- the root of all web"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;html&gt;&#8201;&#8212;&#8201;the root of all web</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Dispatcher.apply_subs_should_allow_the_subs_argument_to_be_nil",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[pass]",
+      "*raw*"
+    ],
+    "main": [
+      "*raw*"
+    ]
+  },
+  {
+    "name": "Dispatcher.should_not_drop_trailing_blank_lines_when_performing_substitutions",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[%hardbreaks]",
+      "this",
+      "is",
+      "-> {program}"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>this<br>",
+      "is<br>",
+      "&#8594; {program}</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Dispatcher.apply_normal_substitutions",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[blue]_http://asciidoc.org[AsciiDoc]_ & [red]*Ruby*",
+      "&#167; Making +++<u>documentation</u>+++ together +",
+      "since (C) {inception_year}."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em class=\"blue\"><a href=\"http://asciidoc.org\">AsciiDoc</a></em> &amp; <strong class=\"red\">Ruby</strong>",
+      "&#167; Making <u>documentation</u> together<br>",
+      "since &#169; {inception_year}.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Dispatcher.should_expand_subs_passed_to_expand_subs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "{program}",
+      "*bold*",
+      "2 > 1"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>{program}",
+      "<strong>bold</strong>",
+      "2 &gt; 1</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_containing_escaped_bracket",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl + \\]]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>]</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_where_last_key_matches_plus_delimiter",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl + +]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>+</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_delimited_by_plus_containing_a_comma_key",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl+,]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>,</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl+Shift+T]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_delimited_by_commas_with_spaces",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl, Shift, T]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_ending_in_backslash",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl + \\ ]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>\\</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_delimited_by_commas",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl,Shift,T]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_restores_trailing_delimiter_as_key_value",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[te,]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><kbd>te,</kbd></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_single_backslash_key",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[\\ ]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><kbd>\\</kbd></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_looks_for_delimiter_beyond_first_character",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[,te]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><kbd>,te</kbd></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_single_key",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[F3]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><kbd>F3</kbd></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_delimited_by_pluses_with_spaces",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl + Shift + T]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_where_last_key_matches_comma_delimiter",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl, ,]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>,</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_that_spans_multiple_lines",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl +",
+      "T]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.KeyboardMacro.kbd_macro_with_key_combination_delimited_by_commas_containing_a_plus_key",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "kbd:[Ctrl, +, Shift]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>+</kbd>+<kbd>Shift</kbd></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.ButtonMacro.btn_macro",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "btn:[Save]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><b class=\"button\">Save</b></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.ButtonMacro.btn_macro_that_spans_multiple_lines",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "btn:[Rebase and",
+      "merge]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><b class=\"button\">Rebase and merge</b></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_strip_legacy_LaTeX_math_delimiters_around_latexmath_content_if_present",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "latexmath:[$C = \\alpha + \\beta Y^{\\gamma} + \\epsilon$]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_perform_specialcharacters_subs_on_asciimath_macro_content_in_html_backend_by_default",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "asciimath:[a < b]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$a &lt; b\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_honor_explicit_subslist_on_asciimath_macro",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "expr": "x != 0"
+      }
+    },
+    "source": [
+      "asciimath:attributes[{expr}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x != 0\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_latexmath_macro_and_surround_with_LaTeX_math_delimiters",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "latexmath:[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_replace_passthroughs_inside_stem_expression",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": ""
+      }
+    },
+    "source": [
+      "stem:[+1+]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$1\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_replace_passthroughs_inside_stem_expression-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": ""
+      }
+    },
+    "source": [
+      "stem:[+\\infty-(+\\infty)]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$\\infty-(\\infty)\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_replace_passthroughs_inside_stem_expression-3",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": ""
+      }
+    },
+    "source": [
+      "stem:[+++\\infty-(+\\infty)++]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$+\\infty-(+\\infty)\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_LaTeX_math_delimiters_if_stem_attribute_is_latexmath_latex_or_tex",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "latexmath"
+      }
+    },
+    "source": [
+      "stem:[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_LaTeX_math_delimiters_if_stem_attribute_is_latexmath_latex_or_tex-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "latex"
+      }
+    },
+    "source": [
+      "stem:[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_LaTeX_math_delimiters_if_stem_attribute_is_latexmath_latex_or_tex-3",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "tex"
+      }
+    },
+    "source": [
+      "stem:[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_not_recognize_stem_macro_with_no_content",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "stem:[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>stem:[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_honor_explicit_subslist_on_latexmath_macro",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "expr": "\\sqrt{4} = 2"
+      }
+    },
+    "source": [
+      "latexmath:attributes[{expr}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(\\sqrt{4} = 2\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_perform_specialcharacters_subs_on_latexmath_macro_in_html_backend_by_default",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "latexmath:[a < b]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(a &lt; b\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_not_recognize_asciimath_macro_with_no_content",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "asciimath:[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>asciimath:[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_apply_substitutions_specified_on_stem_macro",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath",
+        "solve-for-x": "13"
+      }
+    },
+    "source": [
+      "stem:c,a[sqrt(x) <=> {solve-for-x}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$sqrt(x) &lt;=&gt; 13\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_apply_substitutions_specified_on_stem_macro-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath",
+        "solve-for-x": "13"
+      }
+    },
+    "source": [
+      "stem:n,-r[sqrt(x) <=> {solve-for-x}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$sqrt(x) &lt;=&gt; 13\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_AsciiMath_delimiters_if_stem_attribute_is_asciimath_empty_or_not_set",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "attribute-missing": "warn"
+      }
+    },
+    "source": [
+      "stem:[x/x={(1,if x!=0),(text{undefined},if x=0):}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_AsciiMath_delimiters_if_stem_attribute_is_asciimath_empty_or_not_set-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "",
+        "attribute-missing": "warn"
+      }
+    },
+    "source": [
+      "stem:[x/x={(1,if x!=0),(text{undefined},if x=0):}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_AsciiMath_delimiters_if_stem_attribute_is_asciimath_empty_or_not_set-3",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath",
+        "attribute-missing": "warn"
+      }
+    },
+    "source": [
+      "stem:[x/x={(1,if x!=0),(text{undefined},if x=0):}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_stem_macro_and_surround_with_AsciiMath_delimiters_if_stem_attribute_is_asciimath_empty_or_not_set-4",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "bogus",
+        "attribute-missing": "warn"
+      }
+    },
+    "source": [
+      "stem:[x/x={(1,if x!=0),(text{undefined},if x=0):}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_allow_passthrough_inside_stem_expression_to_be_escaped",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": ""
+      }
+    },
+    "source": [
+      "stem:[\\+] and stem:[+]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$+\\$ and \\$+\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_allow_passthrough_inside_stem_expression_to_be_escaped-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": ""
+      }
+    },
+    "source": [
+      "stem:[\\+1+]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$+1+\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_warn_if_substitutions_on_stem_macro_are_invalid",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath"
+      }
+    },
+    "source": [
+      "stem:bogus[x^2]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x^2\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_unescape_escaped_square_bracket_in_equation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "latexmath:[\\sqrt[3\\]{x}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\(\\sqrt[3]{x}\\)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_not_recognize_stem_macro_with_invalid_substitution_list",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath"
+      }
+    },
+    "source": [
+      "stem:,[x^2]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>stem:,[x^2]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_not_recognize_stem_macro_with_invalid_substitution_list-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath"
+      }
+    },
+    "source": [
+      "stem:42[x^2]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>stem:42[x^2]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_not_recognize_stem_macro_with_invalid_substitution_list-3",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath"
+      }
+    },
+    "source": [
+      "stem:a,[x^2]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>stem:a,[x^2]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_not_recognize_latexmath_macro_with_no_content",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "latexmath:[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>latexmath:[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_text_in_asciimath_macro_and_surround_with_AsciiMath_delimiters",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "attribute-missing": "warn"
+      }
+    },
+    "source": [
+      "asciimath:[x/x={(1,if x!=0),(text{undefined},if x=0):}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_math_macro_inside_another_passthrough",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "the text `asciimath:[x = y]` should be passed through as +literal+ text"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the text <code>asciimath:[x = y]</code> should be passed through as <code>literal</code> text</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_math_macro_inside_another_passthrough-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the text [x-]`asciimath:[x = y]` should be passed through as `literal` text"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the text <code>asciimath:[x = y]</code> should be passed through as <code>literal</code> text</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.MathMacros.should_passthrough_math_macro_inside_another_passthrough-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the text `+asciimath:[x = y]+` should be passed through as `literal` text"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the text <code>asciimath:[x = y]</code> should be passed through as <code>literal</code> text</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.quoted_text_with_id_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[#bond]#007#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"bond\">007</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_chars_with_role",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "call [method]+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call <code class=\"method\">save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_chars_with_role-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call [method x-]+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call <code class=\"method\">save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_chars_with_role-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call [method]`save()` to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call <code class=\"method\">save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_constrained_emphasized_quote_variation_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "_a few",
+      "emphasized words_"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em>a few",
+      "emphasized words</em></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "monospaced": "monospaced",
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`a few <{monospaced}> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>a few &lt;{monospaced}&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_string-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "monospaced": "monospaced"
+      }
+    },
+    "source": [
+      "`a few <{monospaced}> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>a few &lt;monospaced&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_superscript_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "x^2^ = x * x, e = mc^2^, there's a 1^st^ time for everything"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>x<sup>2</sup> = x * x, e = mc<sup>2</sup>, there&#8217;s a 1<sup>st</sup> time for everything</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_unconstrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Git++Hub++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<code>Hub</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_unconstrained_monospaced_chars-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git[x-]++Hub++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<code>Hub</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_unconstrained_monospaced_chars-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git``Hub``"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<code>Hub</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_unconstrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Git++",
+      "H",
+      "u",
+      "b++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<code>",
+      "H",
+      "u",
+      "b</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_unconstrained_monospaced_chars-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git[x-]++",
+      "H",
+      "u",
+      "b++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<code>",
+      "H",
+      "u",
+      "b</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_unconstrained_monospaced_chars-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git``",
+      "H",
+      "u",
+      "b``"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<code>",
+      "H",
+      "u",
+      "b</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_unconstrained_strong_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "**G",
+      "i",
+      "t",
+      "**Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>G",
+      "i",
+      "t",
+      "</strong>Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_quoted_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\'a few emphasized words'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\'a few emphasized words'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_quotes_inside_emphasized_words_are_restored",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "'Here\\'s Johnny!'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em>Here's Johnny!</em></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_quotes_inside_emphasized_words_are_restored-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "'Here\\'s Johnny!'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>'Here's Johnny!'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_single_quoted_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\`a few quoted words'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>`a few quoted words'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_single_quoted_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\'`a few quoted words`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>'`a few quoted words&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_subscript_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "H~2~O"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>H<sub>2</sub>O</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_passthrough_string_with_forced_compat_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[x-]\\+leave it alone+"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[x-]+leave it alone+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_strong_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\**Git**Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>*Git</strong>*Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.quoted_text_with_id_and_role_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[#bond.white.red-background]#007#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_match_superscript_across_whitespace",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "x^(n",
+      "-",
+      "1)^"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>x^(n",
+      "-",
+      "1)^</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.constrained_marked_string_should_not_match_entity_references",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "111 #mark a# 222 \"`quote a`\" 333 #mark b# 444"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>111 <mark>mark a</mark> 222 &#8220;quote a&#8221; 333 <mark>mark b</mark> 444</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.unconstrained_strong_chars_with_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git[blue]**Hub**"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git<strong class=\"blue\">Hub</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.unconstrained_emphasis_chars_with_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[gray]__Git__Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em class=\"gray\">Git</em>Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_constrained_strong_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "*a few",
+      "strong words*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>a few",
+      "strong words</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_single_line_constrained_monospaced_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\[input]`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[input]<code>a few &lt;monospaced&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_single_line_constrained_monospaced_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\[input]`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[input]<code>a few &lt;monospaced&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_quoted_string_containing_an_emphasized_phrase",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`I told him, 'Just go for it!''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;I told him, <em>Just go for it!</em>&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_quoted_string_containing_an_emphasized_phrase-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "'`I told him, 'Just go for it!'`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;I told him, 'Just go for it!'&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_marked_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\\\##--anything goes ##"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>##--anything goes ##</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_superscript_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "x\\^2^ = x * x"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>x^2^ = x * x</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_subscript_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "H\\~2~O"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>H~2~O</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_constrained_marked_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "#a few",
+      "words#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><mark>a few",
+      "words</mark></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_remove_leading_and_trailing_spaces_around_role_after_ignoring_attributes_after_comma",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[ red , foobar]#alert#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"red\">alert</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_not_assign_role_attribute_if_shorthand_style_has_no_roles",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[#idname]*blah*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong id=\"idname\">blah</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_unconstrained_marked_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "##--anything",
+      "goes ##"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><mark>--anything",
+      "goes </mark></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_emphasized_chars_around_word",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\\\__GitHub__"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>__GitHub__</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_unconstrained_emphasis_chars_with_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\[gray]__Git__Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[gray]__Git__Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_marked_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "#a few words#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><mark>a few words</mark></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "call \\+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call +save()+ to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_chars-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call \\`save()` to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call `save()` to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_emphasized_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\__Git__Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>__Git__Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_double_quoted_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "``a few quoted words''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;a few quoted words&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_double_quoted_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"`a few quoted words`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;a few quoted words&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.quoted_text_with_role_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.white.red-background]#alert#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"white red-background\">alert</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_forced_compat_role_on_single_line_constrained_monospace_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\[x-]`just *mono*`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[x-]<code>just <strong>mono</strong></code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_quoted_string_with_inline_backquote",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`Here`s Johnny!'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;Here`s Johnny!&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_quoted_string_with_inline_backquote-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "'`Here`s Johnny!`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;Here`s Johnny!&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_unconstrained_marked_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "##--anything goes ##"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><mark>--anything goes </mark></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_string_with_role",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "[input]\\`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[input]`a few &lt;monospaced&gt; words`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_string_with_role-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[input]\\`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[input]`a few &lt;monospaced&gt; words`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.unconstrained_strong_chars_with_inline_asterisk",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "**bl*ck**-eye"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>bl*ck</strong>-eye</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.inline_passthrough_with_id_and_role_set_using_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[#idname.rolename]+pass+"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"idname\" class=\"rolename\">pass</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.inline_passthrough_with_id_and_role_set_using_shorthand-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.rolename#idname]+pass+"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"idname\" class=\"rolename\">pass</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_ignore_attributes_after_comma",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[red, foobar]#alert#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"red\">alert</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.constrained_strong_string_containing_an_asterisk_and_multibyte_word_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "*黑*眼圈*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>黑*眼圈</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_double_quoted_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "``a few",
+      "quoted words''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;a few",
+      "quoted words&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_double_quoted_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"`a few",
+      "quoted words`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;a few",
+      "quoted words&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_marked_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\#a few words#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>#a few words#</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_unconstrained_strong_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "**Git**Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>Git</strong>Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.constrained_strong_string_containing_an_asterisk",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "*bl*ck*-eye"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>bl*ck</strong>-eye</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_not_assign_role_if_value_before_comma_is_empty",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[,]#anonymous#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>anonymous</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_double_quoted_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\``a few quoted words''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;`a few quoted words&#8217;'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_double_quoted_string-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\\\``a few quoted words''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>``a few quoted words''</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_double_quoted_string-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\\"`a few quoted words`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\"`a few quoted words`\"</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_double_quoted_string-4",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\\\\"`a few quoted words`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\\"`a few quoted words`\"</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.quoted_text_with_id_and_role_shorthand_with_roles_before_id",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.white.red-background#bond]#007#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_unconstrained_strong_chars_with_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git\\[blue]**Hub**"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git[blue]<strong>*Hub</strong>*</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_constrained_monospaced_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "monospaced": "monospaced",
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`a few",
+      "<{monospaced}> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>a few",
+      "&lt;{monospaced}&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_constrained_monospaced_string-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "monospaced": "monospaced"
+      }
+    },
+    "source": [
+      "`a few",
+      "<{monospaced}> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>a few",
+      "&lt;monospaced&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_unconstrained_emphasized_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "__G",
+      "i",
+      "t",
+      "__Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em>G",
+      "i",
+      "t",
+      "</em>Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_emphasized_underline_variation_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "_a few emphasized words_"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em>a few emphasized words</em></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_chars_with_role",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "call [method]\\+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call [method]+save()+ to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_chars_with_role-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call [method]\\`save()` to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call [method]`save()` to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_match_subscript_across_distinct_URLs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://www.abc.com/~def[DEF] and http://www.abc.com/~ghi[GHI]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://www.abc.com/~def\">DEF</a> and <a href=\"http://www.abc.com/~ghi\">GHI</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_escaped_single_line_constrained_monospaced_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\[input]\\`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\[input]`a few &lt;monospaced&gt; words`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_escaped_single_line_constrained_monospaced_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\[input]\\`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\[input]`a few &lt;monospaced&gt; words`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.allow_spaces_in_superscript_if_spaces_are_inserted_using_an_attribute_reference",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Night ^A{sp}poem{sp}by{sp}Jane{sp}Kondo^."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Night <sup>A poem by Jane Kondo</sup>.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_unconstrained_emphasized_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "__Git__Hub"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><em>Git</em>Hub</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.quoted_text_with_id_and_role_shorthand_with_roles_around_id",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.white#bond.red-background]#007#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospace_string_with_forced_compat_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[x-]\\`leave it alone`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[x-]`leave it alone`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_allow_role_to_be_defined_using_attribute_reference",
+    "options": {
+      "doctype": "inline",
+      "standalone": false,
+      "attributes": {
+        "rolename": "red"
+      }
+    },
+    "source": [
+      "[{rolename}]#phrase#"
+    ],
+    "main": [
+      "<span class=\"red\">phrase</span>"
+    ]
+  },
+  {
+    "name": "Quotes.should_ignore_enclosing_square_brackets_when_processing_formatted_text_with_attribute_list",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "nums = [1, 2, 3, [.blue]#4#]"
+    ],
+    "main": [
+      "nums = [1, 2, 3, <span class=\"blue\">4</span>]"
+    ],
+    "release": [
+      "nums = <span class=\"1\">4</span>]"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_match_adjacent_superscript_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "a ^^ b"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>a ^^ b</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_quoted_string_with_inline_single_quote",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`That isn't what I did.'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;That isn&#8217;t what I did.&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_quoted_string_with_inline_single_quote-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "'`That isn't what I did.`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;That isn&#8217;t what I did.&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.double_quoted_string_with_inline_backquote",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "``Here`s Johnny!''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;Here`s Johnny!&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.double_quoted_string_with_inline_backquote-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"`Here`s Johnny!`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;Here`s Johnny!&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_remove_trailing_spaces_from_role_defined_using_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.rolename ]*blah*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong class=\"rolename\">blah</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_strong_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "*a few strong words*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong>a few strong words</strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.double_quoted_string_with_inline_single_quote",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "``Here's Johnny!''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;Here&#8217;s Johnny!&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.double_quoted_string_with_inline_single_quote-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"`Here's Johnny!`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;Here&#8217;s Johnny!&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_strong_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\*a few strong words*"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>*a few strong words*</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_quote_variation_emphasized_string",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\_a few emphasized words_"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>_a few emphasized words_</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_recognize_attribute_list_with_left_square_bracket_on_formatted_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "key: [ *before [.redacted]#redacted# after* ]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>key: [ <strong>before <span class=\"redacted\">redacted</span> after</strong> ]</p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p>key: <span class=\"<strong>before [.redacted\">redacted</span> after</strong> ]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_single_line_constrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "call \\[method]+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call [method]<code>save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_single_line_constrained_monospaced_chars-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call \\[method]`save()` to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call [method]<code>save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_single_quoted_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`a few",
+      "quoted words'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;a few",
+      "quoted words&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.multi_line_single_quoted_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "'`a few",
+      "quoted words`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;a few",
+      "quoted words&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>`a few &lt;monospaced&gt; words`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_constrained_monospaced_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\`a few <monospaced> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>`a few &lt;monospaced&gt; words`</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_match_adjacent_subscript_chars",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "a ~~ b"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>a ~~ b</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_marked_string_with_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[statement]#a few words#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"statement\">a few words</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.allow_spaces_in_superscript_if_text_is_wrapped_in_a_passthrough",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Night ^+A poem by Jane Kondo+^."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Night <sup>A poem by Jane Kondo</sup>.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_escaped_single_line_constrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "call \\[method]\\+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call \\[method]+save()+ to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_role_on_escaped_single_line_constrained_monospaced_chars-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call \\[method]\\`save()` to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call \\[method]`save()` to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.should_ignore_role_that_ends_with_transitional_role_on_constrained_monospace_span",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[foox-]`leave it alone`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code class=\"foox-\">leave it alone</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_single_quoted_string",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "`a few quoted words'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;a few quoted words&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_single_quoted_string-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "'`a few quoted words`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8216;a few quoted words&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_confuse_superscript_and_links_with_blank_window_shorthand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://localhost[Text^] on the 21^st^ and 22^nd^"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://localhost\" target=\"_blank\" rel=\"noopener\">Text</a> on the 21<sup>st</sup> and 22<sup>nd</sup></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_string_with_role",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "monospaced": "monospaced",
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "[input]`a few <{monospaced}> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code class=\"input\">a few &lt;{monospaced}&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_string_with_role-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "monospaced": "monospaced"
+      }
+    },
+    "source": [
+      "[input]`a few <{monospaced}> words`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code class=\"input\">a few &lt;monospaced&gt; words</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.does_not_match_subscript_across_whitespace",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "project~ view",
+      "on",
+      "GitHub~"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>project~ view",
+      "on",
+      "GitHub~</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "call +save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call <code>save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_chars-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call [x-]+save()+ to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call <code>save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.single_line_constrained_monospaced_chars-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "call `save()` to persist the changes"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>call <code>save()</code> to persist the changes</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.double_quoted_string_around_monospaced_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"``E=mc^2^` is the solution!`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;`E=mc<sup>2</sup>` is the solution!&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.double_quoted_string_around_monospaced_text-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"```E=mc^2^`` is the solution!`\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;<code>E=mc<sup>2</sup></code> is the solution!&#8221;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_monospaced_chars",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Git\\++Hub++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git+<code>Hub</code>+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_monospaced_chars-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Git\\\\++Hub++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git++Hub++</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Quotes.escaped_single_line_unconstrained_monospaced_chars-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Git\\``Hub``"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Git``Hub``</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "PostReplacements.line_break_not_inserted_for_single_line_with_hardbreaks_enabled",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "hardbreaks": ""
+      }
+    },
+    "source": [
+      "First line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>First line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "PostReplacements.line_break_inserted_after_line_wrap_with_hardbreaks_enabled",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "hardbreaks": ""
+      }
+    },
+    "source": [
+      "First line",
+      "Second line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>First line<br>",
+      "Second line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "PostReplacements.line_break_character_stripped_from_end_of_line_with_hardbreaks_enabled",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "hardbreaks": ""
+      }
+    },
+    "source": [
+      "First line +",
+      "Second line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>First line<br>",
+      "Second line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "PostReplacements.line_break_inserted_after_line_with_line_break_character",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "First line +",
+      "Second line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>First line<br>",
+      "Second line</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_support_attrlist_on_a_literal_monospace_phrase",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.baz]`+foo--bar+`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code class=\"baz\">foo--bar</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_treat_monospace_phrase_with_escaped_boxed_attrlist_with_transitional_role_as_monospace",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\[x-]`*foo* +bar+ baz`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[x-]<code><strong>foo</strong> bar baz</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_process_passthrough_nested_inside_literal_monospace",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "`+pass:[]+`"
+    ],
+    "main": [
+      "<code></code>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_multi_line_inline_double_dollar_passthroughs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "$$<code>",
+      "{code}",
+      "</code>$$"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;code&gt;",
+      "{code}",
+      "&lt;/code&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_honor_role_on_double_plus_passthrough",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Print the version using [var]++{asciidoctor-version}++."
+    ],
+    "main": [
+      "Print the version using <span class=\"var\">{asciidoctor-version}</span>."
+    ]
+  },
+  {
+    "name": "Passthroughs.should_find_and_replace_placeholder_duplicated_by_substitution",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "+first passthrough+ followed by link:$$http://example.com/__u_no_format_me__$$[] with passthrough"
+    ],
+    "main": [
+      "first passthrough followed by <a href=\"http://example.com/__u_no_format_me__\" class=\"bare\">http://example.com/__u_no_format_me__</a> with passthrough"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_crash_if_role_on_passthrough_is_enclosed_in_quotes",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "['role']\\++This++++++++++++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"'role'\">+This</span>+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_crash_if_role_on_passthrough_is_enclosed_in_quotes-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "['role']\\+++++++++This++++++++++++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"'role'\">+</span>++This++</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_process_an_escaped_passthrough_macro_inside_a_monospaced_phrase",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "use the `\\pass:c[]` macro"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>use the <code>pass:c[]</code> macro</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_restore_nested_passthroughs",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "+Sometimes you feel pass:q[`mono`].+ Sometimes you +$$don't$$+."
+    ],
+    "main": [
+      "Sometimes you feel <code>mono</code>. Sometimes you don't."
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_recognize_pass_macro_with_invalid_substitution_list",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:,[foobar]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>pass:,[foobar]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_recognize_pass_macro_with_invalid_substitution_list-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:42[foobar]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>pass:42[foobar]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_recognize_pass_macro_with_invalid_substitution_list-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:a,[foobar]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>pass:a,[foobar]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_process_escaped_passthrough_nested_inside_literal_monospace",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "`+\\pass:[]+`"
+    ],
+    "main": [
+      "<code>pass:[]</code>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_support_constrained_passthrough_in_monospace_span_preceded_by_escaped_boxed_attrlist_with_transitional_role",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\[x-]`foo +bar+ baz`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[x-]<code>foo bar baz</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_process_an_escaped_passthrough_macro_inside_a_monospaced_phrase_with_attributes",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "use the [syntax]`\\pass:c[]` macro"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>use the <code class=\"syntax\">pass:c[]</code> macro</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_process_passthrough_inside_transitional_literal_monospace_span",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "a [x-]`foo +bar+ baz` kind of thing"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>a <code>foo +bar+ baz</code> kind of thing</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_multi_line_inline_double_plus_passthroughs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "++<code>",
+      "{code}",
+      "</code>++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;code&gt;",
+      "{code}",
+      "&lt;/code&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_inline_triple_plus_passthroughs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "+++<code>inline code</code>+++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>inline code</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_allow_content_of_inline_pass_macro_to_be_empty",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.inline_pass_macro_with_a_composite_sub",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:verbatim[<{backend}>]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;{backend}&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_support_constrained_passthrough_in_monospace_phrase_with_attrlist",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[.role]`foo +bar+ baz`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code class=\"role\">foo bar baz</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_not_fail_to_restore_remaining_passthroughs_after_processing_inline_passthrough_with_macro_substitution",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "pass:m[.] pass:[.]"
+    ],
+    "main": [
+      ". ."
+    ]
+  },
+  {
+    "name": "Passthroughs.should_support_constrained_passthrough_in_middle_of_monospace_span",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "a `foo +bar+ baz` kind of thing"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>a <code>foo bar baz</code> kind of thing</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_ignore_escaped_attrlist_with_transitional_role_on_monospace_phrase_if_not_proceeded_by",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\x-]`*foo* +bar+ baz`"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\x-]<code><strong>foo</strong> bar baz</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_honor_an_escaped_single_plus_passthrough_inside_a_monospaced_phrase",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "author": "Dan"
+      }
+    },
+    "source": [
+      "use `\\+{author}+` to show an attribute reference"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>use <code>+Dan+</code> to show an attribute reference</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_multi_line_passthroughs_from_inline_pass_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:specialcharacters,quotes[<code>['more",
+      "code'\\]</code>]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;code&gt;['more",
+      "code']&lt;/code&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.restore_inline_passthroughs_without_subs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "some 0 to study"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>some 0 to study</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_passthroughs_from_inline_pass_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:specialcharacters,quotes[<code>['code'\\]</code>]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;code&gt;['code']&lt;/code&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_warn_if_substitutions_on_pass_macro_are_invalid",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "stem": "asciimath"
+      }
+    },
+    "source": [
+      "pass:bogus[++]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>++</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_inline_double_plus_passthroughs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "++<code>{code}</code>++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;code&gt;{code}&lt;/code&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_allow_inline_double_plus_passthrough_with_attributes_to_be_escaped_using_backslash",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "=[attrs]\\\\++text++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>=[attrs]++text++</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_inline_double_dollar_passthroughs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "$$<code>{code}</code>$$"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;code&gt;{code}&lt;/code&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.should_allow_inline_double_plus_passthrough_to_be_escaped_using_backslash",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "you need to replace `int a = n\\++;` with `int a = ++n;`!"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>you need to replace <code>int a = n++;</code> with <code>int a = ++n;</code>!</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.collect_multi_line_inline_triple_plus_passthroughs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "+++<code>inline",
+      "code</code>+++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><code>inline",
+      "code</code></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.resolves_sub_shorthands_on_inline_pass_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:q,a[*<{backend}>*]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><strong><html5></strong></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.inline_pass_macro_supports_incremental_subs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:n,-a[<{backend}>]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;{backend}&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.complex_inline_passthrough_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "$$[(] <'basic form'> <'logical operator'> <'basic form'> [)]$$"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[(] &lt;'basic form'&gt; &lt;'logical operator'&gt; &lt;'basic form'&gt; [)]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.complex_inline_passthrough_macro-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "pass:specialcharacters[[(\\] <'basic form'> <'logical operator'> <'basic form'> [)\\]]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>[(] &lt;'basic form'&gt; &lt;'logical operator'&gt; &lt;'basic form'&gt; [)]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Passthroughs.restore_inline_passthroughs_with_subs",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "some 0 to study in the 1 programming language"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>some 0 to study in the 1 programming language</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_an_inline_menu_that_begins_with_a_character_reference",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "\"&#8942; &gt; More Tools &gt; Extensions\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">&#8942;</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">More Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Extensions</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_using_macro_syntax",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:File[Save As&#8230;]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save As&#8230;</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_macro_that_spans_multiple_lines",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:Preferences[Compile",
+      "on",
+      "Save]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Preferences</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Compile",
+      "on",
+      "Save</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_a_menu_macro_with_a_target_that_begins_with_a_character_reference",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:&#8942;[More Tools, Extensions]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">&#8942;</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">More Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Extensions</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_using_inline_syntax",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "\"File &gt; Save As&#8230;\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save As&#8230;</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_inline_menu_with_items_containing_multibyte_characters",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "\"视图 &gt; 放大 &gt; 重置\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">视图</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">放大</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">重置</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_using_macro_syntax_when_fonts_icons_are_enabled",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": "",
+        "icons": "font"
+      }
+    },
+    "source": [
+      "menu:Tools[More Tools &gt; Extensions]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<i class=\"fa fa-angle-right caret\"></i> <b class=\"submenu\">More Tools</b>&#160;<i class=\"fa fa-angle-right caret\"></i> <b class=\"menuitem\">Extensions</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_macro_with_items_containing_multibyte_characters",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:视图[放大, 重置]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">视图</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">放大</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">重置</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_not_process_a_menu_macro_with_a_target_that_ends_with_a_space",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:foo [bar] menu:File[Save]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>menu:foo [bar] <span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_in_submenu_using_macro_syntax_and_comma_delimiter",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:Tools[Project, Build]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.inline_menu_syntax_should_not_match_closing_quote_of_XML_attribute",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "<span class=\"xmltag\">&lt;node&gt;</span><span class=\"classname\">r</span>"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;span class=\"xmltag\"&gt;&lt;node&gt;&lt;/span&gt;&lt;span class=\"classname\"&gt;r&lt;/span&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_unescape_escaped_closing_bracket_in_menu_macro",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:Preferences[Compile [on\\] Save]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Preferences</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Compile [on] Save</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_multiple_menu_macros_in_same_line",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:File[] and menu:Edit[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><b class=\"menuref\">File</b> and <b class=\"menuref\">Edit</b></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_using_macro_sytnax",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:File[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><b class=\"menuref\">File</b></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_in_submenu_using_macro_syntax",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:Tools[Project &gt; Build]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_in_submenu_using_inline_syntax",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "\"Tools &gt; Project &gt; Build\""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.unescapes_XML_entities",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "< &quot; &there4; &#34; &#x22; >"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt; &quot; &there4; &#34; &#x22; &gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.replaces_arrows",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "<- -> <= => \\<- \\-> \\<= \\=>"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8592; &#8594; &#8656; &#8658; &lt;- -&gt; &lt;= =&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.replaces_punctuation",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "John's Hideout is the Whites`' place... foo\\'bar"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>John&#8217;s Hideout is the Whites&#8217; place&#8230;&#8203; foo'bar</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "`'Twas the night"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8217;Twas the night</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "a `'57 Chevy!"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>a &#8217;57 Chevy!</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the whites`' place"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the whites&#8217; place</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-4",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the whites`'."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the whites&#8217;.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-5",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the whites`'--where the wild things are"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the whites&#8217;--where the wild things are</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-6",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the whites`'",
+      "have"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the whites&#8217;",
+      "have</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-7",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "It's Mary`'s little lamb."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s Mary&#8217;s little lamb.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-8",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "consecutive single quotes '' are not modified"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>consecutive single quotes '' are not modified</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-9",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "he is 6' tall"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>he is 6' tall</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.should_replace_right_single_quote_marks-10",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>`'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.preserves_entity_references",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "&amp; &#169; &#10004; &#128512; &#x2022; &#x1f600;"
+    ],
+    "main": [
+      "&amp; &#169; &#10004; &#128512; &#x2022; &#x1f600;"
+    ]
+  },
+  {
+    "name": "Replacements.only_preserves_named_entities_with_two_or_more_letters",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "&amp; &a; &gt;"
+    ],
+    "main": [
+      "&amp; &amp;a; &gt;"
+    ]
+  },
+  {
+    "name": "Replacements.replaces_dashes_between_multibyte_word_characters",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "富--巴"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>富&#8212;&#8203;巴</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.replaces_dashes",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "-- foo foo--bar foo\\--bar foo -- bar foo \\-- bar",
+      "stuff in between",
+      "-- foo",
+      "stuff in between",
+      "foo --",
+      "stuff in between",
+      "foo --"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8201;&#8212;&#8201;foo foo&#8212;&#8203;bar foo--bar foo&#8201;&#8212;&#8201;bar foo -- bar",
+      "stuff in between&#8201;&#8212;&#8201;foo",
+      "stuff in between",
+      "foo&#8201;&#8212;&#8201;stuff in between",
+      "foo&#8201;&#8212;&#8201;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Replacements.replaces_marks",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "(C) (R) (TM) \\(C) \\(R) \\(TM)"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#169; &#174; &#8482; (C) (R) (TM)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_should_be_interpreted_as_an_icon_if_icons_are_enabled",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "icons": ""
+      }
+    },
+    "source": [
+      "icon:github[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><img src=\"./images/icons/github.png\" alt=\"github\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "doc.writer@asciidoc.org"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "author+website@4fs.no"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:author+website@4fs.no\">author+website@4fs.no</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "john@domain.uk.co"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:john@domain.uk.co\">john@domain.uk.co</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-4",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "name@somewhere.else.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:name@somewhere.else.com\">name@somewhere.else.com</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-5",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "joe_bloggs@mail_server.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:joe_bloggs@mail_server.com\">joe_bloggs@mail_server.com</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-6",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "joe-bloggs@mail-server.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:joe-bloggs@mail-server.com\">joe-bloggs@mail-server.com</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-7",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "joe.bloggs@mail.server.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:joe.bloggs@mail.server.com\">joe.bloggs@mail.server.com</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-8",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "FOO@BAR.COM"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:FOO@BAR.COM\">FOO@BAR.COM</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_addresses-9",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "docs@writing.ninja"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:docs@writing.ninja\">docs@writing.ninja</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.normal_substitutions_are_performed_on_an_index_term_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "indexterm:[*Tigers*]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.normal_substitutions_are_performed_on_an_index_term_macro-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((*Tigers*)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_externalized_footnote_macro_may_contain_text_formatting",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      ":fn-disclaimer: pass:q[footnote:[Only available with an _active_ subscription.]]",
+      "",
+      "You can download patches from the production page.{fn-disclaimer}"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>You can download patches from the production page.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Only available with an <em>active</em> subscription.",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>You can download patches from the production page.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Only available with an <em>active</em> subscription.",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_text_and_link_should_be_interpreted_as_a_linked_image_with_alt_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger, link=\"http://en.wikipedia.org/wiki/Tiger\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.footnotes_in_headings_are_expected_to_be_numbered_out_of_sequence",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "== Section 1",
+      "",
+      "para.footnote:[first footnote]",
+      "",
+      "== Section 2footnote:[second footnote]",
+      "",
+      "para.footnote:[third footnote]"
+    ],
+    "main": [
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_1\">Section 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>para.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_section_21\">Section 2<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>para.<sup class=\"footnote\">[<a id=\"_footnoteref_2\" class=\"footnote\" href=\"#_footnotedef_2\" title=\"View footnote.\">2</a>]</sup></p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. second footnote",
+      "</div>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. first footnote",
+      "</div>",
+      "<div class=\"footnote\" id=\"_footnotedef_2\">",
+      "<a href=\"#_footnoteref_2\">2</a>. third footnote",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_should_be_interpreted_as_a_font_based_icon_when_icons_font",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "icons": "font"
+      }
+    },
+    "source": [
+      "icon:github[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><i class=\"fa fa-github\"></i></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_resolve_an_escaped_attribute_in_link_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://google.com[\\{google_homepage}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://google.com\">{google_homepage}</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_resolve_an_escaped_attribute_in_link_text-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "link:http://google.com?q=,[\\{google_homepage}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://google.com?q=,\">{google_homepage}</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_replace_underscore_and_hyphen_with_space_in_generated_alt_text_for_an_inline_image",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger-with-family_1.png[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger-with-family_1.png\" alt=\"tiger with family 1\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_text_containing_escaped_square_bracket_should_be_interpreted_as_an_image_with_alt_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[[Another\\] Tiger]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"[Another] Tiger\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_split_index_terms_on_commas_inside_of_quoted_terms",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Tigers are big, scary cats.",
+      "indexterm:[Tigers, \"[Big\\],",
+      "scary cats\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Tigers are big, scary cats.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_split_index_terms_on_commas_inside_of_quoted_terms-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Tigers are big, scary cats.",
+      "(((Tigers, \"[Big],",
+      "scary cats\")))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Tigers are big, scary cats.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.using_a_footnoteref_macro_should_generate_a_warning_when_compat_mode_is_not_enabled",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Sentence text.footnoteref:[fn1,Commentary on this sentence.]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text.<sup class=\"footnote\" id=\"_footnote_fn1\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Commentary on this sentence.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_followed_by_a_semi_colon_may_contain_a_plain_URL",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the JLine footnote:[https://github.com/jline/jline2];",
+      "library."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the JLine <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>;",
+      "library.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. <a href=\"https://github.com/jline/jline2\" class=\"bare\">https://github.com/jline/jline2</a>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_detect_a_block_image_macro_found_inline",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Not an inline image macro image::tiger.png[]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Not an inline image macro image::tiger.png[].</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_propagate_id_attribute_on_inline_image",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:ruby.png[Ruby logo,id=ruby-logo] is the Ruby logo"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"ruby-logo\" class=\"image\"><img src=\"ruby.png\" alt=\"Ruby logo\"></span> is the Ruby logo</p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"ruby.png\" alt=\"Ruby logo\"></span> is the Ruby logo</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_with_a_size_should_be_interpreted_as_a_font_based_icon_with_a_size_when_icons_font",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "icons": "font"
+      }
+    },
+    "source": [
+      "icon:github[4x]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><i class=\"fa fa-github fa-4x\"></i></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.rel_noopener_should_be_added_to_an_image_with_a_link_that_targets_the__blank_window",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger,link=http://en.wikipedia.org/wiki/Tiger,window=_blank]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" target=\"_blank\" rel=\"noopener\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_encode_special_characters_in_alt_text_of_inline_image",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "image:tiger-roar.png[A tiger's \"roar\" is < a bear's \"growl\"]"
+    ],
+    "main": [
+      "<span class=\"image\"><img src=\"tiger-roar.png\" alt=\"A tiger&#8217;s &quot;roar&quot; is &lt; a bear&#8217;s &quot;growl&quot;\"></span>"
+    ]
+  },
+  {
+    "name": "Macros.a_mailto_macro_with_text_should_be_interpreted_as_a_mailto_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "mailto:doc.writer@asciidoc.org[Doc Writer]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org\">Doc Writer</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_image_macro_with_SVG_image_and_text_should_be_interpreted_as_an_image_with_alt_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.svg[Tiger]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.svg\" alt=\"Tiger\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_2_macro_should_be_registered_as_an_index_reference_and_retain_term_inline",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The indexterm2:[tiger] (Panthera tigris) is the largest cat species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_2_macro_should_be_registered_as_an_index_reference_and_retain_term_inline-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The ((tiger)) (Panthera tigris) is the largest cat species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.inline_footnote_macro_can_be_used_to_define_and_reference_a_footnote_reference",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "You can download the software from the product page.footnote:sub[Option only available if you have an active subscription.]",
+      "",
+      "You can also file a support request.footnote:sub[]",
+      "",
+      "If all else fails, you can give us a call.footnoteref:[sub]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>You can download the software from the product page.<sup class=\"footnote\" id=\"_footnote_sub\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>You can also file a support request.<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>If all else fails, you can give us a call.<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Option only available if you have an active subscription.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_match_an_inline_image_macro_if_target_contains_a_space_character",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Beware of the image:big cats.png[] around here."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Beware of the <span class=\"image\"><img src=\"big%20cats.png\" alt=\"big cats\"></span> around here.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_resolve_an_inline_footnote_macro_missing_both_id_and_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The footnote:[] macro can be used for defining and referencing footnotes.",
+      "",
+      "The footnoteref:[] macro is now deprecated."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The footnote:[] macro can be used for defining and referencing footnotes.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>The footnoteref:[] macro is now deprecated.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.rel_noopener_should_be_added_to_an_image_with_a_link_that_targets_a_named_window_when_the_noopener_option_is_set",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger,link=http://en.wikipedia.org/wiki/Tiger,window=name,opts=noopener]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" target=\"name\" rel=\"noopener\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_raw_url_with_attribute_as_text_should_be_interpreted_as_a_link_with_resolved_attribute",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://google.com[{google_homepage}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://google.com\">{google_homepage}</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_only_escape_enclosing_brackets_if_concealed_index_term_is_preceded_by_a_backslash",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "National Institute of Science and Technology \\(((NIST)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>National Institute of Science and Technology (NIST)</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_image_macro_with_an_SVG_image_should_not_use_an_object_element_when_safe_mode_is_secure",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "images"
+      }
+    },
+    "source": [
+      "image:tiger.svg[Tiger,opts=interactive]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"images/tiger.svg\" alt=\"Tiger\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_with_rotate_should_be_interpreted_as_a_rotated_font_based_icon_when_icons_font",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "icons": "font"
+      }
+    },
+    "source": [
+      "icon:shield[fw,rotate=90]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><i class=\"fa fa-shield fa-fw fa-rotate-90\"></i></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_escaped_closing_square_bracket_in_a_footnote_should_be_unescaped_when_converted",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "footnote:[a \\] b]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. a ] b",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_inline_image_macro_with_a_float_attribute_should_be_interpreted_as_a_floating_image",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:http://example.com/images/tiger.png[tiger, float=\"right\"] Beware of the tigers!"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image right\"><img src=\"http://example.com/images/tiger.png\" alt=\"tiger\"></span> Beware of the tigers!</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_image_macro_with_an_interactive_SVG_image_and_alt_text_should_be_converted_to_an_object_element",
+    "options": {
+      "safe": 10,
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "images"
+      }
+    },
+    "source": [
+      "image:tiger.svg[Tiger,opts=interactive]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><object type=\"image/svg+xml\" data=\"images/tiger.svg\"><span class=\"alt\">Tiger</span></object></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnoteref_macro_with_id_and_multi_line_text_should_be_registered_and_output_as_a_footnote_without_newlines",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Sentence text footnoteref:[ex1, An example footnote",
+      "with wrapped text.]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text <sup class=\"footnote\" id=\"_footnote_ex1\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote with wrapped text.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_address_containing_an_ampersand",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "bert&ernie@sesamestreet.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:bert&amp;ernie@sesamestreet.com\">bert&amp;ernie@sesamestreet.com</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_text_and_link_to_self_should_be_interpreted_as_a_self_referencing_image_with_alt_text",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "img"
+      }
+    },
+    "source": [
+      "image:tiger.png[Tiger, link=self]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"img/tiger.png\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"self\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_escape_visible_index_term_if_preceded_by_a_backslash",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The \\((tiger)) (Panthera tigris) is the largest \\((cat)) species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The ((tiger)) (Panthera tigris) is the largest ((cat)) species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_macro_with_primary_secondary_and_tertiary_terms_should_be_registered_as_an_index_reference",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "indexterm:[Big cats,Tigers , Panthera tigris]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_macro_with_primary_secondary_and_tertiary_terms_should_be_registered_as_an_index_reference-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((Big cats,Tigers , Panthera tigris)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_footnote_macro_should_be_registered_and_output_as_a_footnote_without_newline",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Sentence text footnote:[An example footnote",
+      "with wrapped text.]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote with wrapped text.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_macro_with_a_primary_term_should_be_registered_as_an_index_reference",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "indexterm:[Tigers]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_macro_with_a_primary_term_should_be_registered_as_an_index_reference-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((Tigers)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_link_macro_should_be_interpreted_as_a_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "link:/home.html[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"/home.html\" class=\"bare\">/home.html</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.registers_multiple_index_term_2_macros",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The ((tiger)) (Panthera tigris) is the largest ((cat)) species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_mangle_icon_with_link_if_icons_are_disabled",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "icon:github[link=https://github.com]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><a class=\"image\" href=\"https://github.com\">[github&#93;</a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_prepend_value_of_imagesdir_attribute_to_inline_image_target_if_target_is_absolute_path",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "./images"
+      }
+    },
+    "source": [
+      "Beware of the image:/tiger.png[tiger]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Beware of the <span class=\"image\"><img src=\"/tiger.png\" alt=\"tiger\"></span>.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_link_macro_with_text_should_be_interpreted_as_a_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "link:/home.html[Home]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"/home.html\">Home</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_image_macro_with_an_interactive_SVG_image_fallback_and_alt_text_should_be_converted_to_an_object_element",
+    "options": {
+      "safe": 10,
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "images"
+      }
+    },
+    "source": [
+      "image:tiger.svg[Tiger,fallback=tiger.png,opts=interactive]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><object type=\"image/svg+xml\" data=\"images/tiger.svg\"><img src=\"images/tiger.png\" alt=\"Tiger\"></object></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_unresolved_footnote_reference_should_produce_a_warning_message_and_output_fallback_text_in_red",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Sentence text.footnote:ex1[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text.<sup class=\"footnoteref red\" title=\"Unresolved footnote reference.\">[ex1]</sup></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_mangle_icon_inside_link_if_icons_are_disabled",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "https://github.com[icon:github[] GitHub]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com\"><span class=\"icon\">[github&#93;</span> GitHub</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_raw_url_with_text_should_be_interpreted_as_a_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://google.com[Google",
+      "Homepage]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://google.com\">Google",
+      "Homepage</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_text_should_be_interpreted_as_an_image_with_alt_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_a_plain_URL",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "the JLine footnote:[https://github.com/jline/jline2]",
+      "library."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>the JLine <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>",
+      "library.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. <a href=\"https://github.com/jline/jline2\" class=\"bare\">https://github.com/jline/jline2</a>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_mailto_macro_with_subject_and_body_only_should_use_e_mail_as_text",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "mailto:doc.writer@asciidoc.org[,Pull request,Please accept my pull request]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request&amp;body=Please%20accept%20my%20pull%20request\">doc.writer@asciidoc.org</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_parse_multiple_footnote_references_in_a_single_line",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "notable text.footnote:id[about this [text\\]], footnote:id[], footnote:id[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>notable text.<sup class=\"footnote\" id=\"_footnote_id\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>, <sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>, <sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. about this [text]",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_raw_url_should_be_interpreted_as_a_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://google.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://google.com\" class=\"bare\">http://google.com</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_with_flip_should_be_interpreted_as_a_flipped_font_based_icon_when_icons_font",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "icons": "font"
+      }
+    },
+    "source": [
+      "icon:shield[fw,flip=horizontal]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\"><i class=\"fa fa-shield fa-fw fa-flip-horizontal\"></i></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_should_be_interpreted_as_an_image",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"tiger\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_raw_url_with_text_should_be_interpreted_as_a_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://google.com[Google]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://google.com\">Google</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_escaped_raw_url_should_not_be_interpreted_as_a_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\http://google.com"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>http://google.com</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_register_footnote_with_id_and_text_if_id_already_registered",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ":fn-notable-text: footnote:id[about this text]",
+      "",
+      "notable text.{fn-notable-text}",
+      "",
+      "more notable text.{fn-notable-text}"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>notable text.<sup class=\"footnote\" id=\"_footnote_id\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more notable text.<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. about this text",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_use_the_imagesdir_attribute_defined_on_image_macro_when_resolving_image_path",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ":imagesdir: images",
+      "",
+      "Great job! image:rainbow.png[imagesdir=stickers]",
+      "'''"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Great job! <span class=\"image\"><img src=\"stickers/rainbow.png\" alt=\"rainbow\"></span>",
+      "'''</p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p>Great job! <span class=\"image\"><img src=\"images/rainbow.png\" alt=\"rainbow\"></span>",
+      "'''</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_match_an_inline_image_macro_if_target_contains_a_newline_character",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Fear not. There are no image:big",
+      "cats.png[] around here."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Fear not. There are no image:big",
+      "cats.png[] around here.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_should_output_alt_text_if_icons_are_disabled_and_alt_is_given",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "icon:github[alt=\"GitHub\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\">[GitHub&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_index_term_2_macro_should_be_compacted_and_registered_as_an_index_reference_and_retain_term_inline",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The indexterm2:[ panthera",
+      "tigris ] is the largest cat species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The panthera tigris is the largest cat species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_index_term_2_macro_should_be_compacted_and_registered_as_an_index_reference_and_retain_term_inline-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The (( panthera",
+      "tigris )) is the largest cat species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The panthera tigris is the largest cat species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.inline_footnote_macro_can_define_a_numeric_id_without_conflicting_with_auto_generated_ID",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "You can download the software from the product page.footnote:1[Option only available if you have an active subscription.]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>You can download the software from the product page.<sup class=\"footnote\" id=\"_footnote_1\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Option only available if you have an active subscription.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_a_link_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Share your code. footnote:[https://github.com[GitHub]]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Share your code. <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. <a href=\"https://github.com\">GitHub</a>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_should_be_interpreted_as_alt_text_if_icons_are_disabled",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "icon:github[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon\">[github&#93;</span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_match_an_inline_image_macro_if_target_begins_or_ends_with_space_character",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Fear not. There are no image: big cats.png[] around here."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Fear not. There are no image: big cats.png[] around here.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_match_an_inline_image_macro_if_target_begins_or_ends_with_space_character-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Fear not. There are no image:big cats.png [] around here."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Fear not. There are no image:big cats.png [] around here.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_an_xref_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "text footnote:[xref:_install[install]]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>text <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. <a href=\"#_install\">install</a>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_escape_concealed_index_term_if_second_bracket_is_preceded_by_a_backslash",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "National Institute of Science and Technology (\\((NIST)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>National Institute of Science and Technology (((NIST)))</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_index_term_macro_with_round_bracket_syntax_may_contain_round_brackets_in_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((Tiger (Panthera tigris))))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_comma_separated_list_of_links_should_not_include_commas_in_links",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "http://foo.com, http://bar.com, http://example.org"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://foo.com\" class=\"bare\">http://foo.com</a>, <a href=\"http://bar.com\" class=\"bare\">http://bar.com</a>, <a href=\"http://example.org\" class=\"bare\">http://example.org</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_recognize_inline_email_address_surrounded_by_angle_brackets",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "<doc.writer@asciidoc.org>"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&lt;<a href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</a>&gt;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_index_term_macro_should_be_compacted_and_registered_as_an_index_reference",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "indexterm:[Panthera",
+      "tigris]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_index_term_macro_should_be_compacted_and_registered_as_an_index_reference-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((Panthera",
+      "tigris)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_index_term_macro_with_square_bracket_syntax_may_contain_square_brackets_in_term",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "indexterm:[Tiger [Panthera tigris\\]]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_inline_image_macro_with_a_url_target_should_be_interpreted_as_an_image",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Beware of the image:http://example.com/images/tiger.png[tiger]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Beware of the <span class=\"image\"><img src=\"http://example.com/images/tiger.png\" alt=\"tiger\"></span>.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_an_escaped_backslash",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "footnote:[\\]]",
+      "footnote:[a \\] b]",
+      "footnote:[a \\]\\] b]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>",
+      "<sup class=\"footnote\">[<a id=\"_footnoteref_2\" class=\"footnote\" href=\"#_footnotedef_2\" title=\"View footnote.\">2</a>]</sup>",
+      "<sup class=\"footnote\">[<a id=\"_footnoteref_3\" class=\"footnote\" href=\"#_footnotedef_3\" title=\"View footnote.\">3</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. ]",
+      "</div>",
+      "<div class=\"footnote\" id=\"_footnotedef_2\">",
+      "<a href=\"#_footnoteref_2\">2</a>. a ] b",
+      "</div>",
+      "<div class=\"footnote\" id=\"_footnotedef_3\">",
+      "<a href=\"#_footnoteref_3\">3</a>. a ]] b",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_mailto_macro_should_be_interpreted_as_a_mailto_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "mailto:doc.writer@asciidoc.org[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_increment_index_of_subsequent_footnote_macros",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Sentence text footnote:[An example footnote.]. Sentence text footnote:[Another footnote.]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>. Sentence text <sup class=\"footnote\">[<a id=\"_footnoteref_2\" class=\"footnote\" href=\"#_footnotedef_2\" title=\"View footnote.\">2</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
+      "</div>",
+      "<div class=\"footnote\" id=\"_footnotedef_2\">",
+      "<a href=\"#_footnoteref_2\">2</a>. Another footnote.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_not_prepend_value_of_imagesdir_attribute_to_inline_image_target_if_target_is_url",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "./images"
+      }
+    },
+    "source": [
+      "Beware of the image:http://example.com/images/tiger.png[tiger]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Beware of the <span class=\"image\"><img src=\"http://example.com/images/tiger.png\" alt=\"tiger\"></span>.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.index_term_2_macro_with_round_bracket_syntax_should_not_interfere_with_index_term_macro_with_round_bracket_syntax",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The ((panthera tigris)) is the largest cat species.",
+      "(((Big cats,Tigers)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The panthera tigris is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_mailto_macro_supports_id_and_role_attributes",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "mailto:doc.writer@asciidoc.org[,id=contact,role=icon]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org\" id=\"contact\" class=\"icon\">doc.writer@asciidoc.org</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_text_and_dimensions_should_be_interpreted_as_an_image_with_alt_text_and_dimensions",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger, 200, 100]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\" width=\"200\" height=\"100\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnoteref_macro_with_id_and_single_line_text_should_be_registered_and_output_as_a_footnote",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Sentence text footnoteref:[ex1, An example footnote.]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text <sup class=\"footnote\" id=\"_footnote_ex1\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_ignore_escaped_inline_email_address",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\doc.writer@asciidoc.org"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>doc.writer@asciidoc.org</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_mailto_macro_with_text_subject_and_body_should_be_interpreted_as_a_mailto_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "mailto:doc.writer@asciidoc.org[Doc Writer, Pull request, Please accept my pull request]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request&amp;body=Please%20accept%20my%20pull%20request\">Doc Writer</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_multi_line_image_macro_with_text_and_dimensions_should_be_interpreted_as_an_image_with_alt_text_and_dimensions",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Another",
+      "Awesome",
+      "Tiger, 200,",
+      "100]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Another Awesome Tiger\" width=\"200\" height=\"100\"></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.an_icon_macro_with_a_role_and_title_should_be_interpreted_as_a_font_based_icon_with_a_class_and_title_when_icons_font",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "icons": "font"
+      }
+    },
+    "source": [
+      "icon:heart[role=\"red\", title=\"Heart me\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"icon red\"><i class=\"fa fa-heart\" title=\"Heart me\"></i></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_footnote_macro_should_be_registered_and_output_as_a_footnote",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Sentence text footnote:[An example footnote.]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_an_anchor_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "text footnote:[a [[b]] [[c\\]\\] d]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>text <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. a <a id=\"b\"></a> [[c]] d",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.inline_footnote_macro_can_define_an_id_that_uses_any_word_characters_in_Unicode",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "L'origine du mot forêt{blank}footnote:forêt[un massif forestier] est complexe.",
+      "",
+      "Qu'est-ce qu'une forêt ?{blank}footnote:forêt[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>L&#8217;origine du mot forêt<sup class=\"footnote\" id=\"_footnote_forêt\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup> est complexe.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Qu&#8217;est-ce qu&#8217;une forêt ?<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. un massif forestier",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.rel_nofollow_should_be_added_to_an_image_with_a_link_when_the_nofollow_option_is_set",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger,link=http://en.wikipedia.org/wiki/Tiger,opts=nofollow]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" rel=\"nofollow\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_can_be_directly_adjacent_to_preceding_word",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Sentence textfootnote:[An example footnote.]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_mailto_macro_with_text_and_subject_should_be_interpreted_as_a_mailto_link",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "mailto:doc.writer@asciidoc.org[Doc Writer, Pull request]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request\">Doc Writer</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_be_able_to_reference_a_bibliography_entry_in_a_footnote",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Choose a design pattern.footnote:[See <<gof>> to find a collection of design patterns.]",
+      "",
+      "[bibliography]",
+      "== Bibliography",
+      "",
+      "* [[[gof]]] Erich Gamma, et al. _Design Patterns: Elements of Reusable Object-Oriented Software._ Addison-Wesley. 1994."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Choose a design pattern.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_bibliography\">Bibliography</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist bibliography\">",
+      "<ul class=\"bibliography\">",
+      "<li>",
+      "<p><a id=\"gof\"></a>[gof] Erich Gamma, et al. <em>Design Patterns: Elements of Reusable Object-Oriented Software.</em> Addison-Wesley. 1994.</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. See <a href=\"#gof\">[gof]</a> to find a collection of design patterns.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_a_shorthand_xref",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "text footnote:[&lt;&lt;_install,install&gt;&gt;]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>text <sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. <a href=\"#_install\">install</a>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.registers_multiple_index_term_macros",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((Tigers)))",
+      "(((Animals,Cats)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnote_macro_may_contain_text_formatting",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "You can download patches from the product page.footnote:[Only available with an _active_ subscription.]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>You can download patches from the product page.<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup></p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. Only available with an <em>active</em> subscription.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.normal_substitutions_are_performed_on_an_index_term_2_macro",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The ((*tiger*)) (Panthera tigris) is the largest cat species."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The <strong>tiger</strong> (Panthera tigris) is the largest cat species.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_footnoteref_macro_with_id_should_refer_to_footnoteref_with_same_id",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "Sentence text footnoteref:[ex1, An example footnote.]. Sentence text footnoteref:[ex1]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Sentence text <sup class=\"footnote\" id=\"_footnote_ex1\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>. Sentence text <sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>.</p>",
+      "</div>",
+      "<div id=\"footnotes\">",
+      "<hr>",
+      "<div class=\"footnote\" id=\"_footnotedef_1\">",
+      "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.should_prepend_value_of_imagesdir_attribute_to_inline_image_target_if_target_is_relative_path",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "./images"
+      }
+    },
+    "source": [
+      "Beware of the image:tiger.png[tiger]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Beware of the <span class=\"image\"><img src=\"./images/tiger.png\" alt=\"tiger\"></span>.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_macro_with_primary_and_secondary_terms_should_be_registered_as_an_index_reference",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "indexterm:[Big cats, Tigers]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_index_term_macro_with_primary_and_secondary_terms_should_be_registered_as_an_index_reference-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The tiger (Panthera tigris) is the largest cat species.",
+      "(((Big cats, Tigers)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The tiger (Panthera tigris) is the largest cat species.",
+      "</p>",
+      "</div>"
+    ]
+  }
+]

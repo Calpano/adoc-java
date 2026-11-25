@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 983 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,701 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -23,11 +23,14 @@ What works today:
 * splice-based editing: replacing one block rewrites only that block
 * an ASG projection validated against the *normative* `asg/schema.json`, and a TCK
   adapter jar that speaks the harness's wire protocol
-* an HTML converter: nested sections with generated ids, admonitions, tables, roles,
-  and a standalone-page mode — held still by golden files
+* *Asciidoctor's HTML, byte for byte*: a port of Asciidoctor in `adoc-asciidoctor`, which tracks its
+  `main` branch and matches it on all 2,338 documents of the corpus made from its test suite
+* an HTML converter for what the Eclipse specification describes: nested sections with generated ids, admonitions in both spellings, a byline,
+  links to other documents, tables, roles, and a standalone-page mode — held still by golden files
+* sanitized passthrough: HTML for documents that are not trusted, with no scripts in it
 * tables: columns, spans, cell styles, the psv/csv/dsv/tsv formats and nested tables,
   read once and used by both the graph and the HTML — and checked against Asciidoctor
-  itself, which agrees on all 24 cases we ask it about
+  itself, which agrees on all 24 cases we ask it about, as it does on headers, references and admonition labels
 * an inline parser: spans, cross references, macros, passthroughs, escapes,
   attribute references — span-annotated, and rendered to both ASG and HTML
 * a processing phase: attribute substitution, `ifdef` / `ifndef` / `ifeval`,
@@ -66,7 +69,9 @@ $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
 ----
 
 `-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
-locations in the JSON, `--standalone` makes a whole HTML page. Exit status is 0 when the document
+locations in the JSON, `--standalone` makes a whole HTML page. `--sanitize` keeps scripts out of the
+HTML, for input you do not trust, and reads no files. `--profile eclipse` renders what the Eclipse
+specification describes instead of what Asciidoctor does. Exit status is 0 when the document
 came out, 1 when it could not, 2 when the command line was wrong.
 
 .Run the corpus sweep over any pile of AsciiDoc
@@ -101,7 +106,8 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |`adoc-parser` |Scannerless recursive-descent parser, block and inline. Never discards input. Hosts the processing phase, which resolves a parsed document into a second one.
 |`adoc-generator` |Model to `.adoc`, by splicing or by rendering.
 |`adoc-asg` |Projection onto the official ASG. The only code allowed to drop information.
-|`adoc-html` |Model to HTML. Nothing depends on it.
+|`adoc-html` |Model to HTML, for the `eclipse` profile.
+|`adoc-asciidoctor` |AsciiDoc to HTML exactly as Asciidoctor does it. A parser of its own.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

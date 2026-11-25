@@ -6,8 +6,8 @@
 
 Somebody else's work, kept here to read and to test against.
 
-Nothing in the two directories beside this file was written here, and nothing here should be edited.
-They are copies of the Eclipse AsciiDoc Language project, which is what this project is an
+Nothing in the directories beside this file was written here, and nothing here should be edited.
+`asciidoctor` is a corpus made from Asciidoctor's tests, with a README of its own. The other two are copies of the Eclipse AsciiDoc Language project, which is what this project is an
 implementation of.
 
 [[what]]

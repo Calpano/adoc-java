@@ -1,0 +1,17 @@
+[
+  {
+    "name": "PreprocessorReader_should_invoke_or_emulate_Reader_initializer",
+    "source": [
+      "first line",
+      "second line",
+      "third line"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line",
+      "second line",
+      "third line</p>",
+      "</div>"
+    ]
+  }
+]

@@ -1,0 +1,2819 @@
+[
+  {
+    "name": "BasicStyling.unconstrained_quotes",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "A *BOLD* word.  An _italic_ word.  A `mono` word.  ^superscript!^ and some ~subscript~."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>A <strong>BOLD</strong> word.  An <em>italic</em> word.  A <code>mono</code> word.  <sup>superscript!</sup> and some <sub>subscript</sub>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>A <strong>BOLD</strong> word.  An <em>italic</em> word.  A <code>mono</code> word.  <sup>superscript!</sup> and some <sub>subscript</sub>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "BasicStyling.unconstrained_quotes-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "**B**__I__++M++[role]++M++"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><strong>B</strong><em>I</em><code>M</code><code class=\"role\">M</code></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><strong>B</strong><em>I</em><code>M</code><code class=\"role\">M</code></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "BasicStyling.unconstrained_quotes-3",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "**B**__I__``M``[role]``M``"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><strong>B</strong><em>I</em><code>M</code><code class=\"role\">M</code></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><strong>B</strong><em>I</em><code>M</code><code class=\"role\">M</code></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "BasicStyling.nested_styles",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Winning *big _time_* in the +city *boyeeee*+."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Winning <strong>big <em>time</em></strong> in the <code>city <strong>boyeeee</strong></code>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Winning <strong>big <em>time</em></strong> in the <code>city <strong>boyeeee</strong></code>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "BasicStyling.nested_styles-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Winning *big _time_* in the `city *boyeeee*`."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Winning <strong>big <em>time</em></strong> in the <code>city <strong>boyeeee</strong></code>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Winning <strong>big <em>time</em></strong> in the <code>city <strong>boyeeee</strong></code>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "BasicStyling.should_format_Asian_characters_as_words",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "bold *要* bold"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>bold <strong>要</strong> bold</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "BasicStyling.should_format_Asian_characters_as_words-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "bold *素* bold"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>bold <strong>素</strong> bold</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "BasicStyling.should_format_Asian_characters_as_words-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "bold *要素* bold"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>bold <strong>要素</strong> bold</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "BasicStyling.passthrough",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "This is +passed through+."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is passed through.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is passed through.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "BasicStyling.passthrough-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "This is +passed through and monospaced+."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is <code>passed through and monospaced</code>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is <code>passed through and monospaced</code>.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "multiple_double_quoted_text_on_a_single_line",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "``Our business is constantly changing'' or ``We need faster time to market.''"
+    ],
+    "main": [
+      "&#8220;Our business is constantly changing&#8221; or &#8220;We need faster time to market.&#8221;"
+    ]
+  },
+  {
+    "name": "multiple_double_quoted_text_on_a_single_line-2",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "\"`Our business is constantly changing`\" or \"`We need faster time to market.`\""
+    ],
+    "main": [
+      "&#8220;Our business is constantly changing&#8221; or &#8220;We need faster time to market.&#8221;"
+    ]
+  },
+  {
+    "name": "emphasized_text_at_end_of_line",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "This library is _awesome_"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This library is <em>awesome</em></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This library is <em>awesome</em></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "line_breaks",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Well this is +",
+      "just fine and dandy, isn't it?"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Well this is<br>",
+      "just fine and dandy, isn&#8217;t it?</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Well this is<br>",
+      "just fine and dandy, isn&#8217;t it?</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "proper_encoding_to_handle_utf8_characters_in_document_using_html_backend",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "",
+      "https://github.com/foo-users/foo",
+      "へと `vicmd` キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      "",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      "",
+      "== Überschrift",
+      "",
+      "* Codierungen sind verrückt auf älteren Versionen von Ruby"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Überschrift</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com/foo-users/foo\" class=\"bare\">https://github.com/foo-users/foo</a>",
+      "へと <code>vicmd</code> キーマップを足してみている試み、",
+      "アニメーションgifです。</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_überschrift\">Überschrift</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Codierungen sind verrückt auf älteren Versionen von Ruby</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Überschrift</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com/foo-users/foo\" class=\"bare\">https://github.com/foo-users/foo</a>",
+      "へと <code>vicmd</code> キーマップを足してみている試み、",
+      "アニメーションgifです。</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_überschrift\">Überschrift</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Codierungen sind verrückt auf älteren Versionen von Ruby</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "emphasized_text_using_underscore_characters",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "An _emphatic_ no"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An <em>emphatic</em> no</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An <em>emphatic</em> no</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "emphasized_text_at_beginning_of_line",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "_drop_ it"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><em>drop</em> it</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><em>drop</em> it</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "proper_encoding_to_handle_utf8_characters_in_embedded_document_using_html_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "",
+      "https://github.com/foo-users/foo",
+      "へと `vicmd` キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      "",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      "",
+      "== Überschrift",
+      "",
+      "* Codierungen sind verrückt auf älteren Versionen von Ruby"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com/foo-users/foo\" class=\"bare\">https://github.com/foo-users/foo</a>",
+      "へと <code>vicmd</code> キーマップを足してみている試み、",
+      "アニメーションgifです。</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_überschrift\">Überschrift</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Codierungen sind verrückt auf älteren Versionen von Ruby</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "emphasized_text_with_single_quote_using_apostrophe_characters",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "It's 'Johnny's' phone"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s <em>Johnny&#8217;s</em> phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s <em>Johnny&#8217;s</em> phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "emphasized_text_with_single_quote_using_apostrophe_characters-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "It's 'Johnny's' phone"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s 'Johnny&#8217;s' phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s 'Johnny&#8217;s' phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "plus_characters_inside_single_plus_passthrough",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "+++"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>+</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "plus_characters_inside_single_plus_passthrough-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "++=+"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>+=</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "escaped_single_quote_is_restored_as_single_quote",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Let\\'s do it!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Let's do it!</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Let's do it!</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "single_and_double_quoted_text",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "``Where?,'' she said, flipping through her copy of `The New Yorker.'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;Where?,&#8221; she said, flipping through her copy of &#8216;The New Yorker.&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "single_and_double_quoted_text-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\"`Where?,`\" she said, flipping through her copy of '`The New Yorker.`'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&#8220;Where?,&#8221; she said, flipping through her copy of &#8216;The New Yorker.&#8217;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "emphasized_text_across_line",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "_check it_"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><em>check it</em></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p><em>check it</em></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "backticks_and_straight_quotes_in_text",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "run `foo` 'dog'"
+    ],
+    "main": [
+      "run <code>foo</code> <em>dog</em>"
+    ]
+  },
+  {
+    "name": "backticks_and_straight_quotes_in_text-2",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "run `foo` 'dog'"
+    ],
+    "main": [
+      "run <code>foo</code> 'dog'"
+    ]
+  },
+  {
+    "name": "backticks_and_straight_quotes_in_text-3",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "run \\`foo` 'dog'"
+    ],
+    "main": [
+      "run `foo` 'dog'"
+    ]
+  },
+  {
+    "name": "backticks_and_straight_quotes_in_text-4",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "run '`foo` 'dog`'"
+    ],
+    "main": [
+      "run &#8216;foo` 'dog&#8217;"
+    ]
+  },
+  {
+    "name": "backticks_and_straight_quotes_in_text-5",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "run \\'`foo` 'dog\\`'"
+    ],
+    "main": [
+      "run '`foo` 'dog`'"
+    ]
+  },
+  {
+    "name": "plus_passthrough_escapes_entity_reference",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "+&#44;+"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>&amp;#44;</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "plus_passthrough_escapes_entity_reference-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "one++&#44;++two"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>one&amp;#44;two</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "unquoted_text",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "An #unquoted# word"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An <mark>unquoted</mark> word</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An <mark>unquoted</mark> word</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "unescape_escaped_single_quote_emphasis_in_compat_mode_only",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "A \\'single quoted string' example"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>A 'single quoted string' example</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "unescape_escaped_single_quote_emphasis_in_compat_mode_only-2",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "\\'single quoted string'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>'single quoted string'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "unescape_escaped_single_quote_emphasis_in_compat_mode_only-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "A \\'single quoted string' example"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>A \\'single quoted string' example</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "unescape_escaped_single_quote_emphasis_in_compat_mode_only-4",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "\\'single quoted string'"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>\\'single quoted string'</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "horizontal_rule",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "'''",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "escaped_text_markup",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "All your <em>inline</em> markup belongs to <strong>us</strong>!"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>All your &lt;em&gt;inline&lt;/em&gt; markup belongs to &lt;strong&gt;us&lt;/strong&gt;!</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>All your &lt;em&gt;inline&lt;/em&gt; markup belongs to &lt;strong&gt;us&lt;/strong&gt;!</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "- - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>- - -</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      " - - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>- - -</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "  - - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>- - -</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-4",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "   - - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>- - -</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-5",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "* * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>* * *</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-6",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      " * * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>* * *</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-7",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "  * * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>* * *</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-8",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "   * * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>* * *</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-9",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "_ _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>_ _ _ _</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-10",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      " _ _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>_ _ _ _</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-11",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "  _ _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>_ _ _ _</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-12",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "   _ _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>_ _ _ _</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-13",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "\t- - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>- -</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-14",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "    - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>- -</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-15",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "\t* * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>* *</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-16",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "    * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>* *</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-17",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "\t_ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>_ _ _</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules_negative_case-18",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by something that is not a horizontal rule...",
+      "",
+      "    _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by something that is not a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>_ _ _</pre>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "---",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      " ---",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "  ---",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-4",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "   ---",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-5",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "- - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-6",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      " - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-7",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "  - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-8",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "   - - -",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-9",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "***",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-10",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      " ***",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-11",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "  ***",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-12",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "   ***",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-13",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "* * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-14",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      " * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-15",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "  * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-16",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "   * * *",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-17",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "___",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-18",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      " ___",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-19",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "  ___",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-20",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "   ___",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-21",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "_ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-22",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      " _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-23",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "  _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "markdown_horizontal_rules-24",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "This line is separated by a horizontal rule...",
+      "",
+      "   _ _ _",
+      "",
+      "...from this line."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>This line is separated by a horizontal rule&#8230;&#8203;</p>",
+      "</div>",
+      "<hr>",
+      "<div class=\"paragraph\">",
+      "<p>&#8230;&#8203;from this line.</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "emphasized_text_with_escaped_single_quote_using_apostrophe_characters",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "compat-mode": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "It's 'Johnny\\'s' phone"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s <em>Johnny's</em> phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It&#8217;s <em>Johnny's</em> phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "emphasized_text_with_escaped_single_quote_using_apostrophe_characters-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "It\\'s 'Johnny\\'s' phone"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It's 'Johnny's' phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>It's 'Johnny's' phone</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  }
+]

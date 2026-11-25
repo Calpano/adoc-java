@@ -51,6 +51,13 @@ toc::[]
 | That behaviour on *undecided* questions does not drift by accident.
 | That the behaviour is correct -- by construction, nobody knows yet.
 
+| `AsciidoctorCorpusTest`
+| How much of our HTML is Asciidoctor's, byte for byte, over the documents of Asciidoctor's own test
+  suite, against its `main` branch and its latest release. What does not match yet is listed, and the
+  list can only get shorter. `scripts/sync-asciidoctor.sh` makes the corpus.
+| Extensions, custom converters, templates, server-side highlighters, DocBook and man pages, which
+  are left out of the corpus.
+
 | `AsciidoctorDiffTest`
 | That our reading of a table is Asciidoctor's reading of it, by running the real Asciidoctor and
   comparing. This is the only layer that checks the gold standard rather than a record of it.

@@ -68,7 +68,14 @@ class CliTest {
 
         Run html = run("html", file.toString());
         assertThat(html.status).isZero();
-        assertThat(html.out).contains("<table>").contains("Hello 2.0.");
+        assertThat(html.out)
+                .as("Asciidoctor's HTML")
+                .contains("<div class=\"paragraph\">\n<p>Hello 2.0.</p>\n</div>")
+                .contains("<table class=\"tableblock");
+        assertThat(run("html", "--profile", "eclipse", file.toString()).out)
+                .contains("<table>")
+                .contains("<p>Hello 2.0.</p>");
+        assertThat(run("html", "--profile", "other", file.toString()).status).isEqualTo(2);
         assertThat(run("html", "--standalone", file.toString()).out)
                 .as("a whole page, not a fragment")
                 .contains("<!DOCTYPE html>");
@@ -82,6 +89,33 @@ class CliTest {
         assertThat(run("html", "-awho=world", file.toString()).out)
                 .as("the joined spelling too")
                 .contains("world");
+    }
+
+    @Test
+    @DisplayName("--sanitize keeps a document's scripts out of the HTML")
+    void sanitize(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "++++\n<b>b</b><script>alert(1)</script>\n++++\n");
+        assertThat(run("html", file.toString()).out).contains("<script>");
+        assertThat(run("html", "--sanitize", "--standalone", file.toString()).out)
+                .contains("<b>b</b>")
+                .doesNotContain("alert");
+        assertThat(run("html", "--profile", "eclipse", "--sanitize", file.toString()).out)
+                .contains("<b>b</b>")
+                .doesNotContain("alert");
+        Path evil = write(dir, "= T</title><script>alert(1)</script>\n:docinfo: shared\n:description: \"><script>alert(2)</script>\n:stem:\n\n"
+                + "link:javascript:alert(3)[x] pass:[<img src=x onerror=alert(4)>]\n\ninclude::doc.adoc[]\n");
+        assertThat(run("html", "--sanitize", "--standalone", evil.toString()).out)
+                .doesNotContain("<script")
+                .doesNotContain("onerror")
+                .doesNotContain("javascript:");
+    }
+
+    @Test
+    @DisplayName("a document knows its own name, and attributes from outside reach its references")
+    void references(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "xref:doc.adoc#x[me] xref:other.adoc[it]\n");
+        assertThat(run("html", "-a", "relfilesuffix=/", file.toString()).out)
+                .contains("<p><a href=\"#x\">me</a> <a href=\"other/\">it</a></p>\n");
     }
 
     @Test

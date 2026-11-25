@@ -1,0 +1,2549 @@
+[
+  {
+    "name": "should_preserve_attrlist_when_replacing_include_directive_with_link_macro",
+    "source": [
+      "include::include-file.adoc[leveloffset=+1]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"include-file.adoc\" class=\"bare include\">include-file.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_selecting_lines_by_line_number",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[lines=1;3..4;6..-1]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "lines_attribute_takes_precedence_over_tags_attribute_in_include_directive",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[lines=1, tags=snippetA;snippetB]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line of included content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_warn_if_specified_tag_is_not_found_in_include_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[tag=no-such-tag]"
+    ],
+    "main": []
+  },
+  {
+    "name": "should_replace_include_directive_that_references_missing_file_with_message",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/no-such-file.adoc[]",
+      "",
+      "trailing content"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::fixtures/no-such-file.adoc[]</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::fixtures/no-such-file.adoc[]</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "should_escape_spaces_in_target_when_generating_link_from_include_directive",
+    "source": [
+      "include::foo bar baz.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"foo bar baz.adoc\" class=\"bare include\">foo bar baz.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "leveloffset_attribute_entries_should_be_added_to_content_if_leveloffset_attribute_is_specified",
+    "options": {
+      "safe": 1
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/main.adoc[]"
+    ],
+    "main": [
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>preamble</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_chapter_a\">Chapter A</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_skips_all_tagged_regions_except_ones_re_enabled_when_value_of_tags_attribute_is_negated_wildcard_followed_by_tag_name",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!*;init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_skips_all_tagged_regions_except_ones_re_enabled_when_value_of_tags_attribute_is_negated_wildcard_followed_by_tag_name-2",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**;!*;init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_skips_all_tagged_regions_when_value_of_tags_attribute_is_negated_wildcard",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!*]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_warn_if_unexpected_end_tag_is_found_in_included_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/unexpected-end-tag.adoc[tags=a]",
+      "++++"
+    ],
+    "main": [
+      "a"
+    ]
+  },
+  {
+    "name": "include_directive_selects_lines_inside_all_tags_except_tag_which_is_negated_when_value_of_tags_attribute_is_wildcard_followed_by_negated_tag",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class-enclosed.rb[tags=*;!init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_resolve_file_with_spaces_in_name",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_ignores_tags_attribute_when_empty",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/include-file.xml[tag=]",
+      "++++"
+    ],
+    "main": [
+      "<root>",
+      "  <!-- tag::snippet[] -->",
+      "  <snippet>content</snippet>",
+      "  <!-- end::snippet[] -->",
+      "</root>"
+    ]
+  },
+  {
+    "name": "include_directive_ignores_tags_attribute_when_empty-2",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/include-file.xml[tags=]",
+      "++++"
+    ],
+    "main": [
+      "<root>",
+      "  <!-- tag::snippet[] -->",
+      "  <snippet>content</snippet>",
+      "  <!-- end::snippet[] -->",
+      "</root>"
+    ]
+  },
+  {
+    "name": "unresolved_target_referenced_by_include_directive_is_skipped_when_optional_option_is_set",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/{no-such-file}[opts=optional]",
+      "",
+      "trailing content"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "should_only_strip_trailing_newlines_not_trailing_whitespace_if_include_file_is_not_AsciiDoc",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "....",
+      "include::fixtures/data.tsv[]",
+      "...."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>First\tSecond\tThird",
+      "a\tb\tc",
+      "1\t2\t",
+      "x\ty\tz</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>First\tSecond\tThird",
+      "a\tb\tc",
+      "1\t2\t",
+      "x\ty\tz</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_selecting_lines_by_tags",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[tags=snippetA;snippetB]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>snippetA content",
+      "snippetB content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_except_lines_inside_tag_which_is_negated_when_value_starts_with_double_asterisk",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**;!bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_warn_if_specified_tag_in_include_file_is_not_closed",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/unclosed-tag.adoc[tag=a]",
+      "++++"
+    ],
+    "main": [
+      "a"
+    ]
+  },
+  {
+    "name": "include_directive_should_not_attempt_to_resolve_target_as_remote_if_allow_uri_read_is_set_and_URL_is_not_on_first_line",
+    "options": {
+      "safe": 1
+    },
+    "dir": "test/fixtures",
+    "source": [
+      ":target: not-a-file.adoc + \\",
+      "http://example.org/team.adoc",
+      "",
+      "include::{target}[]",
+      ""
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::not-a-file.adoc<br>",
+      "<a href=\"http://example.org/team.adoc\" class=\"bare\">http://example.org/team.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_track_include_in_catalog_for_non_AsciiDoc_include_files",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/circle.svg[]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>&lt;?xml version=\"1.0\"?&gt;",
+      "&lt;!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\"&gt;",
+      "&lt;!-- An SVG of a black circle --&gt;",
+      "&lt;svg",
+      "viewBox=\"0 0 120 120\" version=\"1.1\"",
+      "xmlns=\"http://www.w3.org/2000/svg\" style=\"width:500px;height:500px\"",
+      "width=\"500px\" height=\"500px\"&gt;",
+      "  &lt;circle cx=\"60\" cy=\"60\" r=\"50\"/&gt;",
+      "&lt;/svg&gt;</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_use_encoding_specified_by_encoding_attribute_when_reading_include_file",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "....",
+      "include::fixtures/iso-8859-1.txt[encoding=iso-8859-1]",
+      "...."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>Où est l'hôpital ?</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>Où est l'hôpital ?</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "indent_of_included_file_can_be_reset_to_size_of_indent_attribute",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "[source, xml]",
+      "----",
+      "include::fixtures/basic-docinfo.xml[lines=2..3, indent=0]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">&lt;year&gt;2013&lt;/year&gt;",
+      "&lt;holder&gt;Acme™, Inc.&lt;/holder&gt;</code></pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_process_lines_when_file_extension_of_target_is_asciidoc",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-alt-extension.asciidoc[]"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>first line</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Asciidoctor!</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>first line</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Asciidoctor!</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_skips_lines_inside_tag_which_is_negated",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class-enclosed.rb[tags=all;!bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_skip_include_directive_that_references_missing_file_if_optional_option_is_set",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/no-such-file.adoc[opts=optional]",
+      "",
+      "trailing content"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_inside_unspecified_tags_when_value_is_negated_double_asterisk_followed_by_negated_tags",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!**;!init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_not_match_if_target_is_empty_or_starts_or_ends_with_space",
+    "source": [
+      "include::[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>include::[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_not_match_if_target_is_empty_or_starts_or_ends_with_space-2",
+    "source": [
+      "include:: []"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">include</dt>",
+      "<dd>",
+      "<p>[]</p>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_not_match_if_target_is_empty_or_starts_or_ends_with_space-3",
+    "source": [
+      "include:: not-include[]"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">include</dt>",
+      "<dd>",
+      "<p>not-include[]</p>",
+      "</dd>",
+      "</dl>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_not_match_if_target_is_empty_or_starts_or_ends_with_space-4",
+    "source": [
+      "include::not-include []"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>include::not-include []</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_warn_if_end_tag_in_included_file_is_mismatched",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/mismatched-end-tag.adoc[tags=a;b]",
+      "++++"
+    ],
+    "main": [
+      "a",
+      "b"
+    ]
+  },
+  {
+    "name": "include_directive_supports_selecting_lines_by_tag",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[tag=snippetA]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_not_at_start_of_line_is_ignored",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      " include::include-file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>include::include-file.adoc[]</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_strip_BOM_from_include_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      ":showtitle:",
+      "include::fixtures/file-with-utf8-bom.adoc[]"
+    ],
+    "main": [
+      "<h1>人</h1>",
+      ""
+    ]
+  },
+  {
+    "name": "include_directive_selects_lines_between_tags_when_value_of_tags_attribute_is_wildcard",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=*]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_line_ranges_separated_by_commas_in_quoted_attribute_value",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[lines=\"1,3..4,6..-1\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_ignore_encoding_attribute_if_value_is_not_a_valid_encoding",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "....",
+      "include::fixtures/encoding.adoc[tag=romé,encoding=iso-1000-1]",
+      "...."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_does_not_select_lines_containing_tag_directives_within_selected_tag_region",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/include-file.adoc[tags=snippet]",
+      "++++"
+    ],
+    "main": [
+      "snippetA content",
+      "",
+      "non-tagged content",
+      "",
+      "snippetB content"
+    ]
+  },
+  {
+    "name": "include_directive_with_remote_target_is_converted_to_a_link_when_allow_uri_read_is_not_set",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "include::http://example.org/team.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://example.org/team.adoc\" class=\"bare include\">http://example.org/team.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_except_tags_which_are_negated_when_value_only_contains_negated_tags",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!bark;!init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_replace_include_directive_with_link_macro_in_default_safe_mode",
+    "source": [
+      "include::include-file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"include-file.adoc\" class=\"bare include\">include-file.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_add_role_to_link_macro_that_replaces_include_directive_with_remote_target_in_compat_mode",
+    "options": {
+      "safe": 1,
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "include::https://example.org/dist/info.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://example.org/dist/info.adoc\" class=\"bare\">https://example.org/dist/info.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_lines_inside_tags_when_value_of_tags_attribute_is_wildcard_and_tag_surrounds_content",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class-enclosed.rb[tags=*]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "nested_include_directives_are_resolved_relative_to_current_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "....",
+      "include::fixtures/outer-include.adoc[]",
+      "...."
+    ],
+    "main": [
+      "<div class=\"literalblock\">",
+      "<div class=\"content\">",
+      "<pre>first line of outer",
+      "",
+      "first line of middle",
+      "",
+      "first line of inner",
+      "",
+      "last line of inner",
+      "",
+      "last line of middle",
+      "",
+      "last line of outer</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_implicit_endless_range",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[lines=6..]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_selecting_lines_by_tag_in_language_that_uses_circumfix_comments",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "[source,xml]",
+      "----",
+      "include::fixtures/include-file.xml[tag=snippet,indent=0]",
+      "----"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">&lt;snippet&gt;content&lt;/snippet&gt;</code></pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">&lt;snippet&gt;content&lt;/snippet&gt;</code></pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_selecting_lines_by_tag_in_language_that_uses_circumfix_comments-2",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "[source,xml]",
+      "----",
+      "include::fixtures/include-file.ml[tag=snippet,indent=0]",
+      "----"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">let s = SS.empty;;</code></pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">let s = SS.empty;;</code></pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_supports_selecting_lines_by_tag_in_language_that_uses_circumfix_comments-3",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "[source,xml]",
+      "----",
+      "include::fixtures/include-file.jsx[tag=snippet,indent=0]",
+      "----"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">&lt;p&gt;Welcome to the club.&lt;/p&gt;</code></pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-xml\" data-lang=\"xml\">&lt;p&gt;Welcome to the club.&lt;/p&gt;</code></pre>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_outside_of_tags_when_value_is_double_asterisk_followed_by_negated_wildcard",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**;!*]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_ignores_lines_attribute_with_invalid_range",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/include-file.adoc[lines=10..5]",
+      "++++"
+    ],
+    "main": [
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      "",
+      "// tag::snippet[]",
+      "// tag::snippetA[]",
+      "snippetA content",
+      "// end::snippetA[]",
+      "",
+      "non-tagged content",
+      "",
+      "// tag::snippetB[]",
+      "snippetB content",
+      "// end::snippetB[]",
+      "// end::snippet[]",
+      "",
+      "more non-tagged content",
+      "",
+      "last line of included content"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_except_for_lines_containing_tag_directive_if_value_is_double_asterisk_followed_by_nested_tag_names",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**;bark-beagle;bark-all]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "attributes_are_substituted_in_target_of_include_directive",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      ":fixturesdir: fixtures",
+      ":ext: adoc",
+      "",
+      "include::{fixturesdir}/include-file.{ext}[]"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "should_substitute_attribute_references_in_attrlist",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      ":name-of-tag: snippetA",
+      "include::fixtures/include-file.adoc[tag={name-of-tag}]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "max_include_depth_cannot_be_set_by_document",
+    "options": {
+      "safe": 1,
+      "standalone": false,
+      "attributes": {
+        "max-include-depth": 0
+      }
+    },
+    "source": [
+      ":max-include-depth: 1",
+      "",
+      "include::include-file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>include::include-file.adoc[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_including_lines_inside_nested_tags_except_lines_inside_tag_which_is_negated_when_value_starts_with_double_asterisk",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**;!init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_escape_spaces_in_target_when_generating_link_from_remote_include_directive",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "include::https://example.org/no such file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://example.org/no such file.adoc\" class=\"bare include\">https://example.org/no such file.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_ignores_lines_attribute_if_empty",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/include-file.adoc[lines=]",
+      "++++"
+    ],
+    "main": [
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      "",
+      "// tag::snippet[]",
+      "// tag::snippetA[]",
+      "snippetA content",
+      "// end::snippetA[]",
+      "",
+      "non-tagged content",
+      "",
+      "// tag::snippetB[]",
+      "snippetB content",
+      "// end::snippetB[]",
+      "// end::snippet[]",
+      "",
+      "more non-tagged content",
+      "",
+      "last line of included content"
+    ]
+  },
+  {
+    "name": "should_warn_if_specified_tags_are_not_found_in_include_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "++++",
+      "include::fixtures/include-file.adoc[tags=no-such-tag-b;no-such-tag-a]",
+      "++++"
+    ],
+    "main": []
+  },
+  {
+    "name": "include_directive_is_disabled_when_max_include_depth_attribute_is_0",
+    "options": {
+      "safe": 1,
+      "standalone": false,
+      "attributes": {
+        "max-include-depth": 0
+      }
+    },
+    "source": [
+      "include::include-file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>include::include-file.adoc[]</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_add_role_to_link_macro_used_to_replace_include_directive_in_compat_mode",
+    "options": {
+      "attributes": {
+        "compat-mode": ""
+      }
+    },
+    "source": [
+      "include::include-file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"include-file.adoc\" class=\"bare\">include-file.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_replace_include_directive_that_references_unreadable_file_with_message",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/chapter-a.adoc[]",
+      "",
+      "trailing content"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Chapter A</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Chapter A</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Chapter A</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Chapter A</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>trailing content</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  {
+    "name": "include_directive_is_enabled_when_safe_mode_is_less_than_SECURE",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_lines_inside_tag_except_for_lines_inside_nested_tags_when_tag_is_preceded_by_negated_double_asterisk_and_negated_wildcard",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!**;!*;bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def bark",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_lines_inside_specified_tag_and_ignores_lines_inside_a_negated_tag",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "[indent=0]",
+      "----",
+      "include::fixtures/tagged-class.rb[tags=bark;!bark-other]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>def bark",
+      "  if @breed == 'beagle'",
+      "    'woof woof woof woof woof'",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_includes_lines_inside_tag_except_for_lines_inside_nested_tags_when_tag_is_followed_by_negated_wildcard",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=bark;!*]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def bark",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_includes_lines_inside_tag_except_for_lines_inside_nested_tags_when_tag_is_followed_by_negated_wildcard-2",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!**;bark;!*]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def bark",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_except_for_lines_containing_tag_directive_when_value_is_double_asterisk_followed_by_outer_tag_name",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**;bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_except_tag_which_is_negated_when_value_only_contains_negated_tag",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tag=!bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_with_remote_target_is_converted_to_a_link_when_safe_mode_is_secure",
+    "options": {
+      "safe": 20
+    },
+    "source": [
+      "include::http://example.org/team.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"http://example.org/team.adoc\" class=\"bare include\">http://example.org/team.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_selects_all_lines_without_a_tag_directive_when_value_is_double_asterisk",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=**]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_warn_if_specified_negated_tag_is_not_found_in_include_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class-enclosed.rb[tag=!no-such-tag]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_recognize_tag_wildcard_if_not_at_start_of_tags_list",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=init;**;*;!bark-other]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_only_selects_lines_inside_specified_tag_even_if_proceeded_by_negated_double_asterisk",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_only_selects_lines_inside_specified_tag_even_if_proceeded_by_negated_double_asterisk-2",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!**;bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_replace_include_directive_with_link_macro_if_safe_mode_allows_it_but_allow_uri_read_is_not_set",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "include::https://example.org/dist/info.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://example.org/dist/info.adoc\" class=\"bare include\">https://example.org/dist/info.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_does_not_select_lines_inside_tag_that_has_been_included_then_excluded",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!*;init;!init]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_preserve_attrlist_when_replacing_remove_include_directive_with_link_macro",
+    "options": {
+      "safe": 1
+    },
+    "source": [
+      "include::https://example.org/dist/info.adoc[leveloffset=+1]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://example.org/dist/info.adoc\" class=\"bare include\">https://example.org/dist/info.adoc</a></p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_ignores_spaces_between_line_ranges_in_quoted_attribute_value",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include-file.adoc[lines=\"1, 3..4 , 6 .. -1\"]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetA content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>snippetB content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>more non-tagged content</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>last line of included content</p>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "should_not_warn_if_specified_negated_tags_are_not_found_in_include_file",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class-enclosed.rb[tags=all;!no-such-tag;!unknown-tag]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_includes_regions_outside_tags_and_inside_specified_tags_when_value_begins_with_negated_wildcard",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "----",
+      "include::fixtures/tagged-class.rb[tags=!*;bark]",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>class Dog",
+      "",
+      "  def bark",
+      "  end",
+      "end</pre>",
+      "</div>",
+      "</div>"
+    ]
+  },
+  {
+    "name": "include_directive_should_resolve_file_with_sp_in_name",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "dir": "test",
+    "source": [
+      "include::fixtures/include{sp}file.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</p>",
+      "</div>"
+    ]
+  }
+]
