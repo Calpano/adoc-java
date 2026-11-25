@@ -35,6 +35,29 @@ class CorpusTest {
     }
 
     @Test
+    @DisplayName("nothing is said to be lost, and what comes back is shown as what went in")
+    void sameHtml() throws IOException {
+        List<String> other = new ArrayList<>();
+        for (String source : sources()) {
+            AdocToPortableText.Options reading = AdocToPortableText.Options.defaults()
+                    .withAsciidoctor(Asciidoctor.Options.defaults().withStandalone(true))
+                    .withDegradations(report -> {
+                        throw new AssertionError(report.message() + "\n" + source);
+                    });
+            PortableTextToAdoc.Options writing = PortableTextToAdoc.Options.defaults().withDegradations(report -> {
+                throw new AssertionError(report.message() + "\n" + source);
+            });
+            String back = PortableTextToAdoc.convert(AdocToPortableText.convert(source, reading), writing);
+            if (!SameHtml.of(source).equals(SameHtml.of(back))) {
+                other.add(source + "\n--- " + back);
+            }
+        }
+        System.out.println("corpus: " + other.size() + " are shown in another way");
+        // A title above that of the document, references in titles to what comes later, and two more oddities.
+        assertThat(other).as(String.join("\n=======\n", other)).hasSizeLessThanOrEqualTo(6);
+    }
+
+    @Test
     @DisplayName("each is valid, and comes back from the AsciiDoc that is written for it")
     void thereAndBack() throws IOException {
         List<String> sources = sources();

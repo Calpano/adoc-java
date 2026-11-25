@@ -40,6 +40,29 @@ final class Reading implements Converter {
     /** And so is monospaced text with this role. */
     static final String CARRIER_ROLE = "json-object";
 
+    /** An open block with this role is around what is in a list item, and has no meaning of its own. */
+    static final String ATTACHED_ROLE = "pt-attached";
+
+    /** The same around lists that are nested in the item. */
+    static final String NESTED_ROLE = "pt-nested";
+
+    /** A quote with this role is an object, although its paragraphs say all that it does. */
+    static final String QUOTE_ROLE = "pt-quote";
+
+    private static final List<String> ORDERED_STYLES =
+            List.of("arabic", "loweralpha", "lowerroman", "upperalpha", "upperroman");
+    /** Attributes that the engine makes, or that the constructs have places of their own for. */
+    private static final Set<String> KNOWN = Set.of("id", "title", "style", "role", "default-alt", "cloaked-context",
+            "imagesdir", "name", "textlabel", "target", "alt", "attribution", "citetitle", "language", "subs", "indent",
+            "cols", "colcount", "rowcount", "tablepcwidth", "format", "separator", "orientation");
+    /** Options that there are fields for, or that are done when the text is read. */
+    private static final Set<String> KNOWN_OPTIONS =
+            Set.of("header", "footer", "noheader", "implicit-header", "checklist", "collapsible", "hardbreaks");
+    /** Attributes that say how to read AsciiDoc, which is done. */
+    private static final Set<String> READING = Set.of("leveloffset", "compat-mode");
+
+    private static final java.util.regex.Pattern REFERENCE = java.util.regex.Pattern.compile("&#?\\w+;");
+
     private final AdocToPortableText.Options options;
     private final Schema schema;
     private final Keys keys;
@@ -50,10 +73,36 @@ final class Reading implements Converter {
     /** The ids that headings have without saying so, by key. */
     private final Map<String, String> headingIds = new HashMap<>();
     private int listLevel;
+    /** How many numbered lists this is in. */
+    private int numbered;
+    private boolean part;
+    /** How deep in other constructs this is. */
+    private int depth;
+    /** The level of the section this is in. */
+    private int section;
+    /** The text of automatic references to what is not in this, by id. */
+    private final Map<String, List<Span>> references;
+    /** Whether there can be a title of the document yet. */
+    private boolean first = true;
     /** The construct whose style text has here. */
     private String textStyle = "normal";
 
+    /** To read a part of a document. @param section the level of the section it is in */
+    Reading(AdocToPortableText.Options options, int section, int depth, boolean first,
+            Map<String, List<Span>> references) {
+        this(options, references);
+        this.part = true;
+        this.section = section;
+        this.depth = depth;
+        this.first = first;
+    }
+
     Reading(AdocToPortableText.Options options) {
+        this(options, Map.of());
+    }
+
+    private Reading(AdocToPortableText.Options options, Map<String, List<Span>> references) {
+        this.references = references;
         this.options = options;
         schema = options.schema();
         keys = new Keys(options.keys());
@@ -71,6 +120,16 @@ final class Reading implements Converter {
 
     Matchers.Context context() {
         return context;
+    }
+
+    /** Whether this is a part of a document that is written, to see what it is when it is read. */
+    boolean isPart() {
+        return part;
+    }
+
+    /** What an automatic reference to the id says, where that is not in this, or {@code null}. */
+    List<Span> reference(String id) {
+        return references.get(id);
     }
 
     String key() {
@@ -124,20 +183,82 @@ final class Reading implements Converter {
 
     @Override
     public String embedded(Document document) {
-        if (document.header() != null && document.header().hasTitle()) {
-            Section header = document.header();
-            heading(header, 0, header.title(), header.attributes().str("id"));
+        boolean title = document.header() != null && document.header().hasTitle();
+        if (title) {
+            Map<String, Object> more = new LinkedHashMap<>();
+            if (!document.isNested()) {
+                Map<String, Object> attributes = new LinkedHashMap<>();
+                for (String name : List.of("separator", "role", "reftext")) {
+                    String given = document.attributes().str(name.equals("separator") ? "title-separator" : name);
+                    if (given != null && document.headerEntries().stream().noneMatch(it -> it.name().equals(name)
+                            || it.name().equals("title-" + name))) {
+                        attributes.put(name, given);
+                    }
+                }
+                put(more, "attributes", attributes);
+            }
+            heading(document.header(), 0, document.header().title(), document.id(), more);
         }
-        if (!document.isNested()) {
+        header(document, title);
+        if ("manpage".equals(document.attr("doctype")) && !document.isNested() && document.hasAttr("manpurpose")) {
+            manpage(document);
+        }
+        children(document);
+        entries(document.trailingEntries(), null, null);
+        return "";
+    }
+
+    private void header(Document document, boolean title) {
+        boolean kept = entries(document.headerEntries(), title ? document.authorLine() : null,
+                title ? document.revisionLine() : null);
+        if (!kept && !document.isNested()) {
             for (String name : List.of("author", "revnumber", "revdate")) {
                 if (document.hasAttr(name)) {
-                    lost(Type.HEADER_DROPPED, "Dropped the " + name + " of the document: Portable Text has no header",
+                    lost(Type.HEADER_DROPPED, "Dropped the " + name + " of the document: the schema has no `document-attributes`",
                             document.attr(name));
                 }
             }
         }
-        children(document);
-        return "";
+    }
+
+    /** The attribute entries here. @return whether there is an object for them in the schema */
+    private boolean entries(List<Document.Entry> given, String author, String revision) {
+        List<Map<String, Object>> entries = new ArrayList<>();
+        for (Document.Entry entry : given) {
+            if (!READING.contains(entry.name())) {
+                Map<String, Object> fields = new LinkedHashMap<>();
+                fields.put("name", entry.name());
+                if (entry.value() != null) {
+                    fields.put("value", entry.value());
+                }
+                entries.add(new ObjectNode("attribute", key(), fields).toJson());
+            }
+        }
+        if (entries.isEmpty() && author == null && revision == null) {
+            return false;
+        }
+        Map<String, Object> value = new LinkedHashMap<>();
+        value.put("author", author);
+        value.put("revision", revision);
+        value.put("entries", entries.isEmpty() ? null : entries);
+        return emit("documentAttributes", null, value);
+    }
+
+    /** The section with the name of a man page, which the engine takes for the header. */
+    private void manpage(Document document) {
+        Object names = document.attributes().get("mannames");
+        List<String> all = names instanceof List<?> list ? list.stream().map(String::valueOf).toList()
+                : List.of(document.attr("manname", ""));
+        Map<String, Object> value = new LinkedHashMap<>();
+        value.put("title", document.attr("manname-title", "Name"));
+        value.put("names", all);
+        value.put("purpose", document.attr("manpurpose"));
+        value.put("anchor", document.attributes().str("manname-id"));
+        if (emit("manpageName", null, value)) {
+            return;
+        }
+        heading(null, 1, document.attr("manname-title", "Name"), null, Map.of());
+        emitText(null, style("normal"), inlines.read(String.join(", ", all) + " - " + document.attr("manpurpose"), false), null, Map.of());
     }
 
     @Override
@@ -147,18 +268,16 @@ final class Reading implements Converter {
 
     @Override
     public String block(Block node) {
-        if (node.role() != null && !carriesRole(node)) {
-            lost(Type.ROLE_DROPPED, "Dropped the role `" + node.role() + "`", null);
-        }
+        entries(node.entries(), null, null);
         switch (node.context()) {
             case "preamble" -> children(node);
             case "section" -> {
-                heading(node, node.level(), node.title(), node.attributes().str("id"));
+                heading(node, ((Section) node).givenLevel(), node.title(), headingId(node), attributes(node));
                 children(node);
             }
-            case "floating_title" -> heading(node, node.level(), node.title(), node.attributes().str("id"));
+            case "floating_title" -> heading(node, node.level(), node.title(), literalId(node), attributes(node));
             case "paragraph" -> paragraph(node);
-            case "verse" -> quoted(node, () -> text(node, inlines.read(node.content(), true)));
+            case "verse" -> verse(node);
             case "quote" -> quote(node);
             case "listing", "literal" -> listing(node);
             case "pass" -> pass(node);
@@ -172,8 +291,12 @@ final class Reading implements Converter {
             case "video", "audio" -> media(node);
             case "thematic_break" -> rule(node);
             case "table" -> table((Table) node);
-            case "toc" -> lost(Type.PLACEHOLDER_DROPPED, "Dropped the table of contents", null);
-            case "page_break" -> lost(Type.PLACEHOLDER_DROPPED, "Dropped a page break", null);
+            case "open" -> open(node);
+            case "toc", "page_break" -> {
+                if (!emit(node.context().equals("toc") ? "toc" : "pageBreak", node, Map.of())) {
+                    lost(Type.PLACEHOLDER_DROPPED, "Dropped a " + node.context() + ": the schema has no block object for it", null);
+                }
+            }
             default -> flattened(node);
         }
         return "";
@@ -183,10 +306,23 @@ final class Reading implements Converter {
 
     private void children(Block node) {
         node.blocks().forEach(Block::convert);
+        if (!(node instanceof Document)) {
+            entries(node.trailingEntries(), null, null);
+        }
     }
 
     /** What a construct holds, apart from what is around it. */
     private List<Node> collect(Runnable content) {
+        int outer = numbered;
+        numbered = 0;
+        List<Node> collected = attached(content);
+        numbered = outer;
+        return collected;
+    }
+
+    /** The same for what is in an item of a list, in which a list is nested in the one it is in. */
+    private List<Node> attached(Runnable content) {
+        depth++;
         List<Node> outer = sink;
         int outerLevel = listLevel;
         String outerStyle = textStyle;
@@ -194,6 +330,7 @@ final class Reading implements Converter {
         listLevel = 0;
         textStyle = "normal";
         content.run();
+        depth--;
         List<Node> collected = sink;
         sink = outer;
         listLevel = outerLevel;
@@ -218,39 +355,128 @@ final class Reading implements Converter {
     }
 
     private static String literalId(Block node) {
-        String id = node.attributes().str("id");
-        return id != null ? id : node.id();
+        return node.hasGeneratedId() ? null : node.id();
+    }
+
+    /** The id; also where it is made of a title in which letters are written as references, of which it has none. */
+    private static String headingId(Block node) {
+        boolean letters = node.hasGeneratedId() && node.title() != null && REFERENCE.matcher(node.title()).results()
+                .anyMatch(it -> InlineReading.entities(it.group()).codePoints().anyMatch(Character::isLetterOrDigit));
+        return letters ? node.id() : literalId(node);
     }
 
     private boolean carriesRole(Block node) {
-        return node.context().equals("paragraph") && schema.styles().contains(node.role());
+        return node.context().equals("paragraph") && textStyle.equals("normal") && schema.styles().contains(node.role())
+                && !AdocSchema.DEFAULT.styles().contains(node.role());
+    }
+
+    private static void put(Map<String, Object> fields, String name, Map<String, Object> value) {
+        if (!value.isEmpty()) {
+            fields.put(name, value);
+        }
+    }
+
+    /** What the line of attributes says that nothing else here does, as a field, or none. */
+    private Map<String, Object> attributes(Block node, String... known) {
+        Map<String, Object> fields = new LinkedHashMap<>();
+        Map<String, Object> attributes = new LinkedHashMap<>();
+        Set<String> all = new HashSet<>(KNOWN);
+        all.addAll(Arrays.asList(known));
+        String style = node.attributes().str("style");
+        if (style != null && !style.equals(node.context()) && !all.contains("=" + style)) {
+            attributes.put("style", style);
+        }
+        String role = node.attributes().str("role");
+        if (role != null && node.context().equals("quote") && role.equals(QUOTE_ROLE)) {
+            role = null;
+        }
+        if (role != null && !carriesRole(node)) {
+            attributes.put("role", role);
+        }
+        if (node.id() == null && "".equals(node.attributes().str("id"))) {
+            attributes.put("id", "");
+        }
+        List<String> options = new ArrayList<>();
+        node.attributes().forEach((name, value) -> {
+            if (name.endsWith("-option")) {
+                String option = name.substring(0, name.length() - 7);
+                if (!KNOWN_OPTIONS.contains(option)) {
+                    options.add(option);
+                }
+            } else if (name.equals("caption") && node.option("collapsible")) {
+                // It has none, whatever it says.
+            } else if (!name.startsWith(":") && !name.isEmpty() && !Character.isDigit(name.charAt(0)) && !all.contains(name)) {
+                attributes.put(name, value(value));
+            }
+        });
+        if (!options.isEmpty()) {
+            attributes.put("options", String.join(",", options));
+        }
+        if (node.givenCaption() != null && !node.option("collapsible")) {
+            attributes.put("caption", value(node.givenCaption()));
+        }
+        put(fields, "attributes", attributes);
+        return fields;
+    }
+
+    private String value(Object value) {
+        String text = value == null ? "" : value.toString();
+        return text.contains(InlineReading.MARK) ? inlines.read(text, true).plain() : text;
     }
 
     /** Adds a block of text, with the title and the anchor of the node it comes from. */
     private void text(Block node, InlineReading.Text text) {
         String role = node.role();
         String style = role != null && carriesRole(node) ? role : style(textStyle);
-        emitText(node, style, text, null, null, literalId(node));
+        Map<String, Object> more = new LinkedHashMap<>(attributes(node, "=normal", "caption"));
+        emitText(node, style, text, literalId(node), more);
     }
 
-    private void heading(Block node, int level, String title, String id) {
+    private void heading(Block node, int level, String title, String id, Map<String, Object> given) {
         int before = sink.size();
-        emitText(null, style("h" + Math.min(6, level + 1)), inlines.read(title == null ? "" : title, false), null, null, id);
-        if (id == null && node.id() != null && sink.size() > before) {
+        Map<String, Object> more = new LinkedHashMap<>(given);
+        int heading = Math.min(5, level);
+        boolean discrete = node != null && node.context().equals("floating_title");
+        boolean implied = !isSection(heading, first && before == 0, section, depth);
+        if (discrete != implied) {
+            Map<String, Object> attributes = new LinkedHashMap<>();
+            attributes.put("style", discrete ? "discrete" : "section");
+            if (more.get("attributes") instanceof Map<?, ?> map) {
+                json(map).forEach((name, value) -> {
+                    attributes.put(name, value);
+                });
+            }
+            more.put("attributes", attributes);
+        } else if (discrete && more.get("attributes") instanceof Map<?, ?> map && "discrete".equals(map.get("style"))) {
+            Map<String, Object> attributes = new LinkedHashMap<>(json(map));
+            attributes.remove("style");
+            more.remove("attributes");
+            put(more, "attributes", attributes);
+        }
+        if (!discrete && depth == 0) {
+            section = heading;
+        }
+        emitText(null, style("h" + (heading + 1)), inlines.read(title == null ? "" : title, false), id, more);
+        if (id == null && node != null && node.id() != null && sink.size() > before) {
             headingIds.put(sink.get(before).key(), node.id());
         }
     }
 
+    /** Whether a heading is a section where nothing says so: if it is at most one deeper than the one it is in. */
+    static boolean isSection(int heading, boolean first, int section, int depth) {
+        return depth == 0 && (heading == 0 ? first : heading <= section + 1);
+    }
+
     /** @param node what may have a title, or {@code null} */
-    private void emitText(
-            Block node, String style, InlineReading.Text text, String listItem, Boolean checked, String anchor) {
+    private void emitText(Block node, String style, InlineReading.Text text, String anchor, Map<String, Object> given) {
+        emitText(node, style, text, null, anchor, given);
+    }
+
+    private void emitText(Block node, String style, InlineReading.Text text, String listItem, String anchor, Map<String, Object> given) {
         Map<String, Object> more = new LinkedHashMap<>();
-        if (checked != null) {
-            more.put("checked", checked);
-        }
         if (node != null && node.hasTitle() && listItem == null) {
             if (schema.hasBlockField("title")) {
-                more.put("title", plainTitle(node));
+                title(more, "title", node.title(), schema.hasBlockField("titleContent"));
             } else {
                 titleAsText(node);
             }
@@ -262,14 +488,60 @@ final class Reading implements Converter {
                 lost(Type.ANCHOR_DROPPED, "Dropped the anchor `" + anchor + "`: the schema has no block field `anchor`", null);
             }
         }
+        given.forEach((name, value) -> {
+            if (schema.hasBlockField(name)) {
+                more.put(name, value);
+            } else if (value instanceof Map<?, ?> map && map.containsKey("role")) {
+                lost(Type.ROLE_DROPPED, "Dropped the role `" + map.get("role") + "`: the schema has no block field `" + name + "`", null);
+            } else {
+                lost(Type.FIELDS_DROPPED, "Dropped `" + name + "` of a block: it is not in the schema", null);
+            }
+        });
         split(text).forEach(part -> {
             if (part instanceof InlineReading.Text run) {
-                sink.add(new com.calpano.portabletext.Block(com.calpano.portabletext.Block.TYPE, key(), style,
-                        run.children(), run.markDefs(), listItem, listItem == null ? null : listLevel, more));
+                sink.add(noted(new com.calpano.portabletext.Block(com.calpano.portabletext.Block.TYPE, key(), style,
+                        run.children(), run.markDefs(), listItem, listItem == null ? null : listLevel, more), run.note()));
             } else {
                 sink.add((Node) part);
             }
         });
+    }
+
+    /** The block with what a note in its text says about it. */
+    private Node noted(com.calpano.portabletext.Block block, Map<String, Object> note) {
+        if (note == null) {
+            return block;
+        }
+        Map<String, Object> json = new LinkedHashMap<>(block.toJson());
+        Map<String, Object> said = new LinkedHashMap<>(note);
+        Object shown = said.remove("shown");
+        if (shown != null && !shown.equals(com.calpano.portabletext.PortableText.toPlainText(block))) {
+            // The text has been changed since, and is what counts.
+            said.remove("children");
+            said.remove("markDefs");
+        }
+        json.putAll(said);
+        json.values().removeIf(Objects::isNull);
+        Node node = Node.of(json);
+        return node == null ? block : node;
+    }
+
+    /** Puts what is a title, as text and, where it is more than text, as it is. */
+    private void title(Map<String, Object> fields, String name, String converted, boolean withContent) {
+        InlineReading.Text title = inlines.read(converted, false);
+        fields.put(name, title.plain());
+        if (title.note() != null || title.children().stream().anyMatch(it -> !(it instanceof Span span) || !span.marksOrNone().isEmpty())) {
+            if (withContent) {
+                fields.put(name + "Content", List.of(noted(block(title), title.note()).toJson()));
+            } else {
+                lost(Type.TITLE_FORMAT_DROPPED, "Removed the formatting of a title, kept its text", title.plain());
+            }
+        }
+    }
+
+    private com.calpano.portabletext.Block block(InlineReading.Text text) {
+        return new com.calpano.portabletext.Block(com.calpano.portabletext.Block.TYPE, key(), "normal", text.children(),
+                text.markDefs(), null, null, Map.of());
     }
 
     /** The text, around images that can only be between blocks. */
@@ -297,14 +569,6 @@ final class Reading implements Converter {
         return parts;
     }
 
-    private String plainTitle(Block node) {
-        InlineReading.Text title = inlines.read(node.title(), false);
-        if (title.children().stream().anyMatch(it -> !(it instanceof Span span) || !span.marksOrNone().isEmpty())) {
-            lost(Type.TITLE_FORMAT_DROPPED, "Removed the formatting of a title, kept its text", title.plain());
-        }
-        return title.plain();
-    }
-
     /** A title for which there is no field is a paragraph of its own. */
     private void titleAsText(Block node) {
         InlineReading.Text title = inlines.read(node.title(), false);
@@ -325,15 +589,26 @@ final class Reading implements Converter {
     }
 
     /** The object for a construct, or {@code null} when the schema has none; where it has, it is added. */
-    private boolean emit(String construct, Block node, Map<String, Object> value) {
+    private boolean emit(String construct, Block node, Map<String, Object> value, String... known) {
         Map<String, Object> fields = new LinkedHashMap<>(value);
         if (node != null) {
             if (node.hasTitle()) {
-                fields.putIfAbsent("title", plainTitle(node));
+                title(fields, "title", node.title(), true);
             }
             if (literalId(node) != null) {
                 fields.put("anchor", literalId(node));
             }
+            Map<String, Object> attributes = new LinkedHashMap<>();
+            if (fields.get("attributes") instanceof Map<?, ?> map) {
+                attributes.putAll(json(map));
+            }
+            if (fields.remove("subs") instanceof String subs) {
+                attributes.put("subs", subs);
+            }
+            if (attributes(node, known).get("attributes") instanceof Map<?, ?> map) {
+                attributes.putAll(json(map));
+            }
+            put(fields, "attributes", attributes);
         }
         fields.values().removeIf(Objects::isNull);
         Node object = match(construct, fields, false);
@@ -418,15 +693,47 @@ final class Reading implements Converter {
         textStyle = outer;
     }
 
+    /** Whether paragraphs in the style of a quote say all that this quote does. */
+    private boolean isPlainQuote(Block node) {
+        boolean follows = !sink.isEmpty() && sink.getLast() instanceof com.calpano.portabletext.Block last
+                && !last.isListItem() && style("blockquote").equals(last.style());
+        return !follows && !QUOTE_ROLE.equals(node.role()) && node.contentModel().equals("compound") && !node.hasTitle() && literalId(node) == null
+                && node.attributes().get("attribution") == null && node.attributes().get("citetitle") == null
+                && attributes(node).isEmpty() && node.trailingEntries().isEmpty() && !node.blocks().isEmpty()
+                && node.blocks().stream().allMatch(it -> it.context().equals("paragraph") && it.entries().isEmpty());
+    }
+
+    private boolean isEmitted(String construct, Block node, List<Node> content) {
+        Map<String, Object> value = new LinkedHashMap<>();
+        value.put("content", content);
+        if (construct.equals("quote") && !node.contentModel().equals("compound")) {
+            value.put("contentModel", "simple");
+        }
+        for (String name : List.of("attribution", "citetitle")) {
+            if (node.attributes().get(name) != null) {
+                title(value, name, node.attributes().str(name), true);
+            }
+        }
+        return emit(construct, node, value);
+    }
+
+    private boolean has(String construct) {
+        Matchers.Typed matcher = options.matchers().types().get(construct);
+        return matcher != null && matcher.match(context, new LinkedHashMap<>(), false) != null;
+    }
+
+    private void verse(Block node) {
+        if (has("verse") && isEmitted("verse", node, collect(() ->
+                emitText(null, style("normal"), inlines.read(node.content(), true), null, Map.of())))) {
+            return;
+        }
+        quoted(node, () -> text(node, inlines.read(node.content(), true)));
+    }
+
     private void quote(Block node) {
-        Matchers.Typed matcher = options.matchers().types().get("blockquote");
-        if (matcher != null) {
-            List<Node> content = collect(() -> content(node));
-            Map<String, Object> value = new LinkedHashMap<>();
-            value.put("content", content);
-            value.put("attribution", plain(node.attr("attribution")));
-            value.put("citetitle", plain(node.attr("citetitle")));
-            if (emit("blockquote", node, value)) {
+        for (String construct : List.of("blockquote", "quote")) {
+            if (has(construct) && (construct.equals("blockquote") || !isPlainQuote(node))
+                    && isEmitted(construct, node, collect(() -> inner(node)))) {
                 return;
             }
         }
@@ -469,9 +776,9 @@ final class Reading implements Converter {
 
     private void listing(Block node) {
         boolean source = "source".equals(node.style());
-        String code = node.attributes().has("subs") ? inlines.read(node.content(), true).plain() : node.source();
-        // Empty lines at the ends are not part of it.
-        code = code.replaceAll("\\A(?:[ \\t]*\n)+|(?:\n[ \\t]*)+\\z", "");
+        boolean substituted = node.attributes().has("subs");
+        String plain = node.source().replaceAll("\\A(?:[ \\t]*\n)+|(?:\n[ \\t]*)+\\z", "");
+        String code = substituted ? inlines.read(node.content(), true).plain() : plain;
         String language = source ? node.attr("language") : null;
         if (CARRIER_LANGUAGE.equals(language)) {
             Node carried = carried(code, false);
@@ -483,10 +790,27 @@ final class Reading implements Converter {
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("language", language);
         value.put("code", code);
-        if (!emit("code", node, value)) {
+        value.put("literal", node.context().equals("literal") ? true : null);
+        boolean resolved = substituted && unresolved(value, node, code, plain);
+        String style = language != null ? "source" : "listing";
+        if (!emit("code", node, resolved ? withSubs(value, node) : value, "=" + style)) {
             lost(Type.CODE_BLOCK_TO_TEXT, "Code block became plain text: the schema has no `code` block object", code);
             paragraphOf(code);
         }
+    }
+
+    /** Whether the text is made from its source by more than references for space. */
+    private static boolean unresolved(Map<String, Object> value, Block node, String text, String source) {
+        return text.equals(source) || !text.equals(source.replace("{empty}", ""));
+    }
+
+    private Map<String, Object> withSubs(Map<String, Object> value, Block node) {
+        Map<String, Object> all = new LinkedHashMap<>(value);
+        if (!node.source().equals(value.get("code")) && !node.source().equals(value.get("html"))) {
+            all.put("source", node.source());
+        }
+        all.put("subs", node.attributes().str("subs"));
+        return all;
     }
 
     /** The object that a listing or monospaced text holds, or {@code null} when it holds none. */
@@ -515,7 +839,10 @@ final class Reading implements Converter {
 
     private void pass(Block node) {
         String html = inlines.read(node.content(), true, true).plain();
-        if (!emit("html", node, Map.of("html", html))) {
+        Map<String, Object> value = new LinkedHashMap<>();
+        value.put("html", html);
+        boolean resolved = node.attributes().has("subs") && unresolved(value, node, html, node.source());
+        if (!emit("html", node, resolved ? withSubs(value, node) : value)) {
             lost(Type.HTML_BLOCK_TO_TEXT, "HTML block became plain text: the schema has no `html` block object", html);
             paragraphOf(html);
         }
@@ -526,7 +853,7 @@ final class Reading implements Converter {
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("notation", notation);
         value.put("formula", node.source());
-        if (!emit("math", node, value)) {
+        if (!emit("math", node, value, "=" + notation)) {
             lost(Type.MATH_TO_TEXT, "A formula became plain text: the schema has no `math` block object", node.source());
             paragraphOf(node.source());
         }
@@ -540,54 +867,137 @@ final class Reading implements Converter {
     }
 
     private void list(ListBlock node) {
-        boolean callouts = node.context().equals("colist");
-        String construct = node.context().equals("ulist") ? "bullet" : "number";
-        if (listObject(node, construct)) {
+        String construct = switch (node.context()) {
+            case "ulist" -> "bullet";
+            case "olist" -> "number";
+            default -> "callout";
+        };
+        if (listObject(node, construct.equals("callout") ? "number" : construct)) {
             return;
         }
-        if (node.hasTitle()) {
-            titleAsText(node);
+        if (construct.equals("callout") && kind("callout") == null) {
+            lost(Type.CALLOUT_LIST_FLATTENED, "A list of callouts became a numbered list: the schema has no `callout` list", null);
+            construct = "number";
         }
-        if (callouts) {
-            lost(Type.CALLOUT_LIST_FLATTENED, "A list of callouts became a numbered list", null);
+        Map<String, Object> head = new LinkedHashMap<>();
+        int outerLevel = listLevel;
+        int outerNumbered = numbered;
+        listLevel = node.attributes().str("level", "").matches("[1-9]\\d?") ? Integer.parseInt(node.attributes().str("level")) : listLevel + 1;
+        if (schema.hasBlockField("list")) {
+            head(node, head);
+        } else {
+            if (node.hasTitle()) {
+                titleAsText(node);
+            }
+            if (node.attributes().has("start") || node.option("reversed")) {
+                lost(Type.LIST_ATTRIBUTES_DROPPED, "Dropped the numbering of a list: the schema has no block field `list`", null);
+            }
         }
-        if (node.attributes().has("start") || node.option("reversed")) {
-            lost(Type.LIST_ATTRIBUTES_DROPPED, "Dropped the numbering of a list", null);
-        }
+        numbered += node.context().equals("olist") ? 1 : 0;
         String kind = kind(construct);
         if (kind == null && !node.items().isEmpty()
                 && !(kind("task") != null && node.items().stream().allMatch(it -> it.hasAttr("checkbox")))) {
             lost(Type.LIST_FLATTENED, (construct.equals("number") ? "Numbered" : "Bullet")
                     + " list became plain paragraphs: the schema has no `" + construct + "` list", null);
         }
-        listLevel++;
+        boolean starts = !head.isEmpty() || schema.hasBlockField("list") && joins(kind);
         for (ListBlock.Item item : node.items()) {
             String itemKind = kind;
-            Boolean checked = null;
+            Map<String, Object> more = new LinkedHashMap<>();
             if (item.hasAttr("checkbox")) {
                 if (kind("task") != null) {
                     itemKind = kind("task");
-                    checked = item.hasAttr("checked");
+                    more.put("checked", item.hasAttr("checked"));
                 } else {
                     lost(Type.TASK_CHECKBOX_STRIPPED, "Removed a checkbox, kept a plain list item: the schema has no `task` list",
                             null);
                 }
             }
-            InlineReading.Text text = inlines.read(item.text(), false);
-            emitText(null, style(itemKind == null ? textStyle : "normal"), text, itemKind, checked, null);
-            item.blocks().forEach(block -> {
+            if (starts) {
+                more.put("list", head);
+                starts = false;
+            }
+            item(item, itemKind, more);
+        }
+        listLevel = outerLevel;
+        numbered = outerNumbered;
+    }
+
+    private void item(ListBlock.Item item, String kind, Map<String, Object> more) {
+        List<Block> blocks = item.blocks();
+        Block group = blocks.size() == 1 && blocks.getFirst().context().equals("open") ? blocks.getFirst() : null;
+        boolean nested = group != null && NESTED_ROLE.equals(group.role());
+        boolean attached = group != null && ATTACHED_ROLE.equals(group.role());
+        if (nested || attached) {
+            blocks = group.blocks();
+        }
+        boolean lists = !attached && !blocks.isEmpty() && blocks.stream().allMatch(it ->
+                List.of("ulist", "olist", "colist").contains(it.context()) && it.entries().isEmpty())
+                && item.trailingEntries().isEmpty();
+        boolean attaches = !lists && !blocks.isEmpty() && kind != null && schema.hasBlockField("content");
+        List<Block> all = blocks;
+        if (attaches) {
+            List<Node> content = attached ? collect(() -> all.forEach(Block::convert))
+                    : attached(() -> all.forEach(Block::convert));
+            more.put("content", content.stream().map(Node::toJson).toList());
+        }
+        emitText(null, style(kind == null ? textStyle : "normal"), inlines.read(item.text(), false), kind, null, more);
+        if (!attaches) {
+            int outer = numbered;
+            numbered = nested ? 0 : numbered;
+            for (Block block : all) {
                 if (!isList(block)) {
                     lost(Type.LIST_CONTENT_DETACHED, "A `" + block.context()
                             + "` in a list item became a block of its own", null);
                 }
                 block.convert();
-            });
+            }
+            numbered = outer;
         }
-        listLevel--;
+    }
+
+    /** What the list as a whole says. */
+    private void head(ListBlock node, Map<String, Object> head) {
+        if (node.hasTitle()) {
+            title(head, "title", node.title(), true);
+        }
+        if (literalId(node) != null) {
+            head.put("anchor", literalId(node));
+        }
+        String style = node.context().equals("olist")
+                ? numbered < ORDERED_STYLES.size() ? ORDERED_STYLES.get(numbered) : "arabic"
+                : node.context().equals("colist") ? "arabic" : "";
+        head.putAll(attributes(node, "=" + style, "level"));
+        if (node.context().equals("olist") && !style.equals(node.style()) && node.style() != null) {
+            Map<String, Object> attributes = new LinkedHashMap<>();
+            attributes.put("style", node.style());
+            if (head.get("attributes") instanceof Map<?, ?> map) {
+                attributes.putAll(json(map));
+            }
+            head.put("attributes", attributes);
+        }
+    }
+
+    /** Whether items of this kind would be in the list before them. */
+    private boolean joins(String kind) {
+        for (int i = sink.size() - 1; i >= 0; i--) {
+            if (!(sink.get(i) instanceof com.calpano.portabletext.Block before) || !before.isListItem() || before.levelOrFirst() < listLevel) {
+                return false;
+            }
+            if (before.levelOrFirst() == listLevel) {
+                return kindOf(before.listItem()).equals(kindOf(String.valueOf(kind)));
+            }
+        }
+        return false;
+    }
+
+    /** Items with a checkbox and items without are in one list. */
+    static String kindOf(String listItem) {
+        return "task".equals(listItem) ? "bullet" : listItem;
     }
 
     private static boolean isList(Block block) {
-        return block.context().equals("ulist") || block.context().equals("olist")
+        return block.context().equals("ulist") || block.context().equals("olist") || block.context().equals("colist")
                 || block.context().equals("open") && block.blocks().stream().allMatch(Reading::isList);
     }
 
@@ -605,7 +1015,7 @@ final class Reading implements Converter {
             }
             fields.put("content", collect(() -> {
                 if (item.hasText()) {
-                    emitText(null, style("normal"), inlines.read(item.text(), false), null, null, null);
+                    emitText(null, style("normal"), inlines.read(item.text(), false), null, Map.of());
                 }
                 children(item);
             }));
@@ -622,8 +1032,13 @@ final class Reading implements Converter {
         for (ListBlock.Pair pair : node.pairs()) {
             Map<String, Object> fields = new LinkedHashMap<>();
             fields.put("terms", collect(() -> pair.terms().forEach(term ->
-                    emitText(null, style("normal"), inlines.read(term.text(), false), null, null, null))));
-            fields.put("content", collect(() -> description(pair.description())));
+                    emitText(null, style("normal"), inlines.read(term.text(), false), null, Map.of()))));
+            List<Node> content = attached(() -> description(pair.description()));
+            fields.put("content", content);
+            if (pair.description() != null && !pair.description().hasText() && !content.isEmpty()
+                    && isPlain(content.getFirst())) {
+                fields.put("contentModel", "compound");
+            }
             items.add(new ObjectNode("definition", key(), fields).toJson());
         }
         if (emit("definitionList", node, Map.of("items", items))) {
@@ -655,9 +1070,15 @@ final class Reading implements Converter {
             return;
         }
         if (description.hasText()) {
-            emitText(null, style("normal"), inlines.read(description.text(), false), null, null, null);
+            emitText(null, style("normal"), inlines.read(description.text(), false), null, Map.of());
         }
         children(description);
+    }
+
+    /** Whether this could be a text that is in a construct itself, rather than in a paragraph in it. */
+    static boolean isPlain(Node node) {
+        return node instanceof com.calpano.portabletext.Block block && !block.isListItem()
+                && block.styleOrNormal().equals("normal") && block.more().isEmpty();
     }
 
     // ------------------------------------------------------------------ containers
@@ -668,7 +1089,16 @@ final class Reading implements Converter {
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("tone", tone);
         value.put("content", content);
-        if (emit("callout", node, value)) {
+        if (node.contentModel().equals("compound") && content.size() == 1 && isPlain(content.getFirst())) {
+            value.put("contentModel", "compound");
+        }
+        boolean captioned = !Objects.equals(node.attributes().str("textlabel"), node.document().attr(tone + "-caption"));
+        Map<String, Object> caption = new LinkedHashMap<>();
+        if (captioned) {
+            caption.put("caption", value(node.attributes().get("textlabel")));
+            put(value, "attributes", caption);
+        }
+        if (emit("callout", node, value, "=" + tone.toUpperCase(Locale.ROOT))) {
             return;
         }
         lost(Type.CALLOUT_FALLBACK, "`" + tone.toUpperCase(Locale.ROOT)
@@ -684,7 +1114,22 @@ final class Reading implements Converter {
         if (node.contentModel().equals("compound")) {
             children(node);
         } else {
-            emitText(null, style("normal"), inlines.read(node.content(), false), null, null, null);
+            emitText(null, style("normal"), inlines.read(node.content(), false), null, Map.of());
+        }
+    }
+
+    private void open(Block node) {
+        // The engine makes this one of what is before the first chapter of a part.
+        boolean made = "partintro".equals(node.style()) && node.attributes().get("style") == null;
+        if (ATTACHED_ROLE.equals(node.role()) || NESTED_ROLE.equals(node.role())) {
+            int outer = numbered;
+            numbered = 0;
+            children(node);
+            numbered = outer;
+        } else if (made || !has("open")) {
+            flattened(node);
+        } else {
+            container(node, "open");
         }
     }
 
@@ -692,6 +1137,9 @@ final class Reading implements Converter {
         List<Node> content = collect(() -> inner(node));
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("content", content);
+        if (!node.contentModel().equals("compound")) {
+            value.put("contentModel", "simple");
+        }
         if (node.option("collapsible")) {
             value.put("collapsible", true);
         }
@@ -710,14 +1158,14 @@ final class Reading implements Converter {
         if (node.contentModel().equals("compound")) {
             children(node);
         } else if (!node.contentModel().equals("empty")) {
-            emitText(null, style(textStyle), inlines.read(node.content(), false), null, null, literalId(node));
+            emitText(null, style(textStyle), inlines.read(node.content(), false), literalId(node), attributes(node));
         }
     }
 
     // ------------------------------------------------------------------ objects
 
     private void rule(Block node) {
-        if (!emit("horizontalRule", null, Map.of())) {
+        if (!emit("horizontalRule", node, Map.of(), "caption")) {
             lost(Type.HORIZONTAL_RULE_TO_TEXT, "Thematic break became text: the schema has no `horizontal-rule` block object", null);
             paragraphOf("'''");
         }
@@ -744,7 +1192,7 @@ final class Reading implements Converter {
         Map<String, Object> value = imageFields(node, node.attr("target", ""));
         value.remove("title");
         value.replaceAll((name, it) -> InlineReading.entities((String) it));
-        if (emit("image", node, value)) {
+        if (emit("image", node, value, "width", "height", "link")) {
             return;
         }
         Node inline = match("image", value, true);
@@ -770,7 +1218,12 @@ final class Reading implements Converter {
         for (String name : List.of("poster", "width", "height")) {
             value.put(name, node.context().equals("video") ? node.attr(name) : null);
         }
-        if (!emit(node.context(), node, value)) {
+        Map<String, Object> directory = new LinkedHashMap<>();
+        if (node.attributes().str("imagesdir") != null) {
+            directory.put("imagesdir", node.attributes().str("imagesdir"));
+        }
+        put(value, "attributes", directory);
+        if (!emit(node.context(), node, value, "poster", "width", "height")) {
             lost(Type.MEDIA_TO_LINK, "A " + node.context() + " became a link: the schema has no such block object", src);
             InlineReading.Text link = inlines.link(InlineReading.entities(src));
             sink.add(new com.calpano.portabletext.Block(com.calpano.portabletext.Block.TYPE, key(), style("normal"),
@@ -788,12 +1241,20 @@ final class Reading implements Converter {
                 for (Table.Cell cell : row) {
                     Map<String, Object> fields = new LinkedHashMap<>();
                     fields.put("value", collect(() -> cell(cell, part == node.head())));
+                    if (node.document().hasAttr("cellbgcolor")) {
+                        fields.put("background", node.document().attr("cellbgcolor", ""));
+                    }
                     if (cell.colspan() > 1) {
                         fields.put("colSpan", cell.colspan());
                     }
                     if (cell.rowspan() > 1) {
                         fields.put("rowSpan", cell.rowspan());
                     }
+                    if (part != node.head()) {
+                        style(cell, fields);
+                    }
+                    aligned(fields, "align", cell, "halign");
+                    aligned(fields, "verticalAlign", cell, "valign");
                     cells.add(new ObjectNode("cell", key(), fields).toJson());
                 }
                 rows.add(new ObjectNode("row", key(), Map.of("cells", cells)).toJson());
@@ -808,8 +1269,19 @@ final class Reading implements Converter {
         if (alignment.stream().anyMatch(it -> !it.equals("left"))) {
             value.put("alignment", alignment);
         }
+        List<String> vertical = node.columns().stream().map(column -> column.attr("valign", "top")).toList();
+        if (vertical.stream().anyMatch(it -> !it.equals("top"))) {
+            value.put("verticalAlignment", vertical);
+        }
+        List<Object> widths = new ArrayList<>();
+        for (Table.Column column : node.columns()) {
+            widths.add(column.option("autowidth") ? Integer.valueOf(-1) : column.attributes().get("width"));
+        }
+        if (widths.stream().anyMatch(it -> !Objects.equals(it, 1))) {
+            value.put("widths", widths);
+        }
         value.put("rows", rows);
-        if (emit("table", node, value)) {
+        if (emit("table", node, value, "tableabswidth")) {
             return;
         }
         lost(Type.TABLE_FLATTENED,
@@ -821,10 +1293,35 @@ final class Reading implements Converter {
         }
     }
 
+    private static void aligned(Map<String, Object> fields, String name, Table.Cell cell, String attribute) {
+        String own = cell.attributes().str(attribute);
+        if (own != null && cell.parent() instanceof Table.Column column && !own.equals(column.attributes().str(attribute))) {
+            fields.put(name, own);
+        }
+    }
+
+    /** Says what the cell is, where what is in it does not. */
+    private static void style(Table.Cell cell, Map<String, Object> fields) {
+        List<?> content = (List<?>) fields.get("value");
+        boolean plain = content.stream().allMatch(it -> isPlain((Node) it));
+        if (cell.inner() != null) {
+            if (plain) {
+                fields.put("style", "asciidoc");
+            }
+        } else if (cell.style() != null && List.of("header", "literal", "strong", "emphasis", "monospaced").contains(cell.style())) {
+            fields.put("style", cell.style());
+        }
+    }
+
     private void cell(Table.Cell cell, boolean head) {
         String style = cell.style();
         if (cell.inner() != null) {
-            cell.inner().convert();
+            if ("inline".equals(cell.inner().attr("doctype"))) {
+                // The engine has the text alone then.
+                embedded(cell.inner());
+            } else {
+                cell.inner().convert();
+            }
             return;
         }
         if (!head && "literal".equals(style)) {
@@ -834,7 +1331,10 @@ final class Reading implements Converter {
                 return;
             }
         }
-        boolean strong = !head && "header".equals(style);
+        Schema.Type table = schema.blockObject("table");
+        boolean strong = !head && "header".equals(style) && !(table == null || table.fields().stream()
+                .flatMap(it -> it.of().stream()).flatMap(it -> it.fields().stream()).flatMap(it -> it.of().stream())
+                .anyMatch(it -> it.hasField("style")));
         if (strong) {
             lost(Type.CELL_STYLE_DROPPED, "A header cell became a cell with strong text", null);
         }
@@ -850,7 +1350,7 @@ final class Reading implements Converter {
                         && !span.marksOrNone().contains(mark)
                                 ? (Node) span.withMarks(plus(mark, span.marksOrNone())) : child).toList(), text.markDefs());
             }
-            emitText(null, style("normal"), text, null, null, null);
+            emitText(null, style("normal"), text, null, Map.of());
         }
     }
 }

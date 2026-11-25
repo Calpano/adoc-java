@@ -60,7 +60,7 @@ public record Matchers(
             styles.put(name, context -> context.schema().styles().contains(name) ? name : null);
         }
         Map<String, Named> lists = new LinkedHashMap<>();
-        for (String name : new String[] {"bullet", "number", "task"}) {
+        for (String name : new String[] {"bullet", "number", "task", "callout"}) {
             lists.put(name, context -> context.schema().lists().contains(name) ? name : null);
         }
         Map<String, Named> decorators = new LinkedHashMap<>();
@@ -82,6 +82,23 @@ public record Matchers(
         types.put("video", object("video", "src"));
         types.put("audio", object("audio", "src"));
         types.put("footnote", object("footnote", "content"));
+        types.put("documentAttributes", object("document-attributes", "entries"));
+        types.put("manpageName", object("manpage-name", "purpose"));
+        types.put("quote", object("quote", "content"));
+        types.put("verse", object("verse", "content"));
+        types.put("open", object("open", "content"));
+        types.put("toc", object("toc", null));
+        types.put("pageBreak", object("page-break", null));
+        types.put("anchor", object("anchor", "anchor"));
+        types.put("bibliographyAnchor", object("bibliography-anchor", "anchor"));
+        types.put("indexTerm", object("index-term", "terms"));
+        types.put("key", object("key", "keys"));
+        types.put("button", object("button", "text"));
+        types.put("menu", object("menu", "path"));
+        types.put("icon", object("icon", "name"));
+        types.put("phrase", annotation("phrase", "role"));
+        types.put("literal", annotation("literal", null));
+        types.put("indexEntry", annotation("index-entry", null));
         return new Matchers(styles, lists, decorators, (context, value, inline) ->
                 context.schema().annotation("link") == null || !context.schema().annotation("link").hasField("href")
                         ? null : new ObjectNode("link", context.keys().get(), value), types);
@@ -89,6 +106,14 @@ public record Matchers(
 
     private static Named decorator(String name) {
         return context -> context.schema().decorators().contains(name) ? name : null;
+    }
+
+    private static Typed annotation(String name, String needed) {
+        return (context, value, inline) -> {
+            Schema.Type type = context.schema().annotation(name);
+            return type == null || needed != null && !type.hasField(needed)
+                    ? null : new ObjectNode(name, context.keys().get(), value);
+        };
     }
 
     /** @param needed a field that the type must have to be what is meant */

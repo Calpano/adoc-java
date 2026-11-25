@@ -46,6 +46,12 @@ public record ObjectNode(String type, String key, Map<String, Object> fields) im
     }
 
     /** A field that is a whole number, or the fallback. */
+    /** The marks on this, where it is among spans: an extension, since the specification has them on spans only. */
+    public List<String> marks() {
+        return get("marks") instanceof List<?> list
+                ? list.stream().filter(String.class::isInstance).map(String.class::cast).toList() : List.of();
+    }
+
     public int integer(String name, int fallback) {
         return fields.get(name) instanceof Number value ? value.intValue() : fallback;
     }

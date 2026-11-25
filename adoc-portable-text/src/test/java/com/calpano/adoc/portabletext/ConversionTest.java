@@ -90,10 +90,15 @@ class ConversionTest {
         "link:++a b++[x] => normal: [a b]\"x\"",
         "mailto:a@b.org[x,title=\"T\"] => normal: [mailto:a@b.org, T]\"x\"",
         "link:a.html[x,title=\"T\"] => normal: [a.html, T]\"x\"",
-        "xref:other.adoc#x[y] xref:z[] => normal: [other.adoc#x]\"y\" \" \" [#z]\"[z]\"",
+        "xref:other.adoc#x[y] xref:z[] => normal: [other.adoc#x]\"y\" \" \" [#z, true]\"[z]\"",
         "don't -- (C) ... -> => normal: \"don't -- (C) ... ->\"",
         "\"`q`\" &copy; &#8364; {plus} => normal: \"“q” © € +\"",
-        "a +++<u>b</u><i>c</i>+++ => normal: \"a \" underline\"b\" \"c\"",
+        "a +++<u>b</u>+++ => normal: \"a \" html{html=<u>} \"b\" html{html=</u>}",
+        "`it's` pass:[it's] => normal: code\"it’s\" \" \" []\"it's\"",
+        "[.r]#a# [#i.r]*b* => normal: [r]\"a\" \" \" [strong, r, i]+strong\"b\"",
+        "a[[i]] [[j,k]]b ((c)) (((d,e))) => normal: \"a\" anchor{anchor=i} \" \" anchor{anchor=j, text=k} \"b \" []\"c\" \" \" index-term{terms=[d, e]}",
+        "icon:x[2x] https://x.org[a,role=r] https://x.org[https://x.org] => normal: icon{name=x, attributes={size=2x}} \" \" [https://x.org, {role=r}]\"a\" \" \" [https://x.org, false]\"https://x.org\"",
+        "a footnote:i[b] footnote:i[] => normal: \"a \" footnote{content=(normal: \"b\"), anchor=i} \" \" footnote{content=(normal: \"b\"), anchor=i, reference=true}",
         "image:a/b.png[] image:c.png[C,10] => normal: image{src=a/b.png} \" \" image{src=c.png, alt=C, width=10}",
         "stem:[x^2] latexmath:[a < b] => normal: math{notation=asciimath, formula=x^2} \" \" math{notation=latexmath, formula=a < b}",
         "a.footnote:[A _b_.] => normal: \"a.\" footnote{content=(normal: \"A \" em\"b\" \".\")}",
@@ -114,12 +119,12 @@ class ConversionTest {
                 .isEqualTo("h1: \"A\" / normal: \"p\" / h2: \"B\" / h3: \"C\" / h6: \"D\"");
         assertThat(read("a\nb +\nc")).isEqualTo("normal: \"a b\\nc\"");
         assertThat(read("____\na\n\nb\n____")).isEqualTo("blockquote: \"a\" / blockquote: \"b\"");
-        assertThat(read("[verse]\na\nb")).isEqualTo("blockquote: \"a\\nb\"");
+        assertThat(read("[verse]\na\nb")).isEqualTo("verse{content=(normal: \"a\\nb\")}");
         assertThat(read("* a\n** b\n. c\n* d\n\n[start=3]\n. e\n* [x] f\n* [ ] g"))
                 .isEqualTo("normal bullet1: \"a\" / normal bullet2: \"b\" / normal number3: \"c\" / normal bullet1: \"d\" / "
-                        + "normal number1: \"e\" / normal task2 checked=true: \"f\" / normal task2 checked=false: \"g\"");
+                        + "normal number1 list={attributes={start=3}}: \"e\" / normal task2 checked=true: \"f\" / normal task2 checked=false: \"g\"");
         assertThat(read("[source,java]\n----\n\na\n b <1>\n\n----")).isEqualTo("code{language=java, code=a\n b <1>}");
-        assertThat(read("....\na\n....")).isEqualTo("code{code=a}");
+        assertThat(read("....\na\n....")).isEqualTo("code{code=a, literal=true}");
         assertThat(read("++++\n<b>&amp;</b>\n++++")).isEqualTo("html{html=<b>&amp;</b>}");
         assertThat(read("[stem]\n++++\nx < 1\n++++")).isEqualTo("math{notation=asciimath, formula=x < 1}");
         assertThat(read(".T\n[#i]\n====\na\n\n* b\n====")).isEqualTo(
@@ -134,7 +139,7 @@ class ConversionTest {
                         + "row{cells=(cell{value=(normal: \"c\"), colSpan=2})} / "
                         + "row{cells=(cell{value=(normal bullet1: \"d\")} / cell{value=(normal: \"\")})})}");
         assertThat(read("[#x]\n.T\na")).isEqualTo("normal title=T anchor=x: \"a\"");
-        assertThat(read("<<_b>>\n\n== B")).isEqualTo("normal: [#_b]\"B\" / h2 anchor=_b: \"B\"");
+        assertThat(read("<<_b>>\n\n== B")).isEqualTo("normal: [#_b, true]\"B\" / h2 anchor=_b: \"B\"");
         assertThat(read("{empty}")).isEqualTo("normal: \"\"");
         assertThat(read("")).isEmpty();
         assertThat(read("[source,json:object]\n----\n{\"_type\":\"chart\",\"data\":[1]}\n----")).isEqualTo("chart{data=[1]}");
@@ -200,7 +205,7 @@ class ConversionTest {
                         options.withTypography(AdocToPortableText.Typography.UNICODE)
                                 .withInlineHtml(AdocToPortableText.InlineHtml.TEXT))))
                 .isEqualTo("normal: \"don’t\u2009—\u2009© <i>x</i>\"");
-        assertThat(read("[.lead]\na [.x]#b#")).isEqualTo("normal: \"a b\"");
+        assertThat(read("[.lead]\na [.x]#b#")).isEqualTo("normal attributes={role=lead}: \"a \" [x]\"b\"");
         assertThat(shorthand(AdocToPortableText.convert("[.lead]\na [.x]#b#",
                         options.withSchema(AdocSchema.DEFAULT.withStyles("normal", "lead").withDecorators("x")))))
                 .isEqualTo("lead: \"a \" x\"b\"");
@@ -237,10 +242,10 @@ class ConversionTest {
                 .isEqualTo("= A\n\n== B\n\n[discrete]\n==== C\n\n[discrete]\n= D\n\n=== E");
         assertThat(write(Block.item("bullet", 1, Span.of("a")), Block.item("number", 2, Span.of("b")),
                         Block.item("task", 1, Span.of("c")).with("checked", true), Block.item("number", 1, Span.of("d"))))
-                .isEqualTo("* a\n.. b\n* [x] c\n\n//-\n\n. d");
+                .isEqualTo("* a\n. b\n* [x] c\n\n//-\n\n. d");
         assertThat(write(Block.item("bullet", 1, Span.of("a")), Block.item("number", 2, Span.of("b")),
                         Block.item("bullet", 2, Span.of("c"))))
-                .isEqualTo("* a\n+\n--\n.. b\n\n//-\n\n** c\n--");
+                .isEqualTo("* a\n. b\n\n+\n//-\n** c");
         assertThat(write(Block.of("blockquote", Span.of("a")), Block.of("blockquote", Span.of("b")), Block.of("normal", Span.of("c"))))
                 .isEqualTo("____\na\n\nb\n____\n\nc");
         assertThat(write(RandomText.object("code", "language", "java", "code", "x\n----\ninclude::a[]")))
@@ -256,20 +261,59 @@ class ConversionTest {
     }
 
     @Test
-    void degradationsBack() {
-        List<Degradation> lost = new ArrayList<>();
+    @DisplayName("what there is no AsciiDoc for is in comments, which nobody sees, and comes back")
+    void notes() {
         Block block = Block.of("normal", Span.of("a", "c"), Span.of("b", "no name")).withMarkDefs(
                 List.of(new ObjectNode("comment", "c", Map.of("text", "x"))));
-        Block item = Block.item("square", 2, Span.of("d"));
-        assertThat(PortableTextToAdoc.convert(List.of(block, item, Block.of("no name", Span.of("e"))),
-                        PortableTextToAdoc.Options.defaults().withDegradations(report -> lost.addAll(report.degradations()))))
-                .isEqualTo("ab\n\n* d\n\ne");
-        assertThat(lost).extracting(Degradation::type, Degradation::path).containsExactly(
-                org.assertj.core.groups.Tuple.tuple(Degradation.Type.ANNOTATION_DROPPED, "[0]"),
-                org.assertj.core.groups.Tuple.tuple(Degradation.Type.DECORATOR_DROPPED, "[0]"),
-                org.assertj.core.groups.Tuple.tuple(Degradation.Type.LIST_LEVEL_CHANGED, null),
-                org.assertj.core.groups.Tuple.tuple(Degradation.Type.LIST_ITEM_FALLBACK, "[1]"),
-                org.assertj.core.groups.Tuple.tuple(Degradation.Type.STYLE_FALLBACK, "[2]"));
+        List<Node> nodes = List.of(block, Block.item("square", 2, Span.of("d")), Block.of("no name", Span.of("e")));
+        String adoc = PortableTextToAdoc.convert(nodes, PortableTextToAdoc.Options.defaults().withDegradations(report -> {
+            throw new AssertionError(report.message());
+        }));
+        assertThat(adoc.replaceAll("pass:\\[<!--/?pt:.*?-->]", "")).isEqualTo("ab\n\n[level=\"2\"]\n* d\n\ne");
+        assertThat(Canonical.same(AdocToPortableText.convert(adoc), nodes)).isTrue();
+        assertThat(com.calpano.adoc.asciidoctor.Asciidoctor.convert(adoc, com.calpano.adoc.asciidoctor.Asciidoctor.Options.defaults()))
+                .contains("<li>\n<p><!--pt:block");
+    }
+
+    @ParameterizedTest
+    @DisplayName("what AsciiDoc says is said again, as it was")
+    @org.junit.jupiter.params.provider.ValueSource(strings = {
+        "= T\nA B <a@b.org>; C D\nv1, 2020-01-01: R\n:x: y\n:!z:\n\np",
+        "* a\n+\nb\n* c\n+\n----\nd\n----",
+        "* a\n** b\n\n+\nc",
+        ".T\n[square]\n* a",
+        "[loweralpha%reversed,start=\"3\"]\n. a",
+        "a:: b\n+\nc",
+        "[qanda]\na:: b",
+        "[quote,attribution=\"A\",citetitle=\"C\"]\n____\na\n____",
+        "[verse,attribution=\"A\"]\n____\na\n  b\n____",
+        "[abstract]\n--\na\n--",
+        "--\na\n--",
+        "[sidebar]\na",
+        "[NOTE]\n====\na\n====",
+        ".a *b*\n[#i.r%o,x=\"y\"]\nc",
+        "....\na\n....",
+        "[source]\n----\na\n----",
+        "[source%linenums,java,highlight=\"1\"]\n----\na\n----",
+        ":v: 1\n\n[source,java,subs=\"+attributes\"]\n----\n{v}\n----",
+        "toc::[]",
+        "<<<",
+        "a\n\n:x: y\n\nb",
+        "----\na <1>\n----\n\n<1> b",
+        "[cols=\"1,^.^3\",frame=\"none\"]\n|===\n|a h|b\n>|c a|\nd\n|===",
+        "[appendix]\n== A",
+        "== A\n\n[discrete]\n=== B",
+        "[bibliography]\n* [[[a,1]]] b",
+        ":experimental:\n\nkbd:[Ctrl+T] btn:[OK] menu:File[Save > As]",
+        "image::a.png[float=\"left\"]",
+        "a +++<kbd>+++b+++</kbd>+++",
+        "See <<a>>.\n\n[#a]\n== A *b*",
+    })
+    void faithful(String adoc) {
+        assertThat(lost(adoc, AdocSchema.DEFAULT)).isEmpty();
+        String back = PortableTextToAdoc.convert(AdocToPortableText.convert(adoc));
+        assertThat(back.replaceAll("[\\[\\],\"]", "").replace("float=left", "").replaceAll("\\s+", ""))
+                .isEqualTo(adoc.replaceAll("[\\[\\],\"]", "").replace("float=left", "").replaceAll("\\s+", ""));
     }
 
     @Test
@@ -303,7 +347,7 @@ class ConversionTest {
     @Test
     @DisplayName("documents do not reach files")
     void secure() {
-        assertThat(read("include::/etc/passwd[]")).isEqualTo("normal: [/etc/passwd]\"/etc/passwd\"").doesNotContain("root:");
+        assertThat(read("include::/etc/passwd[]")).isEqualTo("normal: [/etc/passwd, {role=include}, true]\"/etc/passwd\"").doesNotContain("root:");
         assertThat(PortableText.toPlainText(AdocToPortableText.convert("{user-home}"))).doesNotContain("/");
     }
 }

@@ -59,6 +59,10 @@ final class Canonical {
         return value;
     }
 
+    private static List<String> marks(Node child) {
+        return child instanceof Span span ? span.marksOrNone() : child instanceof ObjectNode object ? object.marks() : List.of();
+    }
+
     static Block of(Block block) {
         // A mark that is there twice, or stands for the same as another, is there once.
         Map<String, ObjectNode> definitions = new LinkedHashMap<>();
@@ -66,7 +70,8 @@ final class Canonical {
         List<Node> children = new ArrayList<>();
         for (Node child : block.children()) {
             if (!(child instanceof Span span)) {
-                children.add(of(child));
+                boolean none = child instanceof ObjectNode object && object.get("marks") != null && object.marks().isEmpty();
+                children.add(of(none ? ((ObjectNode) child).with("marks", null) : child));
                 continue;
             }
             if (span.text().isEmpty()) {
@@ -85,18 +90,14 @@ final class Canonical {
         }
         Set<String> used = new HashSet<>();
         for (Node child : children) {
-            if (child instanceof Span span) {
-                used.addAll(span.marksOrNone());
-            }
+            used.addAll(marks(child));
         }
         List<ObjectNode> kept = new ArrayList<>();
         for (Node child : children) {
-            if (child instanceof Span span) {
-                for (String mark : span.marksOrNone()) {
-                    ObjectNode definition = definitions.get(mark);
-                    if (definition != null && used.remove(mark)) {
-                        kept.add((ObjectNode) of(definition));
-                    }
+            for (String mark : marks(child)) {
+                ObjectNode definition = definitions.get(mark);
+                if (definition != null && used.remove(mark)) {
+                    kept.add((ObjectNode) of(definition));
                 }
             }
         }

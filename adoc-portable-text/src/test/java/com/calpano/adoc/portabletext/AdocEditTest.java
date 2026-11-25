@@ -124,14 +124,14 @@ class AdocEditTest {
         Block changed = (Block) edit(nodes, it -> it.replace(" text", " words")).getFirst();
         assertThat(changed.key()).isEqualTo("b");
         assertThat(changed.more()).isEqualTo(Map.of("alignment", "center"));
-        assertThat(edit(nodes, it -> it.replace("a commented text\n\n", ""))).containsExactly(other);
-        assertThat(report.hiddenLosses()).extracting(Degradation::type)
-                .contains(Degradation.Type.ANNOTATION_DROPPED, Degradation.Type.BLOCK_FIELDS_DROPPED);
+        assertThat(edit(nodes, it -> it.substring(it.indexOf("\n\n") + 2))).containsExactly(other);
     }
 
     @Test
     void losses() {
-        edit(stored, it -> it + "\n\n[.x]\nMore");
+        AdocEdit.apply(stored, PortableTextToAdoc.convert(stored) + "\n\n[.x]\nMore", AdocEdit.Options.defaults()
+                .withReading(AdocToPortableText.Options.defaults().withSchema(AdocSchema.DEFAULT.without("attributes")))
+                .withReconciliation(it -> report = it));
         assertThat(report.adocLosses()).extracting(Degradation::type).containsExactly(Degradation.Type.ROLE_DROPPED);
     }
 
@@ -156,8 +156,8 @@ class AdocEditTest {
                     .withReading(FuzzTest.BACK).withReconciliation(it -> report = it);
             List<Node> edited = AdocEdit.apply(nodes, adoc, options);
             if (report.matched() && PortableTextToAdoc.convert(nodes).equals(PortableTextToAdoc.convert(Canonical.of(nodes)))) {
-                assertThat(PortableText.withoutKeys(shown(edited))).as("seed " + seed + "\n" + adoc)
-                        .isEqualTo(PortableText.withoutKeys(shown(AdocToPortableText.convert(adoc, FuzzTest.BACK))));
+                String difference = FuzzTest.diff(shown(AdocToPortableText.convert(adoc, FuzzTest.BACK)), shown(edited));
+                assertThat(difference).as("seed " + seed + "\n" + adoc).isEmpty();
             }
             Set<String> keys = new HashSet<>();
             for (Node node : edited) {

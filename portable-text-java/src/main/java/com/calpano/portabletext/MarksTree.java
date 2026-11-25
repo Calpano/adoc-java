@@ -34,10 +34,18 @@ public sealed interface MarksTree {
     List<String> DECORATORS = List.of("strong", "em", "code", "underline", "strike-through");
 
     static List<MarksTree> of(Block block) {
+        return of(block, false);
+    }
+
+    /**
+     * @param asGiven whether marks on the same spans nest as they are listed, rather than in an order of their own.
+     *     Inline objects can have marks here too, as an array in the field {@code marks}.
+     */
+    static List<MarksTree> of(Block block, boolean asGiven) {
         List<MarksTree> root = new ArrayList<>();
         List<Marked> open = new ArrayList<>();
         for (int i = 0; i < block.children().size(); i++) {
-            List<String> needed = sorted(block, i);
+            List<String> needed = sorted(block, i, asGiven);
             int depth = 0;
             while (depth < open.size() && needed.remove(open.get(depth).mark())) {
                 depth++;
@@ -61,24 +69,27 @@ public sealed interface MarksTree {
     }
 
     /** The marks of a child, those that the most siblings after it share first. */
-    private static List<String> sorted(Block block, int index) {
-        if (!(block.children().get(index) instanceof Span span)) {
-            return new ArrayList<>();
-        }
+    private static List<String> sorted(Block block, int index, boolean asGiven) {
         Map<String, Integer> shared = new HashMap<>();
-        List<String> marks = new ArrayList<>(new java.util.LinkedHashSet<>(span.marksOrNone()));
+        List<String> marks = new ArrayList<>(new java.util.LinkedHashSet<>(marks(block.children().get(index), asGiven)));
         for (String mark : marks) {
             int count = 1;
             for (int i = index + 1; i < block.children().size()
-                    && block.children().get(i) instanceof Span next && next.marksOrNone().contains(mark); i++) {
+                    && marks(block.children().get(i), asGiven).contains(mark); i++) {
                 count++;
             }
             shared.put(mark, count);
         }
-        marks.sort(Comparator.<String>comparingInt(mark -> -shared.get(mark))
-                .thenComparingInt(mark -> rank(block, mark))
+        Comparator<String> longest = Comparator.comparingInt(mark -> -shared.get(mark));
+        // Sorting leaves what is the same in its order.
+        marks.sort(asGiven ? longest : longest.thenComparingInt(mark -> rank(block, mark))
                 .thenComparing(mark -> block.markDef(mark) == null ? mark : ""));
         return marks;
+    }
+
+    private static List<String> marks(Node child, boolean onObjects) {
+        return child instanceof Span span ? span.marksOrNone()
+                : onObjects && child instanceof ObjectNode object ? object.marks() : List.of();
     }
 
     /** Definitions come first, in their order, and then decorators. */

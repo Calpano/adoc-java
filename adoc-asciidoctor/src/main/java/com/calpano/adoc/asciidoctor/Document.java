@@ -52,6 +52,13 @@ public final class Document extends Block {
     /** An attribute entry in the body, kept with the block below it and replayed on conversion. */
     record AttributeEntry(String name, Object value) {}
 
+    /** An attribute entry as it is written. @param value {@code null} when it unsets the attribute */
+    public record Entry(String name, String value) {}
+
+    private final List<Entry> headerEntries = new ArrayList<>();
+    private String authorLine;
+    private String revisionLine;
+
     static final class Catalog {
         final Map<String, Node> refs;
         final List<Footnote> footnotes;
@@ -556,6 +563,41 @@ public final class Document extends Block {
             if (v20 && entry.name().equals("compat-mode")) {
                 compatMode = entry.value() != null;
             }
+        }
+    }
+
+    /** The attribute entries of the header, in order. */
+    public List<Entry> headerEntries() {
+        return headerEntries;
+    }
+
+    /** The line in the header that says who the authors are, or {@code null}. */
+    public String authorLine() {
+        return authorLine;
+    }
+
+    /** The line in the header with the revision, or {@code null}. */
+    public String revisionLine() {
+        return revisionLine;
+    }
+
+    void setAuthorLine(String line) {
+        authorLine = line;
+    }
+
+    void setRevisionLine(String line) {
+        revisionLine = line;
+    }
+
+    /** Keeps an entry as it is written: with the header, or with the block that follows. */
+    @SuppressWarnings("unchecked")
+    void keepEntry(String name, String value, Attrs attrs) {
+        boolean unset = name.startsWith("!") || name.endsWith("!");
+        Entry entry = new Entry(name.replace("!", ""), unset ? null : value);
+        if (headerAttributes == null || attrs == null) {
+            headerEntries.add(entry);
+        } else {
+            ((List<Entry>) attrs.computeIfAbsent(":entries", k -> new ArrayList<Entry>())).add(entry);
         }
     }
 

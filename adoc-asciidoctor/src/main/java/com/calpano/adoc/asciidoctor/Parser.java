@@ -69,6 +69,7 @@ final class Parser {
                 document.blocks.add(result.section());
             }
         }
+        document.keepTrailing(attributes);
     }
 
     // ------------------------------------------------------------------ header
@@ -239,7 +240,9 @@ final class Parser {
         String implicitInitials = null;
         String implicitAuthors = null;
         if (reader.hasMoreLines() && !reader.nextLineEmpty()) {
-            implicit = processAuthors(reader.readLine(), false, true);
+            String authorLine = reader.readLine();
+            document.setAuthorLine(authorLine);
+            implicit = processAuthors(authorLine, false, true);
             authorCount = (Integer) implicit.remove("authorcount");
             docAttrs.put("authorcount", authorCount);
             if (authorCount > 0) {
@@ -260,6 +263,7 @@ final class Parser {
                 String line = reader.readLine();
                 Matcher m = Rx.match(Rx.REVISION_INFO, line);
                 if (m != null) {
+                    document.setRevisionLine(line);
                     Attrs revision = new Attrs();
                     if (m.group(1) != null) {
                         revision.put("revnumber", Str.rstrip(m.group(1)));
@@ -621,6 +625,7 @@ final class Parser {
             attributes.put("reftext", parsed.reftext());
         }
         Section section = new Section(parent, level);
+        section.givenLevel = parsed.level();
         section.id = parsed.id();
         section.setTitle(parsed.title());
         section.sectname = name;
@@ -645,6 +650,7 @@ final class Parser {
             }
         } else if (document.attributes.has("sectids")) {
             section.id = Section.generateId(section.title(), document);
+            section.idGenerated = true;
         }
         if (section.id != null && !document.register(section.id, section)) {
             document.log.warn(reader.cursorAtLine(reader.lineno - (parsed.atx() ? 1 : 2)),
@@ -889,6 +895,7 @@ final class Parser {
                     block.id = title.id() != null
                             ? title.id()
                             : docAttrs.has("sectids") ? Section.generateId(block.title(), document) : null;
+                    block.idGenerated = title.id() == null;
                     block.level = title.level();
                 } else if (style != null && !style.equals("normal") && PARAGRAPH_STYLES.contains(style)) {
                     blockContext = style;
@@ -1342,10 +1349,14 @@ final class Parser {
 
     static void parseBlocks(Reader reader, Block parent) {
         while (true) {
-            Block block = nextBlock(reader, parent, new Attrs(), true, false, null);
+            Attrs attributes = new Attrs();
+            Block block = nextBlock(reader, parent, attributes, true, false, null);
             if (block != null) {
                 parent.blocks.add(block);
-            } else if (!reader.hasMoreLines()) {
+                continue;
+            }
+            parent.keepTrailing(attributes);
+            if (!reader.hasMoreLines()) {
                 return;
             }
         }
@@ -1963,6 +1974,7 @@ final class Parser {
                 }
             }
         }
+        document.keepEntry(m.group(1), value, attributes);
         storeAttribute(m.group(1), value, document, attributes);
     }
 

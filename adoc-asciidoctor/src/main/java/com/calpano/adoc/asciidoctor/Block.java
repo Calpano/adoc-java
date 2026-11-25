@@ -18,6 +18,9 @@ public class Block extends Node {
     List<String> lines = List.of();
     String title;
     private String convertedTitle;
+    private String givenCaption;
+    boolean idGenerated;
+    private List<Document.Entry> trailingEntries = List.of();
     String caption;
     String numeral;
     String style;
@@ -245,10 +248,41 @@ public class Block extends Node {
         return title();
     }
 
+    /** The attribute entries between this block and the one before it. */
+    @SuppressWarnings("unchecked")
+    public List<Document.Entry> entries() {
+        Object entries = attributes.get(":entries");
+        return entries == null ? List.of() : (List<Document.Entry>) entries;
+    }
+
+    /** The attribute entries after the last block in this one. */
+    public List<Document.Entry> trailingEntries() {
+        return trailingEntries;
+    }
+
+    @SuppressWarnings("unchecked")
+    void keepTrailing(Attrs attributes) {
+        if (attributes.get(":entries") != null) {
+            trailingEntries = new ArrayList<>(trailingEntries);
+            trailingEntries.addAll((List<Document.Entry>) attributes.get(":entries"));
+        }
+    }
+
+    /** Whether the id is made from the title, rather than given. */
+    public boolean hasGeneratedId() {
+        return idGenerated;
+    }
+
+    /** The caption that the block is given, instead of one that is made for it; {@code null} for none. */
+    public String givenCaption() {
+        return givenCaption;
+    }
+
     public void assignCaption(String value, String captionContext) {
         if (caption != null || title == null) {
             return;
         }
+        givenCaption = value;
         caption = value != null ? value : document.attributes.str("caption");
         if (caption != null) {
             return;

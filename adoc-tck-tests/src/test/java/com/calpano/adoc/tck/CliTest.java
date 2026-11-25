@@ -49,17 +49,20 @@ class CliTest {
         Run json = run("portable-text", "--compact", file.toString());
         assertThat(json.status).isZero();
         assertThat(json.out).startsWith("[{\"_type\":\"block\",").contains("\"text\":\"included \"").endsWith("]\n");
-        assertThat(json.err).isEqualTo("AsciiDoc could not be converted without loss:\n"
-                + "- Dropped the author of the document: Portable Text has no header (\"Jane Doe\")\n");
+        assertThat(json.err).isEmpty();
         assertThat(run("portable-text", "--no-includes", "-q", file.toString()).out).doesNotContain("included");
-        assertThat(run("portable-text", "--failure-level", "WARN", file.toString()).status).isOne();
+        Path odd = dir.resolve("odd.adoc");
+        Files.writeString(odd, "[source,json:object]\n----\nno object\n----\n");
+        Run lossy = run("portable-text", "--failure-level", "WARN", odd.toString());
+        assertThat(lossy.status).isOne();
+        assertThat(lossy.err).startsWith("AsciiDoc could not be converted without loss:\n- `json:object` stayed code");
 
         Path stored = dir.resolve("stored.json");
         Files.writeString(stored, json.out);
         Path page = dir.resolve("page.adoc");
         assertThat(run("from-portable-text", stored.toString(), "-o", page.toString()).status).isZero();
-        assertThat(Files.readString(page)).isEqualTo("= T\n\nincluded *line*");
-        Files.writeString(page, "= T\n\nincluded *word*\n");
+        assertThat(Files.readString(page)).isEqualTo("= T\nJane Doe\n\nincluded *line*");
+        Files.writeString(page, "= T\nJane Doe\n\nincluded *word*\n");
         assertThat(run("portable-text", "--compact", page.toString(), "--stored", stored.toString()).out)
                 .isEqualTo(json.out.replace("\"line\"", "\"word\""));
 

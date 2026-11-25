@@ -2,8 +2,11 @@ package com.calpano.adoc.portabletext;
 
 import com.calpano.portabletext.Node;
 import com.calpano.portabletext.Schema;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.IntStream;
 
 /** Portable Text to AsciiDoc. */
 public final class PortableTextToAdoc {
@@ -41,8 +44,26 @@ public final class PortableTextToAdoc {
 
     /** @return AsciiDoc without a line end at its end; empty when there are no nodes */
     public static String convert(List<? extends Node> nodes, Options options) {
-        Writing writing = new Writing(options, nodes);
+        Writing writing = new Writing(options, nodes, true, Set.of());
         String adoc = writing.write(nodes);
+        if (writing.isOurs(nodes)) {
+            // Parts have been read alone. A part may not say the same among the others.
+            int differs = writing.difference(nodes, adoc);
+            Set<Integer> carried = new HashSet<>();
+            for (int i = 0; differs >= 0 && i <= nodes.size(); i++) {
+                writing = new Writing(options, nodes, false, carried);
+                adoc = writing.write(nodes);
+                differs = writing.difference(nodes, adoc);
+                if (differs >= 0) {
+                    if (i > 8) {
+                        IntStream.range(0, nodes.size()).forEach(carried::add);
+                    }
+                    for (int at = Math.min(differs, nodes.size() - 1); at >= 0 && !carried.add(at); at--) {
+                        // The one before it makes it what it is, then.
+                    }
+                }
+            }
+        }
         if (options.onDegradation() != null && !writing.degradations().isEmpty()) {
             options.onDegradation().accept(DegradationReport.of("Portable Text", writing.degradations()));
         }

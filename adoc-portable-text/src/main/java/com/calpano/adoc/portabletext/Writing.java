@@ -5,7 +5,6 @@ import com.calpano.adoc.portabletext.Degradation.Type;
 import com.calpano.adoc.portabletext.InlineWriting.Care;
 import com.calpano.portabletext.Block;
 import com.calpano.portabletext.Json;
-import com.calpano.portabletext.ListTree;
 import com.calpano.portabletext.Node;
 import com.calpano.portabletext.ObjectNode;
 import com.calpano.portabletext.Schema;
@@ -34,9 +33,15 @@ final class Writing {
     private static final String CARRIER = "[source," + Reading.CARRIER_LANGUAGE + "]\n";
 
     /** Ends a list, so that the next one is not part of it. */
-    private static final String LIST_END = "//-";
-    /** What stands for a checkbox in a tree of lists, where items with one and without are alike. */
-    private static final String TASK = "\0task";
+    static final String LIST_END = "//-";
+    /** Attributes that would change how the rest of a document is read, which parts of it are not. */
+    private static final Set<String> WHOLE = Set.of("doctype", "backend", "doctitle", "title");
+    private static final List<String> TEXT_FIELDS = List.of("title", "titleContent", "anchor", "attributes");
+
+    /** How many lists of each kind what is written now is in, which their markers tell apart. */
+    record Chain(int bullets, int numbers, int definitions) {
+        static final Chain NONE = new Chain(0, 0, 0);
+    }
 
     private final PortableTextToAdoc.Options options;
     private final Renderers renderers;
@@ -44,16 +49,37 @@ final class Writing {
     private final List<Degradation> degradations = new ArrayList<>();
     private final Map<Node, String> paths = new IdentityHashMap<>();
     private final Map<String, List<Node>> read = new HashMap<>();
+    private final boolean trusting;
+    private final Set<Integer> carried;
+    /** What automatic references say, by id. */
+    private final Map<String, List<Span>> references = new HashMap<>();
     private final Set<String> knownStyles = new HashSet<>();
     /** How deep in tables, and in anything else, what is written now is. */
     private int tables;
     private int depth;
     private final Set<String> titles = new HashSet<>();
     private int section;
-    /** How many lists of definitions this is in. */
-    private int definitions;
+    /** How deep a cell with a document of its own is. */
+    private int cell = -1;
+    /** Whether this is a man page whose name is not written yet. */
+    private boolean manpage;
+    /** Whether there is nothing but attributes before this. */
+    private boolean entriesOnly;
+    /** Whether a quote that is blocks of text is before this. */
+    private boolean afterQuote;
+    private Chain chain = Chain.NONE;
+    /** The attributes that are set where this is, as lines. */
+    private final Map<String, String> entries = new LinkedHashMap<>();
+    /** The footnotes up to here that can be referred to, as macros. */
+    private String footnotes = "";
 
-    Writing(PortableTextToAdoc.Options options, List<? extends Node> nodes) {
+    /**
+     * @param trusting whether automatic references are taken to say what their text is
+     * @param carried the nodes to write as JSON, by their number
+     */
+    Writing(PortableTextToAdoc.Options options, List<? extends Node> nodes, boolean trusting, Set<Integer> carried) {
+        this.trusting = trusting;
+        this.carried = carried;
         this.options = options;
         renderers = options.renderers();
         Set<String> styles = new LinkedHashSet<>(AdocSchema.DEFAULT.styles());
@@ -70,7 +96,7 @@ final class Writing {
     }
 
     /** The names that can be roles, so that reading finds them again. */
-    private static void names(Object value, Set<String> styles, Set<String> decorators) {
+    private void names(Object value, Set<String> styles, Set<String> decorators) {
         switch (value) {
             case Block block -> {
                 if (block.style() != null && NAME.matcher(block.style()).matches()) {
@@ -84,6 +110,8 @@ final class Writing {
                         names(child, styles, decorators);
                     }
                 }
+                refer(block);
+                names(block.more().values(), styles, decorators);
             }
             case ObjectNode object -> object.fields().values().forEach(it -> names(it, styles, decorators));
             case Iterable<?> list -> list.forEach(it -> names(it, styles, decorators));
@@ -96,6 +124,23 @@ final class Writing {
             }
             case null, default -> {
                 // It has no names.
+            }
+        }
+    }
+
+    /** Remembers what the automatic references in this say; those before it may say something else. */
+    void refer(Block block) {
+        for (ObjectNode definition : block.markDefsOrNone()) {
+            String href = definition.string("href");
+            if (trusting && href != null && href.startsWith("#") && Boolean.TRUE.equals(definition.get("bare"))) {
+                List<Span> shown = block.children().stream().filter(Span.class::isInstance).map(Span.class::cast)
+                        .filter(span -> span.marksOrNone().contains(definition.key()))
+                        .map(span -> new Span(null, span.text(), span.marksOrNone().stream()
+                                .filter(mark -> block.markDef(mark) == null).toList())).toList();
+                List<Span> before = references.put(href.substring(1), shown);
+                if (before != null && !before.equals(shown)) {
+                    read.clear();
+                }
             }
         }
     }
@@ -132,41 +177,130 @@ final class Writing {
         return nodes(nodes);
     }
 
+    /** Whether nobody else writes any of this. */
+    boolean isOurs(List<? extends Node> nodes) {
+        return renderers.equals(Renderers.defaults()) && nodes.stream().noneMatch(Span.class::isInstance);
+    }
+
+    /** The number of the first node that is another one when all is read, or -1. */
+    int difference(List<? extends Node> nodes, String adoc) {
+        List<Node> read = AdocToPortableText.convert(adoc, back);
+        if (Canonical.same(nodes, read)) {
+            return -1;
+        }
+        for (int i = 0; i < Math.min(nodes.size(), read.size()); i++) {
+            if (!Canonical.same(List.of(nodes.get(i)), List.of(read.get(i)))) {
+                return i;
+            }
+        }
+        return Math.min(nodes.size(), read.size());
+    }
+
     /** What is in an object. */
     String nested(List<? extends Node> nodes) {
+        Chain outer = chain;
+        chain = Chain.NONE;
+        String text = within(() -> nodes(nodes));
+        chain = outer;
+        return text;
+    }
+
+    private <T> T within(Supplier<T> content) {
         int outerSection = section;
         depth++;
-        nodes.forEach(node -> paths.putIfAbsent(node, ""));
-        String text = nodes(nodes);
+        T result = content.get();
         depth--;
         section = outerSection;
-        return text;
+        return result;
+    }
+
+    Chain chain() {
+        return chain;
+    }
+
+    /** What is in an item of a list, whose lists are in this many. */
+    List<Piece> attached(List<? extends Node> nodes, Chain inner) {
+        Chain outer = chain;
+        chain = inner;
+        List<Piece> pieces = within(() -> pieces(nodes));
+        chain = outer;
+        return pieces;
     }
 
     // ------------------------------------------------------------------ reading back
 
     /** What the text is when it is read: at the start of a document, or after a paragraph. */
-    private List<Node> read(String adoc, boolean first) {
-        String whole = first ? adoc : "x\n\n" + adoc;
-        return read.computeIfAbsent(whole, it -> {
-            List<Node> nodes = AdocToPortableText.convert(it, back);
-            return first || nodes.isEmpty() ? nodes : nodes.subList(1, nodes.size());
+    List<Node> read(String adoc, boolean first) {
+        List<String> before = new ArrayList<>();
+        if (!entries.isEmpty()) {
+            before.add(String.join("\n", entries.values()));
+        }
+        if (!first) {
+            before.add("x" + footnotes);
+        }
+        before.add(adoc);
+        String whole = String.join("\n\n", before);
+        String where = section + " " + Math.min(depth, 1) + " " + first + " ";
+        return read.computeIfAbsent(where + whole, it -> {
+            List<Node> nodes = new Reading(back, section, depth, first, references).read(whole);
+            int from = (entries.isEmpty() || nodes.isEmpty() || !nodes.getFirst().type().equals("document-attributes") ? 0 : 1)
+                    + (first ? 0 : 1);
+            return nodes.subList(Math.min(from, nodes.size()), nodes.size());
         });
     }
 
-    private boolean survives(List<? extends Node> nodes, String adoc, boolean first) {
+    boolean survives(List<? extends Node> nodes, String adoc, boolean first) {
         return Canonical.same(nodes, read(adoc, first));
     }
 
+    /** The same for a table in one, which is another one outside. */
+    private boolean survivesInTable(ObjectNode object, String adoc) {
+        List<Node> back = read("[%noheader,cols=1]\n|===\na|\n" + adoc.replace("|", "\\|") + "\n|===", true);
+        if (back.size() != 1 || !(back.getFirst() instanceof ObjectNode table) || table.objects("rows").size() != 1) {
+            return false;
+        }
+        return Canonical.same(List.of(object), table.objects("rows").getFirst().objects("cells").getFirst().nodes("value"));
+    }
+
     /** Whether an inline object comes back from its text, between other text. */
-    boolean survives(ObjectNode object, String adoc) {
+    boolean survives(ObjectNode given, String adoc) {
+        ObjectNode object = given.get("marks") == null ? given : given.with("marks", null);
         List<Node> back = read("x " + adoc + " x", true);
         return back.size() == 1 && back.getFirst() instanceof Block block && block.children().size() == 3
                 && Canonical.same(List.of(object), List.of(block.children().get(1)));
     }
 
+    String footnotes() {
+        return footnotes;
+    }
+
+    /** Goes back to where only these footnotes were. */
+    String footnotes(String before) {
+        String now = footnotes;
+        footnotes = before;
+        return now;
+    }
+
+    boolean isFootnote(String id) {
+        return footnotes.contains(" footnote:" + id + "[");
+    }
+
+    /** Remembers the footnotes in this block that others may refer to. */
+    private void note(Block block) {
+        for (Node child : block.children()) {
+            if (child instanceof ObjectNode object && object.type().equals("footnote") && object.string("anchor") != null
+                    && !Boolean.TRUE.equals(object.get("reference")) && !isFootnote(object.string("anchor"))) {
+                List<Node> content = object.nodes("content");
+                String text = content.size() == 1 && content.getFirst() instanceof Block inner
+                        ? com.calpano.portabletext.PortableText.toPlainText(inner) : "x";
+                String macro = new InlineWriting(this, Care.EVERYTHING, null).footnote(object, Care.PLAIN);
+                footnotes += " " + (macro == null ? "footnote:" + object.string("anchor") + "[" + text + "]" : macro);
+            }
+        }
+    }
+
     /** Whether nobody else writes this, so that it can be read back. */
-    private boolean ours(Node node) {
+    boolean ours(Node node) {
         return renderers.hardBreak() == null && switch (node) {
             case Block block -> !renderers.styles().containsKey(block.styleOrNormal())
                     && block.children().stream().allMatch(child -> child instanceof Span span
@@ -180,76 +314,133 @@ final class Writing {
 
     // ------------------------------------------------------------------ nodes
 
-    private record Piece(Node from, Node to, String text, boolean list) {}
+    /** @param list whether what follows it could go on with it */
+    record Piece(Node from, Node to, String text, boolean list) {
+
+        boolean isItems() {
+            return from instanceof Block block && block.isListItem();
+        }
+    }
 
     private String nodes(List<? extends Node> nodes) {
+        return joined(pieces(nodes));
+    }
+
+    private List<Piece> pieces(List<? extends Node> nodes) {
+        nodes.forEach(node -> paths.putIfAbsent(node, ""));
         List<Piece> pieces = new ArrayList<>();
         List<Node> quote = new ArrayList<>();
-        for (ListTree part : ListTree.of(nodes.stream().map(this::likeBullets).toList())) {
-            boolean first = pieces.isEmpty() && quote.isEmpty();
-            if (part instanceof ListTree.Single single) {
-                Node node = single.node();
-                if (node instanceof Block block && "blockquote".equals(block.style())
-                        && !renderers.styles().containsKey("blockquote")) {
-                    quote.add(block);
-                    continue;
-                }
+        for (int i = 0; i < nodes.size(); i++) {
+            Node node = nodes.get(i);
+            if (isCarried(node)) {
                 endQuote(quote, pieces);
-                first = pieces.isEmpty();
-                String text = node(node, first && depth == 0);
-                if (!text.isEmpty()) {
-                    boolean list = node.type().equals("definition-list") && !text.startsWith(CARRIER);
-                    pieces.add(new Piece(node, node, text, list));
-                }
-            } else if (part instanceof ListTree.Items items) {
+                pieces.add(new Piece(node, node, carrier(node), false));
+                continue;
+            }
+            if (node instanceof Block block && block.isListItem()) {
                 endQuote(quote, pieces);
-                List<String> lines = new ArrayList<>();
-                list(items, 1, lines);
-                pieces.add(new Piece(firstOf(items), lastOf(items), String.join("\n", lines), true));
+                int to = i + 1;
+                while (to < nodes.size() && nodes.get(to) instanceof Block next && next.isListItem() && !isCarried(next)) {
+                    to++;
+                }
+                List<Block> items = nodes.subList(i, to).stream().map(Block.class::cast).toList();
+                pieces.addAll(new ListWriting(this, items).pieces());
+                i = to - 1;
+                continue;
+            }
+            if (node instanceof Block block && "blockquote".equals(block.style())
+                    && !renderers.styles().containsKey("blockquote")) {
+                quote.add(block);
+                continue;
+            }
+            endQuote(quote, pieces);
+            entriesOnly = pieces.stream().allMatch(it -> it.from().type().equals("document-attributes"));
+            afterQuote = !pieces.isEmpty() && pieces.getLast().to() instanceof Block block && "blockquote".equals(block.style());
+            boolean title = pieces.size() == 1 && (depth == 0 || depth == cell) && pieces.getFirst().from() instanceof Block block
+                    && "h1".equals(block.style()) && pieces.getFirst().text().matches("(?s)(?:.*\\n)?= .*");
+            String header = title && node instanceof ObjectNode object && object.type().equals("document-attributes")
+                    ? header(object, (Block) pieces.getFirst().from(), pieces.getFirst().text()) : null;
+            String text = header != null ? header : node(node, pieces.isEmpty() && depth == 0);
+            if (!text.isEmpty()) {
+                pieces.add(new Piece(node, node, text, node.type().equals("definition-list") && !text.startsWith(CARRIER)));
+            }
+            if (node instanceof ObjectNode object && object.type().equals("document-attributes")) {
+                set(object);
             }
         }
         endQuote(quote, pieces);
+        return pieces;
+    }
+
+    private boolean isCarried(Node node) {
+        String path = paths.get(node);
+        return depth == 0 && !carried.isEmpty() && path != null && path.matches("\\[\\d+]")
+                && carried.contains(Integer.parseInt(path.substring(1, path.length() - 1)));
+    }
+
+    private String joined(List<Piece> pieces) {
         StringBuilder out = new StringBuilder();
         for (int i = 0; i < pieces.size(); i++) {
             String text = pieces.get(i).text();
-            // What follows a term without a description would be its description.
-            if (i + 1 < pieces.size() && pieces.get(i).list() && pieces.get(i).from() instanceof ObjectNode object
-                    && !object.objects("items").isEmpty() && object.objects("items").getLast().nodes("content").isEmpty()) {
-                text = "--\n" + text + "\n--";
+            // A list that follows a term without a description would be its description.
+            if (i + 1 < pieces.size() && pieces.get(i + 1).list() && isOpen(pieces.get(i))) {
+                text = group(Reading.ATTACHED_ROLE, text);
             }
             if (i > 0) {
                 Piece before = pieces.get(i - 1);
                 Piece piece = pieces.get(i);
                 String spacing = renderers.blockSpacing() == null
                         ? null : renderers.blockSpacing().render(before.to(), piece.from());
-                // What starts with a line of attributes, or is a list, would go on with the list.
-                boolean joins = before.list() && (piece.list() || !(piece.from() instanceof Block)
-                        || piece.text().startsWith("[") || piece.text().startsWith("."));
-                out.append(spacing != null ? spacing : joins ? "\n\n" + LIST_END + "\n\n" : "\n\n");
+                out.append(spacing != null ? spacing : separator(before, piece, i == 1));
             }
             out.append(text);
         }
         return out.toString();
     }
 
-    /** In AsciiDoc a list of bullets can have items with checkboxes and items without. */
-    private Node likeBullets(Node node) {
-        if (!(node instanceof Block block && "task".equals(block.listItem()))) {
-            return node;
+    private String separator(Piece before, Piece piece, boolean second) {
+        // What starts with a line of attributes, or is a list, would go on with the list.
+        boolean joins = before.list() && (piece.list() || !(piece.from() instanceof Block) || isOpen(before)
+                || piece.text().startsWith("[") || piece.text().startsWith(".") || piece.text().startsWith(":"));
+        if (joins) {
+            return "\n\n" + LIST_END + "\n\n";
         }
-        Block bullet = block.withList("bullet", block.level()).with(TASK, true);
-        paths.put(bullet, pathOf(block));
-        return bullet;
+        boolean header = second && (depth == 0 || depth == cell) && before.from() instanceof Block block && "h1".equals(block.style())
+                && before.text().matches("(?s)(?:.*\\n)?= .*");
+        return header && piece.from().type().equals("document-attributes") && !piece.text().startsWith(CARRIER) ? "\n" : "\n\n";
     }
 
-    private static Node firstOf(ListTree.Items items) {
-        ListTree.Item item = items.items().getFirst();
-        return item.block() != null ? item.block() : firstOf(item.lists().getFirst());
+    /** Whether this ends with a term that has no description. */
+    private static boolean isOpen(Piece piece) {
+        return piece.list() && piece.from() instanceof ObjectNode object && !object.objects("items").isEmpty()
+                && object.objects("items").getLast().nodes("content").isEmpty();
     }
 
-    private static Node lastOf(ListTree.Items items) {
-        ListTree.Item item = items.items().getLast();
-        return item.lists().isEmpty() ? item.block() : lastOf(item.lists().getLast());
+    /** A block around other blocks that is not there when it is read. */
+    static String group(String role, String text) {
+        return "[." + role + "]\n" + open(text);
+    }
+
+    private static String open(String text) {
+        boolean nested = Arrays.stream(text.split("\n")).anyMatch(line -> line.stripTrailing().equals("--"));
+        return nested ? fenced('~', text) : text.isEmpty() ? "--\n--" : "--\n" + text + "\n--";
+    }
+
+    private void set(ObjectNode object) {
+        for (ObjectNode entry : object.objects("entries")) {
+            String name = entry.string("name");
+            manpage |= "doctype".equals(name) && "manpage".equals(entry.string("value"));
+            if (name != null && !WHOLE.contains(name)) {
+                entries.remove(name);
+                entries.put(name, entry(entry));
+            }
+        }
+    }
+
+    private static String entry(ObjectNode entry) {
+        String value = entry.string("value");
+        return value == null ? ":!" + entry.string("name") + ":"
+                : (":" + entry.string("name") + ": " + value.replace("\n", " \\\n")).stripTrailing();
     }
 
     private void endQuote(List<Node> quote, List<Piece> pieces) {
@@ -260,7 +451,9 @@ final class Writing {
         int start = 0;
         for (int i = 0; i < quote.size(); i++) {
             Block block = (Block) quote.get(i);
+            depth++;
             String text = text(block.withStyle("normal"), false, pathOf(block));
+            depth--;
             if (text.startsWith(CARRIER)) {
                 quotePiece(quote, start, i, paragraphs, pieces);
                 pieces.add(new Piece(block, block, carrier(block), false));
@@ -280,7 +473,7 @@ final class Writing {
         paragraphs.clear();
     }
 
-    private String pathOf(Node node) {
+    String pathOf(Node node) {
         return paths.get(node);
     }
 
@@ -305,200 +498,192 @@ final class Writing {
     }
 
     private String text(Block block, boolean first, String path) {
-        String style = block.styleOrNormal();
-        int heading = HEADINGS.indexOf(style);
-        Map<String, Object> more = new LinkedHashMap<>(block.more());
-        List<String> gone = new ArrayList<>(more.keySet());
-        gone.removeAll(List.of("title", "anchor"));
-        if (heading >= 0) {
-            gone.addAll(more.containsKey("title") ? List.of("title") : List.of());
-        }
-        for (String name : List.of("title", "anchor")) {
-            if (more.containsKey(name) && !(more.get(name) instanceof String) && !gone.contains(name)) {
-                gone.add(name);
-            }
-        }
         if (!block.type().equals(Block.TYPE)) {
             return carrier(block);
         }
-        if (!gone.isEmpty()) {
-            lost(Type.BLOCK_FIELDS_DROPPED, "Dropped " + String.join(", ", gone) + " of a block: there is nothing in AsciiDoc for it",
-                    null, path);
-            gone.forEach(more::remove);
+        refer(block);
+        String style = block.styleOrNormal();
+        int heading = HEADINGS.indexOf(style);
+        Map<String, Object> more = new LinkedHashMap<>(block.more());
+        Map<String, Object> note = new LinkedHashMap<>();
+        for (String name : block.more().keySet()) {
+            if (!isWritten(name, more)) {
+                note.put(name, more.remove(name));
+            }
+        }
+        Object special = attributesOf(block.more()).get("style");
+        if (heading == 0 && !first && depth == 0 && entriesOnly && (special == null || special.equals("section"))) {
+            // It would be the title of the document.
+            return carrier(block);
         }
         Block said = block.withMore(more);
         if (heading < 0 && !style.equals("normal") && !(knownStyles.contains(style) && NAME.matcher(style).matches())) {
-            lost(Type.STYLE_FALLBACK, "Dropped the `" + style + "` style, kept the text: it is no name that AsciiDoc has roles of",
-                    null, path);
+            note.put("style", style);
             said = said.withStyle("normal");
         }
         String last = null;
         int before = degradations.size();
         for (Care care : Care.values()) {
             degradations.subList(before, degradations.size()).clear();
-            last = text(said, heading, first, care, path);
-            if (!ours(block) || survives(List.of(expressible(said)), last, first)) {
-                noteSection(heading, first, said);
-                return last;
+            last = text(said, heading, first, care, path, note);
+            if (!ours(block) || survives(List.of(block), last, first)) {
+                return accepted(block, last, heading, first);
             }
         }
         if (renderers.unknownType() != null) {
             lost(Type.TEXT_ALTERED, "A text is not read back as it is", block.children().toString(), path);
             return last;
         }
+        // All of it in a note, then, with the text for people.
+        for (Block shown : List.of(said, plain(block))) {
+            int level = shown == said ? heading : -1;
+            String without = text(shown, level, first, Care.EVERYTHING, path, Map.of());
+            last = text(shown, level, first, Care.EVERYTHING, path, shown(all(block), without, first));
+            if (survives(List.of(block), last, first)) {
+                return accepted(block, last, heading, first);
+            }
+        }
         degradations.subList(before, degradations.size()).clear();
         return carrier(block);
     }
 
-    /** The block as far as there is AsciiDoc for it, which is what reading gives. */
-    private Block expressible(Block block) {
-        List<ObjectNode> links = new ArrayList<>();
-        Set<String> dropped = new HashSet<>();
-        for (ObjectNode definition : block.markDefsOrNone()) {
-            if (definition.type().equals("link") && definition.string("href") != null) {
-                Map<String, Object> fields = new LinkedHashMap<>(definition.fields());
-                fields.keySet().retainAll(List.of("href", "title"));
-                links.add(new ObjectNode("link", definition.key(), fields));
-            } else {
-                dropped.add(definition.key());
-            }
+    private static boolean isWritten(String name, Map<String, Object> more) {
+        Object value = more.get(name);
+        return switch (name) {
+            case "title", "anchor" -> value instanceof String text && !text.isEmpty();
+            case "titleContent" -> more.get("title") instanceof String title && isContent(title, value);
+            case "attributes" -> value instanceof Map<?, ?> map && !map.isEmpty();
+            default -> false;
+        };
+    }
+
+    /** Whether the content of a title says the same as its text. */
+    private static boolean isContent(String text, Object content) {
+        return content instanceof List<?> list && list.size() == 1 && blockOf(list.getFirst()) != null
+                && text.equals(plainText(blockOf(list.getFirst())));
+    }
+
+    private static Block blockOf(Object value) {
+        if (value instanceof Map<?, ?> map) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> json = (Map<String, Object>) map;
+            return Node.of(json) instanceof Block block ? block : null;
         }
-        List<Node> children = new ArrayList<>();
+        return value instanceof Block block ? block : null;
+    }
+
+    private static String plainText(Block block) {
+        StringBuilder out = new StringBuilder();
         for (Node child : block.children()) {
-            children.add(child instanceof Span span
-                    ? new Span(span.key(), span.text(), span.marksOrNone().stream().filter(mark -> !dropped.contains(mark)
-                            && (block.markDef(mark) != null || NAME.matcher(mark).matches())).toList())
-                    : child);
+            out.append(child instanceof Span span ? span.text() : "");
         }
-        return new Block(Block.TYPE, block.key(), block.style(), children, links, block.listItem(), block.level(),
-                block.more());
+        return out.toString();
     }
 
-    /** Whether this heading is a section, whose level is at most one deeper than that of the one it is in. */
-    private boolean isSection(int heading, boolean first) {
-        return depth == 0 && (heading == 0 ? first : heading <= section + 1);
+    /** The text of the block alone. */
+    static Block plain(Block block) {
+        return Block.of("normal", Span.of(com.calpano.portabletext.PortableText.toPlainText(block).strip()));
     }
 
-    private void noteSection(int heading, boolean first, Block block) {
-        if (heading >= 0 && isSection(heading, first)) {
+    /** A note that says all that a block is. */
+    static Map<String, Object> all(Block block) {
+        Map<String, Object> note = new LinkedHashMap<>(Canonical.of(block).toJson());
+        note.remove("_type");
+        note.remove("_key");
+        note.remove("style", "normal");
+        return note;
+    }
+
+    /** The note, with the text that it is for. @param adoc the block without the note */
+    Map<String, Object> shown(Map<String, Object> note, String adoc, boolean first) {
+        List<Node> nodes = read(adoc, first);
+        Map<String, Object> all = new LinkedHashMap<>(note);
+        all.put("shown", nodes.isEmpty() || !(nodes.getFirst() instanceof Block block)
+                ? "" : com.calpano.portabletext.PortableText.toPlainText(block));
+        return all;
+    }
+
+    private String accepted(Block block, String text, int heading, boolean first) {
+        note(block);
+        if (heading >= 0 && depth == 0 && !isDiscrete(block, heading, first)) {
             section = heading;
         }
+        return text;
     }
 
-    private String text(Block block, int heading, boolean first, Care care, String path) {
-        List<String> attributes = new ArrayList<>();
-        StringBuilder out = new StringBuilder();
+    private static Map<String, Object> attributesOf(Map<String, Object> fields) {
+        if (fields.get("attributes") instanceof Map<?, ?> map) {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> attributes = (Map<String, Object>) map;
+            return attributes;
+        }
+        return Map.of();
+    }
+
+    private boolean isDiscrete(Block block, int heading, boolean first) {
+        Object style = attributesOf(block.more()).get("style");
+        return "discrete".equals(style) || "float".equals(style) || style == null && !Reading.isSection(heading, first, section, depth);
+    }
+
+    private String text(Block block, int heading, boolean first, Care care, String path, Map<String, Object> note) {
+        StringBuilder out = new StringBuilder(title(block.more(), care, path));
+        Map<String, Object> attributes = new LinkedHashMap<>(attributesOf(block.more()));
         String style = block.styleOrNormal();
-        Object title = block.more().get("title");
-        if (title instanceof String it) {
-            out.append('.').append(new InlineWriting(this, care, path).write(InlineWriting.blockOf(it), true)).append('\n');
+        if (heading >= 0) {
+            if (isDiscrete(block, heading, first)) {
+                attributes.putIfAbsent("style", "discrete");
+            } else if ("section".equals(attributes.get("style"))) {
+                attributes.remove("style");
+            }
+        } else if (!style.equals("normal")) {
+            attributes.put("role", attributes.containsKey("role") ? style + " " + attributes.get("role") : style);
         }
-        if (heading >= 0 && !isSection(heading, first)) {
-            attributes.add("discrete");
-        }
-        if (block.more().get("anchor") instanceof String anchor) {
-            attributes.add((attributes.isEmpty() ? "" : attributes.removeLast()) + "#" + anchor);
-        }
-        if (heading < 0 && !style.equals("normal")) {
-            attributes.add((attributes.isEmpty() ? "" : attributes.removeLast()) + "." + style);
-        }
-        if (!attributes.isEmpty()) {
-            out.append('[').append(String.join(",", attributes)).append("]\n");
-        }
+        Object anchor = block.more().get("anchor");
+        out.append(AttributeLine.of("", anchor instanceof String it ? it : null, attributes));
         if (heading >= 0) {
             out.append("=".repeat(heading + 1)).append(' ');
         }
-        return out.append(new InlineWriting(this, care, path).write(block, heading >= 0)).toString();
+        String text = new InlineWriting(this, care, path).write(block, heading >= 0);
+        return out.append(note(note)).append(text).toString();
     }
 
-    private String carrier(Node node) {
+    /** What there is no AsciiDoc for, as a comment in the HTML that AsciiDoc may hold. */
+    static String note(Map<String, Object> note) {
+        return note.isEmpty() ? "" : comment(InlineReading.NOTE, note);
+    }
+
+    static String comment(String start, Map<String, Object> json) {
+        String text = Json.write(json).replace("<", "\\u003c").replace(">", "\\u003e").replace("|", "\\u007c")
+                .replace("!", "\\u0021").replace("::", ":\\u003a").replace(";;", ";\\u003b").replace("]", "\\]");
+        return "pass:[" + start + text + "-->]";
+    }
+
+    /** The line for a title, or nothing. */
+    String title(Map<String, Object> fields, Care care, String path) {
+        if (!(fields.get("title") instanceof String title)) {
+            return "";
+        }
+        return "." + inline(title, fields.get("titleContent"), care, path) + "\n";
+    }
+
+    private String inline(String text, Object content, Care care, String path) {
+        Block block = isContent(text, content) ? blockOf(((List<?>) content).getFirst()) : InlineWriting.blockOf(text);
+        return new InlineWriting(this, care, path).write(block, true);
+    }
+
+    void accepted(Block block) {
+        note(block);
+    }
+
+    void in(Chain inner, Runnable content) {
+        Chain outer = chain;
+        chain = inner;
+        content.run();
+        chain = outer;
+    }
+
+    String carrier(Node node) {
         return CARRIER + "----\n" + Json.write(node) + "\n----";
-    }
-
-    // ------------------------------------------------------------------ lists
-
-    private void list(ListTree.Items list, int level, List<String> lines) {
-        boolean numbered = list.kind().equals("number");
-        int index = 0;
-        for (ListTree.Item item : list.items()) {
-            if (item.block() == null) {
-                // There is no item to be in, so what is in it takes its place.
-                lists(item.lists(), level, lines, true);
-                continue;
-            }
-            Block block = item.block();
-            index++;
-            lines.add(item(block, list.kind(), numbered, level, index));
-            lists(item.lists(), level + 1, lines, false);
-        }
-    }
-
-    /** @param instead whether they take the place of the item they would be in */
-    private void lists(List<ListTree.Items> lists, int level, List<String> lines, boolean instead) {
-        if (instead && !lists.isEmpty()) {
-            lost(Type.LIST_LEVEL_CHANGED, "A list item is less deep: there is no item above it", null, null);
-        }
-        if (lists.size() <= 1 || instead && level == 1) {
-            for (int i = 0; i < lists.size(); i++) {
-                if (i > 0) {
-                    lines.addAll(List.of("", LIST_END, ""));
-                }
-                list(lists.get(i), level, lines);
-            }
-            return;
-        }
-        // Lists of several kinds in one item are told apart in an open block only.
-        lines.add("+");
-        lines.add("--");
-        for (int i = 0; i < lists.size(); i++) {
-            if (i > 0) {
-                lines.addAll(List.of("", LIST_END, ""));
-            }
-            list(lists.get(i), level, lines);
-        }
-        lines.add("--");
-    }
-
-    private String item(Block given, String kind, boolean numbered, int level, int index) {
-        boolean task = given.more().containsKey(TASK);
-        Map<String, Object> more = new LinkedHashMap<>(given.more());
-        more.remove(TASK);
-        Block original = given.withMore(more);
-        String path = pathOf(given);
-        String listItem = task ? "task" : kind;
-        Renderers.ItemRenderer renderer = renderers.listItems().get(listItem);
-        if (renderer != null) {
-            return renderer.render(task ? original.withList("task", given.level()) : original,
-                    new InlineWriting(this, Care.PLAIN, path).write(original, false), level, index);
-        }
-        boolean known = List.of("bullet", "number", "task").contains(listItem);
-        if (!known) {
-            lost(Type.LIST_ITEM_FALLBACK, "Wrote the `" + listItem + "` list item as a plain bullet", null, path);
-        }
-        if (!original.styleOrNormal().equals("normal")) {
-            lost(Type.STYLE_FALLBACK, "Dropped the `" + original.style() + "` style of a list item, kept the text", null, path);
-        }
-        boolean checked = Boolean.TRUE.equals(more.remove("checked"));
-        if (!more.isEmpty()) {
-            lost(Type.BLOCK_FIELDS_DROPPED, "Dropped " + String.join(", ", more.keySet())
-                    + " of a list item: there is nothing in AsciiDoc for it", null, path);
-        }
-        String marker = (numbered ? "." : "*").repeat(level) + " " + (task ? checked ? "[x] " : "[ ] " : "");
-        Block said = expressible(new Block(Block.TYPE, null, "normal", original.children(), original.markDefs(),
-                known ? listItem : "bullet", 1, task ? Map.of("checked", checked) : Map.of()));
-        String alone = marker.substring(level - 1);
-        String text = null;
-        int before = degradations.size();
-        for (Care care : Care.values()) {
-            degradations.subList(before, degradations.size()).clear();
-            text = new InlineWriting(this, care, path).write(original, false);
-            if (!ours(original) || survives(List.of(said), alone + text, false)) {
-                return marker + text;
-            }
-        }
-        lost(Type.TEXT_ALTERED, "The text of a list item is not read back as it is",
-                com.calpano.portabletext.PortableText.toPlainText(original), path);
-        return marker + text;
     }
 
     // ------------------------------------------------------------------ objects
@@ -508,12 +693,39 @@ final class Writing {
         if (renderer != null) {
             return renderer.render(object, false, this::nested);
         }
+        if (object.type().equals("manpage-name") && manpage && depth == 0 && object.string("title") != null
+                && object.string("purpose") != null && declares(object.type(), false)) {
+            // It is the header of a whole document only.
+            manpage = false;
+            String title = object.string("title");
+            String anchor = object.string("anchor");
+            boolean made = anchor == null || anchor.equals("_" + title.toLowerCase(java.util.Locale.ROOT).replace(' ', '_'));
+            return "== " + title + (made ? "" : " [[" + anchor + "]]")
+                    + "\n\n" + InlineWriting.strings(object.get("names")).stream().collect(java.util.stream.Collectors.joining(", "))
+                    + " - " + object.string("purpose");
+        }
+        if (object.type().equals("quote") && afterQuote && object.fields().keySet().equals(Set.of("content"))
+                && declares("quote", false) && ours(object)) {
+            List<Node> paragraphs = object.nodes("content");
+            String text = fenced('_', nested(paragraphs));
+            List<Node> styled = paragraphs.stream().filter(it -> it instanceof Block block && block.styleOrNormal().equals("normal")
+                    && !block.isListItem()).map(it -> (Node) ((Block) it).withStyle("blockquote")).toList();
+            if (styled.size() == paragraphs.size() && survives(styled, text, first)) {
+                return text;
+            }
+        }
         if (declares(object.type(), false)) {
             int before = degradations.size();
+            String outer = footnotes;
             for (Supplier<List<String>> way : ways(object)) {
                 degradations.subList(before, degradations.size()).clear();
-                for (String text : way.get()) {
-                    if (!ours(object) || survives(List.of(expected(object)), text, first)) {
+                footnotes = outer;
+                List<String> texts = way.get();
+                String inner = footnotes(outer);
+                for (String text : texts) {
+                    if (!ours(object) || (tables > 0 && object.type().equals("table")
+                            ? survivesInTable(object, text) : survives(List.of(object), text, first))) {
+                        footnotes = inner;
                         return text;
                     }
                 }
@@ -523,13 +735,6 @@ final class Writing {
         return renderers.unknownType() != null
                 ? renderers.unknownType().render(object, false, this::nested)
                 : carrier(object);
-    }
-
-    /** The object as it is when it is read; space that reading cuts off is not worth JSON. */
-    private ObjectNode expected(ObjectNode object) {
-        String name = object.type().equals("code") ? "code" : object.type().equals("html") ? "html" : null;
-        String text = name == null ? null : object.string(name);
-        return text == null ? object : object.with(name, trimmed(text));
     }
 
     private static String trimmed(String text) {
@@ -550,17 +755,156 @@ final class Writing {
             case "code" -> verbatim(object, "code");
             case "html" -> verbatim(object, "html");
             case "math" -> verbatim(object, "formula");
-            case "horizontal-rule" -> List.of("'''");
-            case "image" -> object.string("src") == null ? List.of() : titled(object,
-                    "image::" + object.string("src") + "[" + InlineWriting.imageAttributes(object, false) + "]", "");
+            case "horizontal-rule" -> titled(object, "'''", "");
+            case "page-break" -> titled(object, "<<<", "");
+            case "toc" -> titled(object, "toc::[]", "");
+            case "document-attributes" -> header(object);
+            case "manpage-name" -> List.of();
+            case "image" -> images(object);
             case "video", "audio" -> object.string("src") == null ? List.of() : titled(object,
                     object.type() + "::" + object.string("src") + "[" + media(object) + "]", "");
             case "callout" -> callout(object);
-            case "example" -> titled(object, fenced('=', nested(object.nodes("content"))),
-                    Boolean.TRUE.equals(object.get("collapsible")) ? "%collapsible" : "");
-            case "sidebar" -> titled(object, fenced('*', nested(object.nodes("content"))), "");
+            case "example" -> {
+                Map<String, Object> attributes = attributesOf(object.fields());
+                Object options = attributes.get("options");
+                yield container(Boolean.TRUE.equals(object.get("collapsible")) ? object.with("attributes", with(attributes,
+                        "options", options == null ? "collapsible" : "collapsible," + options)) : object, '=', "example");
+            }
+            case "sidebar" -> container(object, '*', "sidebar");
+            case "open" -> container(object, '-', "open");
+            case "quote" -> {
+                List<String> all = new ArrayList<>(container(object, '_', "quote"));
+                Map<String, Object> attributes = attributesOf(object.fields());
+                all.addAll(container(object.with("attributes", with(attributes, "role", Reading.QUOTE_ROLE)), '_', "quote"));
+                yield all;
+            }
+            case "verse" -> verse(object);
             default -> List.of();
         };
+    }
+
+    /** What is in a header below the title, or {@code null} when it is not read as it is. */
+    private String header(ObjectNode object, Block title, String above) {
+        for (String text : header(object)) {
+            if (renderers.types().containsKey(object.type()) || depth > 0 || Canonical.same(List.of(title, object),
+                    new Reading(back, 0, 0, true, references).read(above + "\n" + text))) {
+                return renderers.types().containsKey(object.type()) ? null : text;
+            }
+        }
+        return null;
+    }
+
+    private List<String> header(ObjectNode object) {
+        List<String> lines = new ArrayList<>();
+        String author = object.string("author");
+        boolean refers = author != null && author.contains("{");
+        for (ObjectNode entry : object.objects("entries")) {
+            if (entry.string("name") == null) {
+                return List.of();
+            }
+            lines.add(entry(entry));
+        }
+        List<String> people = new ArrayList<>();
+        if (author != null) {
+            people.add(author);
+        }
+        if (object.string("revision") != null) {
+            people.add(object.string("revision"));
+        }
+        lines.addAll(refers ? lines.size() : 0, people);
+        return people.isEmpty() ? List.of(String.join("\n", lines))
+                : List.of(String.join("\n", lines), String.join("\n", lines));
+    }
+
+    private List<String> images(ObjectNode object) {
+        String src = object.string("src");
+        if (src == null) {
+            return List.of();
+        }
+        List<String> all = new ArrayList<>();
+        for (String each : sources(src)) {
+            all.addAll(titled(object, "image::" + each + "[" + InlineWriting.imageAttributes(object, false) + "]", ""));
+        }
+        all.addAll(titled(object.with("attributes", with(attributesOf(object.fields()), "imagesdir", "")),
+                "image::" + src + "[" + InlineWriting.imageAttributes(object, false) + "]", ""));
+        return all;
+    }
+
+    private static Map<String, Object> with(Map<String, Object> map, String name, Object value) {
+        Map<String, Object> all = new LinkedHashMap<>(map);
+        all.put(name, value);
+        return all;
+    }
+
+    /** The address, and what it is within the directory that images are in here. */
+    List<String> sources(String src) {
+        String entry = entries.get("imagesdir");
+        String directory = entry == null || entry.startsWith(":!") ? "" : entry.substring(":imagesdir:".length()).strip();
+        directory = directory.isEmpty() || directory.endsWith("/") ? directory : directory + "/";
+        List<String> all = new ArrayList<>();
+        for (String each : !directory.isEmpty() && src.startsWith(directory) ? List.of(src.substring(directory.length()), src) : List.of(src)) {
+            if (each.isEmpty()) {
+                all.add("{empty}");
+            }
+            if (each.contains("%20")) {
+                all.add(each.replace("%20", " "));
+            }
+            all.add(each);
+        }
+        return all;
+    }
+
+    /** With the content between delimiters, or just below the line of attributes. */
+    private List<String> container(ObjectNode object, char sign, String name) {
+        List<Node> content = object.nodes("content");
+        boolean isCredited = object.string("attribution") != null || object.string("citetitle") != null;
+        String style = isCredited ? name : "";
+        if ("simple".equals(object.string("contentModel"))) {
+            if (content.size() != 1 || !Reading.isPlain(content.getFirst())) {
+                return List.of();
+            }
+            return credited(object, nested(content), name);
+        }
+        String inner = nested(content);
+        List<String> all = new ArrayList<>(credited(object, sign == '-' ? open(inner) : fenced(sign, inner), style));
+        if (sign == '-') {
+            all.addAll(titled(object, fenced('~', inner), style));
+        }
+        return all;
+    }
+
+    /** With who said it, as it is and, if need be, as text that is read. */
+    private List<String> credited(ObjectNode object, String body, String style) {
+        List<String> names = List.of("attribution", "citetitle").stream().filter(it -> object.string(it) != null).toList();
+        if (names.isEmpty()) {
+            return titled(object, body, style);
+        }
+        List<String> all = new ArrayList<>();
+        for (Care care : Care.values()) {
+            for (boolean substituted : new boolean[] {false, true}) {
+                List<String> parts = new ArrayList<>();
+                for (String name : names) {
+                    String text = inline(object.string(name), object.get(name + "Content"), care, null);
+                    parts.add(name + "=" + (substituted ? "'" + text.replace("'", "\\'") + "'"
+                            : AttributeLine.quote(object.string(name))));
+                }
+                all.addAll(titled(object, body, style + "," + String.join(",", parts)));
+            }
+        }
+        return all;
+    }
+
+    private List<String> verse(ObjectNode object) {
+        List<Node> content = object.nodes("content");
+        if (content.size() != 1 || !(content.getFirst() instanceof Block block)) {
+            return List.of();
+        }
+        List<String> all = new ArrayList<>();
+        for (Care care : Care.values()) {
+            String text = new InlineWriting(this, care, null, "\n").write(block, false);
+            all.addAll(credited(object, fenced('_', text.equals("{empty}") ? "" : text), "verse"));
+        }
+        return all;
     }
 
     private static String media(ObjectNode object) {
@@ -579,40 +923,54 @@ final class Writing {
         if (given == null) {
             return List.of();
         }
-        String text = trimmed(given);
-        if (!text.equals(given)) {
-            lost(Type.WHITESPACE_TRIMMED, "Cut off space at the ends of lines, or empty lines at the ends, of `" + object.type()
-                    + "`: AsciiDoc does not keep it", text, pathOf(object));
-        }
-        text = DIRECTIVE.matcher(text).replaceAll("\\\\");
-        char sign = field.equals("code") ? '-' : '+';
-        String body = fenced(sign, text);
+        boolean code = field.equals("code");
         String language = object.string("language");
+        Map<String, Object> attributes = new LinkedHashMap<>(attributesOf(object.fields()));
+        boolean literal = code && language == null && Boolean.TRUE.equals(object.get("literal"));
         String style = switch (field) {
-            case "code" -> language == null ? "" : "source," + (language.matches("[^\\s,\"\\]\\[=]+") ? language : "\"" + language + "\"");
+            case "code" -> language == null ? "" : "source," + (language.matches("[^\\s,\"\\]\\[=]+") ? language : AttributeLine.quote(language));
             case "formula" -> String.valueOf(object.string("notation"));
             default -> "";
         };
-        return titled(object, body, style);
+        ObjectNode said = object.with("attributes", attributes);
+        char sign = literal ? '.' : code ? '-' : '+';
+        List<String> all = new ArrayList<>();
+        if (object.string("source") != null) {
+            all.addAll(titled(said, fenced(sign, escaped(object.string("source"))), style));
+            if (code && style.isEmpty()) {
+                all.addAll(titled(said, fenced(sign, escaped(object.string("source"))), "listing"));
+            }
+            return all;
+        }
+        all.addAll(titled(said, fenced(sign, escaped(trimmed(given))), style));
+        if (code && style.isEmpty() && !literal) {
+            all.addAll(titled(said, fenced(sign, escaped(given)), "listing"));
+        }
+        if (!field.equals("formula")) {
+            // References that are for nothing keep the space where it would be cut off.
+            String kept = given.replaceAll("\\{(?=[\\w])", "\\\\{").replaceAll("(?m)(?<=[ \\t])$", "{empty}")
+                    .replaceAll("(?m)^(?=\\\\(?:include|ifdef|ifndef|ifeval|endif)::)", "{empty}");
+            kept = kept.startsWith("\n") ? "{empty}" + kept : kept;
+            kept = kept.endsWith("\n") ? kept + "{empty}" : kept;
+            all.addAll(titled(said, fenced(sign, escaped(kept)), (style.isEmpty() && code && !literal ? "listing" : style)
+                    + ",subs=\"" + (code ? "+attributes" : "attributes") + "\""));
+        }
+        return all;
     }
 
-    /** With lines for the title, the style and the anchor before it. */
+    private static String escaped(String text) {
+        return DIRECTIVE.matcher(text).replaceAll("\\\\");
+    }
+
+    /** With lines for the title, and for the style, the anchor and attributes, before it. */
     List<String> titled(ObjectNode object, String body, String style) {
-        String anchor = object.string("anchor");
-        String[] parts = style.split(",", 2);
-        // An option, which starts with a percent sign, goes behind the anchor.
-        String name = anchor == null ? "" : "#" + anchor;
-        String shorthand = parts[0].startsWith("%") ? name + parts[0] : parts[0] + name;
-        String attributes = parts.length == 1 ? shorthand : shorthand.isEmpty() ? parts[1] : shorthand + "," + parts[1];
-        String line = attributes.isEmpty() ? "" : "[" + attributes + "]\n";
-        String title = object.string("title");
-        if (title == null) {
+        String line = AttributeLine.of(style, object.string("anchor"), attributesOf(object.fields()));
+        if (object.string("title") == null) {
             return List.of(line + body);
         }
         List<String> all = new ArrayList<>();
         for (Care care : Care.values()) {
-            all.add("." + new InlineWriting(this, care, pathOf(object)).write(InlineWriting.blockOf(title), true) + "\n"
-                    + line + body);
+            all.add(title(object.fields(), care, pathOf(object)) + line + body);
         }
         return all;
     }
@@ -626,8 +984,10 @@ final class Writing {
         List<Node> content = object.nodes("content");
         List<String> all = new ArrayList<>();
         String inner = nested(content);
-        if (content.size() == 1 && content.getFirst() instanceof Block block && !block.isListItem() && block.more().isEmpty()) {
+        boolean compound = "compound".equals(object.string("contentModel"));
+        if (!compound && content.size() == 1 && Reading.isPlain(content.getFirst())) {
             all.addAll(titled(object, label + ": " + inner, ""));
+            all.addAll(titled(object, inner, label));
         }
         all.addAll(titled(object, fenced('=', inner), label));
         return all;
@@ -636,11 +996,9 @@ final class Writing {
     private List<Supplier<List<String>>> definitions(ObjectNode object) {
         List<Supplier<List<String>>> all = new ArrayList<>();
         for (Care care : List.of(Care.PLAIN, Care.EVERYTHING)) {
-            for (boolean open : new boolean[] {false, true}) {
+            for (Way way : Way.values()) {
                 all.add(() -> {
-                    definitions++;
-                    String body = definitions(object, care, open);
-                    definitions--;
+                    String body = definitions(object, care, way);
                     return body == null || body.isEmpty() ? List.of() : titled(object, body, "");
                 });
             }
@@ -648,10 +1006,21 @@ final class Writing {
         return all;
     }
 
-    /** @param open whether to have all descriptions in open blocks */
-    private String definitions(ObjectNode object, Care care, boolean open) {
+    /** How what is in an item of a list is below its text. */
+    enum Way {
+        /** With plus signs. */
+        ATTACHED,
+        /** The same, but for lists, which are below an empty line. */
+        BLANK,
+        /** Between delimiters, where AsciiDoc may not be able to do without. */
+        GROUPED
+    }
+
+    private String definitions(ObjectNode object, Care care, Way way) {
         // Nested lists of definitions are told apart by their markers.
-        String marker = definitions == 2 || definitions == 3 ? ":".repeat(definitions + 1) : "::";
+        int level = chain.definitions();
+        String marker = level == 3 ? ";;" : ":".repeat(2 + Math.min(level, 2));
+        Chain inner = new Chain(chain.bullets(), chain.numbers(), level + 1);
         List<String> lines = new ArrayList<>();
         for (ObjectNode item : object.objects("items")) {
             for (Node term : item.nodes("terms")) {
@@ -664,34 +1033,47 @@ final class Writing {
                 return null;
             }
             List<Node> content = item.nodes("content");
-            if (open && !content.isEmpty()) {
-                int outer = definitions;
-                definitions = 0;
-                lines.addAll(List.of("+", "--", nested(content), "--"));
-                definitions = outer;
-                continue;
+            boolean text = !content.isEmpty() && Reading.isPlain(content.getFirst())
+                    && !"compound".equals(item.string("contentModel"));
+            if (text) {
+                lines.set(lines.size() - 1, lines.getLast() + " " + plain((Block) content.getFirst(), care));
             }
-            for (int i = 0; i < content.size(); i++) {
-                Node node = content.get(i);
-                boolean list = node instanceof Block block && block.isListItem();
-                int to = i + 1;
-                while (list && to < content.size() && content.get(to) instanceof Block block && block.isListItem()) {
-                    to++;
-                }
-                String text = nested(content.subList(i, to));
-                boolean plain = node instanceof Block block && block.styleOrNormal().equals("normal") && block.more().isEmpty();
-                if (i == 0 && plain && !list && !text.startsWith("[")) {
-                    lines.set(lines.size() - 1, lines.getLast() + " " + text);
-                } else if (list || node.type().equals("definition-list") && text.contains("::")) {
-                    lines.add(text);
-                } else {
-                    lines.add("+");
-                    lines.add(text);
-                }
-                i = to - 1;
+            List<Node> rest = content.subList(text ? 1 : 0, content.size());
+            if (way == Way.GROUPED && !rest.isEmpty()) {
+                lines.addAll(List.of("+", group(Reading.ATTACHED_ROLE, nested(rest))));
+            } else {
+                attach(lines, attached(rest, inner), way == Way.BLANK);
             }
         }
         return String.join("\n", lines);
+    }
+
+    /**
+     * Adds what is in an item of a list, below its text.
+     *
+     * @param blank whether a list that is after something else is below an empty line
+     */
+    static void attach(List<String> lines, List<Piece> pieces, boolean blank) {
+        for (int i = 0; i < pieces.size(); i++) {
+            Piece piece = pieces.get(i);
+            boolean after = i > 0 && pieces.get(i - 1).list();
+            String text = piece.text();
+            boolean headed = text.startsWith("[") || text.startsWith(".") && !text.matches("(?s)\\.+ .*");
+            if (after) {
+                lines.add("");
+            }
+            if (blank && i > 0 && piece.list() && !headed && !after) {
+                // Where another list is before it, a plus sign would be text.
+                lines.add("");
+            } else if (i > 0 || !piece.list() || headed) {
+                lines.add("+");
+            }
+            if (after && piece.list() && !headed) {
+                lines.add(LIST_END);
+            }
+            lines.add(text);
+            // What ends a list between delimiters is between them, and not in the item any more.
+        }
     }
 
     private String term(Block block, Care least) {
@@ -700,7 +1082,7 @@ final class Writing {
             if (care.ordinal() >= least.ordinal()) {
                 text = new InlineWriting(this, care, null).write(block, true);
                 ObjectNode definition = new ObjectNode("definition", null,
-                        Map.of("terms", List.of(expressible(block)), "content", List.of()));
+                        Map.of("terms", List.of(block), "content", List.of()));
                 if (survives(List.of(new ObjectNode("definition-list", null, Map.of("items", List.of(definition)))),
                         text + "::", false)) {
                     break;
@@ -728,7 +1110,10 @@ final class Writing {
 
     String inTable(List<? extends Node> nodes) {
         tables++;
+        int outer = cell;
+        cell = depth + 1;
         String text = nested(nodes);
+        cell = outer;
         tables--;
         return text;
     }
@@ -739,17 +1124,19 @@ final class Writing {
 
     /** A paragraph, as carefully as needed and at least so. */
     String plain(Block block, Care least) {
-        String text = null;
+        refer(block);
         int before = degradations.size();
         for (Care care : Care.values()) {
             if (care.ordinal() >= least.ordinal()) {
                 degradations.subList(before, degradations.size()).clear();
-                text = new InlineWriting(this, care, null).write(block, false);
-                if (!ours(block) || survives(List.of(expressible(block)), text, false)) {
-                    break;
+                String text = new InlineWriting(this, care, null).write(block, false);
+                if (!ours(block) || survives(List.of(block), text, false)) {
+                    note(block);
+                    return text;
                 }
             }
         }
-        return text;
+        String text = new InlineWriting(this, Care.EVERYTHING, null).write(block, false);
+        return note(shown(all(block), text, false)) + text;
     }
 }

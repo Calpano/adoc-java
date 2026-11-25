@@ -6,6 +6,7 @@ import java.util.Locale;
 public final class Section extends Block {
 
     int index;
+    int givenLevel;
     String sectname;
     boolean special;
     /** {@code "true"}, {@code "chapter"}, or {@code null} when the section has no number. */
@@ -19,6 +20,11 @@ public final class Section extends Block {
         } else {
             this.level = level == null ? 1 : level;
         }
+    }
+
+    /** The level that the title is written with; a special section at level 0 is at level 1. */
+    public int givenLevel() {
+        return givenLevel;
     }
 
     @Override
