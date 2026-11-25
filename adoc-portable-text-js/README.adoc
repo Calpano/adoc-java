@@ -1,0 +1,82 @@
+= adoc-portable-text-js
+:toc:
+
+xref:../adoc-js/README.adoc[adoc-js] with xref:../adoc-portable-text/README.adoc[adoc-portable-text]: one file, `adoc-portable-text.js`, for Node.js and browsers.
+It has all that `adoc.js` has, and converts AsciiDoc to https://github.com/portabletext/portabletext[Portable Text] and back.
+That README says what becomes what.
+
+.Build and test it
+[source,console]
+----
+$ mvn -Pjs -pl adoc-js,adoc-portable-text-js package    # writes adoc-portable-text-js/target/js/
+$ cd adoc-portable-text-js && npm test
+----
+
+[source,javascript]
+----
+require('./adoc-portable-text.js');
+const {adoc} = globalThis;
+
+const blocks = adoc.toPortableText('= Hello *world*');
+const source = adoc.fromPortableText(blocks);
+const edited = adoc.editPortableText(blocks, source.replace('world', 'you'));
+----
+
+[[functions]]
+== Functions
+
+`toPortableText(source, options)`:: AsciiDoc to an array of blocks.
+`schema`, `keyGenerator`, `inlineHtml` (`object`, `skip` or `text`), `typography` (`source` or `unicode`), `onDegradation`, and `asciidoctor`, the options of `adoc.convert`.
+`fromPortableText(blocks, options)`:: An array of blocks to AsciiDoc.
+`schema`, `types`, `styles`, `marks`, `listItem`, `unknownType`, `hardBreak`, `onDegradation`.
+`editPortableText(stored, source, options)`:: What is stored, after its AsciiDoc was edited.
+The options of `toPortableText`, and `onReconciliation`.
+`portableText.schema()`:: The default schema.
+`portableText.validate(blocks, schema)`:: What is not as a schema has it.
+`portableText.toPlainText(blocks)`:: The text alone.
+
+A schema is written as `defineSchema` of `@portabletext/schema` takes it:
+
+[source,javascript]
+----
+const schema = {
+  block: {fields: [{name: 'anchor', type: 'string'}]},
+  styles: [{name: 'normal'}, {name: 'h1'}],
+  decorators: [{name: 'strong'}],
+  lists: [{name: 'bullet'}],
+  annotations: [{name: 'link', fields: [{name: 'href', type: 'string'}]}],
+  blockObjects: [{name: 'code', fields: [{name: 'code', type: 'string'}, {name: 'language', type: 'string'}]}],
+  inlineObjects: [],
+};
+adoc.toPortableText(source, {schema, onDegradation: report => console.warn(report.message)});
+----
+
+Functions that write AsciiDoc are given an object:
+
+[source,javascript]
+----
+adoc.fromPortableText(blocks, {
+  types: {
+    chart: ({value, isInline}) => `chart::${value.id}[]`,
+    box: ({value, renderNodes}) => `****\n${renderNodes(value.content)}\n****`,
+  },
+  marks: {comment: ({value, children, text}) => children},
+  styles: {lead: ({value, children}) => `[.lead]\n${children}`},
+  listItem: {number: ({children, depth, index}) => `. ${children}`},
+});
+----
+
+[[compared]]
+== Compared with Java
+
+The result is the same: for the 2,496 documents of Asciidoctor's own tests and for 3,330 real ones, the Portable Text and the AsciiDoc that is written for it again; and for 12,000 documents of Portable Text made up at random, the AsciiDoc.
+One document prints the time.
+
+Both directions took 71 s for 24.6 MB of real documents, against 28 s in Java, once, with one thread.
+The file has 540 KB, 172 KB with gzip, against 394 KB and 122 KB of `adoc.js`.
+
+[[limits]]
+== What is missing
+
+* Matchers, for another schema than one with the default names.
+* What xref:../adoc-js/README.adoc#limits[is missing in adoc-js].

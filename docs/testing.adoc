@@ -61,7 +61,8 @@ toc::[]
 
 | `FuzzTest`, `CorpusTest` in `adoc-portable-text`
 | That Portable Text is read back as it was from the AsciiDoc that is written for it: made up at random, and from
-  the documents of Asciidoctor's test suite. `-Dfuzz.seed=1 -Dfuzz.count=20000` for more.
+  the documents of Asciidoctor's test suite. `-Dfuzz.seed=1 -Dfuzz.count=20000` for more. That no loss is reported for
+  these documents, and that Asciidoctor makes the same page of what comes back.
 | That the AsciiDoc is what a person would write.
 
 | `HighlightTest`

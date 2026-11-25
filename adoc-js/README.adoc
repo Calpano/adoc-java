@@ -26,6 +26,8 @@ const html = globalThis.adoc.convert('= Title\n\nHello *world*.', {
 The other options are `baseDir`, `doctype`, `backend`, `now`, `modified` and `version`, which is `main`, `2.0` or `next`; and those below.
 `convert` is not asynchronous.
 
+xref:../adoc-portable-text-js/README.adoc[adoc-portable-text-js] is the same with Portable Text.
+
 [[extensions]]
 == Extensions
 

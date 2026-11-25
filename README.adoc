@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,850 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,892 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -200,6 +200,33 @@ $ ./run-tck.sh               # run the official harness; the source of truth (ne
 Published modules target Java 25. The build lowers the release level
 automatically on an older JDK so tests still run, but a release build must use 25.
 
+[[portable-text]]
+== Portable Text
+
+https://github.com/portabletext/portabletext[Portable Text] is rich text as JSON, which editors and content platforms such as Sanity keep.
+xref:adoc-portable-text/README.adoc[`adoc-portable-text`] converts AsciiDoc to it and back, as `@portabletext/markdown` does for Markdown and with the same names.
+xref:adoc-portable-text-js/README.adoc[`adoc-portable-text-js`] does that in JavaScript, and xref:portable-text-java/README.adoc[`portable-text-java`] has the model alone.
+
+Nothing is lost, either way, with the default schema:
+
+[cols="4,2,3",options="header"]
+|===
+|What was converted there and back |Documents |Result
+
+|Asciidoctor's own tests: losses reported |2,496 |0
+|The same: Asciidoctor makes the same page of it |2,496 |2,491
+|Real documents: losses reported |3,330 |0
+|The same: Asciidoctor makes the same page of it |3,330 |3,302; for 22 more, a link is whole that was broken
+|Portable Text, made up at random: the same content again |60,000 |60,000
+|All of these in JavaScript as in Java, but 12,000 of those made up |17,826 |17,825; one prints the time
+|===
+
+What there is no place for in Portable Text is how a source is written: comments, line breaks in a paragraph, and includes, conditionals and references to attributes, which are what they stand for.
+`AdocEdit` takes an edited document back into what is stored, and keeps the keys of what is the same.
+
+Both directions took 28 s for the 24.6 MB of real documents in Java, and 71 s in JavaScript, with one thread each.
+All that is written is read again, to be sure that it says the same.
+
 [[performance]]
 == JavaScript: compliance, speed and memory
 
@@ -268,6 +295,7 @@ xref:adoc-js/README.adoc#compare[The module's README] has more numbers, how they
 |`adoc-highlight` |Colours for source code, from TextMate grammars, as an extension of `adoc-asciidoctor`.
 |`portable-text-java` |Portable Text: model, JSON and schemas. Zero dependencies, and no AsciiDoc.
 |`adoc-portable-text` |AsciiDoc to Portable Text and back, with `adoc-asciidoctor`.
+|`adoc-portable-text-js` |`adoc-js` with `adoc-portable-text`. Built with `-Pjs`.
 |`adoc-js` |`adoc-asciidoctor` as JavaScript, by J2CL, and how it compares with Asciidoctor.js. Built with `-Pjs`.
 |`adoc-browser` |A Chrome extension that shows AsciiDoc files, with `adoc-js`. Built with Node.js.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.

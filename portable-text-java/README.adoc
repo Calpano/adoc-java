@@ -30,6 +30,7 @@ What is read is written again as the same JSON, apart from the order of fields a
 Schemas that are nested in others are not resolved.
 `Validator`:: Says what is not as the specification or a schema has it.
 `MarksTree`:: A block's children as a tree, for formats in which marks nest.
+Asked to, it nests marks as they are listed, and takes marks on inline objects into account, which the specification does not have.
 `ListTree`:: Which blocks are in one list, and which lists are nested.
 `Keys`:: Makes keys, each of them once.
 `Json`:: Reads and writes JSON.

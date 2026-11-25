@@ -14,6 +14,7 @@ List<Node> edited = AdocEdit.apply(blocks, adoc.replace("world", "you")); // <1>
 ----
 <1> The same content as reading the edited AsciiDoc, with the keys that the blocks had.
 
+In JavaScript it is xref:../adoc-portable-text-js/README.adoc[adoc-portable-text-js].
 On the command line it is `adoc portable-text` and `adoc from-portable-text`, and `--stored` keeps keys:
 
 [source,console]
@@ -37,8 +38,8 @@ Those in the second table are for what Markdown does not have.
 
 |Document title, sections, discrete headings |styles `h1` to `h6`
 |Paragraph |style `normal`
-|Quote, verse |style `blockquote`
-|List items |`listItem` `bullet`, `number`, or `task` with `checked`; `level`
+|Quote of paragraphs |style `blockquote`
+|List items |`listItem` `bullet`, `number`, `callout`, or `task` with `checked`; `level`
 |`+*a*+`, `+_a_+`, `pass:c[`a`]` |decorators `strong`, `em`, `code`
 |`+[.underline]#a#+`, `+[.line-through]#a#+` |decorators `underline`, `strike-through`
 |Links, cross references |annotation `link` with `href` and `title`
@@ -55,15 +56,33 @@ Those in the second table are for what Markdown does not have.
 |AsciiDoc |Portable Text
 
 |`+#a# ~a~ ^a^+` |decorators `highlight`, `subscript`, `superscript`
-|Any other role of a text or a paragraph |the decorator or style of that name, when the schema has it
-|Id and title of a block |`anchor` and `title`
+|Any other role or id of a text |the decorator of that name, when the schema has it, or the annotation `phrase` with `role`, `anchor`, and `of` for the decorator it is on
+|Any other role of a paragraph |the style of that name, when the schema has it, or an attribute
+|Id and title of a block |`anchor` and `title`; with formatting, the title is in `titleContent` too
+|All else in the line of attributes of a block |`attributes`: `style`, `role`, `options`, and the rest by name
+|A list as a whole: title, style, start, attributes |`list` of its first item, which also says where a list starts that would go on with the one before it
+|What is attached to a list item |`content` of the item
 |Definition list |`definition-list` with `items`, each with `terms` and `content`
-|Example, sidebar |`example`, `sidebar` with `content`
+|Any other quote, verse |`quote`, `verse` with `content`, `attribution`, `citetitle`
+|Example, sidebar, open block |`example`, `sidebar`, `open` with `content`
+|Title, author, revision, attribute entries |the block `h1`, and the object `document-attributes`, which is also between blocks, with `author`, `revision`, `entries`
 |Stem, as a block or inline |`math` with `notation` and `formula`
 |Footnote |inline object `footnote` with `content`
+|Anchor in a text, entry of a bibliography |inline objects `anchor`, `bibliography-anchor`
+|Term for the index |inline object `index-term` with `terms`, or the annotation `index-entry`
+|`kbd`, `btn`, `menu`, `icon` |inline objects `key`, `button`, `menu`, `icon`
+|HTML in a text, from a passthrough |inline object `html`, one for each tag
 |Video, audio |`video`, `audio` with `src`
-|Footer row, spans of cells |`footerRows`, and `colSpan` and `rowSpan` of a cell
+|Columns and cells of a table |`widths`, `alignment`, `verticalAlignment`, `footerRows`, and of a cell `colSpan`, `rowSpan`, `style`, `align`, `verticalAlign`, `background`
+|Code with substitutions |`code` as it is shown, and `source` as it is written
+|Table of contents, page break, the name in a man page |`toc`, `page-break`, `manpage-name`
 |===
+
+A section is implied by its heading.
+Where a heading is not the one that its level implies, its attribute `style` is `discrete` or `section`.
+`contentModel` is there where a block is a paragraph, or is between delimiters, and the content does not say which.
+A link has `bare` where its text is not given but follows from the target, and `macro` where the address would be taken for the other kind of link.
+An inline object within formatted text has `marks`, as spans do, which goes beyond the specification of Portable Text.
 
 Attributes are resolved, and so are includes and conditionals, as far as `Options.asciidoctor` lets the document reach files.
 By default it does not.
@@ -71,15 +90,39 @@ By default it does not.
 [[round-trip]]
 == There and back
 
-. Reading keeps what a document says, not how it is written: a list item wrapped over two lines is on one afterwards, and `....` becomes `----`.
-. What is written is read back as it was, with other keys, and is written again the same.
-Each part is read while it is written, to be sure of that, and is escaped only as far as that takes.
+With the default schema, nothing is lost, either way.
+
+. *AsciiDoc to Portable Text to AsciiDoc* is the same document: Asciidoctor makes the same page of it.
+What it does not keep is how the source is written: a list item wrapped over two lines is on one afterwards, comments are gone, and references to attributes, includes and conditionals are what they stood for.
+xref:#edit[Editing] is for changes of a source, and only touches what has changed.
+. *Portable Text to AsciiDoc to Portable Text* is the same content, with other keys.
+Each part is read while it is written, to be sure of that, and is escaped only as far as that takes; and at the end the whole is read.
 . An object that there is no AsciiDoc for is written as JSON, in a listing with the language `json:object` or in monospaced text with the role `json-object`, and read back from there.
-So is a block of text that no AsciiDoc can say, for example because of a control character in it.
+. What there is no AsciiDoc for in a block of text, such as a field, an annotation or a style of a list item, is in a comment within the HTML that AsciiDoc may hold.
+Nobody sees `pass:[<!--pt:mark {"_type":"comment","text":"why?"}-->]` on the page, and the text in it stays text that can be edited.
 . Typographic replacements stay as they are written: `(C)` is `(C)`, and `don't` has the apostrophe that it has.
+Where AsciiDoc is told to leave them alone, the text has the annotation `literal`, and code has what it shows.
 With `Typography.UNICODE` they become the characters that Asciidoctor writes for them.
 
-What is lost all the same is said; see <<losses>>.
+[[evidence]]
+=== How we know
+
+[cols="3,1,1,1",options="header"]
+|===
+|Documents |All |Losses reported |Same page
+
+|Asciidoctor's own tests |2,496 |0 |2,491
+|Real documents |3,330 |0 |3,302
+|===
+
+Pages are compared with references as characters, with space as a browser shows it, and, for 2 and 169 of them, with overlapping formatting as a browser shows it, since marks of Portable Text do not overlap.
+The other 5 are a block title above that of the document, references that Asciidoctor resolves before it knows what they refer to, and oddities.
+Of the other 28, 22 have an address in which Asciidoctor takes underscores and the like for formatting, so that the link is broken; it is whole afterwards.
+4 print the time, and 2 have markup with nothing, or no tag, in it.
+
+In no real document was there something that had to be JSON, and in 18 there was something that had to be in a comment, mostly formatting that overlaps.
+
+The other way, 60,000 documents made up at random, with odd styles, marks, fields, levels and attributes, came back as they were.
 
 [[schema]]
 == Schema, matchers and renderers
@@ -110,15 +153,11 @@ PortableTextToAdoc.convert(blocks, PortableTextToAdoc.Options.defaults().withRen
 [[losses]]
 == Losses
 
+There are some when the schema does not have what a document says, or when renderers write it.
 Both directions tell `onDegradation`, once, what they could not keep, if there is anything.
 A callback that throws stops the conversion.
 
-Reading drops the author and the revision of the document, anchors within a text, terms for the index, the table of contents and page breaks, roles that the schema does not know, the formatting of titles, and how a list is numbered.
-It is silent about what is presentation only, such as the width of columns or line numbers of code.
-What is attached to a list item follows the item as a block of its own, which ends the list.
-
-Writing drops annotations other than links, fields of a block other than those above, and space at the ends of lines of code.
-Three things that Portable Text can say about lists are not in AsciiDoc: a level that is skipped, a style of an item, and a second change of kind within lists that are told apart by an open block already.
+Keys are not in AsciiDoc; <<edit>> keeps them.
 
 [[edit]]
 == Editing without losing keys
@@ -135,7 +174,8 @@ When `matched` is false, the stored value is not read back as it is, which can h
 [[differences]]
 == Differences from @portabletext/markdown
 
-* A further paragraph of a list item is a paragraph after it, rather than a further item.
+* What is attached to a list item is in its field `content`, rather than further items.
+* HTML in a text is an object by default, rather than skipped.
 * There are no line numbers with losses, because the engine does not know them.
 * An empty paragraph has a form in AsciiDoc, so it needs no restoring.
 * Cells of a table hold any block, as AsciiDoc rather than as JSON.
