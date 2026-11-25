@@ -25,6 +25,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Reads one document. It is a converter of the engine that collects nodes rather than writing text.
@@ -61,7 +63,7 @@ final class Reading implements Converter {
     /** Attributes that say how to read AsciiDoc, which is done. */
     private static final Set<String> READING = Set.of("leveloffset", "compat-mode");
 
-    private static final java.util.regex.Pattern REFERENCE = java.util.regex.Pattern.compile("&#?\\w+;");
+    private static final Pattern REFERENCE = Pattern.compile("&#?\\w+;");
 
     private final AdocToPortableText.Options options;
     private final Schema schema;
@@ -145,7 +147,7 @@ final class Reading implements Converter {
         // A reference to another document is one to its source.
         attributes.putIfAbsent("relfilesuffix", ".adoc@");
         Asciidoctor.Options how = options.asciidoctor().withAttributes(attributes).withConverter(this);
-        Document document = Asciidoctor.load(adoc.replaceAll("[\ufdd0-\ufdd2]", "\ufffd"), how);
+        Document document = Asciidoctor.load(Rx.replace(adoc, "[\ufdd0-\ufdd2]", "\ufffd"), how);
         document(document);
         return schema.hasBlockField("anchor") ? withTargets(sink) : sink;
     }
@@ -360,8 +362,14 @@ final class Reading implements Converter {
 
     /** The id; also where it is made of a title in which letters are written as references, of which it has none. */
     private static String headingId(Block node) {
-        boolean letters = node.hasGeneratedId() && node.title() != null && REFERENCE.matcher(node.title()).results()
-                .anyMatch(it -> InlineReading.entities(it.group()).codePoints().anyMatch(Character::isLetterOrDigit));
+        boolean letters = false;
+        if (node.hasGeneratedId() && node.title() != null) {
+            Matcher reference = REFERENCE.matcher(node.title());
+            while (reference.find()) {
+                String character = InlineReading.entities(reference.group());
+                letters |= !character.equals(reference.group()) && Rx.matches(character, "[\\p{L}\\p{Nd}]+");
+            }
+        }
         return letters ? node.id() : literalId(node);
     }
 
@@ -777,7 +785,7 @@ final class Reading implements Converter {
     private void listing(Block node) {
         boolean source = "source".equals(node.style());
         boolean substituted = node.attributes().has("subs");
-        String plain = node.source().replaceAll("\\A(?:[ \\t]*\n)+|(?:\n[ \\t]*)+\\z", "");
+        String plain = Rx.replace(node.source(), "\\A(?:[ \\t]*\n)+|(?:\n[ \\t]*)+\\z", "");
         String code = substituted ? inlines.read(node.content(), true).plain() : plain;
         String language = source ? node.attr("language") : null;
         if (CARRIER_LANGUAGE.equals(language)) {
@@ -882,7 +890,7 @@ final class Reading implements Converter {
         Map<String, Object> head = new LinkedHashMap<>();
         int outerLevel = listLevel;
         int outerNumbered = numbered;
-        listLevel = node.attributes().str("level", "").matches("[1-9]\\d?") ? Integer.parseInt(node.attributes().str("level")) : listLevel + 1;
+        listLevel = Rx.matches(node.attributes().str("level", ""), "[1-9]\\d?") ? Integer.parseInt(node.attributes().str("level")) : listLevel + 1;
         if (schema.hasBlockField("list")) {
             head(node, head);
         } else {

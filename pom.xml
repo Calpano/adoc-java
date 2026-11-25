@@ -56,6 +56,7 @@
       <id>js</id>
       <modules>
         <module>adoc-js</module>
+        <module>adoc-portable-text-js</module>
       </modules>
     </profile>
     <profile>

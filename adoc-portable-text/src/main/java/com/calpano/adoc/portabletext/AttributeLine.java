@@ -84,7 +84,7 @@ final class AttributeLine {
     }
 
     static String macroQuote(String value) {
-        return value.matches("[\\w.%-]+") ? value : "\"" + value.replace("\"", "\\\"").replace("]", "\\]") + "\"";
+        return Rx.matches(value, "[\\w.%-]+") ? value : "\"" + value.replace("\"", "\\\"").replace("]", "\\]") + "\"";
     }
 
     static String quote(String value) {

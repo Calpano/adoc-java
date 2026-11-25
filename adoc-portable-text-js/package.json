@@ -1,0 +1,11 @@
+{
+  "name": "adoc-portable-text-js",
+  "version": "0.1.0",
+  "private": true,
+  "description": "adoc.js with Portable Text",
+  "main": "target/js/adoc-portable-text.js",
+  "files": ["target/js"],
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

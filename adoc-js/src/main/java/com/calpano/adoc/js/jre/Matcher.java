@@ -27,6 +27,11 @@ public final class Matcher implements MatchResult {
         return found(regex.exec(text));
     }
 
+    public boolean find(int from) {
+        next = from;
+        return find();
+    }
+
     /** Whether there is a match at the start of the region. */
     public boolean lookingAt() {
         NativeRegExp regex = pattern.sticky(text);

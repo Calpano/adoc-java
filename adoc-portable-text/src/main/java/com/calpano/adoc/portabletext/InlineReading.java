@@ -265,7 +265,7 @@ final class InlineReading {
                     names.add("terms[]");
                     values.add(withSigns(term, true));
                 }
-                yield around(new Tag.Other("indexTerm", names), "", values.toArray(String[]::new));
+                yield around(new Tag.Other("indexTerm", names), "", values.toArray(new String[0]));
             }
             default -> text;
         };
@@ -279,7 +279,7 @@ final class InlineReading {
     private String other(String construct, List<String> names, List<String> values, String mark, String text) {
         String decorator = mark == null ? null : decorator(mark);
         return around(new Tag.Other(construct, names), decorator == null
-                ? text : around(new Tag.Decorator(decorator), text), values.toArray(String[]::new));
+                ? text : around(new Tag.Decorator(decorator), text), values.toArray(new String[0]));
     }
 
     private String annotated(String construct, String text, Map<String, Object> fields) {
@@ -415,7 +415,7 @@ final class InlineReading {
 
     /** Whether a link to this is taken for a cross reference to another document. */
     static boolean isSource(String href) {
-        return !ADDRESS.matcher(href).matches() && href.matches("[^?]+\\.adoc(#.*)?");
+        return !ADDRESS.matcher(href).matches() && Rx.matches(href, "[^?]+\\.adoc(#.*)?");
     }
 
     private static final Pattern INDEX = Pattern.compile("<" + MARK + "(\\d+)");
@@ -423,7 +423,7 @@ final class InlineReading {
 
     /** Whether a link is taken to show its address. */
     static boolean isBare(String text, String href) {
-        return text.equals(href) && href.matches("(?:https?|ftp|irc)://.*");
+        return text.equals(href) && Rx.matches(href, "(?:https?|ftp|irc)://.*");
     }
 
     /** The text without anchors and links, which cannot be in a link. */
@@ -435,12 +435,16 @@ final class InlineReading {
             Tag it = tags.get(Integer.parseInt(index));
             String values = "(?:" + VALUE + "[^" + VALUES_END + "]*" + VALUES_END + ")?/?>";
             if (it instanceof Tag.Other other && other.construct().toLowerCase(java.util.Locale.ROOT).endsWith("anchor")) {
-                result = result.replaceAll("(?s)<" + MARK + index + values + ".*?</" + MARK + index + ">", "");
+                result = without(result, "<" + MARK + index + values + ".*?</" + MARK + index + ">");
             } else if (it instanceof Tag.Link) {
-                result = result.replaceAll("</?" + MARK + index + values, "");
+                result = without(result, "</?" + MARK + index + values);
             }
         }
         return result;
+    }
+
+    private static String without(String text, String regex) {
+        return Pattern.compile(regex, Pattern.DOTALL).matcher(text).replaceAll("");
     }
 
     /** Whether the text has no tags but for decorators. */
@@ -621,7 +625,7 @@ final class InlineReading {
         }
 
         private void flush() {
-            if (text.isEmpty()) {
+            if (text.length() == 0) {
                 return;
             }
             List<String> current = currentMarks();
@@ -866,10 +870,10 @@ final class InlineReading {
 
         /** Whether there is a word, and no space, at both sides. */
         private boolean isBetweenWords(int after, boolean letter) {
-            char before = text.isEmpty() ? ' ' : text.charAt(text.length() - 1);
+            char before = text.length() == 0 ? ' ' : text.charAt(text.length() - 1);
             char next = after < source.length() ? source.charAt(after) : ' ';
-            return letter ? Character.isLetterOrDigit(before) && Character.isLetter(next)
-                    : (Character.isLetterOrDigit(before) || before == '_') && (Character.isLetterOrDigit(next) || next == '_');
+            return letter ? Rx.isLetterOrDigit(before) && Rx.isLetter(next)
+                    : (Rx.isLetterOrDigit(before) || before == '_') && (Rx.isLetterOrDigit(next) || next == '_');
         }
 
         /** Whether what is replaced is as it is written. */
@@ -997,11 +1001,13 @@ final class InlineReading {
     static String entities(String text) {
         Matcher m = ENTITY.matcher(text);
         StringBuilder out = new StringBuilder();
+        int at = 0;
         while (m.find()) {
             String character = m.group(3) != null ? NAMED.getOrDefault(m.group(3), m.group()) : code(m);
-            m.appendReplacement(out, Matcher.quoteReplacement(character));
+            out.append(text, at, m.start()).append(character);
+            at = m.end();
         }
-        return m.appendTail(out).toString();
+        return out.append(text, at, text.length()).toString();
     }
 
     private static String code(Matcher m) {

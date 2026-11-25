@@ -20,7 +20,11 @@ const text = it => it === undefined || it === null ? null : String(it);
  * tokens(source, language) and stylesheet(style). diagrams is true, or has functions by type that draw.
  */
 function convert(source, options) {
-  const o = options || {};
+  return Adoc.convert(String(source), ...arguments_(options || {}));
+}
+
+/** What an object of options is for Java. */
+function arguments_(o) {
   const attributes = [];
   const given = o['attributes'] || {};
   for (const name of Object.keys(given)) {
@@ -39,9 +43,9 @@ function convert(source, options) {
     }
   }
   const safe = o['safe'] === undefined ? 20 : typeof o['safe'] === 'number' ? o['safe'] : SAFE[o['safe']];
-  return Adoc.convert(String(source), attributes, safe, !!o['standalone'], text(o['baseDir']), text(o['doctype']),
-      text(o['backend']), number(o['now']), number(o['modified']), o['version'] || 'main', o['log'] || null,
-      extensions ? extensions.registry : null);
+  return [attributes, safe, !!o['standalone'], text(o['baseDir']), text(o['doctype']), text(o['backend']),
+      number(o['now']), number(o['modified']), o['version'] || 'main', o['log'] || null,
+      extensions ? extensions.registry : null];
 }
 
 globalThis['adoc'] = {
@@ -49,3 +53,5 @@ globalThis['adoc'] = {
   'Extensions': {'create': () => new Extensions()},
   'scopeKind': scopes => Registry.scopeKind(scopes),
 };
+
+exports = {arguments_};

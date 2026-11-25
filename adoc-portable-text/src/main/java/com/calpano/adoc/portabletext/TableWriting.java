@@ -163,8 +163,14 @@ final class TableWriting {
             text = "";
         } else if (head || plain && !given.equals("asciidoc") && (!adoc || LETTERS.containsKey(given))) {
             style = head ? "" : LETTERS.getOrDefault(given, "");
-            text = value.stream().filter(Block.class::isInstance).map(it -> writing.plain((Block) it, care))
-                    .collect(Collectors.joining("\n\n"));
+            boolean marked = !style.isEmpty() && !style.equals("h");
+            List<String> paragraphs = new ArrayList<>();
+            for (Node node : value) {
+                if (node instanceof Block block) {
+                    paragraphs.add(marked ? writing.marked(block, mark, style, separator, care) : writing.plain(block, care));
+                }
+            }
+            text = String.join("\n\n", paragraphs);
         } else {
             style = "a";
             text = writing.inTable(value);

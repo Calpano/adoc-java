@@ -6,11 +6,11 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 /**
- * Copies the engine's sources for J2CL: {@code java Sources.java MODULES OVERLAY JS OUT}, with the directories of
- * modules separated by commas.
+ * Copies the engine's sources for J2CL: {@code java Sources.java MODULES OVERLAYS JS OUT}, with
+ * directories separated by commas.
  *
  * <p>J2CL has no regular expressions, paths or instants, so what is imported of these comes from
- * {@code com.calpano.adoc.js.jre} instead. Files in the overlay replace those of the same name. Files that the
+ * {@code com.calpano.adoc.js.jre} instead. Files in an overlay replace those of the same name. Files that the
  * engine reads from its jar become a class with their text. The sources of this module are copied too.
  */
 public class Sources {
@@ -23,8 +23,8 @@ public class Sources {
 
     public static void main(String[] args) throws IOException {
         List<Path> modules = Stream.of(args[0].split(",")).map(Path::of).toList();
-        Path overlay = Path.of(args[1]);
-        Path js = Path.of(args[2]);
+        List<Path> overlays = Stream.of(args[1].split(",")).map(Path::of).toList();
+        List<Path> own = Stream.of(args[2].split(",")).map(Path::of).toList();
         Path out = Path.of(args[3]);
         Path engine = Path.of("com/calpano/adoc/asciidoctor");
         Path highlight = Path.of("com/calpano/adoc/highlight");
@@ -33,16 +33,20 @@ public class Sources {
             for (Path file : files(java)) {
                 Path name = java.relativize(file);
                 // Of the highlighter, only what does not depend on TM4E.
-                if (!Files.exists(overlay.resolve(name)) && (!name.startsWith(highlight) || name.endsWith("Scopes.java"))) {
+                if (overlays.stream().noneMatch(it -> Files.exists(it.resolve(name))) && (!name.startsWith(highlight) || name.endsWith("Scopes.java"))) {
                     write(out.resolve(name), translated(Files.readString(file)));
                 }
             }
         }
-        for (Path file : files(overlay)) {
-            write(out.resolve(overlay.relativize(file)), translated(Files.readString(file)));
+        for (Path overlay : overlays) {
+            for (Path file : files(overlay)) {
+                write(out.resolve(overlay.relativize(file)), translated(Files.readString(file)));
+            }
         }
-        for (Path file : files(js)) {
-            write(out.resolve(js.relativize(file)), Files.readString(file));
+        for (Path js : own) {
+            for (Path file : files(js)) {
+                write(out.resolve(js.relativize(file)), Files.readString(file));
+            }
         }
         Path main = modules.getFirst();
         StringBuilder resources = new StringBuilder("package com.calpano.adoc.asciidoctor;\n\n/** Made by Sources. */\n"
@@ -77,7 +81,9 @@ public class Sources {
     /** What came into the libraries after those that J2CL has. */
     private static String withoutJava21(String source) {
         return source
-                .replaceAll("([A-Za-z][\\w.]*(?:\\(\\))?)\\.(getFirst|getLast|removeFirst|removeLast)\\(\\)",
+                .replaceAll("(?<![\\w.])([A-Z][\\w.]*)\\.class::isInstance", "it -> it instanceof $1")
+                .replaceAll("(?<![\\w.])([A-Z][\\w.]*)\\.class::cast", "it -> ($1) it")
+                .replaceAll("([A-Za-z][\\w.]*(?:\\((?:\"\\w+\")?\\))?)\\.(getFirst|getLast|removeFirst|removeLast)\\(\\)",
                         "com.calpano.adoc.js.jre.Lists.$2($1)")
                 .replaceAll("\\.addFirst\\(", ".add(0, ")
                 .replaceAll("\\.toList\\(\\)", ".collect(java.util.stream.Collectors.toList())");

@@ -44,7 +44,7 @@ public sealed interface ListTree {
                     if (parent.items().isEmpty()) {
                         parent.items().add(new Item(null, new ArrayList<>()));
                     }
-                    parent.items().getLast().lists().add(list);
+                    parent.items().get(parent.items().size() - 1).lists().add(list);
                 }
                 open.add(list);
             }

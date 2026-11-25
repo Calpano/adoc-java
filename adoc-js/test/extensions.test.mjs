@@ -120,3 +120,11 @@ test('a registry can be used again', () => {
   assert.equal(adoc.convert('', { extensions }), '!');
   assert.equal(adoc.convert('', { extensions }), '!');
 });
+
+test('an include without a file', () => {
+  const include = r => r.includeProcessor(function () {
+    this.handles(target => target === 'x');
+    this.process((document, reader) => reader.pushInclude(['*included*']));
+  });
+  assert.match(convert('include::x[]', include), /<strong>included<\/strong>/);
+});

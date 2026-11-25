@@ -75,7 +75,7 @@ final class Reconciling {
     }
 
     private boolean isAsStored(String path) {
-        return path != null && path.matches("\\[\\d+]")
+        return path != null && Rx.matches(path, "\\[\\d+]")
                 && asStored.contains(stored.get(Integer.parseInt(path.substring(1, path.length() - 1))).key());
     }
 
@@ -298,13 +298,13 @@ final class Reconciling {
         StringBuilder out = new StringBuilder();
         for (Node node : nodes) {
             String words = words(node);
-            out.append(out.isEmpty() || words.isEmpty() ? "" : " ").append(words);
+            out.append(out.length() == 0 || words.isEmpty() ? "" : " ").append(words);
         }
         return out.toString();
     }
 
     private static String words(Node node) {
-        return plain(node).replaceAll("\\s+", " ").strip();
+        return Rx.replace(plain(node), "\\s+", " ").strip();
     }
 
     /** All the text in a node, whatever it is in. */

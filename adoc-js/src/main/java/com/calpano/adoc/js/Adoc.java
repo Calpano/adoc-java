@@ -33,6 +33,14 @@ public final class Adoc {
     public static String convert(
             String source, String[] attributes, int safe, boolean standalone, String baseDir, String doctype,
             String backend, double now, double modified, String version, Log log, Registry registry) {
+        return Asciidoctor.convert(source, (Asciidoctor.Options) options(attributes, safe, standalone, baseDir, doctype,
+                backend, now, modified, version, log, registry));
+    }
+
+    /** The options, for {@link PortableTextApi}. */
+    public static Object options(
+            String[] attributes, int safe, boolean standalone, String baseDir, String doctype,
+            String backend, double now, double modified, String version, Log log, Registry registry) {
         Map<String, Object> given = new LinkedHashMap<>();
         for (int i = 0; i < attributes.length; i += 2) {
             String value = attributes[i + 1];
@@ -56,6 +64,6 @@ public final class Adoc {
         if (log != null) {
             options = options.withLog(it -> log.message(it.severity().name(), it.location(), it.text()));
         }
-        return Asciidoctor.convert(source, options);
+        return options;
     }
 }

@@ -58,8 +58,10 @@ public record Degradation(Type type, String message, String snippet, String path
     }
 
     static String shorten(String text) {
-        String line = text.strip().replaceAll("\\s+", " ");
-        return line.isEmpty() ? null : line.codePointCount(0, line.length()) <= 40
-                ? line : line.substring(0, line.offsetByCodePoints(0, 39)) + "…";
+        String line = Rx.replace(text.strip(), "\\s+", " ");
+        if (line.length() <= 40) {
+            return line.isEmpty() ? null : line;
+        }
+        return line.substring(0, Character.isHighSurrogate(line.charAt(38)) ? 38 : 39) + "…";
     }
 }

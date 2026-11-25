@@ -52,7 +52,7 @@ public final class PortableText {
         StringBuilder out = new StringBuilder();
         for (Node node : nodes) {
             if (node instanceof Block block) {
-                out.append(out.isEmpty() ? "" : "\n\n").append(toPlainText(block));
+                out.append(out.length() == 0 ? "" : "\n\n").append(toPlainText(block));
             }
         }
         return out.toString();
@@ -64,7 +64,7 @@ public final class PortableText {
         for (Node child : block.children()) {
             if (child instanceof Span span) {
                 String text = span.text();
-                boolean spaced = out.isEmpty() || Character.isWhitespace(out.charAt(out.length() - 1))
+                boolean spaced = out.length() == 0 || Character.isWhitespace(out.charAt(out.length() - 1))
                         || text.isEmpty() || Character.isWhitespace(text.charAt(0));
                 out.append(pad && !spaced ? " " : "").append(text);
                 pad = false;

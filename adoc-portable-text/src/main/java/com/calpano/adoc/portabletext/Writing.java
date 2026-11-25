@@ -27,8 +27,8 @@ final class Writing {
 
     private static final List<String> HEADINGS = List.of("h1", "h2", "h3", "h4", "h5", "h6");
     private static final Pattern NAME = Pattern.compile("[A-Za-z][A-Za-z0-9_-]*");
-    private static final Pattern DIRECTIVE = Pattern.compile("(?m)^(?=\\\\?(?:"
-            + "include::[^\\s\\[](?:[^\\[\n]*[^\\s\\[])?\\[.*|(?:ifdef|ifndef|ifeval|endif)::\\S*?\\[.*)\\]$)");
+    private static final Pattern DIRECTIVE = Pattern.compile("(?<=\\A|\\n)(?=\\\\?(?:"
+            + "include::[^\\s\\[](?:[^\\[\n]*[^\\s\\[])?\\[.*|(?:ifdef|ifndef|ifeval|endif)::\\S*?\\[.*)\\](?=\\n|\\z))");
     /** What an object that is JSON starts with. */
     private static final String CARRIER = "[source," + Reading.CARRIER_LANGUAGE + "]\n";
 
@@ -87,8 +87,8 @@ final class Writing {
         names(nodes, styles, decorators);
         knownStyles.addAll(styles);
         Schema schema = AdocSchema.DEFAULT
-                .withStyles(styles.toArray(String[]::new))
-                .withDecorators(decorators.toArray(String[]::new));
+                .withStyles(styles.toArray(new String[0]))
+                .withDecorators(decorators.toArray(new String[0]));
         back = AdocToPortableText.Options.defaults()
                 .withSchema(schema)
                 .withKeys(com.calpano.portabletext.Keys.counting())
@@ -259,7 +259,8 @@ final class Writing {
         if (back.size() != 1 || !(back.getFirst() instanceof ObjectNode table) || table.objects("rows").size() != 1) {
             return false;
         }
-        return Canonical.same(List.of(object), table.objects("rows").getFirst().objects("cells").getFirst().nodes("value"));
+        ObjectNode row = table.objects("rows").getFirst();
+        return Canonical.same(List.of(object), row.objects("cells").getFirst().nodes("value"));
     }
 
     /** Whether an inline object comes back from its text, between other text. */
@@ -357,7 +358,7 @@ final class Writing {
             entriesOnly = pieces.stream().allMatch(it -> it.from().type().equals("document-attributes"));
             afterQuote = !pieces.isEmpty() && pieces.getLast().to() instanceof Block block && "blockquote".equals(block.style());
             boolean title = pieces.size() == 1 && (depth == 0 || depth == cell) && pieces.getFirst().from() instanceof Block block
-                    && "h1".equals(block.style()) && pieces.getFirst().text().matches("(?s)(?:.*\\n)?= .*");
+                    && "h1".equals(block.style()) && isTitle(pieces.getFirst());
             String header = title && node instanceof ObjectNode object && object.type().equals("document-attributes")
                     ? header(object, (Block) pieces.getFirst().from(), pieces.getFirst().text()) : null;
             String text = header != null ? header : node(node, pieces.isEmpty() && depth == 0);
@@ -374,7 +375,7 @@ final class Writing {
 
     private boolean isCarried(Node node) {
         String path = paths.get(node);
-        return depth == 0 && !carried.isEmpty() && path != null && path.matches("\\[\\d+]")
+        return depth == 0 && !carried.isEmpty() && path != null && Rx.matches(path, "\\[\\d+]")
                 && carried.contains(Integer.parseInt(path.substring(1, path.length() - 1)));
     }
 
@@ -398,6 +399,10 @@ final class Writing {
         return out.toString();
     }
 
+    private static boolean isTitle(Piece piece) {
+        return piece.text().startsWith("= ") || piece.text().contains("\n= ");
+    }
+
     private String separator(Piece before, Piece piece, boolean second) {
         // What starts with a line of attributes, or is a list, would go on with the list.
         boolean joins = before.list() && (piece.list() || !(piece.from() instanceof Block) || isOpen(before)
@@ -406,14 +411,17 @@ final class Writing {
             return "\n\n" + LIST_END + "\n\n";
         }
         boolean header = second && (depth == 0 || depth == cell) && before.from() instanceof Block block && "h1".equals(block.style())
-                && before.text().matches("(?s)(?:.*\\n)?= .*");
+                && isTitle(before);
         return header && piece.from().type().equals("document-attributes") && !piece.text().startsWith(CARRIER) ? "\n" : "\n\n";
     }
 
     /** Whether this ends with a term that has no description. */
     private static boolean isOpen(Piece piece) {
-        return piece.list() && piece.from() instanceof ObjectNode object && !object.objects("items").isEmpty()
-                && object.objects("items").getLast().nodes("content").isEmpty();
+        if (!piece.list() || !(piece.from() instanceof ObjectNode object)) {
+            return false;
+        }
+        List<ObjectNode> items = object.objects("items");
+        return !items.isEmpty() && items.getLast().nodes("content").isEmpty();
     }
 
     /** A block around other blocks that is not there when it is read. */
@@ -667,7 +675,7 @@ final class Writing {
     }
 
     private String inline(String text, Object content, Care care, String path) {
-        Block block = isContent(text, content) ? blockOf(((List<?>) content).getFirst()) : InlineWriting.blockOf(text);
+        Block block = isContent(text, content) ? blockOf(((List<?>) content).get(0)) : InlineWriting.blockOf(text);
         return new InlineWriting(this, care, path).write(block, true);
     }
 
@@ -738,7 +746,7 @@ final class Writing {
     }
 
     private static String trimmed(String text) {
-        return text.replace("\r\n", "\n").replaceAll("(?m)[ \\t]+$", "").replaceAll("\\A\\n+|\\n+\\z", "");
+        return Rx.replace(Rx.replace(text.replace("\r\n", "\n"), "[ \\t]+(?=\\n|\\z)", ""), "\\A\\n+|\\n+\\z", "");
     }
 
     /** Ways to write the object, the best first. */
@@ -911,7 +919,7 @@ final class Writing {
         List<String> attributes = new ArrayList<>();
         for (String name : List.of("poster", "width", "height")) {
             if (object.string(name) != null) {
-                attributes.add(name.equals("poster") && object.string(name).matches("\\w+") && attributes.isEmpty()
+                attributes.add(name.equals("poster") && Rx.matches(object.string(name), "\\w+") && attributes.isEmpty()
                         ? object.string(name) : name + "=\"" + object.string(name).replace("\"", "\\\"") + "\"");
             }
         }
@@ -928,7 +936,7 @@ final class Writing {
         Map<String, Object> attributes = new LinkedHashMap<>(attributesOf(object.fields()));
         boolean literal = code && language == null && Boolean.TRUE.equals(object.get("literal"));
         String style = switch (field) {
-            case "code" -> language == null ? "" : "source," + (language.matches("[^\\s,\"\\]\\[=]+") ? language : AttributeLine.quote(language));
+            case "code" -> language == null ? "" : "source," + (Rx.matches(language, "[^\\s,\"\\]\\[=]+") ? language : AttributeLine.quote(language));
             case "formula" -> String.valueOf(object.string("notation"));
             default -> "";
         };
@@ -948,8 +956,9 @@ final class Writing {
         }
         if (!field.equals("formula")) {
             // References that are for nothing keep the space where it would be cut off.
-            String kept = given.replaceAll("\\{(?=[\\w])", "\\\\{").replaceAll("(?m)(?<=[ \\t])$", "{empty}")
-                    .replaceAll("(?m)^(?=\\\\(?:include|ifdef|ifndef|ifeval|endif)::)", "{empty}");
+            String kept = Rx.replace(given, "\\{(?=\\w)", "\\\\{");
+            kept = Rx.replace(kept, "(?<=[ \\t])(?=\\n|\\z)", "{empty}");
+            kept = Rx.replace(kept, "(?<=\\A|\\n)(?=\\\\(?:include|ifdef|ifndef|ifeval|endif)::)", "{empty}");
             kept = kept.startsWith("\n") ? "{empty}" + kept : kept;
             kept = kept.endsWith("\n") ? kept + "{empty}" : kept;
             all.addAll(titled(said, fenced(sign, escaped(kept)), (style.isEmpty() && code && !literal ? "listing" : style)
@@ -1058,7 +1067,7 @@ final class Writing {
             Piece piece = pieces.get(i);
             boolean after = i > 0 && pieces.get(i - 1).list();
             String text = piece.text();
-            boolean headed = text.startsWith("[") || text.startsWith(".") && !text.matches("(?s)\\.+ .*");
+            boolean headed = text.startsWith("[") || text.startsWith(".") && !Rx.matches(text.substring(0, text.contains("\n") ? text.indexOf('\n') : text.length()), "\\.+ .*");
             if (after) {
                 lines.add("");
             }
@@ -1103,7 +1112,7 @@ final class Writing {
     private static String fence(char sign, String content) {
         int longest = Arrays.stream(content.split("\n"))
                 .map(String::stripTrailing)
-                .filter(line -> line.length() >= 4 && line.chars().allMatch(c -> c == sign))
+                .filter(line -> line.length() >= 4 && line.equals(String.valueOf(sign).repeat(line.length())))
                 .mapToInt(String::length).max().orElse(3);
         return String.valueOf(sign).repeat(longest + 1);
     }
@@ -1138,5 +1147,35 @@ final class Writing {
         }
         String text = new InlineWriting(this, Care.EVERYTHING, null).write(block, false);
         return note(shown(all(block), text, false)) + text;
+    }
+
+    /** A paragraph of a cell in which all has a mark. @param block the paragraph without the mark */
+    String marked(Block block, String mark, String style, String separator, Care least) {
+        refer(block);
+        List<Node> children = new ArrayList<>();
+        for (Node child : block.children()) {
+            List<String> marks = new ArrayList<>(child instanceof Span span ? span.marksOrNone() : ((ObjectNode) child).marks());
+            marks.add(mark);
+            children.add(child instanceof Span span ? span.withMarks(marks) : ((ObjectNode) child).with("marks", marks));
+        }
+        Block expected = block.withChildren(children);
+        String text = "";
+        for (Care care : Care.values()) {
+            if (care.ordinal() >= least.ordinal()) {
+                InlineWriting writer = new InlineWriting(this, care, null);
+                text = mark.equals("code") ? writer.writeCode(block) : writer.write(block, false);
+                String table = "[%noheader,cols=1]\n|===\n" + style + "|" + text.replace("|", "\\|") + "\n|===";
+                List<Node> back = read(table, true);
+                if (back.size() == 1 && back.getFirst() instanceof ObjectNode read && read.objects("rows").size() == 1) {
+                    ObjectNode row = read.objects("rows").getFirst();
+                    ObjectNode cell = row.objects("cells").getFirst();
+                    if (Canonical.same(List.of(expected), cell.nodes("value"))) {
+                        break;
+                    }
+                }
+            }
+        }
+        note(block);
+        return text;
     }
 }

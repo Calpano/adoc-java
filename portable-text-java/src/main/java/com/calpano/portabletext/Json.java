@@ -154,7 +154,8 @@ public final class Json {
                                     && (i + 1 == value.length() || !Character.isLowSurrogate(value.charAt(i + 1)))
                             || Character.isLowSurrogate(c) && (i == 0 || !Character.isHighSurrogate(value.charAt(i - 1)));
                     if (c < 0x20 || c >= 0x7f && c < 0xa0 || c == 0x2028 || c == 0x2029 || lone) {
-                        out.append(String.format("\\u%04x", (int) c));
+                        String hex = Integer.toHexString(c);
+                        out.append("\\u").append("0000", 0, 4 - hex.length()).append(hex);
                     } else {
                         out.append(c);
                     }

@@ -73,7 +73,12 @@ final class ListWriting {
                 head = json;
             }
             Items list = new Items(kind, level, head, new ArrayList<>(List.of(new Item(block, new ArrayList<>()))));
-            (open.isEmpty() ? top : open.getLast().items().getLast().lists()).add(list);
+            List<Items> siblings = top;
+            if (!open.isEmpty()) {
+                List<Item> above = open.getLast().items();
+                siblings = above.getLast().lists();
+            }
+            siblings.add(list);
             open.add(list);
         }
         return top;
@@ -175,7 +180,7 @@ final class ListWriting {
         for (Items nested : item.lists()) {
             List<String> below = new ArrayList<>();
             writing.in(group ? Chain.NONE : inner, () -> list(nested, list.level(), below));
-            pieces.add(new Piece(nested.items().getFirst().block(), null, String.join("\n", below), true));
+            pieces.add(new Piece(nested.items().get(0).block(), null, String.join("\n", below), true));
         }
         if (group) {
             lines.addAll(List.of("+", Writing.group(Reading.NESTED_ROLE, String.join(

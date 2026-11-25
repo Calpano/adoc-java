@@ -132,10 +132,11 @@ public final class PreprocessorReader extends Reader {
             List<String> data, Source source, int line, Attrs attrs) {
         includeStack.push(new Frame(lines, file, dir, path, lineno, maxDepth, processLines));
         file = source.target();
-        dir = source.type().equals("uri") ? remoteDir(file) : Str.dirname(file);
-        path = source.path();
-        processLines = Document.ASCIIDOC_EXTENSIONS.stream().anyMatch(file::endsWith);
-        if (processLines) {
+        boolean named = file != null;
+        dir = !named ? "." : source.type().equals("uri") ? remoteDir(file) : Str.dirname(file);
+        path = source.path() != null ? source.path() : named ? Str.basename(file) : "<stdin>";
+        processLines = !named || Document.ASCIIDOC_EXTENSIONS.stream().anyMatch(file::endsWith);
+        if (processLines && source.path() != null) {
             String key = path.substring(0, Math.max(0, path.lastIndexOf('.')));
             if (attrs.get("partial-option") == null) {
                 document.catalog.includes.put(key, true);

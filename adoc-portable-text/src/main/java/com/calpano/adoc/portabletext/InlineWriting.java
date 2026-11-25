@@ -45,7 +45,7 @@ final class InlineWriting {
     }
 
     private static final Pattern RISKY = Pattern.compile("[*_`#^~+\\\\{}<>&\\[\\]@$|]|://|\\(\\(|::|;;|\"");
-    private static final Pattern PUNCTUATION = Pattern.compile("[\\p{Punct}\\p{Cntrl}]");
+    private static final Pattern PUNCTUATION = Pattern.compile("[\\x00-\\x1f!-/:-@\\[-`{-~\\x7f]");
     private static final Pattern APOSTROPHE = Pattern.compile("(?<=[\\p{L}\\p{N}])’(?=\\p{L})");
     private static final Map<String, String> REPLACED = Map.of("'", "&#8217;", "...", "&#8230;&#8203;", "(C)", "&#169;",
             "(R)", "&#174;", "(TM)", "&#8482;", "->", "&#8594;", "=>", "&#8658;", "<-", "&#8592;", "<=", "&#8656;");
@@ -88,10 +88,18 @@ final class InlineWriting {
         this.hardBreak = hardBreak;
     }
 
+    /** What is in a cell that is monospaced, and so in code. */
+    String writeCode(Block block) {
+        coded++;
+        String text = write(block, false);
+        coded--;
+        return text;
+    }
+
     /** @param oneLine whether the text must not have a line end */
     String write(Block block, boolean oneLine) {
         String out = write(MarksTree.of(withRoles(Canonical.of(block)), true), new StringBuilder(), oneLine);
-        if (out.isEmpty()) {
+        if (out.length() == 0) {
             return "{empty}";
         }
         String text = out;
@@ -99,8 +107,8 @@ final class InlineWriting {
             text += "{empty}";
         }
         // Brackets around a line would be attributes of a block.
-        if (care.guardsLines() && text.startsWith("[")) {
-            text = "{empty}" + text;
+        if (care.guardsLines()) {
+            text = (text.startsWith("[") ? "{empty}" : "") + text.replace("\n[", "\n{empty}[");
         }
         // Space at the start means a literal paragraph, and at the end of a line it is cut off.
         if (text.startsWith(" ") && !hardBreak.equals("\n")) {
@@ -206,13 +214,13 @@ final class InlineWriting {
         String[] lines = text.split("\n", -1);
         StringBuilder out = new StringBuilder();
         for (int i = 0; i < lines.length; i++) {
-            boolean lineStart = i > 0 || before.isEmpty() || before.charAt(before.length() - 1) == '\n';
+            boolean lineStart = i > 0 || before.length() == 0 || before.charAt(before.length() - 1) == '\n';
             if (i > 0) {
                 // Superscript and subscript hold no space, and so no line end, and macros are on one line.
                 boolean markup = oneLine || narrow > 0 || brackets > 0;
                 String end = markup ? "pass:[<br>]" : hardBreak;
-                boolean empty = out.isEmpty()
-                        ? before.isEmpty() || before.charAt(before.length() - 1) == '\n'
+                boolean empty = out.length() == 0
+                        ? before.length() == 0 || before.charAt(before.length() - 1) == '\n'
                         : out.charAt(out.length() - 1) == '\n';
                 out.append(empty && !markup ? "{empty}" : "").append(end);
             }
@@ -263,14 +271,14 @@ final class InlineWriting {
             String space = line.substring(at, word.start());
             at = word.end();
             if (risky.matcher(word.group()).find()) {
-                (run.isEmpty() ? out : run).append(space);
+                (run.length() == 0 ? out : run).append(space);
                 run.append(word.group());
             } else {
-                out.append(run.isEmpty() ? "" : escaped(run.toString())).append(space).append(word.group());
+                out.append(run.length() == 0 ? "" : escaped(run.toString())).append(space).append(word.group());
                 run.setLength(0);
             }
         }
-        return out.append(run.isEmpty() ? "" : escaped(run.toString())).append(line, at, line.length()).toString();
+        return out.append(run.length() == 0 ? "" : escaped(run.toString())).append(line, at, line.length()).toString();
     }
 
     /** The text with none of its signs meaning anything, but for those that are replaced, which are meant to be. */
@@ -365,7 +373,7 @@ final class InlineWriting {
             return "";
         }
         // Brackets before a sign would be its attributes.
-        if (prefix.isEmpty() && !before.isEmpty() && before.charAt(before.length() - 1) == ']') {
+        if (prefix.isEmpty() && before.length() > 0 && before.charAt(before.length() - 1) == ']') {
             prefix = "{empty}";
         }
         boolean tight = !inner.startsWith(" ") && !inner.endsWith(" ") && !inner.startsWith("{sp}") && !inner.startsWith("\n");
@@ -384,15 +392,15 @@ final class InlineWriting {
     }
 
     private static boolean isBoundary(CharSequence before) {
-        if (before.isEmpty()) {
+        if (before.length() == 0) {
             return true;
         }
         char c = before.charAt(before.length() - 1);
-        return !Character.isLetterOrDigit(c) && "_:;}\"'`".indexOf(c) < 0;
+        return !Rx.isLetterOrDigit(c) && "_:;}\"'`".indexOf(c) < 0;
     }
 
     private static boolean isBoundaryAfter(String next) {
-        return next.isEmpty() || !Character.isLetterOrDigit(next.charAt(0)) && "_\"'`".indexOf(next.charAt(0)) < 0;
+        return next.isEmpty() || !Rx.isLetterOrDigit(next.charAt(0)) && "_\"'`".indexOf(next.charAt(0)) < 0;
     }
 
     private String code(String text, boolean oneLine) {
@@ -436,7 +444,7 @@ final class InlineWriting {
         brackets--;
         boolean url = PLAIN_URL.matcher(href).matches();
         if (url && care == Care.PLAIN && title == null && bare && attributes.isEmpty() && !macro
-                && (before.isEmpty() || Character.isWhitespace(before.charAt(before.length() - 1)))) {
+                && (before.length() == 0 || Character.isWhitespace(before.charAt(before.length() - 1)))) {
             return href;
         }
         text = bare ? "" : text;
@@ -455,7 +463,7 @@ final class InlineWriting {
         attributes.forEach((name, value) -> inBrackets.add(
                 ("options".equals(name) ? "opts" : name) + "=" + AttributeLine.macroQuote(String.valueOf(value))));
         String list = "[" + String.join(",", inBrackets) + "]";
-        if (bare && attributes.isEmpty() && !macro && href.matches("#[^\\[\\]<>,{}\"]+")) {
+        if (bare && attributes.isEmpty() && !macro && Rx.matches(href, "#[^\\[\\]<>,{}\"]+")) {
             return "<<" + href.substring(1) + ">>";
         }
         if (bare && href.equals("#") && !macro) {
@@ -468,11 +476,11 @@ final class InlineWriting {
         if (path && title == null && !macro && href.startsWith("#") && href.length() > 1 && PLAIN_PATH.matcher(href).matches()) {
             return "xref:" + href.substring(1) + list;
         }
-        if (care.guardsWords() && title == null && !macro && href.matches("#[^\\[\\]<>\\s{#]+") && care != Care.EVERYTHING) {
+        if (care.guardsWords() && title == null && !macro && Rx.matches(href, "#[^\\[\\]<>\\s{#]+") && care != Care.EVERYTHING) {
             return "xref:" + guarded(href.substring(1)) + list;
         }
         if (title == null && reference || title == null && !macro && InlineReading.isSource(href)
-                && href.matches("[^?\\[\\]#{]+\\.adoc(#[^\\[\\]{]*)?")) {
+                && Rx.matches(href, "[^?\\[\\]#{]+\\.adoc(#[^\\[\\]{]*)?")) {
             return "xref:" + (care.guardsWords() ? guarded(href) : href) + list;
         }
         if (url && isLinkBoundary(before)) {
@@ -518,7 +526,7 @@ final class InlineWriting {
     }
 
     private static boolean isLinkBoundary(CharSequence before) {
-        return before.isEmpty() || " \n".indexOf(before.charAt(before.length() - 1)) >= 0;
+        return before.length() == 0 || " \n".indexOf(before.charAt(before.length() - 1)) >= 0;
     }
 
     // ------------------------------------------------------------------ objects
@@ -569,7 +577,7 @@ final class InlineWriting {
             }
             case "index-term" -> {
                 List<String> terms = strings(object.get("terms"));
-                boolean plain = terms.stream().allMatch(it -> it.matches("[^,\"=()\\[\\]]+"));
+                boolean plain = terms.stream().allMatch(it -> Rx.matches(it, "[^,\"=()\\[\\]]+"));
                 List<String> all = new ArrayList<>(plain ? terms : terms.stream()
                         .map(it -> "\"" + it.replace("\"", "\\\"").replace("]", "\\]") + "\"").toList());
                 String macro = "(((" + String.join(", ", all) + ")))";
@@ -652,13 +660,13 @@ final class InlineWriting {
         List<String> attributes = new ArrayList<>();
         String alt = object.string("alt");
         if (alt != null) {
-            attributes.add(alt.matches("[\\w .!?-]+") && !alt.startsWith(" ") && !alt.endsWith(" ")
+            attributes.add(Rx.matches(alt, "[\\w .!?-]+") && !alt.startsWith(" ") && !alt.endsWith(" ")
                     ? alt : "alt=" + quote(alt, title));
         }
         for (String name : title ? List.of("title", "width", "height", "link") : List.of("width", "height", "link")) {
             String value = object.string(name);
             if (value != null) {
-                attributes.add(name + "=" + (value.matches("[\\w.%-]+") ? value : quote(value, title)));
+                attributes.add(name + "=" + (Rx.matches(value, "[\\w.%-]+") ? value : quote(value, title)));
             }
         }
         if (title) {
