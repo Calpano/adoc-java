@@ -13,7 +13,7 @@ is asked with `document.v20` where it happens. When a release replaces 2.0.26, t
 `NEXT` is `MAIN` with the changes in xref:../spec/asciidoctor-next.adoc[], asked with `document.next`.
 
 Not ported: extensions, custom converters and templates, highlighters that run on the server, the
-DocBook and man page backends, and reading from the network.
+DocBook and man page backends.
 
 Asciidoctor fails on a document that includes a file which is not text. We log that the file is not
 readable and go on.

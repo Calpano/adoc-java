@@ -1,6 +1,7 @@
 package com.calpano.adoc.asciidoctor;
 
 import java.io.IOException;
+import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
@@ -122,12 +123,12 @@ final class PreprocessorReader extends Reader {
     }
 
     private void pushInclude(
-            List<String> data, String includeFile, String includePath, int line, Attrs attrs) {
+            List<String> data, Source source, int line, Attrs attrs) {
         includeStack.push(new Frame(lines, file, dir, path, lineno, maxDepth, processLines));
-        file = includeFile;
-        dir = Str.dirname(includeFile);
-        path = includePath;
-        processLines = Document.ASCIIDOC_EXTENSIONS.stream().anyMatch(includeFile::endsWith);
+        file = source.target();
+        dir = source.type().equals("uri") ? remoteDir(file) : Str.dirname(file);
+        path = source.path();
+        processLines = Document.ASCIIDOC_EXTENSIONS.stream().anyMatch(file::endsWith);
         if (processLines) {
             String key = path.substring(0, Math.max(0, path.lastIndexOf('.')));
             if (attrs.get("partial-option") == null) {
@@ -182,6 +183,14 @@ final class PreprocessorReader extends Reader {
         Collections.reverse(prepared);
         lines = prepared;
         lookAhead = 0;
+    }
+
+    /** The URI with its path up to the last segment. */
+    private static String remoteDir(String uri) {
+        URI parsed = URI.create(uri);
+        String parent = Str.dirname(parsed.getRawPath());
+        return uri.substring(0, uri.indexOf(parsed.getRawPath(), uri.indexOf("//") + 2)) + (parent.equals("/") ? "" : parent)
+                + (parsed.getRawQuery() == null ? "" : "?" + parsed.getRawQuery());
     }
 
     private void popInclude() {
@@ -429,13 +438,14 @@ final class PreprocessorReader extends Reader {
             return false;
         }
         Attrs attrs = document.parseAttributes(attrlist, List.of(), null, true);
-        if (Str.uriish(expanded)) {
-            if (document.hasAttr("allow-uri-read")) {
-                // There is no network here, so this is what Asciidoctor does when it fails to read.
-                log.error(cursor(), "include uri not readable: " + expanded);
-                replaceNextLine("Unresolved directive in " + path + " - include::" + expanded + "[" + list + "]");
-                return true;
-            }
+        String unresolved = "Unresolved directive in " + path + " - include::" + expanded + "[" + list + "]";
+        boolean remote = Str.uriish(expanded);
+        if (!remote && Str.uriish(dir)) {
+            // Relative to a file from the network.
+            expanded = dir + "/" + expanded;
+            remote = true;
+        }
+        if (remote && !document.hasAttr("allow-uri-read")) {
             if (!document.v20) {
                 log.warn(cursor(), "cannot include contents of URI: " + expanded
                         + " (allow-uri-read attribute not enabled)");
@@ -443,8 +453,17 @@ final class PreprocessorReader extends Reader {
             linkInstead(expanded, attrlist);
             return true;
         }
+        if (remote) {
+            try {
+                return select(
+                        Remote.read(expanded).bytes(), attrlist, attrs, new Source("uri", expanded, expanded), unresolved);
+            } catch (IOException unreadable) {
+                log.error(cursor(), "include uri not readable: " + expanded);
+                replaceNextLine(unresolved);
+                return true;
+            }
+        }
         String includePath = document.normalizeSystemPath(expanded, dir, "include file");
-        String unresolved = "Unresolved directive in " + path + " - include::" + expanded + "[" + list + "]";
         Path on = Path.of(includePath);
         if (!Files.isRegularFile(on)) {
             if (attrs.get("optional-option") != null) {
@@ -456,17 +475,29 @@ final class PreprocessorReader extends Reader {
             }
             return true;
         }
-        List<String> all;
-        byte[] content;
+        String relative = document.paths.relativePath(includePath, document.baseDir);
         try {
-            content = Files.readAllBytes(on);
-            all = rawLines(content, charset(attrs.str("encoding")));
+            return select(
+                    Files.readAllBytes(on), attrlist, attrs, new Source("file", includePath, relative), unresolved);
         } catch (IOException unreadable) {
             log.error(cursor(), "include file not readable: " + includePath);
             replaceNextLine(unresolved);
             return true;
         }
-        String relative = document.paths.relativePath(includePath, document.baseDir);
+    }
+
+    /** What an include is from: a {@code file} or {@code uri}, and what the lines say it is called. */
+    private record Source(String type, String target, String path) {
+
+        @Override
+        public String toString() {
+            return "include " + type + ": " + target;
+        }
+    }
+
+    /** Takes the lines that the directive asks for. */
+    private boolean select(byte[] content, String attrlist, Attrs attrs, Source source, String unresolved) {
+        List<String> all = rawLines(content, charset(attrs.str("encoding")));
         if (attrlist != null && attrs.has("lines") && lineNumbers(attrs.str("lines")) != null) {
             TreeSet<Integer> numbers = lineNumbers(attrs.str("lines"));
             boolean open = numbers.contains(Integer.MAX_VALUE);
@@ -480,11 +511,11 @@ final class PreprocessorReader extends Reader {
                 }
             }
             attrs.put("partial-option", "");
-            takeInclude(selected, includePath, relative, offset, attrs, unresolved);
+            takeInclude(selected, source, offset, attrs, unresolved);
         } else if (attrlist != null && !attrs.has("lines") && tags(attrs) != null) {
-            includeTags(all, tags(attrs), includePath, relative, attrs, unresolved);
+            includeTags(all, tags(attrs), source, attrs, unresolved);
         } else {
-            takeInclude(wholeFile(content, all), includePath, relative, 1, attrs, unresolved);
+            takeInclude(wholeFile(content, all), source, 1, attrs, unresolved);
         }
         return true;
     }
@@ -503,15 +534,15 @@ final class PreprocessorReader extends Reader {
 
     /** Puts the selected lines in the place of the directive, unless there is one that is not text. */
     private void takeInclude(
-            List<String> selected, String includePath, String relative, int offset, Attrs attrs, String unresolved) {
+            List<String> selected, Source source, int offset, Attrs attrs, String unresolved) {
         if (selected.contains(null)) {
-            log.error(cursor(), "include file not readable: " + includePath);
+            log.error(cursor(), source.toString().replaceFirst(":", " not readable:"));
             replaceNextLine(unresolved);
             return;
         }
         shift();
         if (offset > 0) {
-            pushInclude(selected, includePath, relative, offset, attrs);
+            pushInclude(selected, source, offset, attrs);
         }
     }
 
@@ -594,10 +625,9 @@ final class PreprocessorReader extends Reader {
     }
 
     private void includeTags(
-            List<String> all, Map<String, Boolean> tags, String includePath, String relative, Attrs attrs,
-            String unresolved) {
+            List<String> all, Map<String, Boolean> tags, Source source, Attrs attrs, String unresolved) {
         Cursor at = cursor();
-        String of = " of include file: " + includePath;
+        String of = " of " + source;
         Set<String> found = new HashSet<>();
         boolean baseSelect;
         Boolean wildcard = null;
@@ -672,12 +702,12 @@ final class PreprocessorReader extends Reader {
         missing.removeAll(found);
         if (!missing.isEmpty()) {
             log.warn(at, "tag" + (missing.size() > 1 ? "s" : "") + " '" + String.join(", ", missing)
-                    + "' not found in include file: " + includePath);
+                    + "' not found in " + source);
         }
         if (!(baseSelect && !Boolean.FALSE.equals(wildcard) && tags.isEmpty())) {
             attrs.put("partial-option", "");
         }
-        takeInclude(selected, includePath, relative, offset, attrs, unresolved);
+        takeInclude(selected, source, offset, attrs, unresolved);
     }
 
     private List<String> skipFrontMatter(List<String> data) {

@@ -6,11 +6,15 @@ import com.calpano.adoc.cli.Main;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
+import com.sun.net.httpserver.HttpServer;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.time.Instant;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -131,13 +135,46 @@ class CliTest {
     }
 
     @Test
-    @DisplayName("what cannot be read from the network is as unresolved as in Asciidoctor")
+    @DisplayName("allow-uri-read reads from the network, and nothing else does")
     void network(@TempDir Path dir) throws IOException {
-        Path file = write(dir, "include::http://example.invalid/x.adoc[]\n");
-        assertThat(run("html", "-q", file.toString()).out).contains("<a href=\"http://example.invalid/x.adoc\"");
-        Run run = run("html", "-a", "allow-uri-read", file.toString());
-        assertThat(run.out).contains("Unresolved directive in doc.adoc");
-        assertThat(run.err).contains("include uri not readable: http://example.invalid/x.adoc");
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        Map<String, String> pages = Map.of(
+                "/a/r.adoc", "first\n\ninclude::sub/p.adoc[tag=t]\n\ninclude::gone.adoc[]\n",
+                "/a/sub/p.adoc", "no\n// tag::t[]\npart\n// end::t[]\n",
+                "/i.gif", "GIF89a",
+                "/noext", "x");
+        server.createContext("/", exchange -> {
+            String page = pages.get(exchange.getRequestURI().getPath());
+            exchange.getResponseHeaders().add("Content-Type", "image/x; charset=utf-8");
+            byte[] body = page == null ? new byte[0] : page.getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(page == null ? 404 : 200, body.length == 0 ? -1 : body.length);
+            try (OutputStream to = exchange.getResponseBody()) {
+                to.write(body);
+            }
+        });
+        server.start();
+        try {
+            String url = "http://127.0.0.1:" + server.getAddress().getPort();
+            Path file = write(dir, "include::" + url + "/a/r.adoc[]\n\nimage::" + url + "/i.gif[]\n\nimage::" + url
+                    + "/noext[]\n\nimage::" + url + "/gone.png[]\n");
+            Run refused = run("html", "-a", "data-uri", file.toString());
+            assertThat(refused.out).contains("<a href=\"" + url + "/a/r.adoc\"").contains("src=\"" + url + "/i.gif\"");
+            assertThat(refused.err).contains("allow-uri-read attribute not enabled");
+            Run run = run("html", "-a", "data-uri", "-a", "allow-uri-read", file.toString());
+            assertThat(run.out)
+                    .contains("<p>first</p>", "<p>part</p>", " - include::gone.adoc[]")
+                    .contains("data:image/gif;base64,R0lGODlh", "data:image/x;base64,eA==", url + "/gone.png\"");
+            assertThat(run.err)
+                    .contains("/a/r.adoc: line 5: include uri not readable: " + url + "/a/gone.adoc")
+                    .contains("could not retrieve image data from URI: " + url + "/gone.png");
+            Files.writeString(file, ":allow-uri-read:\n\ninclude::" + url + "/a/r.adoc[]\n");
+            assertThat(run("html", "-q", file.toString()).out)
+                    .as("a document cannot allow itself").contains("<a href=\"" + url);
+            assertThat(run("html", "-q", "--sanitize", "-a", "allow-uri-read", file.toString()).out)
+                    .as("nor is it read for one that is not trusted").contains("<a href=\"" + url);
+        } finally {
+            server.stop(0);
+        }
     }
 
     @Test

@@ -147,13 +147,20 @@ abstract class Node {
         return normalizeWebPath(target, assetDir(dirKey), true);
     }
 
-    /** The image as it is, because there is no network here to fetch it from. */
     private String remoteImage(String uri) {
-        if (document.hasAttr("allow-uri-read")
-                && (document.v20 || !(uri.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, uri)))) {
-            document.log.warn("could not retrieve image data from URI: " + uri);
+        if (!document.hasAttr("allow-uri-read")
+                || !document.v20 && uri.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, uri)) {
+            return uri;
         }
-        return uri;
+        try {
+            Remote.Content image = Remote.read(uri);
+            String format = document.v20 ? null : imageFormat(uri);
+            String type = format == null ? image.type() : format.equals("svg") ? "image/svg+xml" : "image/" + format;
+            return "data:" + type + ";base64," + Base64.getEncoder().encodeToString(image.bytes());
+        } catch (IOException unreadable) {
+            document.log.warn("could not retrieve image data from URI: " + uri);
+            return uri;
+        }
     }
 
     String mediaUri(String target) {
@@ -220,19 +227,34 @@ abstract class Node {
     }
 
     String readContents(String target, String start, boolean normalize, String label, boolean warnIfEmpty) {
+        String path;
+        String contents;
         if (Str.uriish(target) || start != null && Str.uriish(start)) {
-            String uri = Str.uriish(target) ? target : document.paths.webPath(target, start);
-            document.log.warn(document.hasAttr("allow-uri-read")
-                    ? "could not retrieve contents of " + label + " at URI: " + uri
-                    : "cannot retrieve contents of " + label + " at URI: " + uri + " (allow-uri-read attribute not enabled)");
-            return null;
+            path = Str.uriish(target) ? target : document.paths.webPath(target, start);
+            contents = readRemote(path, normalize, label);
+        } else {
+            path = normalizeSystemPath(target, start, label);
+            contents = readAsset(path, normalize, label);
         }
-        String path = normalizeSystemPath(target, start, label);
-        String contents = readAsset(path, normalize, label);
         if (warnIfEmpty && contents != null && contents.isEmpty()) {
             document.log.warn("contents of " + label + " is empty: " + path);
         }
         return contents;
+    }
+
+    private String readRemote(String uri, boolean normalize, String label) {
+        if (!document.hasAttr("allow-uri-read")) {
+            document.log.warn("cannot retrieve contents of " + label + " at URI: " + uri
+                    + " (allow-uri-read attribute not enabled)");
+            return null;
+        }
+        try {
+            String text = Str.decode(Remote.read(uri).bytes());
+            return normalize ? String.join("\n", Str.sourceLines(text, true)) : text;
+        } catch (IOException unreadable) {
+            document.log.warn("could not retrieve contents of " + label + " at URI: " + uri);
+            return null;
+        }
     }
 
     // ------------------------------------------------------------------ substitutions

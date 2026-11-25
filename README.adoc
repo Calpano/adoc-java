@@ -113,10 +113,6 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 |Extensions, custom converters and templates
 |Written in Ruby or with Tilt. Diagrams, for example, come from an extension.
 |None. A block or macro that needs one is converted as it is without the extension.
-
-|Reading from the network
-|`allow-uri-read` includes remote files and embeds remote images.
-|Never. With `allow-uri-read` set, it is as if the read had failed.
 |===
 
 [[differences-same-input]]
@@ -125,6 +121,10 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 .Including a file that is not text
 Asciidoctor stops with an error.
 adoc-java logs that the file is not readable, marks the directive as unresolved, and goes on.
+
+.Reading from the network
+`allow-uri-read` works for `http` and `https`, but not for `ftp`, and `cache-uri` is ignored.
+Where Asciidoctor aborts because a target is no valid URI, adoc-java logs that it cannot be read.
 
 .Letters new in Unicode
 Ruby's character tables are newer than those of Java 25 and disagree with them on about 4,700 characters.
