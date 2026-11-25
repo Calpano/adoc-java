@@ -11,6 +11,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"include-file.adoc\">include-file.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"include\\-file.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -60,6 +72,33 @@
       "<simpara>snippetB content</simpara>",
       "<simpara>more non-tagged content</simpara>",
       "<simpara>last line of included content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
     ]
   },
   {
@@ -79,6 +118,18 @@
     ],
     "docbook": [
       "<simpara>first line of included content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "first line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -95,7 +146,18 @@
     "main-log": [
       "WARNING: <stdin>: line 1: tag 'no-such-tag' not found in include file: {base}/test/fixtures/include-file.adoc"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 1: tag 'no-such-tag' not found in include file: {base}/test/fixtures/include-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "WARNING: <stdin>: line 1: tag 'no-such-tag' not found in include file: {base}/test/fixtures/include-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ]
   },
   {
     "name": "should_replace_include_directive_that_references_missing_file_with_message",
@@ -189,6 +251,86 @@
       "<simpara>Unresolved directive in &lt;stdin&gt; - include::fixtures/no-such-file.adoc[]</simpara>",
       "<simpara>trailing content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Unresolved directive in <stdin> \\- include::fixtures/no\\-such\\-file.adoc[]",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Unresolved directive in <stdin> \\- include::fixtures/no\\-such\\-file.adoc[]",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/no-such-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/no-such-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -203,6 +345,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"foo bar baz.adoc\">foo bar baz.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"foo bar baz.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -237,6 +391,21 @@
       "<title>Chapter A</title>",
       "<simpara>content</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "preamble",
+      ".SH \"CHAPTER A\"",
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/main.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/main.adoc: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/main.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/main.adoc: line 3: name section expected"
     ]
   },
   {
@@ -268,6 +437,28 @@
       "    @breed = breed",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -299,6 +490,28 @@
       "    @breed = breed",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -324,6 +537,25 @@
     "docbook": [
       "<screen>class Dog",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -346,6 +578,19 @@
     ],
     "docbook": [
       "a"
+    ],
+    "manpage": [
+      "a"
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 2: unexpected end tag 'a' at line 4 of include file: {base}/test/fixtures/unexpected-end-tag.adoc",
+      "ERROR: fixtures/unexpected-end-tag.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/unexpected-end-tag.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "WARNING: <stdin>: line 2: unexpected end tag 'a' at line 4 of include file: {base}/test/fixtures/unexpected-end-tag.adoc",
+      "ERROR: fixtures/unexpected-end-tag.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/unexpected-end-tag.adoc: line 1: name section expected"
     ]
   },
   {
@@ -387,6 +632,33 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
     ]
   },
   {
@@ -409,6 +681,20 @@
     ],
     "docbook": [
       "<simpara>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Unresolved directive in <stdin> \\- include::fixtures/include file.adoc[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -436,6 +722,21 @@
       "  <snippet>content</snippet>",
       "  <!-- end::snippet[] -->",
       "</root>"
+    ],
+    "manpage": [
+      "<root>",
+      "  <!-- tag::snippet[] -->",
+      "  <snippet>content</snippet>",
+      "  <!-- end::snippet[] -->",
+      "</root>"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.xml: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.xml: line 0: name section expected"
     ]
   },
   {
@@ -463,6 +764,21 @@
       "  <snippet>content</snippet>",
       "  <!-- end::snippet[] -->",
       "</root>"
+    ],
+    "manpage": [
+      "<root>",
+      "  <!-- tag::snippet[] -->",
+      "  <snippet>content</snippet>",
+      "  <!-- end::snippet[] -->",
+      "</root>"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.xml: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.xml: line 0: name section expected"
     ]
   },
   {
@@ -550,6 +866,82 @@
       "</info>",
       "<simpara>trailing content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-main-log": [
+      "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/{no-such-file}",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/{no-such-file}",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -647,6 +1039,98 @@
       "1\t2\t",
       "x\ty\tz</literallayout>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "First\\&        Second\\&        Third",
+      "a\\&        b\\&        c",
+      "1\\&        2\\&        ",
+      "x\\&        y\\&        z",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "First\\&        Second\\&        Third",
+      "a\\&        b\\&        c",
+      "1\\&        2\\&        ",
+      "x\\&        y\\&        z",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/data.tsv: line 1: non-conforming manpage title",
+      "ERROR: fixtures/data.tsv: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/data.tsv: line 1: non-conforming manpage title",
+      "ERROR: fixtures/data.tsv: line 0: name section expected"
     ]
   },
   {
@@ -668,6 +1152,19 @@
     "docbook": [
       "<simpara>snippetA content",
       "snippetB content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "snippetA content",
+      "snippetB content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 12: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 12: name section expected"
     ]
   },
   {
@@ -699,6 +1196,28 @@
       "    @breed = breed",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -721,6 +1240,19 @@
     ],
     "docbook": [
       "a"
+    ],
+    "manpage": [
+      "a"
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 2: detected unclosed tag 'a' starting at line 2 of include file: {base}/test/fixtures/unclosed-tag.adoc",
+      "ERROR: fixtures/unclosed-tag.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/unclosed-tag.adoc: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "WARNING: <stdin>: line 2: detected unclosed tag 'a' starting at line 2 of include file: {base}/test/fixtures/unclosed-tag.adoc",
+      "ERROR: fixtures/unclosed-tag.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/unclosed-tag.adoc: line 2: name section expected"
     ]
   },
   {
@@ -751,6 +1283,22 @@
     "docbook": [
       "<simpara>Unresolved directive in &lt;stdin&gt; - include::not-a-file.adoc<?asciidoc-br?>",
       "<link xl:href=\"http://example.org/team.adoc\">http://example.org/team.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Unresolved directive in <stdin> \\- include::not\\-a\\-file.adoc",
+      ".br",
+      ".URL \"http://example.org/team.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 4: include file not found: {base}/test/fixtures/not-a-file.adoc +\nhttp:/example.org/team.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 4: include file not found: {base}/test/fixtures/not-a-file.adoc +\nhttp://example.org/team.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -790,6 +1338,32 @@
       "width=\"500px\" height=\"500px\"&gt;",
       "  &lt;circle cx=\"60\" cy=\"60\" r=\"50\"/&gt;",
       "&lt;/svg&gt;</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "<?xml version=\"1.0\"?>",
+      "<!DOCTYPE svg PUBLIC \"\\-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">",
+      "<!\\-\\- An SVG of a black circle \\-\\->",
+      "<svg",
+      "viewBox=\"0 0 120 120\" version=\"1.1\"",
+      "xmlns=\"http://www.w3.org/2000/svg\" style=\"width:500px;height:500px\"",
+      "width=\"500px\" height=\"500px\">",
+      "  <circle cx=\"60\" cy=\"60\" r=\"50\"/>",
+      "</svg>",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/circle.svg: line 1: non-conforming manpage title",
+      "ERROR: fixtures/circle.svg: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/circle.svg: line 1: non-conforming manpage title",
+      "ERROR: fixtures/circle.svg: line 0: name section expected"
     ]
   },
   {
@@ -878,6 +1452,92 @@
       "</info>",
       "<literallayout class=\"monospaced\">Où est l'hôpital ?</literallayout>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "Où est l\\*(Aqhôpital ?",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "Où est l\\*(Aqhôpital ?",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/iso-8859-1.txt: line 1: non-conforming manpage title",
+      "ERROR: fixtures/iso-8859-1.txt: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/iso-8859-1.txt: line 1: non-conforming manpage title",
+      "ERROR: fixtures/iso-8859-1.txt: line 0: name section expected"
     ]
   },
   {
@@ -904,6 +1564,25 @@
     "docbook": [
       "<programlisting language=\"xml\" linenumbering=\"unnumbered\">&lt;year&gt;2013&lt;/year&gt;",
       "&lt;holder&gt;Acme™, Inc.&lt;/holder&gt;</programlisting>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "<year>2013</year>",
+      "<holder>Acme™, Inc.</holder>",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/basic-docinfo.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/basic-docinfo.xml: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/basic-docinfo.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/basic-docinfo.xml: line 1: name section expected"
     ]
   },
   {
@@ -1000,6 +1679,88 @@
       "<simpara>Asciidoctor!</simpara>",
       "<simpara>last line</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "first line",
+      ".sp",
+      "Asciidoctor!",
+      ".sp",
+      "last line"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "first line",
+      ".sp",
+      "Asciidoctor!",
+      ".sp",
+      "last line"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-alt-extension.asciidoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-alt-extension.asciidoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-alt-extension.asciidoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-alt-extension.asciidoc: line 1: name section expected"
     ]
   },
   {
@@ -1031,6 +1792,28 @@
       "    @breed = breed",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
     ]
   },
   {
@@ -1118,6 +1901,82 @@
       "</info>",
       "<simpara>trailing content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-main-log": [
+      "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/no-such-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/no-such-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -1153,6 +2012,30 @@
       "      'woof woof'",
       "    end",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -1170,6 +2053,20 @@
     ],
     "docbook": [
       "<simpara>include::[]</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "include::[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 1: unknown name for block macro: include"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 1: unknown name for block macro: include"
     ]
   },
   {
@@ -1196,6 +2093,21 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "include",
+      ".RS 4",
+      "[]",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1222,6 +2134,21 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "include",
+      ".RS 4",
+      "not\\-include[]",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1236,6 +2163,18 @@
     ],
     "docbook": [
       "<simpara>include::not-include []</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "include::not\\-include []"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1260,6 +2199,20 @@
     "docbook": [
       "a",
       "b"
+    ],
+    "manpage": [
+      "a",
+      "b"
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 2: mismatched end tag (expected 'b' but found 'a') at line 5 of include file: {base}/test/fixtures/mismatched-end-tag.adoc",
+      "ERROR: fixtures/mismatched-end-tag.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/mismatched-end-tag.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "WARNING: <stdin>: line 2: mismatched end tag (expected 'b' but found 'a') at line 5 of include file: {base}/test/fixtures/mismatched-end-tag.adoc",
+      "ERROR: fixtures/mismatched-end-tag.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/mismatched-end-tag.adoc: line 1: name section expected"
     ]
   },
   {
@@ -1279,6 +2232,18 @@
     ],
     "docbook": [
       "<simpara>snippetA content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "snippetA content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1298,6 +2263,24 @@
     ],
     "docbook": [
       "<literallayout class=\"monospaced\">include::include-file.adoc[]</literallayout>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "include::include\\-file.adoc[]",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1315,7 +2298,16 @@
       "<h1>人</h1>",
       ""
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ]
   },
   {
     "name": "include_directive_selects_lines_between_tags_when_value_of_tags_attribute_is_wildcard",
@@ -1358,6 +2350,34 @@
       "      'woof woof'",
       "    end",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 2: name section expected"
     ]
   },
   {
@@ -1407,6 +2427,33 @@
       "<simpara>snippetB content</simpara>",
       "<simpara>more non-tagged content</simpara>",
       "<simpara>last line of included content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
     ]
   },
   {
@@ -1495,6 +2542,92 @@
       "</info>",
       "<literallayout class=\"monospaced\">Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</literallayout>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/encoding.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/encoding.adoc: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/encoding.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/encoding.adoc: line 7: name section expected"
     ]
   },
   {
@@ -1522,6 +2655,21 @@
       "non-tagged content",
       "",
       "snippetB content"
+    ],
+    "manpage": [
+      "snippetA content",
+      "",
+      "non-tagged content",
+      "",
+      "snippetB content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 11: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 11: name section expected"
     ]
   },
   {
@@ -1543,6 +2691,19 @@
     "release-log": [],
     "docbook": [
       "<simpara><link xl:href=\"http://example.org/team.adoc\">http://example.org/team.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"http://example.org/team.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: http://example.org/team.adoc (allow-uri-read attribute not enabled)",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1568,6 +2729,25 @@
     "docbook": [
       "<screen>class Dog",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -1582,6 +2762,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"include-file.adoc\">include-file.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"include\\-file.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1606,6 +2798,19 @@
     "release-log": [],
     "docbook": [
       "<simpara><link xl:href=\"https://example.org/dist/info.adoc\">https://example.org/dist/info.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"https://example.org/dist/info.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1653,6 +2858,36 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
     ]
   },
   {
@@ -1696,6 +2931,34 @@
       "last line of middle",
       "",
       "last line of outer</literallayout>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "first line of outer",
+      "",
+      "first line of middle",
+      "",
+      "first line of inner",
+      "",
+      "last line of inner",
+      "",
+      "last line of middle",
+      "",
+      "last line of outer",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/outer-include.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/outer-include.adoc: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/outer-include.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/outer-include.adoc: line 0: name section expected"
     ]
   },
   {
@@ -1739,6 +3002,30 @@
       "<simpara>snippetB content</simpara>",
       "<simpara>more non-tagged content</simpara>",
       "<simpara>last line of included content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 6: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 6: name section expected"
     ]
   },
   {
@@ -1828,6 +3115,92 @@
       "</info>",
       "<programlisting language=\"xml\" linenumbering=\"unnumbered\">&lt;snippet&gt;content&lt;/snippet&gt;</programlisting>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "<snippet>content</snippet>",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "<snippet>content</snippet>",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.xml: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.xml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.xml: line 2: name section expected"
     ]
   },
   {
@@ -1917,6 +3290,92 @@
       "</info>",
       "<programlisting language=\"xml\" linenumbering=\"unnumbered\">let s = SS.empty;;</programlisting>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "let s = SS.empty;;",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "let s = SS.empty;;",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.ml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.ml: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.ml: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.ml: line 1: name section expected"
     ]
   },
   {
@@ -2006,6 +3465,92 @@
       "</info>",
       "<programlisting language=\"xml\" linenumbering=\"unnumbered\">&lt;p&gt;Welcome to the club.&lt;/p&gt;</programlisting>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "<p>Welcome to the club.</p>",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "<p>Welcome to the club.</p>",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.jsx: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.jsx: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.jsx: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.jsx: line 4: name section expected"
     ]
   },
   {
@@ -2031,6 +3576,25 @@
     "docbook": [
       "<screen>class Dog",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -2096,6 +3660,40 @@
       "more non-tagged content",
       "",
       "last line of included content"
+    ],
+    "manpage": [
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      "",
+      "// tag::snippet[]",
+      "// tag::snippetA[]",
+      "snippetA content",
+      "// end::snippetA[]",
+      "",
+      "non-tagged content",
+      "",
+      "// tag::snippetB[]",
+      "snippetB content",
+      "// end::snippetB[]",
+      "// end::snippet[]",
+      "",
+      "more non-tagged content",
+      "",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 0: name section expected"
     ]
   },
   {
@@ -2143,6 +3741,36 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -2284,6 +3912,114 @@
       "<simpara>more non-tagged content</simpara>",
       "<simpara>last line of included content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
     ]
   },
   {
@@ -2304,6 +4040,18 @@
     ],
     "docbook": [
       "<simpara>snippetA content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "snippetA content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2330,6 +4078,20 @@
     ],
     "docbook": [
       "<simpara>include::include-file.adoc[]</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "include::include\\-file.adoc[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected",
+      "DEBUG: <stdin>: line 3: unknown name for block macro: include"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected",
+      "DEBUG: <stdin>: line 3: unknown name for block macro: include"
     ]
   },
   {
@@ -2371,6 +4133,33 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -2392,6 +4181,19 @@
     "release-log": [],
     "docbook": [
       "<simpara><link xl:href=\"https://example.org/no such file.adoc\">https://example.org/no such file.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"https://example.org/no such file.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/no such file.adoc (allow-uri-read attribute not enabled)",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2457,6 +4259,40 @@
       "more non-tagged content",
       "",
       "last line of included content"
+    ],
+    "manpage": [
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      "",
+      "// tag::snippet[]",
+      "// tag::snippetA[]",
+      "snippetA content",
+      "// end::snippetA[]",
+      "",
+      "non-tagged content",
+      "",
+      "// tag::snippetB[]",
+      "snippetB content",
+      "// end::snippetB[]",
+      "// end::snippet[]",
+      "",
+      "more non-tagged content",
+      "",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 0: name section expected"
     ]
   },
   {
@@ -2475,7 +4311,18 @@
     "main-log": [
       "WARNING: <stdin>: line 2: tags 'no-such-tag-b, no-such-tag-a' not found in include file: {base}/test/fixtures/include-file.adoc"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 2: tags 'no-such-tag-b, no-such-tag-a' not found in include file: {base}/test/fixtures/include-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "WARNING: <stdin>: line 2: tags 'no-such-tag-b, no-such-tag-a' not found in include file: {base}/test/fixtures/include-file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ]
   },
   {
     "name": "include_directive_is_disabled_when_max_include_depth_attribute_is_0",
@@ -2499,6 +4346,20 @@
     ],
     "docbook": [
       "<simpara>include::include-file.adoc[]</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "include::include\\-file.adoc[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 1: unknown name for block macro: include"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 1: unknown name for block macro: include"
     ]
   },
   {
@@ -2518,6 +4379,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"include-file.adoc\">include-file.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"include\\-file.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2611,6 +4484,86 @@
       "<simpara>content</simpara>",
       "<simpara>trailing content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: Chapter A",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content",
+      "content",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: Chapter A",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content",
+      "content",
+      ".sp",
+      "trailing content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/chapter-a.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/chapter-a.adoc: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/chapter-a.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/chapter-a.adoc: line 3: name section expected"
     ]
   },
   {
@@ -2664,6 +4617,35 @@
       "<simpara>snippetB content</simpara>",
       "<simpara>more non-tagged content</simpara>",
       "<simpara>last line of included content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
     ]
   },
   {
@@ -2689,6 +4671,25 @@
     "docbook": [
       "<screen>  def bark",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def bark",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -2721,6 +4722,28 @@
       "    'woof woof woof woof woof'",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "def bark",
+      "  if @breed == \\*(Aqbeagle\\*(Aq",
+      "    \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -2746,6 +4769,25 @@
     "docbook": [
       "<screen>  def bark",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def bark",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -2771,6 +4813,25 @@
     "docbook": [
       "<screen>  def bark",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def bark",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -2818,6 +4879,36 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -2849,6 +4940,28 @@
       "    @breed = breed",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -2866,6 +4979,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"http://example.org/team.adoc\">http://example.org/team.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"http://example.org/team.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2913,6 +5038,36 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -2960,6 +5115,36 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
     ]
   },
   {
@@ -3003,6 +5188,34 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -3038,6 +5251,30 @@
       "      'woof woof'",
       "    end",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -3073,6 +5310,30 @@
       "      'woof woof'",
       "    end",
       "  end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 7: name section expected"
     ]
   },
   {
@@ -3094,6 +5355,19 @@
     "release-log": [],
     "docbook": [
       "<simpara><link xl:href=\"https://example.org/dist/info.adoc\">https://example.org/dist/info.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"https://example.org/dist/info.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3119,6 +5393,25 @@
     "docbook": [
       "<screen>class Dog",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -3140,6 +5433,19 @@
     "release-log": [],
     "docbook": [
       "<simpara><link xl:href=\"https://example.org/dist/info.adoc\">https://example.org/dist/info.adoc</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"https://example.org/dist/info.adoc\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3189,6 +5495,33 @@
       "<simpara>snippetB content</simpara>",
       "<simpara>more non-tagged content</simpara>",
       "<simpara>last line of included content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      ".sp",
+      "snippetA content",
+      ".sp",
+      "non\\-tagged content",
+      ".sp",
+      "snippetB content",
+      ".sp",
+      "more non\\-tagged content",
+      ".sp",
+      "last line of included content"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/include-file.adoc: line 1: non-conforming manpage title",
+      "ERROR: fixtures/include-file.adoc: line 1: name section expected"
     ]
   },
   {
@@ -3236,6 +5569,36 @@
       "    end",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == \\*(Aqbeagle\\*(Aq",
+      "      \\*(Aqwoof woof woof woof woof\\*(Aq",
+      "    else",
+      "      \\*(Aqwoof woof\\*(Aq",
+      "    end",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class-enclosed.rb: line 1: name section expected"
     ]
   },
   {
@@ -3267,6 +5630,28 @@
       "  def bark",
       "  end",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "class Dog",
+      "",
+      "  def bark",
+      "  end",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: fixtures/tagged-class.rb: line 1: non-conforming manpage title",
+      "ERROR: fixtures/tagged-class.rb: line 0: name section expected"
     ]
   },
   {
@@ -3289,6 +5674,20 @@
     ],
     "docbook": [
       "<simpara>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Unresolved directive in <stdin> \\- include::fixtures/include file.adoc[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   }
 ]

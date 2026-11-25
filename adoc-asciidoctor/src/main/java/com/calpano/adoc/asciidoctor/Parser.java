@@ -177,6 +177,7 @@ final class Parser {
         if (docAttrs.get("manname") != null && docAttrs.get("manpurpose") != null) {
             docAttrs.orSet("manname-title", "Name");
             docAttrs.put("mannames", List.of(docAttrs.str("manname")));
+            nameOutput(document);
             return;
         }
         reader.skipBlankLines();
@@ -199,6 +200,7 @@ final class Parser {
             String fallback = docAttrs.str("docname", "command");
             docAttrs.put("manname", fallback);
             docAttrs.put("mannames", List.of(fallback));
+            nameOutput(document);
             return;
         }
         reader.discardSave();
@@ -218,6 +220,15 @@ final class Parser {
         docAttrs.put("manname", manname);
         docAttrs.put("mannames", mannames);
         docAttrs.put("manpurpose", purpose);
+        nameOutput(document);
+    }
+
+    /** A man page is called after what it is about, and its volume. */
+    private static void nameOutput(Document document) {
+        if (document.backend.equals("manpage")) {
+            document.attributes.put("docname", document.attributes.str("manname"));
+            document.attributes.put("outfilesuffix", "." + document.attributes.str("manvolnum"));
+        }
     }
 
     private static void parseHeaderMetadata(Reader reader, Document document) {

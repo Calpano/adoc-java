@@ -17,6 +17,20 @@
       "<simpara>a",
       "b",
       "c</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "a",
+      "b",
+      "c"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   }
 ]

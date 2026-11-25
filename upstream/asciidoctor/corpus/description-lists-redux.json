@@ -40,6 +40,23 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      "continued",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -93,6 +110,32 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -139,6 +182,24 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -190,6 +251,33 @@
       "</variablelist>",
       "<simpara><?asciidoc-hr?></simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -249,6 +337,27 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -291,6 +400,23 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LIST\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      "continued",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -336,6 +462,24 @@
       "</variablelist>",
       "<simpara>detached</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE",
+      ".sp",
+      "detached"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -383,6 +527,30 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -450,6 +618,55 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -509,6 +726,29 @@
       "<simpara>detached</simpara>",
       "</sidebar>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      "para",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".sp",
+      "detached",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -562,6 +802,32 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      "para",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -623,6 +889,30 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -692,6 +982,29 @@
       "",
       "</section>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term",
+      ".RS 4",
+      "def",
+      ".sp",
+      "nestedterm",
+      ".RS 4",
+      "nesteddef",
+      ".RE",
+      ".RE",
+      ".SS \"Detached\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -737,6 +1050,24 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      "continued",
+      "continued",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -779,6 +1110,23 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      "continued",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -825,6 +1173,24 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -876,6 +1242,26 @@
       "</variablelist>",
       "<simpara>detached</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      "para",
+      ".RE",
+      ".sp",
+      "detached"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -937,6 +1323,30 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE",
+      ".sp",
+      ".B title",
+      ".br",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -982,6 +1392,31 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "para",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1068,6 +1503,62 @@
       "</variablelist>",
       "<simpara>paragraph</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "label 1",
+      ".RS 4",
+      "description 1",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE",
+      ".sp",
+      "label 2",
+      ".RS 4",
+      "description 2",
+      ".RE",
+      ".sp",
+      "paragraph"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1128,6 +1619,35 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1191,6 +1711,57 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".sp",
+      "nested list para",
+      ".RE",
+      ".sp",
+      "term1 para",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".sp",
+      "nested list para",
+      ".RE",
+      ".sp",
+      "term1 para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1243,6 +1814,27 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1356,6 +1948,72 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      "Linux",
+      ".RS 4",
+      "Fedora",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      "OpenBSD",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      "PaaS",
+      ".RS 4",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      "AWS",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      ".sp",
+      "Linux",
+      ".RS 4",
+      "Fedora",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      "OpenBSD",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      ".sp",
+      "PaaS",
+      ".RS 4",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      "AWS",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1433,6 +2091,120 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "TODO List",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "get groceries",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Grocery List",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "bread",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "milk",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "lettuce",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "TODO List",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "get groceries",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Grocery List",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "bread",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "milk",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "lettuce",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1474,6 +2246,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "== Another Section",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1516,6 +2304,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "\\*(Aq\\*(Aq\\*(Aq",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1557,6 +2361,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "\\*(Aq\\*(Aq\\*(Aq",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1610,6 +2430,27 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1654,6 +2495,23 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "\\*(Aq\\*(Aq\\*(Aq",
+      "continued",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1696,6 +2554,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1741,6 +2615,24 @@
       "</variablelist>",
       "<simpara role=\"rolename\">detached</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term",
+      ".RS 4",
+      "desc",
+      ".RE",
+      ".sp",
+      "detached"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1782,6 +2674,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "NOTE: def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1840,6 +2748,38 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1881,6 +2821,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "\\&.def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1940,6 +2896,63 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  literal",
+      "notnestedterm:::",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  literal",
+      "notnestedterm:::",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  literal",
+      "notnestedterm:::",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "  literal",
+      "notnestedterm:::",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -1993,6 +3006,47 @@
       "</variablelist>",
       "<literallayout class=\"monospaced\">literal</literallayout>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "para",
+      ".RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      "para",
+      ".RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2034,6 +3088,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2075,6 +3145,23 @@
       "</variablelist>",
       "<simpara xml:id=\"id\">detached</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RE",
+      ".sp",
+      "detached"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2124,6 +3211,49 @@
       "</variablelist>",
       "<simpara><?asciidoc-hr?></simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2168,6 +3298,31 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "para",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2210,6 +3365,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2250,6 +3421,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2293,6 +3480,31 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "para",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2341,6 +3553,26 @@
       "<simpara>detached</simpara>",
       "</informalexample>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".sp",
+      "detached",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2453,6 +3685,72 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      "Linux",
+      ".RS 4",
+      "Fedora",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      "OpenBSD",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      "PaaS",
+      ".RS 4",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      "AWS",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      ".sp",
+      "Linux",
+      ".RS 4",
+      "Fedora",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      "OpenBSD",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      ".sp",
+      "PaaS",
+      ".RS 4",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      "AWS",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2494,6 +3792,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2566,6 +3880,97 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".sp",
+      "para",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2606,6 +4011,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2649,6 +4070,29 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def",
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "more description",
+      "not a term::: def",
+      ".br",
+      ".RE",
+      ".ll",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2714,6 +4158,93 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2829,6 +4360,72 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      "Linux",
+      ".RS 4",
+      "Fedora",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      "OpenBSD",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      "PaaS",
+      ".RS 4",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      "AWS",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      ".sp",
+      "Linux",
+      ".RS 4",
+      "Fedora",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      "OpenBSD",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      ".sp",
+      "PaaS",
+      ".RS 4",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      "AWS",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2915,6 +4512,62 @@
       "</variablelist>",
       "<simpara>paragraph</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "label 1",
+      ".RS 4",
+      "description 1",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE",
+      ".sp",
+      "label 2",
+      ".RS 4",
+      "description 2",
+      ".RE",
+      ".sp",
+      "paragraph"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -2958,6 +4611,26 @@
       "<literallayout>detached</literallayout>",
       "</blockquote>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RE",
+      ".sp",
+      ".nf",
+      "detached",
+      ".fi",
+      ".br"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -3014,6 +4687,59 @@
       "</variablelist>",
       "<literallayout class=\"monospaced\">detached</literallayout>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "detached",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "detached",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -3063,6 +4789,30 @@
       "</variablelist>",
       "<screen role=\"rolename\">detached</screen>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term",
+      ".RS 4",
+      "desc",
+      ".RE",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "detached",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -3110,6 +4860,37 @@
       "</variablelist>",
       "<simpara><?asciidoc-hr?></simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "para",
+      ".RE",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      "para",
+      ".RE",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -3148,6 +4929,24 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def",
+      ".sp",
+      "more description",
+      "not a term::: def",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3193,6 +4992,43 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "literal",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -3269,6 +5105,103 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "one",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "two",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "three",
+      ".RE",
+      ".RE",
+      ".sp",
+      "term2",
+      ".RS 4",
+      "def2",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -3315,6 +5248,28 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "term1",
+      ".RS 4",
+      "def",
+      ".sp",
+      "more description",
+      ".RE",
+      ".sp",
+      "not a term",
+      ".RS 4",
+      "def",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3357,6 +5312,22 @@
       "</varlistentry>",
       "</variablelist>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LISTS\"",
+      ".sp",
+      "term1",
+      ".RS 4",
+      "\\&.def1",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   }
 ]

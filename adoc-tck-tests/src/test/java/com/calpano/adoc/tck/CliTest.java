@@ -130,6 +130,9 @@ class CliTest {
                 .startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
                 .contains("<article xmlns=\"http://docbook.org/ns/docbook\"");
         assertThat(run("docbook", "--sanitize", file.toString()).status).isEqualTo(2);
+        Files.writeString(file, "= cmd(1)\n\n== Name\n\ncmd - does it\n\n== Options\n\n*-a*:: all\n");
+        assertThat(run("man", "--standalone", file.toString()).out)
+                .contains(".TH \"CMD\" \"1\"", ".SH \"NAME\"\ncmd \\- does it", "\\fB\\-a\\fP");
         Run run = run("html", "-a", "backend=pdf", file.toString());
         assertThat(run.status).isEqualTo(1);
         assertThat(run.err).contains("missing converter for backend 'pdf'");

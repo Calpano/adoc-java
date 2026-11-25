@@ -47,6 +47,8 @@ class AsciidoctorCorpusTest {
     private static final Map<String, Asciidoctor.Version> VERSIONS = Map.of(
             "main", Asciidoctor.Version.MAIN,
             "release", Asciidoctor.Version.V2_0,
+            "manpage-main", Asciidoctor.Version.MAIN,
+            "manpage-release", Asciidoctor.Version.V2_0,
             "docbook-main", Asciidoctor.Version.MAIN,
             "docbook-release", Asciidoctor.Version.V2_0,
             "next", Asciidoctor.Version.NEXT);
@@ -68,7 +70,7 @@ class AsciidoctorCorpusTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"main", "release", "docbook-main", "docbook-release"})
+    @ValueSource(strings = {"main", "release", "docbook-main", "docbook-release", "manpage-main", "manpage-release"})
     void matchesAsciidoctor(String version) throws IOException {
         List<Case> cases = cases(version);
         assertThat(cases).as("the corpus is not silently empty").hasSizeGreaterThan(2000);
@@ -141,7 +143,7 @@ class AsciidoctorCorpusTest {
         for (Path file : files) {
             String group = file.getFileName().toString().replace(".json", "");
             for (JsonNode node : mapper.readTree(file.toFile())) {
-                String format = version.startsWith("docbook") ? "docbook" : "main";
+                String format = version.contains("-") ? version.substring(0, version.indexOf('-')) : "main";
                 JsonNode html = node.has(version) ? node.get(version) : node.path(format);
                 if (html.isArray()) {
                     cases.add(new Case(
@@ -159,7 +161,7 @@ class AsciidoctorCorpusTest {
 
     private static List<String> log(JsonNode node, String version) {
         JsonNode log = node.path("main-log");
-        for (String name : List.of(version.replace("docbook-", ""), version)) {
+        for (String name : List.of(version.substring(version.indexOf('-') + 1), version)) {
             log = node.has(name + "-log") ? node.get(name + "-log") : log;
         }
         List<String> messages = new ArrayList<>();
@@ -169,7 +171,7 @@ class AsciidoctorCorpusTest {
 
     /** What Asciidoctor has to say about the same documents, at every level and in the same order. */
     @ParameterizedTest
-    @ValueSource(strings = {"main", "release", "docbook-main", "docbook-release"})
+    @ValueSource(strings = {"main", "release", "docbook-main", "docbook-release", "manpage-main", "manpage-release"})
     void saysWhatAsciidoctorSays(String version) throws IOException {
         String base = UPSTREAM.toAbsolutePath().normalize().toString();
         Map<String, List<String>> theirs = new TreeMap<>();
@@ -233,7 +235,7 @@ class AsciidoctorCorpusTest {
                         .withBaseDir(UPSTREAM.resolve(c.dir()))
                         .withDoctype(doctype.isMissingNode() ? null : doctype.asText())
                         .withBackend(version.startsWith("docbook")
-                                ? "docbook5" : backend.isMissingNode() ? null : backend.asText())
+                                ? "docbook5" : version.startsWith("manpage") ? "manpage" : backend.isMissingNode() ? null : backend.asText())
                         .withNow(Instant.EPOCH)
                         .withVersion(VERSIONS.get(version))
                         .withLog(log));

@@ -42,6 +42,7 @@ import java.util.ServiceLoader;
  *   adoc json  FILE   project to the ASG as JSON
  *   adoc html  FILE   render to HTML
  *   adoc docbook FILE convert to DocBook 5
+ *   adoc man   FILE   convert to a man page
  * </pre>
  *
  * <p>Reading from {@code -} is reading standard input, so it composes. Exit status is 0 when the
@@ -65,7 +66,7 @@ public final class Main {
             return args.length == 0 ? 2 : 0;
         }
         String command = args[0];
-        if (!List.of("adoc", "json", "html", "docbook").contains(command)) {
+        if (!List.of("adoc", "json", "html", "docbook", "man").contains(command)) {
             err.println("unknown command: " + command);
             usage(err);
             return 2;
@@ -83,14 +84,15 @@ public final class Main {
             return 2;
         }
 
-        if ("docbook".equals(command)) {
+        boolean other = List.of("docbook", "man").contains(command);
+        if (other) {
             if (options.eclipse || options.sanitize) {
-                err.println("docbook does not go with --profile eclipse or --sanitize");
+                err.println(command + " does not go with --profile eclipse or --sanitize");
                 return 2;
             }
-            options.backend = "docbook5";
+            options.backend = command.equals("man") ? "manpage" : "docbook5";
         }
-        boolean asciidoctor = "docbook".equals(command) || "html".equals(command) && !options.eclipse;
+        boolean asciidoctor = other || "html".equals(command) && !options.eclipse;
         String source;
         try {
             byte[] bytes = "-".equals(options.file)
@@ -266,6 +268,7 @@ public final class Main {
                   adoc json FILE    project to the ASG as JSON
                   adoc html FILE    render to HTML
                   adoc docbook FILE convert to DocBook 5, as Asciidoctor does
+                  adoc man FILE     convert to a man page; with --standalone, to be read by man
 
                 FILE may be - to read standard input.
 

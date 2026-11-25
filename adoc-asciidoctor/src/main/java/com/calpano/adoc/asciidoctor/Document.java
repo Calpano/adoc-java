@@ -255,6 +255,10 @@ public final class Document extends Block {
             restoreAttributes();
             parsed = true;
         } else {
+            if ("manpage".equals(attrs.str("backend"))) {
+                overrides.put("doctype", "manpage");
+                attrs.put("doctype", "manpage");
+            }
             doctype = attrs.orSet("doctype", "article").toString();
             updateBackendAttributes(attrs.str("backend", "html5"), true);
             attrs.orSet("stylesdir", ".");
@@ -847,6 +851,11 @@ public final class Document extends Block {
                 base = "docbook";
                 filetype = "xml";
                 converter = new Docbook5Converter(v20);
+            }
+            case "manpage" -> {
+                base = "manpage";
+                filetype = "man";
+                converter = new ManPageConverter(v20);
             }
             default -> throw new UnsupportedOperationException(
                     "missing converter for backend '" + name + "'. Processing aborted.");

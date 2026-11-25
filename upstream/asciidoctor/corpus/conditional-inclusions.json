@@ -17,6 +17,19 @@
     "docbook": [
       "<simpara>content",
       "Asciidoctor!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "content",
+      "Asciidoctor!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -28,7 +41,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "exclude_with_nested_include_using_shorthand_end",
@@ -58,6 +80,19 @@
     "docbook": [
       "<simpara>poof",
       "gone</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "poof",
+      "gone"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 8: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 8: name section expected"
     ]
   },
   {
@@ -77,6 +112,20 @@
     ],
     "docbook": [
       "<simpara>content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - target not permitted: ifeval::target[1 == 1]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - target not permitted: ifeval::target[1 == 1]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -103,6 +152,22 @@
     ],
     "docbook": [
       "<simpara>before</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "before"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 8: detected unterminated preprocessor conditional directive: ifdef::not-set[]",
+      "ERROR: <stdin>: line 8: detected unterminated preprocessor conditional directive: ifeval::[1 == 2]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 8: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 8: detected unterminated preprocessor conditional directive: ifdef::not-set[]",
+      "ERROR: <stdin>: line 8: detected unterminated preprocessor conditional directive: ifeval::[1 == 2]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 8: name section expected"
     ]
   },
   {
@@ -114,7 +179,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ifndef_with_one_alternative_attribute_set_does_not_include_content",
@@ -130,7 +204,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "include_with_nested_exclude_of_inverted_condition",
@@ -158,6 +241,19 @@
     "docbook": [
       "<simpara>holy",
       "grail</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "holy",
+      "grail"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: name section expected"
     ]
   },
   {
@@ -169,7 +265,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "peek_line_advances_cursor_to_next_conditional_line_of_content",
@@ -186,6 +291,18 @@
     ],
     "docbook": [
       "<simpara>Asciidoctor!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Asciidoctor!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -208,6 +325,18 @@
     ],
     "docbook": [
       "<simpara>One ring to rule them all!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "One ring to rule them all!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -237,6 +366,23 @@
     "docbook": [
       "<simpara>Our quest is complete!",
       "fin</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!",
+      "fin"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 3: malformed preprocessor directive - text not permitted: endif::on-quest[complete!]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected",
+      "ERROR: <stdin>: line 4: detected unterminated preprocessor conditional directive: ifdef::on-quest[]"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 3: malformed preprocessor directive - text not permitted: endif::on-quest[complete!]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected",
+      "ERROR: <stdin>: line 4: detected unterminated preprocessor conditional directive: ifdef::on-quest[]"
     ]
   },
   {
@@ -258,6 +404,19 @@
     "docbook": [
       "<simpara>before",
       "after</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "before",
+      "after"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -269,7 +428,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "should_not_warn_about_invalid_ifdef_preprocessor_directive_if_already_skipping",
@@ -289,6 +457,18 @@
     ],
     "docbook": [
       "<simpara>baz</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "baz"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
     ]
   },
   {
@@ -305,7 +485,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ifdef_with_missing_required_attributes_does_not_include_content",
@@ -321,7 +510,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "should_log_error_with_start_location_if_preprocessor_conditional_directive_is_unterminated_and_sourcemap_is_set",
@@ -344,6 +542,20 @@
     ],
     "docbook": [
       "<simpara>before</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "before"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 6: detected unterminated preprocessor conditional directive: ifdef::not-set[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 6: detected unterminated preprocessor conditional directive: ifdef::not-set[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
     ]
   },
   {
@@ -368,7 +580,20 @@
     "docbook": [
       "<simpara>Asciidoctor it is!</simpara>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "Asciidoctor it is!"
+    ],
+    "manpage-release": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ifndef_with_no_required_attributes_set_includes_content",
@@ -385,6 +610,18 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -396,7 +633,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "should_log_error_if_ifeval_is_missing_expression",
@@ -415,6 +661,20 @@
     ],
     "docbook": [
       "<simpara>content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - missing expression: ifeval::[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - missing expression: ifeval::[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -439,6 +699,19 @@
     "docbook": [
       "<simpara>On our quest we go&#8230;&#8203;",
       "There was no rejoicing.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "On our quest we go.\\|.\\|.",
+      "There was no rejoicing."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -458,6 +731,20 @@
     ],
     "docbook": [
       "<simpara>content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - invalid expression: ifeval::[1 | 2]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - invalid expression: ifeval::[1 | 2]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -476,7 +763,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
+    ]
   },
   {
     "name": "should_log_warning_if_endif_is_unmatched",
@@ -500,6 +796,20 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 2: unmatched preprocessor directive: endif::on-quest[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 2: unmatched preprocessor directive: endif::on-quest[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -522,6 +832,18 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -539,6 +861,18 @@
     ],
     "docbook": [
       "<simpara>No foo for you!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "No foo for you!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -556,6 +890,18 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -573,7 +919,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ifndef_with_undefined_attribute_includes_block",
@@ -590,6 +945,18 @@
     ],
     "docbook": [
       "<simpara>Our quest continues to find the holy grail!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest continues to find the holy grail!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -612,6 +979,18 @@
     ],
     "docbook": [
       "<simpara>Asciidoctor it is!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Asciidoctor it is!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -634,6 +1013,18 @@
     ],
     "docbook": [
       "<simpara>The script is shown!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "The script is shown!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -651,6 +1042,18 @@
     ],
     "docbook": [
       "<simpara>That version will do!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "That version will do!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -673,6 +1076,18 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -690,7 +1105,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "should_log_warning_if_endif_is_mismatched",
@@ -716,6 +1140,22 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 3: mismatched preprocessor directive: endif::on-journey[], expected endif::on-quest[]",
+      "ERROR: <stdin>: line 3: detected unterminated preprocessor conditional directive: ifdef::on-quest[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 3: mismatched preprocessor directive: endif::on-journey[], expected endif::on-quest[]",
+      "ERROR: <stdin>: line 3: detected unterminated preprocessor conditional directive: ifdef::on-quest[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -734,6 +1174,19 @@
     "docbook": [
       "<simpara>The Asciidoctor",
       "is in.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "The Asciidoctor",
+      "is in."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -756,6 +1209,18 @@
     ],
     "docbook": [
       "<simpara>Asciidoctor it is!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Asciidoctor it is!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -776,6 +1241,18 @@
     ],
     "docbook": [
       "<simpara>baz</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "baz"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 6: name section expected"
     ]
   },
   {
@@ -787,7 +1264,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ifeval_matching_numeric_inequality_includes_content",
@@ -809,6 +1295,18 @@
     ],
     "docbook": [
       "<simpara>One ring to rule them all!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "One ring to rule them all!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -832,6 +1330,18 @@
     ],
     "docbook": [
       "<simpara>Our quest is complete!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Our quest is complete!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -854,6 +1364,18 @@
     ],
     "docbook": [
       "<simpara>There is a holy grail!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "There is a holy grail!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -5878,6 +6400,20 @@
     "docbook": [
       "<simpara>before</simpara>",
       "<simpara>after</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "before",
+      ".sp",
+      "after"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -5908,6 +6444,19 @@
     "docbook": [
       "<simpara>poof",
       "gone</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "poof",
+      "gone"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 8: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 8: name section expected"
     ]
   },
   {
@@ -5925,6 +6474,18 @@
     ],
     "docbook": [
       "<simpara>Of course it&#8217;s the same!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Of course it\\(cqs the same!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -5949,6 +6510,22 @@
       "<simpara>ifdef::holygrail[]",
       "content",
       "endif::holygrail[]</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "ifdef::holygrail[]",
+      "content",
+      "endif::holygrail[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 1: unknown name for block macro: ifdef"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 1: unknown name for block macro: ifdef"
     ]
   },
   {
@@ -5966,6 +6543,18 @@
     ],
     "docbook": [
       "<simpara>That version will do!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "That version will do!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -6048,6 +6637,80 @@
       "</info>",
       "<simpara>content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -6130,6 +6793,80 @@
       "</info>",
       "<simpara>content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -6207,6 +6944,78 @@
       "<date>1970-01-01</date>",
       "</info>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ""
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -6284,6 +7093,78 @@
       "<date>1970-01-01</date>",
       "</info>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ""
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -6366,6 +7247,80 @@
       "</info>",
       "<simpara>content</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -6443,6 +7398,78 @@
       "<date>1970-01-01</date>",
       "</info>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ""
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -6454,7 +7481,16 @@
       ""
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ifdef_with_defined_attribute_processes_include_directive_in_brackets",
@@ -6472,6 +7508,18 @@
     ],
     "docbook": [
       "<simpara>snippetA content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "snippetA content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6498,6 +7546,20 @@
       "<simpara>On our quest we go&#8230;&#8203;",
       "There is a holy grail!",
       "There was much rejoicing.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "On our quest we go.\\|.\\|.",
+      "There is a holy grail!",
+      "There was much rejoicing."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6517,6 +7579,20 @@
     ],
     "docbook": [
       "<simpara>content</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "content"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - missing target: ifdef::[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: malformed preprocessor directive - missing target: ifdef::[]",
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6545,6 +7621,19 @@
     "docbook": [
       "<simpara>holy",
       "grail</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "holy",
+      "grail"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: name section expected"
     ]
   }
 ]

@@ -1,7 +1,7 @@
 = adoc-asciidoctor
 :toc:
 
-A Java port of Asciidoctor's reader, parser, substitutions, and its converters to HTML 5 and DocBook 5. It follows the Ruby
+A Java port of Asciidoctor's reader, parser, substitutions, and its converters to HTML 5, DocBook 5 and man pages. It follows the Ruby
 code closely, class by class, because the goal is the same HTML down to the byte, and Asciidoctor's
 results come from the order in which it does things.
 
@@ -12,8 +12,7 @@ MIT-licensed; its notice is in `src/main/resources/META-INF/LICENSE-asciidoctor`
 is asked with `document.v20` where it happens. When a release replaces 2.0.26, that goes.
 `NEXT` is `MAIN` with the changes in xref:../spec/asciidoctor-next.adoc[], asked with `document.next`.
 
-Not ported: custom converters and templates, highlighters that run on the server, and
-the man page backend.
+Not ported: custom converters and templates, and highlighters that run on the server.
 
 `Extensions` has Asciidoctor's extension points, for extensions in Java: processors of the source, the
 tree, the output, the docinfo and includes, and blocks, block macros and inline macros. `Nodes` makes

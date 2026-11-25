@@ -77,6 +77,80 @@
       "</info>",
       "<simpara>A <emphasis role=\"strong\">BOLD</emphasis> word.  An <emphasis>italic</emphasis> word.  A <literal>mono</literal> word.  <superscript>superscript!</superscript> and some <subscript>subscript</subscript>.</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "A \\fBBOLD\\fP word.  An \\fIitalic\\fP word.  A \\f(CRmono\\fP word.  superscript! and some subscript."
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "A \\fBBOLD\\fP word.  An \\fIitalic\\fP word.  A \\f(CRmono\\fP word.  superscript! and some subscript."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -158,6 +232,80 @@
       "</info>",
       "<simpara><emphasis role=\"strong\">B</emphasis><emphasis>I</emphasis><literal>M</literal><literal role=\"role\">M</literal></simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fBB\\fP\\fII\\fP\\f(CRM\\fP\\f(CRM\\fP"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fBB\\fP\\fII\\fP\\f(CRM\\fP\\f(CRM\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -238,6 +386,80 @@
       "</info>",
       "<simpara><emphasis role=\"strong\">B</emphasis><emphasis>I</emphasis><literal>M</literal><literal role=\"role\">M</literal></simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fBB\\fP\\fII\\fP\\f(CRM\\fP\\f(CRM\\fP"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fBB\\fP\\fII\\fP\\f(CRM\\fP\\f(CRM\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -319,6 +541,80 @@
       "</info>",
       "<simpara>Winning <emphasis role=\"strong\">big <emphasis>time</emphasis></emphasis> in the <literal>city <emphasis role=\"strong\">boyeeee</emphasis></literal>.</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Winning \\fBbig \\fItime\\fP\\fP in the \\f(CRcity \\fBboyeeee\\fP\\fP."
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Winning \\fBbig \\fItime\\fP\\fP in the \\f(CRcity \\fBboyeeee\\fP\\fP."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -399,6 +695,80 @@
       "</info>",
       "<simpara>Winning <emphasis role=\"strong\">big <emphasis>time</emphasis></emphasis> in the <literal>city <emphasis role=\"strong\">boyeeee</emphasis></literal>.</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Winning \\fBbig \\fItime\\fP\\fP in the \\f(CRcity \\fBboyeeee\\fP\\fP."
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Winning \\fBbig \\fItime\\fP\\fP in the \\f(CRcity \\fBboyeeee\\fP\\fP."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -416,6 +786,18 @@
     ],
     "docbook": [
       "<simpara>bold <emphasis role=\"strong\">要</emphasis> bold</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "bold \\fB要\\fP bold"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -433,6 +815,18 @@
     ],
     "docbook": [
       "<simpara>bold <emphasis role=\"strong\">素</emphasis> bold</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "bold \\fB素\\fP bold"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -450,6 +844,18 @@
     ],
     "docbook": [
       "<simpara>bold <emphasis role=\"strong\">要素</emphasis> bold</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "bold \\fB要素\\fP bold"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -530,6 +936,80 @@
       "</info>",
       "<simpara>This is passed through.</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "This is passed through."
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "This is passed through."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -611,6 +1091,80 @@
       "</info>",
       "<simpara>This is <literal>passed through and monospaced</literal>.</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "This is \\f(CRpassed through and monospaced\\fP."
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "This is \\f(CRpassed through and monospaced\\fP."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -765,6 +1319,124 @@
       "</itemizedlist>",
       "</section>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".sp",
+      "\\c",
+      ".URL \"https://github.com/foo\\-users/foo\" \"\"",
+      "へと \\f(CRvicmd\\fP キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      ".sp",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      ".SH \"ÜBERSCHRIFT\"",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Codierungen sind verrückt auf älteren Versionen von Ruby",
+      ".RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".sp",
+      "\\c",
+      ".URL \"https://github.com/foo\\-users/foo\" \"\"",
+      "へと \\f(CRvicmd\\fP キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      ".sp",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      ".SH \"ÜBERSCHRIFT\"",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Codierungen sind verrückt auf älteren Versionen von Ruby",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
     ]
   },
   {
@@ -788,6 +1460,80 @@
     ],
     "docbook-release": [
       "<quote>Our business is constantly changing</quote> or <quote>We need faster time to market.</quote>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\(lqOur business is constantly changing\\(rq or \\(lqWe need faster time to market.\\(rq"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\(lqOur business is constantly changing\\(rq or \\(lqWe need faster time to market.\\(rq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -810,6 +1556,80 @@
     ],
     "docbook-release": [
       "<quote>Our business is constantly changing</quote> or <quote>We need faster time to market.</quote>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\(lqOur business is constantly changing\\(rq or \\(lqWe need faster time to market.\\(rq"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\(lqOur business is constantly changing\\(rq or \\(lqWe need faster time to market.\\(rq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -890,6 +1710,80 @@
       "</info>",
       "<simpara>This library is <emphasis>awesome</emphasis></simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "This library is \\fIawesome\\fP"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "This library is \\fIawesome\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -974,6 +1868,84 @@
       "<simpara>Well this is<?asciidoc-br?>",
       "just fine and dandy, isn&#8217;t it?</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Well this is",
+      ".br",
+      "just fine and dandy, isn\\(cqt it?"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Well this is",
+      ".br",
+      "just fine and dandy, isn\\(cqt it?"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1127,6 +2099,124 @@
       "</itemizedlist>",
       "</section>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".sp",
+      "\\c",
+      ".URL \"https://github.com/foo\\-users/foo\" \"\"",
+      "へと \\f(CRvicmd\\fP キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      ".sp",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      ".SH \"ÜBERSCHRIFT\"",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Codierungen sind verrückt auf älteren Versionen von Ruby",
+      ".RE"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".sp",
+      "\\c",
+      ".URL \"https://github.com/foo\\-users/foo\" \"\"",
+      "へと \\f(CRvicmd\\fP キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      ".sp",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      ".SH \"ÜBERSCHRIFT\"",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Codierungen sind verrückt auf älteren Versionen von Ruby",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
     ]
   },
   {
@@ -1196,6 +2286,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".sp",
+      "\\c",
+      ".URL \"https://github.com/foo\\-users/foo\" \"\"",
+      "へと \\f(CRvicmd\\fP キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      ".sp",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      ".SH \"ÜBERSCHRIFT\"",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Codierungen sind verrückt auf älteren Versionen von Ruby",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
     ]
   },
   {
@@ -1276,6 +2401,80 @@
       "</info>",
       "<simpara>An <emphasis>emphatic</emphasis> no</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "An \\fIemphatic\\fP no"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "An \\fIemphatic\\fP no"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1356,6 +2555,80 @@
       "</info>",
       "<simpara><emphasis>drop</emphasis> it</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fIdrop\\fP it"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fIdrop\\fP it"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1424,6 +2697,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      ".sp",
+      "\\c",
+      ".URL \"https://github.com/foo\\-users/foo\" \"\"",
+      "へと \\f(CRvicmd\\fP キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      ".sp",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      ".SH \"ÜBERSCHRIFT\"",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Codierungen sind verrückt auf älteren Versionen von Ruby",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
     ]
   },
   {
@@ -1505,6 +2813,80 @@
       "</info>",
       "<simpara>It&#8217;s <emphasis>Johnny&#8217;s</emphasis> phone</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\(cqs \\fIJohnny\\(cqs\\fP phone"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\(cqs \\fIJohnny\\(cqs\\fP phone"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1585,6 +2967,80 @@
       "</info>",
       "<simpara>It&#8217;s 'Johnny&#8217;s' phone</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\(cqs \\*(AqJohnny\\(cqs\\*(Aq phone"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\(cqs \\*(AqJohnny\\(cqs\\*(Aq phone"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1602,6 +3058,18 @@
     ],
     "docbook": [
       "<simpara>+</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "+"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1619,6 +3087,18 @@
     ],
     "docbook": [
       "<simpara>+=</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "+="
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1699,6 +3179,80 @@
       "</info>",
       "<simpara>Let's do it!</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Let\\*(Aqs do it!"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "Let\\*(Aqs do it!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1722,6 +3276,18 @@
     ],
     "docbook-release": [
       "<simpara><quote>Where?,</quote> she said, flipping through her copy of <quote>The New Yorker.</quote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(lqWhere?,\\(rq she said, flipping through her copy of \\(oqThe New Yorker.\\(cq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1742,6 +3308,18 @@
     ],
     "docbook-release": [
       "<simpara><quote>Where?,</quote> she said, flipping through her copy of <quote>The New Yorker.</quote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(lqWhere?,\\(rq she said, flipping through her copy of \\(oqThe New Yorker.\\(cq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1822,6 +3400,80 @@
       "</info>",
       "<simpara><emphasis>check it</emphasis></simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fIcheck it\\fP"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "\\fIcheck it\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1842,6 +3494,80 @@
     ],
     "docbook": [
       "run <literal>foo</literal> <emphasis>dog</emphasis>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\f(CRfoo\\fP \\fIdog\\fP"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\f(CRfoo\\fP \\fIdog\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1861,6 +3587,80 @@
     ],
     "docbook": [
       "run <literal>foo</literal> 'dog'"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\f(CRfoo\\fP \\*(Aqdog\\*(Aq"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\f(CRfoo\\fP \\*(Aqdog\\*(Aq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1880,6 +3680,80 @@
     ],
     "docbook": [
       "run `foo` 'dog'"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run `foo` \\*(Aqdog\\*(Aq"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run `foo` \\*(Aqdog\\*(Aq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1902,6 +3776,80 @@
     ],
     "docbook-release": [
       "run <quote>foo` 'dog</quote>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\(oqfoo` \\*(Aqdog\\(cq"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\(oqfoo` \\*(Aqdog\\(cq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1921,6 +3869,80 @@
     ],
     "docbook": [
       "run '`foo` 'dog`'"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\*(Aq`foo` \\*(Aqdog`\\*(Aq"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "run \\*(Aq`foo` \\*(Aqdog`\\*(Aq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1938,6 +3960,18 @@
     ],
     "docbook": [
       "<simpara>&amp;#44;</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "&#44;"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1955,6 +3989,18 @@
     ],
     "docbook": [
       "<simpara>one&amp;#44;two</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "one&#44;two"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2035,6 +4081,80 @@
       "</info>",
       "<simpara>An <emphasis role=\"marked\">unquoted</emphasis> word</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "An unquoted word"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "An unquoted word"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2055,6 +4175,18 @@
     ],
     "docbook": [
       "<simpara>A 'single quoted string' example</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "A \\*(Aqsingle quoted string\\*(Aq example"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2075,6 +4207,18 @@
     ],
     "docbook": [
       "<simpara>'single quoted string'</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\*(Aqsingle quoted string\\*(Aq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2092,6 +4236,18 @@
     ],
     "docbook": [
       "<simpara>A \\'single quoted string' example</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "A \\(rs\\*(Aqsingle quoted string\\*(Aq example"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2109,6 +4265,18 @@
     ],
     "docbook": [
       "<simpara>\\'single quoted string'</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(rs\\*(Aqsingle quoted string\\*(Aq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2136,6 +4304,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2216,6 +4401,80 @@
       "</info>",
       "<simpara>All your &lt;em&gt;inline&lt;/em&gt; markup belongs to &lt;strong&gt;us&lt;/strong&gt;!</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "All your <em>inline</em> markup belongs to <strong>us</strong>!"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "All your <em>inline</em> markup belongs to <strong>us</strong>!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2253,6 +4512,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "\\- \\- \\-",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2290,6 +4574,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "\\- \\- \\-",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2327,6 +4636,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "\\- \\- \\-",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2364,6 +4698,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "\\- \\- \\-",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2401,6 +4760,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "* * *",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2438,6 +4822,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "* * *",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2475,6 +4884,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "* * *",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2512,6 +4946,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "* * *",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2541,6 +5000,22 @@
       "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara>_ _ _ _</simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      "_ _ _ _",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2572,6 +5047,28 @@
       "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
       "<literallayout class=\"monospaced\">_ _ _ _</literallayout>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "_ _ _ _",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2603,6 +5100,28 @@
       "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
       "<literallayout class=\"monospaced\">_ _ _ _</literallayout>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "_ _ _ _",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2634,6 +5153,28 @@
       "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
       "<literallayout class=\"monospaced\">_ _ _ _</literallayout>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "_ _ _ _",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2671,6 +5212,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "\\- \\-",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2708,6 +5274,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "\\- \\-",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2745,6 +5336,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "* *",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2782,6 +5398,31 @@
       "</listitem>",
       "</itemizedlist>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "* *",
+      ".RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2813,6 +5454,28 @@
       "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
       "<literallayout class=\"monospaced\">_ _ _</literallayout>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "_ _ _",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2844,6 +5507,28 @@
       "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
       "<literallayout class=\"monospaced\">_ _ _</literallayout>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by something that is not a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "_ _ _",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2871,6 +5556,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2898,6 +5600,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2925,6 +5644,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2952,6 +5688,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2979,6 +5732,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3006,6 +5776,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3033,6 +5820,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3060,6 +5864,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3087,6 +5908,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3114,6 +5952,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3141,6 +5996,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3168,6 +6040,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3195,6 +6084,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3222,6 +6128,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3249,6 +6172,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3276,6 +6216,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3303,6 +6260,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3330,6 +6304,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3357,6 +6348,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3384,6 +6392,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3411,6 +6436,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3438,6 +6480,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3465,6 +6524,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3492,6 +6568,23 @@
       "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
       "<simpara><?asciidoc-hr?></simpara>",
       "<simpara>&#8230;&#8203;from this line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "This line is separated by a horizontal rule.\\|.\\|.",
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'",
+      ".sp",
+      "\\&.\\|.\\|.from this line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3573,6 +6666,80 @@
       "</info>",
       "<simpara>It&#8217;s <emphasis>Johnny's</emphasis> phone</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\(cqs \\fIJohnny\\*(Aqs\\fP phone"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\(cqs \\fIJohnny\\*(Aqs\\fP phone"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3653,6 +6820,80 @@
       "</info>",
       "<simpara>It's 'Johnny's' phone</simpara>",
       "</article>"
+    ],
+    "manpage": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.1.0.alpha.0",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\*(Aqs \\*(AqJohnny\\*(Aqs\\*(Aq phone"
+    ],
+    "manpage-release": [
+      "'\\\" t",
+      ".\\\"     Title: command",
+      ".\\\"    Author: [see the \"AUTHOR(S)\" section]",
+      ".\\\" Generator: Asciidoctor 2.0.26",
+      ".\\\"      Date: 1970-01-01",
+      ".\\\"    Manual: \\ \\&",
+      ".\\\"    Source: \\ \\&",
+      ".\\\"  Language: English",
+      ".\\\"",
+      ".TH \"COMMAND\" \"1\" \"1970-01-01\" \"\\ \\&\" \"\\ \\&\"",
+      ".ie \\n(.g .ds Aq \\(aq",
+      ".el       .ds Aq '",
+      ".ss \\n[.ss] 0",
+      ".nh",
+      ".ad l",
+      ".de URL",
+      "\\fI\\\\$2\\fP <\\\\$1>\\\\$3",
+      "..",
+      ".als MTO URL",
+      ".if \\n[.g] \\{\\",
+      ".  mso www.tmac",
+      ".  am URL",
+      ".    ad l",
+      ".  .",
+      ".  am MTO",
+      ".    ad l",
+      ".  .",
+      ".  LINKSTYLE blue R < >",
+      ".\\}",
+      ".sp",
+      "It\\*(Aqs \\*(AqJohnny\\*(Aqs\\*(Aq phone"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   }
 ]

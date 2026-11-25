@@ -22,6 +22,30 @@
       "<note>",
       "<simpara>This is a note.</simpara>",
       "</note>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Note",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a note.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -50,6 +74,30 @@
       "<title>Title of note</title>",
       "<simpara>This is a note with title.</simpara>",
       "</note>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Note\\fP: Title of note",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a note with title.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -76,6 +124,30 @@
       "<note xml:id=\"note-1\" role=\"yellow\">",
       "<simpara>This is a note with id and role.</simpara>",
       "</note>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Note",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a note with id and role.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -120,6 +192,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</note>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Note",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a note with complex content.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "It contains a list.",
+      ".RE",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -145,6 +252,30 @@
       "<tip>",
       "<simpara>This is a tip.</simpara>",
       "</tip>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Tip",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a tip.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -173,6 +304,30 @@
       "<title>Title of tip</title>",
       "<simpara>This is a tip with title.</simpara>",
       "</tip>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Tip\\fP: Title of tip",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a tip with title.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -199,6 +354,30 @@
       "<tip xml:id=\"tip-1\" role=\"blue\">",
       "<simpara>This is a tip with id and role.</simpara>",
       "</tip>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Tip",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a tip with id and role.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -243,6 +422,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</tip>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Tip",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a tip with complex content.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "It contains a list.",
+      ".RE",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -268,6 +482,30 @@
       "<important>",
       "<simpara>This is an important notice.</simpara>",
       "</important>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Important",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is an important notice.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -296,6 +534,30 @@
       "<title>Title of important notice</title>",
       "<simpara>This is an important notice with title.</simpara>",
       "</important>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Important\\fP: Title of important notice",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is an important notice with title.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -322,6 +584,30 @@
       "<important xml:id=\"important-1\" role=\"red\">",
       "<simpara>This is an important notice with id and role.</simpara>",
       "</important>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Important",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is an important notice with id and role.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -366,6 +652,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</important>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Important",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is an important notice with complex content.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "It contains a list.",
+      ".RE",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -391,6 +712,30 @@
       "<caution>",
       "<simpara>This is a caution.</simpara>",
       "</caution>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Caution",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a caution.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -419,6 +764,30 @@
       "<title>Title of caution</title>",
       "<simpara>This is a caution with title.</simpara>",
       "</caution>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Caution\\fP: Title of caution",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a caution with title.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -445,6 +814,30 @@
       "<caution xml:id=\"caution-1\" role=\"red\">",
       "<simpara>This is a caution with id and role.</simpara>",
       "</caution>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Caution",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a caution with id and role.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -489,6 +882,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</caution>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Caution",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a caution with complex content.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "It contains a list.",
+      ".RE",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -514,6 +942,30 @@
       "<warning>",
       "<simpara>This is a warning.</simpara>",
       "</warning>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Warning",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a warning.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -542,6 +994,30 @@
       "<title>Title of warning</title>",
       "<simpara>This is a warning with title.</simpara>",
       "</warning>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Warning\\fP: Title of warning",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a warning with title.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -568,6 +1044,30 @@
       "<warning xml:id=\"warning-1\" role=\"red\">",
       "<simpara>This is a warning with id and role.</simpara>",
       "</warning>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Warning",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a warning with id and role.",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -612,6 +1112,41 @@
       "</listitem>",
       "</itemizedlist>",
       "</warning>"
+    ],
+    "manpage": [
+      ".if n .sp",
+      ".RS 4",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".ps +1",
+      ".B Warning",
+      ".ps -1",
+      ".br",
+      ".sp",
+      "This is a warning with complex content.",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "It contains a list.",
+      ".RE",
+      ".sp .5v",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -628,7 +1163,18 @@
       "</div>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ]
   },
   {
     "name": "audio.with-all-options",
@@ -644,7 +1190,18 @@
       "</div>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ]
   },
   {
     "name": "audio.with-title",
@@ -662,7 +1219,18 @@
       "</div>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ]
   },
   {
     "name": "audio.with-id-and-role",
@@ -679,7 +1247,18 @@
       "</div>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected",
+      "WARNING: missing convert handler for audio node in manpage backend (Asciidoctor::Converter::ManPageConverter)"
+    ]
   },
   {
     "name": "dlist.basic",
@@ -720,6 +1299,27 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "Asciidoctor",
+      ".RS 4",
+      "An implementation of the AsciiDoc processor in Ruby.",
+      ".RE",
+      ".sp",
+      "Asciidoc",
+      ".RS 4",
+      "A text document format for writing notes, documentation, articles, books,",
+      "ebooks, slideshows, web pages, man pages and blogs.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -786,6 +1386,85 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "About",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "An implementation of the AsciiDoc processor in Ruby.",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Fast text processor and publishing toolchain.",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Authors",
+      ".RS 4",
+      "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.",
+      ".sp",
+      "AsciiDoc was started by Stuart Rackham.",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "About",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "An implementation of the AsciiDoc processor in Ruby.",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Fast text processor and publishing toolchain.",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Authors",
+      ".RS 4",
+      "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.",
+      ".sp",
+      "AsciiDoc was started by Stuart Rackham.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -808,6 +1487,20 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "Definition without a description",
+      ".RS 4",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -837,6 +1530,24 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Asciidoctor",
+      ".br",
+      ".sp",
+      "License",
+      ".RS 4",
+      "MIT",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -864,6 +1575,21 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "License",
+      ".RS 4",
+      "MIT",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -907,6 +1633,26 @@
       "</answer>",
       "</qandaentry>",
       "</qandaset>"
+    ],
+    "manpage": [
+      ".sp",
+      "1. What is Asciidoctor?",
+      ".RS 4",
+      "An implementation of the AsciiDoc processor in Ruby.",
+      ".RE",
+      ".sp",
+      "2. What is the answer to the Ultimate Question?",
+      ".RS 4",
+      "42",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -978,6 +1724,85 @@
       "</answer>",
       "</qandaentry>",
       "</qandaset>"
+    ],
+    "manpage": [
+      ".sp",
+      "1. What is Asciidoctor?",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "An implementation of the AsciiDoc processor in Ruby.",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Fast text processor and publishing toolchain.",
+      ".RE",
+      ".RE",
+      ".sp",
+      "2. Who is behind Asciidoctor?",
+      ".RS 4",
+      "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.",
+      ".sp",
+      "AsciiDoc was started by Stuart Rackham.",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "1. What is Asciidoctor?",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "An implementation of the AsciiDoc processor in Ruby.",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Fast text processor and publishing toolchain.",
+      ".RE",
+      ".RE",
+      ".sp",
+      "2. Who is behind Asciidoctor?",
+      ".RS 4",
+      "Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.",
+      ".sp",
+      "AsciiDoc was started by Stuart Rackham.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1005,6 +1830,20 @@
       "</answer>",
       "</qandaentry>",
       "</qandaset>"
+    ],
+    "manpage": [
+      ".sp",
+      "1. Who knows the answer?",
+      ".RS 4",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1037,6 +1876,24 @@
       "</answer>",
       "</qandaentry>",
       "</qandaset>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B The most important questions",
+      ".br",
+      ".sp",
+      "1. What is the answer to the Ultimate Question?",
+      ".RS 4",
+      "42",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -1066,6 +1923,21 @@
       "</answer>",
       "</qandaentry>",
       "</qandaset>"
+    ],
+    "manpage": [
+      ".sp",
+      "1. What is the answer to the Ultimate Question?",
+      ".RS 4",
+      "42",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1122,6 +1994,26 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".sp",
+      "Hard drive",
+      ".RS 4",
+      "Permanent storage for operating system and/or user files.",
+      ".RE",
+      ".sp",
+      "RAM",
+      ".RS 4",
+      "Temporarily stores information the CPU uses during operation.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1208,6 +2100,26 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".sp",
+      "Hard drive",
+      ".RS 4",
+      "Permanent storage for operating system and/or user files.",
+      ".RE",
+      ".sp",
+      "RAM",
+      ".RS 4",
+      "Temporarily stores information the CPU uses during operation.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1267,6 +2179,29 @@
       "</tbody>",
       "</tgroup>",
       "</table>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Computer terminology for noobs",
+      ".br",
+      ".sp",
+      "Hard drive",
+      ".RS 4",
+      "Permanent storage for operating system and/or user files.",
+      ".RE",
+      ".sp",
+      "RAM",
+      ".RS 4",
+      "Temporarily stores information the CPU uses during operation.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -1323,6 +2258,26 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".sp",
+      "Hard drive",
+      ".RS 4",
+      "Permanent storage for operating system and/or user files.",
+      ".RE",
+      ".sp",
+      "RAM",
+      ".RS 4",
+      "Temporarily stores information the CPU uses during operation.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1518,6 +2473,302 @@
       "</listitem>",
       "</varlistentry>",
       "</variablelist>"
+    ],
+    "manpage": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      "Linux",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Fedora",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Desktop",
+      ".RE",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Ubuntu",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Desktop",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Server",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "FreeBSD",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "NetBSD",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      "PaaS",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "CloudBees",
+      ".RE",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Amazon EC2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Rackspace",
+      ".RE",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-release": [
+      ".sp",
+      "Operating Systems",
+      ".RS 4",
+      ".sp",
+      "Linux",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Fedora",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Desktop",
+      ".RE",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Ubuntu",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Desktop",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Server",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".sp",
+      "BSD",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "FreeBSD",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "NetBSD",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".sp",
+      "Cloud Providers",
+      ".RS 4",
+      ".sp",
+      "PaaS",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "OpenShift",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "CloudBees",
+      ".RE",
+      ".RE",
+      ".sp",
+      "IaaS",
+      ".RS 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Amazon EC2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Rackspace",
+      ".RE",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1526,7 +2777,16 @@
       "= The Dangerous and Thrilling Documentation Chronicles"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ]
   },
   {
     "name": "document.title-with-author",
@@ -1535,7 +2795,16 @@
       "Kismet Rainbow Chameleon <kismet@asciidoctor.org>"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ]
   },
   {
     "name": "document.title-with-author-no-email",
@@ -1544,7 +2813,16 @@
       "Kismet Rainbow Chameleon"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ]
   },
   {
     "name": "document.title-with-multiple-authors",
@@ -1553,7 +2831,16 @@
       "Kismet Rainbow Chameleon <kismet@asciidoctor.org>; Lazarus het_Draeke <lazarus@asciidoctor.org>"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ]
   },
   {
     "name": "document.title-with-revnumber",
@@ -1563,7 +2850,16 @@
       "v1.0"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "document.title-with-revdate",
@@ -1573,7 +2869,16 @@
       "v1.0, 2013-10-02"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "document.title-with-revremark",
@@ -1583,7 +2888,16 @@
       "v1.0, October 2, 2013: First incarnation"
     ],
     "main": [],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "document.footnotes",
@@ -1622,6 +2936,31 @@
       "supermassive, and apocalyptic party.<footnote><simpara>The double hail-and-rainbow level makes my toes tingle.</simpara></footnote>",
       "A bold statement.<footnote xml:id=\"disclaimer\"><simpara>Opinions are my own.</simpara></footnote></simpara>",
       "<simpara>Another outrageous statement.<footnoteref linkend=\"disclaimer\"/></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "The hail\\-and\\-rainbow protocol can be initiated at five levels: double, tertiary, supernumerary,",
+      "supermassive, and apocalyptic party.[1]",
+      "A bold statement.[2]",
+      ".sp",
+      "Another outrageous statement.[2]",
+      ".SH \"NOTES\"",
+      ".IP [1]",
+      "The double hail\\-and\\-rainbow level makes my toes tingle.",
+      ".IP [2]",
+      "Opinions are my own."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
     ]
   },
   {
@@ -1652,6 +2991,18 @@
       "<title>Cavern Glow</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"CAVERN GLOW\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: non-conforming name section body"
     ]
   },
   {
@@ -1664,7 +3015,16 @@
       "<h1>The Dangerous and Thrilling Documentation Chronicles</h1>",
       ""
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ]
   },
   {
     "name": "example.basic",
@@ -1689,6 +3049,22 @@
       "<simpara>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
       "incididunt ut labore et dolore magna aliqua.</simpara>",
       "</informalexample>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".sp",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1723,6 +3099,26 @@
       "incididunt ut labore et dolore magna aliqua.</simpara>",
       "<simpara>The document header is useful, but not required.</simpara>",
       "</example>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Example 1. Sample document",
+      ".br",
+      ".RS 4",
+      ".sp",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.",
+      ".sp",
+      "The document header is useful, but not required.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1749,6 +3145,22 @@
       "<simpara>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
       "incididunt ut labore et dolore magna aliqua.</simpara>",
       "</informalexample>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".sp",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -1762,6 +3174,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"_discrete_title_level_1\" renderas=\"sect1\">Discrete Title Level 1</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 1\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -1775,6 +3198,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"_discrete_title_level_2\" renderas=\"sect2\">Discrete Title Level 2</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 2\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
     ]
   },
   {
@@ -1788,6 +3222,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"_discrete_title_level_3\" renderas=\"sect3\">Discrete Title Level 3</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 3\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
     ]
   },
   {
@@ -1801,6 +3246,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"_discrete_title_level_4\" renderas=\"sect4\">Discrete Title Level 4</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 4\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
     ]
   },
   {
@@ -1814,6 +3270,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"_discrete_title_level_5\" renderas=\"sect5\">Discrete Title Level 5</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 5\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
     ]
   },
   {
@@ -1827,6 +3294,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"flying\" renderas=\"sect1\">Discrete Title Level 1</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 1\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -1840,6 +3318,17 @@
     ],
     "docbook": [
       "<bridgehead xml:id=\"_discrete_title_level_2\" role=\"flying circus\" renderas=\"sect2\">Discrete Title Level 2</bridgehead>"
+    ],
+    "manpage": [
+      ".SS \"Discrete Title Level 2\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section must be at level 1"
     ]
   },
   {
@@ -1863,6 +3352,18 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1886,6 +3387,18 @@
       "<textobject><phrase>Shining sun</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[Shining sun]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1909,6 +3422,18 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1932,6 +3457,18 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1955,6 +3492,18 @@
       "<textobject><phrase>Shining sun</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[Shining sun]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -1988,6 +3537,18 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2014,6 +3575,20 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</figure>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Figure 1. A mountain sunset",
+      ".br",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2038,6 +3613,18 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2061,6 +3648,18 @@
       "<textobject><phrase>sunset</phrase></textobject>",
       "</mediaobject>",
       "</informalfigure>"
+    ],
+    "manpage": [
+      ".sp",
+      "[sunset]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2075,6 +3674,18 @@
     ],
     "docbook": [
       "<simpara><anchor xml:id=\"bookmark-a\" xreflabel=\"[bookmark-a]\"/> Inline anchors make arbitrary content referenceable.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      " Inline anchors make arbitrary content referenceable."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2092,6 +3703,20 @@
     ],
     "docbook": [
       "<simpara>The section <xref linkend=\"page-break\"/> describes how to add a page break.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "The section [page\\-break] describes how to add a page break."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "INFO: possible invalid reference: page-break"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "INFO: possible invalid reference: page-break"
     ]
   },
   {
@@ -2106,6 +3731,18 @@
     ],
     "docbook": [
       "<simpara>The section <link xl:href=\"manual.xml#page-break\">manual.xml</link> describes how to add a page break.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "The section [manual#page\\-break] describes how to add a page break."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2123,6 +3760,20 @@
     ],
     "docbook": [
       "<simpara>The section <link linkend=\"page-break\">Page break</link> describes how to add a page break.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "The section Page break describes how to add a page break."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "INFO: possible invalid reference: page-break"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "INFO: possible invalid reference: page-break"
     ]
   },
   {
@@ -2149,6 +3800,20 @@
       "<title>Section A</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "Refer to SECTION A.",
+      ".SH \"SECTION A\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2176,6 +3841,20 @@
       "<title>Installation</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "Refer to Installation Procedure.",
+      ".SH \"INSTALLATION\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2190,6 +3869,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"http://www.asciidoctor.org\">http://www.asciidoctor.org</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"http://www.asciidoctor.org\" \"\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2204,6 +3895,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"irc://irc.freenode.org/#asciidoctor\">Asciidoctor IRC channel</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"irc://irc.freenode.org/#asciidoctor\" \"Asciidoctor IRC channel\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2218,6 +3921,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"view-source:asciidoctor.org\">Asciidoctor homepage</link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"view\\-source:asciidoctor.org\" \"Asciidoctor homepage\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2233,6 +3948,18 @@
     ],
     "docbook": [
       "<simpara><link xl:href=\"http://discuss.asciidoctor.org/\"><emphasis role=\"strong\">mailing list</emphasis></link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".URL \"http://discuss.asciidoctor.org/\" \"\\fBmailing list\\fP\" \"\""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2250,6 +3977,20 @@
     "docbook": [
       "<simpara>Rubies are red,<?asciidoc-br?>",
       "Topazes are blue.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Rubies are red,",
+      ".br",
+      "Topazes are blue."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2268,6 +4009,20 @@
     "docbook": [
       "<simpara>Ruby is red.<?asciidoc-br?>",
       "Java is black.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Ruby is red.",
+      ".br",
+      "Java is black."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2283,6 +4038,18 @@
     ],
     "docbook": [
       "<simpara><guibutton>OK</guibutton></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fB[\\0OK\\0]\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2302,6 +4069,24 @@
     ],
     "docbook": [
       "<screen linenumbering=\"unnumbered\">\"Hello world!\" <co xml:id=\"CO1-1\"/></screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "\"Hello world!\" \\fB(1)\\fP",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2322,6 +4107,21 @@
     ],
     "docbook": [
       "<simpara>Apocalyptic party.<footnote><simpara>The double hail-and-rainbow level makes my toes tingle.</simpara></footnote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Apocalyptic party.[1]",
+      ".SH \"NOTES\"",
+      ".IP [1]",
+      "The double hail\\-and\\-rainbow level makes my toes tingle."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2349,6 +4149,26 @@
     "docbook": [
       "<simpara>A bold statement.<footnote xml:id=\"disclaimer\"><simpara>Opinions are my own.</simpara></footnote>",
       "Another outrageous statement.<footnoteref linkend=\"disclaimer\"/></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "A bold statement.[1]",
+      "Another outrageous statement.[1]",
+      ".SH \"NOTES\"",
+      ".IP [1]",
+      "Opinions are my own."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
     ]
   },
   {
@@ -2367,6 +4187,22 @@
     ],
     "docbook": [
       "<simpara>A bold statement.<footnoteref linkend=\"foobar\"/></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "A bold statement.[foobar]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[foobar]; use footnote macro with target instead",
+      "WARNING: invalid footnote reference: foobar"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected",
+      "WARNING: found deprecated footnoteref macro: footnoteref:[foobar]; use footnote macro with target instead",
+      "WARNING: invalid footnote reference: foobar"
     ]
   },
   {
@@ -2386,6 +4222,18 @@
       "</imageobject>",
       "<textobject><phrase>linux</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[linux]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2405,6 +4253,18 @@
       "</imageobject>",
       "<textobject><phrase>Tux</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[Tux]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2424,6 +4284,18 @@
       "</imageobject>",
       "<textobject><phrase>Tux</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[Tux]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2443,6 +4315,18 @@
       "</imageobject>",
       "<textobject><phrase>linux</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[linux]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2462,6 +4346,18 @@
       "</imageobject>",
       "<textobject><phrase>linux</phrase></textobject>",
       "</inlinemediaobject></link></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[linux] <http://inkscape.org/doc/examples/tux.svg>"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2481,6 +4377,18 @@
       "</imageobject>",
       "<textobject><phrase>linux</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[linux]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2501,6 +4409,18 @@
       "</imageobject>",
       "<textobject><phrase>tags</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[tags]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2521,6 +4441,18 @@
       "</imageobject>",
       "<textobject><phrase>tags</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[tags]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2541,6 +4473,18 @@
       "</imageobject>",
       "<textobject><phrase>heart</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[heart]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2561,6 +4505,18 @@
       "</imageobject>",
       "<textobject><phrase>download</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[download] <http://rubygems.org/downloads/asciidoctor\\-1.5.2.gem>"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2581,6 +4537,18 @@
       "</imageobject>",
       "<textobject><phrase>heart</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[heart]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2601,6 +4569,18 @@
       "</imageobject>",
       "<textobject><phrase>tags</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[tags]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2620,6 +4600,18 @@
       "</imageobject>",
       "<textobject><phrase>tags</phrase></textobject>",
       "</inlinemediaobject></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "[tags]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2635,6 +4627,18 @@
     ],
     "docbook": [
       "<simpara><keycap>F11</keycap></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\f(CRF11\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2650,6 +4654,18 @@
     ],
     "docbook": [
       "<simpara><keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>N</keycap></keycombo></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\f(CRCtrl\\0+\\0Shift\\0+\\0N\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2665,6 +4681,18 @@
     ],
     "docbook": [
       "<simpara><guimenu>File</guimenu></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fIFile\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2680,6 +4708,18 @@
     ],
     "docbook": [
       "<simpara><menuchoice><guimenu>File</guimenu> <guimenuitem>Save</guimenuitem></menuchoice></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fIFile\\0\\(fc\\0Save\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2695,6 +4735,18 @@
     ],
     "docbook": [
       "<simpara><menuchoice><guimenu>View</guimenu> <guisubmenu>Zoom</guisubmenu> <guimenuitem>Reset</guimenuitem></menuchoice></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fIView\\fP\\0\\(fc\\0\\fIZoom\\fP\\0\\(fc\\0\\fIReset\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -2709,6 +4761,18 @@
     ],
     "docbook": [
       "<simpara><phrase role=\"why\">chunky bacon</phrase></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "chunky bacon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2723,6 +4787,18 @@
     ],
     "docbook": [
       "<simpara><emphasis>chunky bacon</emphasis></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fIchunky bacon\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2737,6 +4813,18 @@
     ],
     "docbook": [
       "<simpara><emphasis><phrase role=\"why\">chunky bacon</phrase></emphasis></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fIchunky bacon\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2751,6 +4839,18 @@
     ],
     "docbook": [
       "<simpara><emphasis role=\"strong\">chunky bacon</emphasis></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fBchunky bacon\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2765,6 +4865,18 @@
     ],
     "docbook": [
       "<simpara><emphasis role=\"strong\"><phrase role=\"why\">chunky bacon</phrase></emphasis></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fBchunky bacon\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2779,6 +4891,18 @@
     ],
     "docbook": [
       "<simpara><literal>hello world!</literal></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\f(CRhello world!\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2793,6 +4917,18 @@
     ],
     "docbook": [
       "<simpara><literal role=\"why\">hello world!</literal></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\f(CRhello world!\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2807,6 +4943,18 @@
     ],
     "docbook": [
       "<simpara><superscript>super</superscript>chunky bacon</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "superchunky bacon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2821,6 +4969,18 @@
     ],
     "docbook": [
       "<simpara><superscript role=\"why\">super</superscript>chunky bacon</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "superchunky bacon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2835,6 +4995,18 @@
     ],
     "docbook": [
       "<simpara><subscript>sub</subscript>chunky bacon</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "subchunky bacon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2849,6 +5021,18 @@
     ],
     "docbook": [
       "<simpara><subscript role=\"why\">sub</subscript>chunky bacon</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "subchunky bacon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2863,6 +5047,18 @@
     ],
     "docbook": [
       "<simpara><emphasis role=\"marked\">chunky bacon</emphasis></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "chunky bacon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2880,6 +5076,18 @@
     ],
     "docbook-release": [
       "<simpara><quote>chunky bacon</quote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(lqchunky bacon\\(rq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2897,6 +5105,18 @@
     ],
     "docbook-release": [
       "<simpara><quote><phrase role=\"why\">chunky bacon</phrase></quote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(lqchunky bacon\\(rq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2914,6 +5134,18 @@
     ],
     "docbook-release": [
       "<simpara><quote>chunky bacon</quote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(oqchunky bacon\\(cq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2931,6 +5163,18 @@
     ],
     "docbook-release": [
       "<simpara><quote><phrase role=\"why\">chunky bacon</phrase></quote></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\(oqchunky bacon\\(cq"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2945,6 +5189,18 @@
     ],
     "docbook": [
       "<simpara><inlineequation><mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase></inlineequation></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "sqrt(4) = 2"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2959,6 +5215,18 @@
     ],
     "docbook": [
       "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "C = \\(rsalpha + \\(rsbeta Y^{\\(rsgamma} + \\(rsepsilon"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2973,6 +5241,18 @@
     ],
     "docbook": [
       "<simpara><anchor xml:id=\"why\"/><emphasis>chunky bacon</emphasis></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\fIchunky bacon\\fP"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -2987,6 +5267,18 @@
     ],
     "docbook": [
       "<simpara><literal><emphasis role=\"strong\"><emphasis>monospace bold italic phrase</emphasis></emphasis></literal> and le<literal><emphasis role=\"strong\"><emphasis>tt</emphasis></emphasis></literal>ers</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "\\f(CR\\fB\\fImonospace bold italic phrase\\fP\\fP\\fP and le\\f(CR\\fB\\fItt\\fP\\fP\\fPers"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3011,6 +5303,26 @@
       "<screen>echo -n \"Please enter your name: \"",
       "read name",
       "echo \"Hello, $name!\"</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "echo \\-n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3042,6 +5354,29 @@
       "echo \"Hello, $name!\"</screen>",
       "</para>",
       "</formalpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Reading user input",
+      ".br",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "echo \\-n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3061,6 +5396,24 @@
     ],
     "docbook": [
       "<screen>ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\"</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "ruby \\-e \"$(curl \\-fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\"",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3086,6 +5439,26 @@
       "<screen xml:id=\"code\" role=\"example\">echo -n \"Please enter your name: \"",
       "read name",
       "echo \"Hello, $name!\"</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "echo \\-n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3111,6 +5484,26 @@
       "<screen linenumbering=\"unnumbered\">5.times do",
       "  print \"Odelay!\"",
       "end</screen>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "5.times do",
+      "  print \"Odelay!\"",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3143,6 +5536,29 @@
       "end</screen>",
       "</para>",
       "</formalpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Odelay!",
+      ".br",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "5.times do",
+      "  print \"Odelay!\"",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -3168,6 +5584,26 @@
       "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">5.times do",
       "  print \"Odelay!\"",
       "end</programlisting>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "5.times do",
+      "  print \"Odelay!\"",
+      "end",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3214,6 +5650,33 @@
       "               .where(\"path\").matches(\".*\");",
       "   }",
       "}</programlisting>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "public class ApplicationConfigurationProvider extends HttpConfigurationProvider {",
+      "",
+      "   public Configuration getConfiguration(ServletContext context) {",
+      "      return ConfigurationBuilder.begin()",
+      "               .addRule()",
+      "               .when(Direction.isInbound().and(Path.matches(\"/{path}\")))",
+      "               .perform(Log.message(Level.INFO, \"Client requested path: {path}\"))",
+      "               .where(\"path\").matches(\".*\");",
+      "   }",
+      "}",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3238,6 +5701,26 @@
       "<literallayout class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
       "absolutely fatal: operation initiation lost in the dodecahedron of doom",
       "would you like to die again? y/n</literallayout>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3269,6 +5752,29 @@
       "would you like to die again? y/n</literallayout>",
       "</para>",
       "</formalpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Die again?",
+      ".br",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3294,6 +5800,26 @@
       "<literallayout xml:id=\"error\" role=\"fatal\" class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
       "absolutely fatal: operation initiation lost in the dodecahedron of doom",
       "would you like to die again? y/n</literallayout>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3319,6 +5845,26 @@
       "<literallayout class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
       "absolutely fatal: operation initiation lost in the dodecahedron of doom",
       "would you like to die again? y/n</literallayout>"
+    ],
+    "manpage": [
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n",
+      ".fam",
+      ".fi",
+      ".if n .RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3355,6 +5901,49 @@
       "<simpara>Step 3</simpara>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Step 1",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Step 2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 3.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 3.\" 4.2",
+      ".\\}",
+      "Step 3",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3392,6 +5981,49 @@
       "<simpara>Step 3</simpara>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 6.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 6.\" 4.2",
+      ".\\}",
+      "Step 1",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 7.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 7.\" 4.2",
+      ".\\}",
+      "Step 2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 8.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 8.\" 4.2",
+      ".\\}",
+      "Step 3",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3429,6 +6061,49 @@
       "<simpara>Step 3</simpara>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Step 1",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Step 2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 3.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 3.\" 4.2",
+      ".\\}",
+      "Step 3",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3508,6 +6183,71 @@
       "</orderedlist>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 1",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 2",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 3",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 5",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3547,6 +6287,52 @@
       "<simpara>Step 3</simpara>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Steps",
+      ".br",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Step 1",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Step 2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 3.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 3.\" 4.2",
+      ".\\}",
+      "Step 3",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3584,6 +6370,49 @@
       "<simpara>Step 3</simpara>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Step 1",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "Step 2",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 3.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 3.\" 4.2",
+      ".\\}",
+      "Step 3",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3665,6 +6494,82 @@
       "</orderedlist>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 1",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 2",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 3",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "level 5",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "level 2",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3733,6 +6638,55 @@
       "<literallayout class=\"monospaced\">$ gem install asciidoctor</literallayout>",
       "</listitem>",
       "</orderedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 1.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 1.\" 4.2",
+      ".\\}",
+      "Every list item has at least one paragraph of content,",
+      "which may be wrapped, even using a hanging indent.",
+      ".sp",
+      "Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.",
+      ".sp",
+      "list continuation",
+      ".RS 4",
+      "a plus sign (\\f(CR+\\fP) on a line by itself",
+      ".RE",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04' 2.\\h'+01'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \" 2.\" 4.2",
+      ".\\}",
+      "A literal paragraph does not require a list continuation.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "$ gem install asciidoctor",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3756,6 +6710,19 @@
     "docbook": [
       "<simpara>An open block can be an anonymous container,",
       "or it can masquerade as any other block.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "An open block can be an anonymous container,",
+      "or it can masquerade as any other block."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -3786,6 +6753,19 @@
       "or it can masquerade as any other block.</simpara>",
       "</para>",
       "</formalpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "An open block can be an anonymous container,",
+      "or it can masquerade as any other block."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3812,6 +6792,19 @@
       "<simpara>An open block can be an anonymous container,",
       "or it can masquerade as any other block.</simpara>",
       "</para>"
+    ],
+    "manpage": [
+      ".sp",
+      "An open block can be an anonymous container,",
+      "or it can masquerade as any other block."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -3831,7 +6824,19 @@
       "</blockquote>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [
+      ".sp",
+      "This is an abstract quote block."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ]
   },
   {
     "name": "open.abstract-with-title",
@@ -3854,7 +6859,20 @@
       "</blockquote>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [
+      ".sp",
+      "This is an abstract quote block.",
+      "Who knows what it really means?"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ]
   },
   {
     "name": "open.abstract-with-id-and-role",
@@ -3875,7 +6893,20 @@
       "</blockquote>",
       "</div>"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [
+      ".sp",
+      "This is an abstract quote block.",
+      "Who knows what it really means?"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ]
   },
   {
     "name": "outline.basic",
@@ -3950,6 +6981,24 @@
       "<title>Section 3</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION 1\"",
+      "",
+      ".SH \"SECTION 2\"",
+      ".SS \"Section 2.1\"",
+      ".SS \"Section 2.1.1\"",
+      "",
+      ".SH \"SECTION 3\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
     ]
   },
   {
@@ -4009,6 +7058,22 @@
       "<title>Section 2</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION 1\"",
+      ".SS \"Section 1.1\"",
+      ".SS \"Section 1.1.1\"",
+      "",
+      ".SH \"SECTION 2\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: non-conforming name section body"
     ]
   },
   {
@@ -4094,6 +7159,25 @@
       "<title>Section 3</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION 1\"",
+      "",
+      ".SH \"UNNUMBERED SECTION\"",
+      "",
+      ".SH \"SECTION 2\"",
+      ".SS \"Section 2.1\"",
+      "",
+      ".SH \"SECTION 3\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 5: non-conforming name section body"
     ]
   },
   {
@@ -4163,6 +7247,22 @@
       "<title>Section 2</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION 1\"",
+      ".SS \"Section 1.1\"",
+      ".SS \"Section 1.1.1\"",
+      "",
+      ".SH \"SECTION 2\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 7: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 7: non-conforming name section body"
     ]
   },
   {
@@ -4196,6 +7296,21 @@
       "<simpara>Text on the first page</simpara>",
       "<simpara><?asciidoc-pagebreak?></simpara>",
       "<simpara>was breaked!</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Text on the first page",
+      ".bp",
+      ".sp",
+      "was breaked!"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -4219,6 +7334,21 @@
       "<simpara>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
       "A paragraph is just one or more lines of consecutive text.</simpara>",
       "<simpara>To begin a new paragraph, separate it by at least one blank line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Paragraphs don\\(cqt require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.",
+      ".sp",
+      "To begin a new paragraph, separate it by at least one blank line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -4247,6 +7377,23 @@
       "A paragraph is just one or more lines of consecutive text.</para>",
       "</formalpara>",
       "<simpara>To begin a new paragraph, separate it by at least one blank line.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Paragraphs",
+      ".br",
+      "Paragraphs don\\(cqt require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.",
+      ".sp",
+      "To begin a new paragraph, separate it by at least one blank line."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -4265,6 +7412,19 @@
     "docbook": [
       "<simpara xml:id=\"para-1\" role=\"red\">Paragraphs don&#8217;t require any special markup in AsciiDoc.",
       "A paragraph is just one or more lines of consecutive text.</simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      "Paragraphs don\\(cqt require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -4282,6 +7442,18 @@
     "docbook": [
       "<p>Allons-y!</p>",
       "image:tiger.png[]"
+    ],
+    "manpage": [
+      "<p>Allons-y!</p>",
+      "image:tiger.png[]"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -4320,6 +7492,22 @@
       "<title>Cavern Glow</title>",
       "<simpara>The river rages through the cavern, rattling its content.</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.",
+      ".SH \"CAVERN GLOW\"",
+      ".sp",
+      "The river rages through the cavern, rattling its content."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -4365,6 +7553,22 @@
       "<title>Cavern Glow</title>",
       "<simpara>The river rages through the cavern, rattling its content.</simpara>",
       "</section>"
+    ],
+    "manpage": [
+      ".sp",
+      "This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.",
+      ".SH \"CAVERN GLOW\"",
+      ".sp",
+      "The river rages through the cavern, rattling its content."
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -4387,6 +7591,24 @@
       "<simpara>Four score and seven years ago our fathers brought forth",
       "on this continent a new nation&#8230;&#8203;</simpara>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "Four score and seven years ago our fathers brought forth",
+      "on this continent a new nation.\\|.\\|.",
+      ".br",
+      ".RE",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -4412,6 +7634,28 @@
       "</attribution>",
       "<simpara>A person who never made a mistake never tried anything new.</simpara>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "A person who never made a mistake never tried anything new.",
+      ".br",
+      ".RE",
+      ".ll",
+      ".RS 5",
+      ".ll -.10i",
+      "\\(em Albert Einstein",
+      ".RE",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -4439,6 +7683,28 @@
       "</attribution>",
       "<simpara>Everybody remember where we parked.</simpara>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "Everybody remember where we parked.",
+      ".br",
+      ".RE",
+      ".ll",
+      ".RS 5",
+      ".ll -.10i",
+      "Star Trek IV: The Voyage Home \\(em Captain James T. Kirk",
+      ".RE",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -4461,6 +7727,28 @@
       "<title>After landing the cloaked Klingon bird of prey in Golden Gate park:</title>",
       "<simpara>Everybody remember where we parked.</simpara>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 3",
+      ".B After landing the cloaked Klingon bird of prey in Golden Gate park:",
+      ".br",
+      ".RE",
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "Everybody remember where we parked.",
+      ".br",
+      ".RE",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -4480,6 +7768,23 @@
       "<blockquote xml:id=\"parking\" role=\"startrek\">",
       "<simpara>Everybody remember where we parked.</simpara>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "Everybody remember where we parked.",
+      ".br",
+      ".RE",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -4514,6 +7819,27 @@
       "<simpara>King Arthur: Bloody peasant!</simpara>",
       "<simpara>Dennis: Oh, what a giveaway! Did you hear that? Did you hear that, eh? That&#8217;s what I&#8217;m on about! Did you see him repressing me? You saw him, Didn&#8217;t you?</simpara>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".RS 3",
+      ".ll -.6i",
+      ".sp",
+      "Dennis: Come and see the violence inherent in the system. Help! Help! I\\(cqm being repressed!",
+      ".sp",
+      "King Arthur: Bloody peasant!",
+      ".sp",
+      "Dennis: Oh, what a giveaway! Did you hear that? Did you hear that, eh? That\\(cqs what I\\(cqm on about! Did you see him repressing me? You saw him, Didn\\(cqt you?",
+      ".br",
+      ".RE",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -4534,6 +7860,18 @@
       "<title>Section Level 1</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION LEVEL 1\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -4552,6 +7890,18 @@
       "<title>Section Level 2</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SS \"Section Level 2\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
     ]
   },
   {
@@ -4570,6 +7920,18 @@
       "<title>Section Level 3</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SS \"Section Level 3\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
     ]
   },
   {
@@ -4588,6 +7950,18 @@
       "<title>Section Level 4</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SS \"Section Level 4\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
     ]
   },
   {
@@ -4606,6 +7980,18 @@
       "<title>Section Level 5</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SS \"Section Level 5\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section must be at level 1"
     ]
   },
   {
@@ -4668,6 +8054,24 @@
       "",
       "</section>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION LEVEL 1\"",
+      ".SS \"Section Level 2\"",
+      ".SS \"Section Level 3\"",
+      ".SS \"Section Level 4\"",
+      ".SS \"Section Level 5\"",
+      "",
+      ".SS \"Section Level 2\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: non-conforming name section body"
     ]
   },
   {
@@ -4689,6 +8093,18 @@
       "<title>Section Title</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION TITLE\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -4710,6 +8126,18 @@
       "<title>Section Title</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"SECTION TITLE\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -4731,6 +8159,18 @@
       "<title>Title with anchor</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"TITLE WITH ANCHOR\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -4752,6 +8192,18 @@
       "<title>Linked title</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LINKED TITLE\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -4774,6 +8226,18 @@
       "<title>Linked title with anchor</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"LINKED TITLE WITH ANCHOR\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: non-conforming name section body"
     ]
   },
   {
@@ -4853,6 +8317,27 @@
       "<title>Terms and Concepts</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"INTRODUCTION TO ASCIIDOCTOR\"",
+      "",
+      ".SH \"QUICK STARTS\"",
+      ".SS \"Usage\"",
+      ".SS \"Using the Command Line Interface\"",
+      ".SS \"Processing Your Content\"",
+      "",
+      ".SS \"Syntax\"",
+      "",
+      ".SH \"TERMS AND CONCEPTS\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: non-conforming name section body"
     ]
   },
   {
@@ -4925,6 +8410,26 @@
       "<title>Terms and Concepts</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"INTRODUCTION TO ASCIIDOCTOR\"",
+      "",
+      ".SH \"QUICK STARTS\"",
+      ".SS \"Usage\"",
+      ".SS \"Using the Command Line Interface\"",
+      "",
+      ".SS \"Syntax\"",
+      "",
+      ".SH \"TERMS AND CONCEPTS\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: non-conforming name section body"
     ]
   },
   {
@@ -4953,6 +8458,23 @@
       "It was designed from the start to be a shorthand syntax",
       "for producing professional documents like DocBook and LaTeX.</simpara>",
       "</sidebar>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".sp",
+      "AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -4984,6 +8506,25 @@
       "It was designed from the start to be a shorthand syntax",
       "for producing professional documents like DocBook and LaTeX.</simpara>",
       "</sidebar>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B AsciiDoc history",
+      ".br",
+      ".RS 4",
+      ".sp",
+      "AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5013,6 +8554,23 @@
       "It was designed from the start to be a shorthand syntax",
       "for producing professional documents like DocBook and LaTeX.</simpara>",
       "</sidebar>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".sp",
+      "AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5035,6 +8593,18 @@
       "<informalequation>",
       "<mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase>",
       "</informalequation>"
+    ],
+    "manpage": [
+      ".sp",
+      "sqrt(4) = 2 (asciimath)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -5058,6 +8628,18 @@
       "<alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt>",
       "<mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase>",
       "</informalequation>"
+    ],
+    "manpage": [
+      ".sp",
+      "C = \\(rsalpha + \\(rsbeta Y^{\\(rsgamma} + \\(rsepsilon (latexmath)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -5083,6 +8665,20 @@
       "<title>Equation</title>",
       "<mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase>",
       "</equation>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Equation",
+      ".br",
+      "sqrt(4) = 2 (asciimath)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -5105,6 +8701,18 @@
       "<informalequation xml:id=\"sqrt\" role=\"right\">",
       "<mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase>",
       "</informalequation>"
+    ],
+    "manpage": [
+      ".sp",
+      "sqrt(4) = 2 (asciimath)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -5168,6 +8776,52 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      "T{",
+      "Cell in column 1, row 2",
+      "T}:T{",
+      "Cell in column 2, row 2",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 2",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 2",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -5219,6 +8873,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5270,6 +8958,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5321,6 +9043,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5375,6 +9131,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5412,6 +9202,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5466,6 +9290,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5520,6 +9378,52 @@
       "</tbody>",
       "</tgroup>",
       "</table>"
+    ],
+    "manpage": [
+      ".sp",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".B Table 1. Table FTW!",
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".sp",
+      ".it 1 an-trap",
+      ".nr an-no-space-flag 1",
+      ".nr an-break-flag 1",
+      ".br",
+      ".B Table 1. Table FTW!",
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5571,6 +9475,40 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5655,6 +9593,68 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "ltB ltB.",
+      "T{",
+      "Name of Column 1",
+      "T}:T{",
+      "Name of Column 2",
+      "T}",
+      ".T&",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      "T{",
+      "Cell in column 1, row 2",
+      "T}:T{",
+      "Cell in column 2, row 2",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "ltB ltB.",
+      "T{",
+      ".sp",
+      "Name of Column 1",
+      "T}:T{",
+      ".sp",
+      "Name of Column 2",
+      "T}",
+      ".T&",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 2",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 2",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5738,6 +9738,64 @@
       "</tfoot>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}",
+      "T{",
+      "Cell in column 1, row 2",
+      "T}:T{",
+      "Cell in column 2, row 2",
+      "T}",
+      "T{",
+      "Footer in column 1, row 3",
+      "T}:T{",
+      "Footer in column 2, row 3",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 2",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 2",
+      "T}",
+      "T{",
+      ".sp",
+      "Footer in column 1, row 3",
+      "T}:T{",
+      ".sp",
+      "Footer in column 2, row 3",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5797,6 +9855,45 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5856,6 +9953,45 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -5915,6 +10051,45 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6010,6 +10185,66 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt lt lt lt.",
+      "T{",
+      ".sp",
+      "[AsciiDoc content]",
+      "T}:T{",
+      "\\fIEmphasized text\\fP",
+      "T}:T{",
+      "Styled like a header",
+      "T}:T{",
+      ".nf",
+      "Literal block",
+      ".fi",
+      "T}:T{",
+      "\\f(CRMonospaced text\\fP",
+      "T}:T{",
+      "\\fBStrong text\\fP",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt lt lt lt.",
+      "T{",
+      ".sp",
+      ".sp",
+      "[AsciiDoc content]",
+      "T}:T{",
+      ".sp",
+      "\\fIEmphasized text\\fP",
+      "T}:T{",
+      ".sp",
+      "Styled like a header",
+      "T}:T{",
+      ".sp",
+      ".nf",
+      "Literal block",
+      ".fi",
+      "T}:T{",
+      ".sp",
+      "\\f(CRMonospaced text\\fP",
+      "T}:T{",
+      ".sp",
+      "\\fBStrong text\\fP",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6082,6 +10317,57 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      "Cell in column 3, row 1",
+      "T}",
+      "T{",
+      "Content in a single cell that spans columns 1 and 3",
+      "T}:T{",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 1",
+      "T}",
+      "T{",
+      ".sp",
+      "Content in a single cell that spans columns 1 and 3",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 1",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6172,6 +10458,77 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      "Cell in column 3, row 1",
+      "T}",
+      "T{",
+      "Content in a single cell that spans rows 2 and 3",
+      "T}:T{",
+      "Cell in column 2, row 2",
+      "T}:T{",
+      "Cell in column 3, row 2",
+      "T}",
+      "T{",
+      "T}:T{",
+      "Cell in column 2, row 3",
+      "T}:T{",
+      "Cell in column 3, row 3",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      ".sp",
+      "Cell in column 1, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 1",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 1",
+      "T}",
+      "T{",
+      ".sp",
+      "Content in a single cell that spans rows 2 and 3",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 2",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 2",
+      "T}",
+      "T{",
+      ".sp",
+      "T}:T{",
+      ".sp",
+      "Cell in column 2, row 3",
+      "T}:T{",
+      ".sp",
+      "Cell in column 3, row 3",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6232,6 +10589,46 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt.",
+      "T{",
+      "Single paragraph on row 1",
+      "T}",
+      "T{",
+      "First paragraph on row 2",
+      ".sp",
+      "Second paragraph on row 2",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt.",
+      "T{",
+      ".sp",
+      "Single paragraph on row 1",
+      "T}",
+      "T{",
+      ".sp",
+      "First paragraph on row 2",
+      ".sp",
+      "Second paragraph on row 2",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6322,6 +10719,69 @@
       "</tbody>",
       "</tgroup>",
       "</informaltable>"
+    ],
+    "manpage": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      "Prefix the {vbar} with {caret} to center content horizontally",
+      "T}:T{",
+      "Prefix the {vbar} with < to align the content to the left horizontally",
+      "T}:T{",
+      "Prefix the {vbar} with > to align the content to the right horizontally",
+      "T}",
+      "T{",
+      "Prefix the {vbar} with a . and {caret} to center the content in the cell vertically",
+      "T}:T{",
+      "Prefix the {vbar} with a . and < to align the content to the top of the cell",
+      "T}:T{",
+      "Prefix the {vbar} with a . and > to align the content to the bottom of the cell",
+      "T}",
+      "T{",
+      "This content spans three columns (3{plus}) and is centered horizontally ({caret}) and vertically (.{caret}) within the cell.",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-release": [
+      ".TS",
+      "allbox tab(:);",
+      "lt lt lt.",
+      "T{",
+      ".sp",
+      "Prefix the {vbar} with {caret} to center content horizontally",
+      "T}:T{",
+      ".sp",
+      "Prefix the {vbar} with < to align the content to the left horizontally",
+      "T}:T{",
+      ".sp",
+      "Prefix the {vbar} with > to align the content to the right horizontally",
+      "T}",
+      "T{",
+      ".sp",
+      "Prefix the {vbar} with a . and {caret} to center the content in the cell vertically",
+      "T}:T{",
+      ".sp",
+      "Prefix the {vbar} with a . and < to align the content to the top of the cell",
+      "T}:T{",
+      ".sp",
+      "Prefix the {vbar} with a . and > to align the content to the bottom of the cell",
+      "T}",
+      "T{",
+      ".sp",
+      "This content spans three columns (3{plus}) and is centered horizontally ({caret}) and vertically (.{caret}) within the cell.",
+      "T}",
+      ".TE",
+      ".sp"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6334,6 +10794,19 @@
     ],
     "docbook": [
       "<simpara><?asciidoc-hr?></simpara>"
+    ],
+    "manpage": [
+      ".sp",
+      ".ce",
+      "\\l'\\n(.lu*25u/100u\\(ap'"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6382,6 +10855,20 @@
       "",
       "</section>",
       "</section>"
+    ],
+    "manpage": [
+      "",
+      ".SH \"THE RAVAGES OF WRITING\"",
+      ".SS \"A Recipe for Potion\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
     ]
   },
   {
@@ -6425,6 +10912,20 @@
       "<title>The Ravages of Writing</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"INTRODUCTION\"",
+      "",
+      ".SH \"THE RAVAGES OF WRITING\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
     ]
   },
   {
@@ -6476,6 +10977,21 @@
       "",
       "</section>",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"INTRODUCTION\"",
+      "",
+      ".SH \"THE RAVAGES OF WRITING\"",
+      ".SS \"A Recipe for Potion\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
     ]
   },
   {
@@ -6519,6 +11035,20 @@
       "<title>The Ravages of Writing</title>",
       "",
       "</section>"
+    ],
+    "manpage": [
+      ".SH \"INTRODUCTION\"",
+      "",
+      ".SH \"THE RAVAGES OF WRITING\"",
+      ""
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: non-conforming name section body"
     ]
   },
   {
@@ -6532,7 +11062,16 @@
     "main": [
       "<!-- toc disabled -->"
     ],
-    "docbook": []
+    "docbook": [],
+    "manpage": [],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 4: name section expected"
+    ]
   },
   {
     "name": "ulist.basic",
@@ -6568,6 +11107,49 @@
       "<simpara>Bill Bryson</simpara>",
       "</listitem>",
       "</itemizedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Edgar Allen Poe",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Sheri S. Tepper",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Bill Bryson",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6607,6 +11189,52 @@
       "<simpara>Bill Bryson</simpara>",
       "</listitem>",
       "</itemizedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Writers",
+      ".br",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Edgar Allen Poe",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Sheri S. Tepper",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Bill Bryson",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6644,6 +11272,49 @@
       "<simpara>Bill Bryson</simpara>",
       "</listitem>",
       "</itemizedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Edgar Allen Poe",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Sheri S. Tepper",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Bill Bryson",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6725,6 +11396,82 @@
       "</itemizedlist>",
       "</listitem>",
       "</itemizedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "level 1",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "level 2",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "level 3",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "level 4",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "level 5",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "level 2",
+      ".RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6793,6 +11540,55 @@
       "<literallayout class=\"monospaced\">$ gem install asciidoctor</literallayout>",
       "</listitem>",
       "</itemizedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "Every list item has at least one paragraph of content,",
+      "which may be wrapped, even using a hanging indent.",
+      ".sp",
+      "Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.",
+      ".sp",
+      "list continuation",
+      ".RS 4",
+      "a plus sign (\\f(CR+\\fP) on a line by itself",
+      ".RE",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "A literal paragraph does not require a list continuation.",
+      ".sp",
+      ".if n .RS 4",
+      ".nf",
+      ".fam C",
+      "$ gem install asciidoctor",
+      ".fam",
+      ".fi",
+      ".if n .RE",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6836,6 +11632,60 @@
       "<simpara>normal list item</simpara>",
       "</listitem>",
       "</itemizedlist>"
+    ],
+    "manpage": [
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "checked",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "also checked",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "not checked",
+      ".RE",
+      ".sp",
+      ".RS 4",
+      ".ie n \\{\\",
+      "\\h'-04'\\(bu\\h'+03'\\c",
+      ".\\}",
+      ".el \\{\\",
+      ".  sp -1",
+      ".  IP \\(bu 2.3",
+      ".\\}",
+      "normal list item",
+      ".RE"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
     ]
   },
   {
@@ -6856,6 +11706,22 @@
       "<literallayout>The fog comes",
       "on little cat feet.</literallayout>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".nf",
+      "The fog comes",
+      "on little cat feet.",
+      ".fi",
+      ".br"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6882,6 +11748,27 @@
       "<literallayout>The fog comes",
       "on little cat feet.</literallayout>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".nf",
+      "The fog comes",
+      "on little cat feet.",
+      ".fi",
+      ".br",
+      ".in +.5i",
+      ".ll -.5i",
+      "\\(em Carl Sandburg",
+      ".in",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6910,6 +11797,27 @@
       "<literallayout>The fog comes",
       "on little cat feet.</literallayout>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".nf",
+      "The fog comes",
+      "on little cat feet.",
+      ".fi",
+      ".br",
+      ".in +.5i",
+      ".ll -.5i",
+      "two lines from the poem Fog \\(em Carl Sandburg",
+      ".in",
+      ".ll"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6933,6 +11841,25 @@
       "<literallayout>The fog comes",
       "on little cat feet.</literallayout>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".B Poetry",
+      ".br",
+      ".sp",
+      ".nf",
+      "The fog comes",
+      "on little cat feet.",
+      ".fi",
+      ".br"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 3: name section expected"
     ]
   },
   {
@@ -6953,6 +11880,22 @@
       "<literallayout>The fog comes",
       "on little cat feet.</literallayout>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".nf",
+      "The fog comes",
+      "on little cat feet.",
+      ".fi",
+      ".br"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -6990,6 +11933,27 @@
       "on silent haunches",
       "and then moves on.</literallayout>",
       "</blockquote>"
+    ],
+    "manpage": [
+      ".sp",
+      ".nf",
+      "The fog comes",
+      "on little cat feet.",
+      "",
+      "It sits looking",
+      "over harbor and city",
+      "on silent haunches",
+      "and then moves on.",
+      ".fi",
+      ".br"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
     ]
   },
   {
@@ -7015,7 +11979,19 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   },
   {
     "name": "video.with-poster",
@@ -7043,7 +12019,19 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   },
   {
     "name": "video.with-dimensions",
@@ -7068,7 +12056,19 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   },
   {
     "name": "video.with-start",
@@ -7093,7 +12093,19 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4&start=10> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   },
   {
     "name": "video.with-end",
@@ -7118,7 +12130,19 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4&end=60> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   },
   {
     "name": "video.with-options",
@@ -7143,7 +12167,19 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   },
   {
     "name": "video.with-title",
@@ -7171,7 +12207,21 @@
       "</mediaobject>",
       "</figure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      ".B Must watch!",
+      ".br",
+      "<video_file.mp4> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 2: name section expected"
+    ]
   },
   {
     "name": "video.with-id-and-role",
@@ -7196,6 +12246,18 @@
       "</mediaobject>",
       "</informalfigure>"
     ],
-    "docbook-release": []
+    "docbook-release": [],
+    "manpage": [
+      ".sp",
+      "<video_file.mp4> (video)"
+    ],
+    "manpage-main-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "manpage-release-log": [
+      "ERROR: <stdin>: line 1: non-conforming manpage title",
+      "ERROR: <stdin>: line 1: name section expected"
+    ]
   }
 ]

@@ -35,7 +35,7 @@ INCLUDED = sorted(os.path.basename(f) for f in glob.glob(os.path.join(corpus, '.
 INCLUDED += ['no.adoc', '../../../x.adoc']
 SELECTED = ['', 'lines=1..3', 'lines=2;4..', 'tag=snippetA', 'tags=**;*', 'tags=*', 'tags=a;!b', 'tag=no',
             'leveloffset=+1', 'indent=2', 'opts=optional', 'depth=1']
-BACKENDS = ['html5', 'docbook5']
+BACKENDS = ['html5', 'docbook5', 'manpage']
 IMAGES = ['circle.svg', 'no.svg', 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=', 'dot.gif', 'http://x.y/a.svg',
           '{no}.png']
 IMAGE_ATTRIBUTES = ['', 'opts=inline', '%interactive', 'Tiger,100,link=self', 'opts=inline,width=10']

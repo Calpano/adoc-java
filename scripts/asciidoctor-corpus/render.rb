@@ -50,5 +50,7 @@ $stdin.each_line do |line|
   rec = JSON.parse line
   html, log = convert rec, base
   docbook, docbook_log = convert rec, base, 'docbook5'
-  $stdout.puts JSON.generate('key' => rec['key'], 'html' => html, 'log' => log, 'docbook' => docbook, 'docbook-log' => docbook_log)
+  manpage, manpage_log = convert rec, base, 'manpage'
+  $stdout.puts JSON.generate('key' => rec['key'], 'html' => html, 'log' => log, 'docbook' => docbook, 'docbook-log' => docbook_log,
+    'manpage' => manpage, 'manpage-log' => manpage_log)
 end

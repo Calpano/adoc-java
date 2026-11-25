@@ -52,11 +52,11 @@ toc::[]
 | That the behaviour is correct -- by construction, nobody knows yet.
 
 | `AsciidoctorCorpusTest`
-| How much of our HTML and DocBook is Asciidoctor's, byte for byte, over the documents of Asciidoctor's own test
+| How much of our HTML, DocBook and man pages are Asciidoctor's, byte for byte, over the documents of Asciidoctor's own test
   suite, against its `main` branch and its latest release. What does not match yet is listed, and the
   list can only get shorter. `scripts/sync-asciidoctor.sh` makes the corpus. That we log what
   Asciidoctor logs on them, in the same order and with the same lines.
-| Extensions, custom converters, templates, server-side highlighters and man pages, which
+| Extensions, custom converters, templates, and server-side highlighters, which
   are left out of the corpus.
 
 | `scripts/asciidoctor-fuzz/fuzz.sh`
