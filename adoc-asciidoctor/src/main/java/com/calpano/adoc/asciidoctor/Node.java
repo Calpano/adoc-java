@@ -528,7 +528,7 @@ abstract class Node {
             }
         }
         if (square && text.contains("[[") || macroish && text.contains("or:")) {
-            text = Rx.gsub(Rx.INLINE_ANCHOR, text, m -> {
+            text = Rx.gsub(document.next ? Rx.INLINE_ANCHOR_NEXT : Rx.INLINE_ANCHOR, text, m -> {
                 if (m.group(1) != null) {
                     return m.group().substring(1);
                 }

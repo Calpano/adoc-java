@@ -19,6 +19,7 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -42,6 +43,11 @@ class AsciidoctorCorpusTest {
 
     /** A directory to write what differs to, for a look at it. */
     private static final String DUMP = System.getProperty("corpus.dump");
+
+    private static final Map<String, Asciidoctor.Version> VERSIONS = Map.of(
+            "main", Asciidoctor.Version.MAIN,
+            "release", Asciidoctor.Version.V2_0,
+            "next", Asciidoctor.Version.NEXT);
 
     private record Case(String key, String source, JsonNode options, String dir, String expected,
             List<String> expectedLog) {}
@@ -176,6 +182,18 @@ class AsciidoctorCorpusTest {
         assertThat(ours).isEqualTo(theirs);
     }
 
+    /** The agreed changes touch few documents; what else they change would be an accident. */
+    @Test
+    void nextDiffersOnlyWhereAgreed() throws IOException {
+        TreeSet<String> different = new TreeSet<>();
+        for (Case c : cases("main")) {
+            if (!convert(c, "next").strip().equals(c.expected().strip())) {
+                different.add(c.key());
+            }
+        }
+        assertThat(different).containsExactlyElementsOf(Files.readAllLines(KNOWN.resolve("next-differs.txt")));
+    }
+
     private static String convert(Case c, String version) {
         return convert(c, version, null);
     }
@@ -211,7 +229,7 @@ class AsciidoctorCorpusTest {
                         backend.isMissingNode() ? null : backend.asText(),
                         Instant.EPOCH,
                         null,
-                        version.equals("main") ? Asciidoctor.Version.MAIN : Asciidoctor.Version.V2_0,
+                        VERSIONS.get(version),
                         log));
     }
 

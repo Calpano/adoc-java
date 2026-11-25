@@ -1,0 +1,55 @@
+= Agreed changes to Asciidoctor
+:toc:
+:url-issues: https://github.com/asciidoctor/asciidoctor/issues
+:url-pulls: https://github.com/asciidoctor/asciidoctor/pull
+
+The profile `asciidoctor-next` is Asciidoctor's `main` branch with changes that its maintainers agreed on in the issue tracker and have not made yet.
+The profiles `asciidoctor` and `asciidoctor-2.0` do not have them.
+
+[[rules]]
+== What gets in
+
+.A change is here when
+* the outcome is known, from the maintainer's comments, a maintainer's pull request, or a plan for 2.1 with the result spelled out; and
+* it is about the document or its HTML, not about an API or the command line.
+
+Votes alone are not enough.
+When Asciidoctor makes a change, its way of doing it replaces ours and the entry goes.
+
+.Looked up on 25 November 2026
+`main` was at d726610b, which is where this starts from.
+
+[[changes]]
+== The changes
+
+link:{url-issues}/1305[#1305]:: A block attribute whose name starts with `data-` is written on the block's outermost tag. The maintainer wants it only in the new HTML converter; it is here because it has the most votes of those whose outcome is clear.
+
+link:{url-issues}/3961[#3961]:: The option `lazy` of an image writes `loading="lazy"`. It is on the `img` only, not on an interactive SVG.
+
+link:{url-issues}/3694[#3694]:: `set` on the icon macro, or `icon-set` on the document, is the class in front of the icon's name, instead of `fa`.
+
+link:{url-issues}/4383[#4383]:: The tooltips of footnotes come from `footnote-tip` and `unresolved-footnoteref-tip`. The pull request says `view-footnote-tip`, and its author leans to the shorter name.
+
+link:{url-issues}/4204[#4204]:: `image-link` on the document is the link of every image that has none, `self` included. Icons are not images here.
+
+link:{url-issues}/989[#989]:: A cell gets the column it is in. A column that a cell above or to the left spans into is not counted again. The issue is about spanned rows; spanned columns are counted the same way.
+
+link:{url-issues}/4295[#4295]:: Footnotes in an AsciiDoc table cell are the document's. References work both ways, and the notes are at the end of the document instead of in the cell. A test of Asciidoctor still says the opposite.
+
+link:{url-issues}/3788[#3788]:: `\]` in the reference text of an inline anchor is a bracket; see also link:{url-pulls}/3792[the pull request].
+
+link:{url-issues}/3412[#3412]:: `tabsize` on the document expands the tabs in literal table cells and literal paragraphs.
+
+link:{url-issues}/4209[#4209]:: `firstname`, `middlename`, `lastname` and `authorinitials`, with or without a number, are kept when the document sets them and gives the author as an attribute.
+
+[[watched]]
+== Not yet
+
+.Nearly settled
+link:{url-issues}/450[#450]:: An index in the HTML. The maintainer's link:{url-pulls}/3160[pull request] is being worked on.
+link:{url-issues}/4905[#4905]:: The section number in a span of its own; see link:{url-pulls}/4906[the pull request].
+link:{url-issues}/1601[#1601]:: `dir` for right-to-left text.
+link:{url-issues}/1687[#1687]:: `hrows` for several header rows.
+link:{url-issues}/1781[#1781]:: `download` on links.
+
+Syntax that is waiting for the AsciiDoc language project, such as `elsifdef` (link:{url-issues}/514[#514]), waits here too.

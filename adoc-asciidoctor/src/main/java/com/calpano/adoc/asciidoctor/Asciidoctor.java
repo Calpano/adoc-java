@@ -16,7 +16,9 @@ public final class Asciidoctor {
         /** Its {@code main} branch, at the commit {@code upstream/asciidoctor} pins. */
         MAIN("2.1.0.alpha.0"),
         /** Its latest release. */
-        V2_0("2.0.26");
+        V2_0("2.0.26"),
+        /** {@link #MAIN} with changes that are agreed on in its issue tracker but not made yet. */
+        NEXT("2.1.0.alpha.0");
 
         private final String number;
 

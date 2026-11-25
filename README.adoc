@@ -72,7 +72,8 @@ $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
 `-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
 locations in the JSON, `--standalone` makes a whole HTML page. `--sanitize` keeps scripts out of the
 HTML, for input you do not trust, and reads no files. `--profile asciidoctor-2.0` writes what
-Asciidoctor's latest release writes rather than its `main` branch, and `--profile eclipse` renders
+Asciidoctor's latest release writes rather than its `main` branch, `--profile asciidoctor-next` adds
+xref:spec/asciidoctor-next.adoc[changes that are agreed on but not made yet], and `--profile eclipse` renders
 what the Eclipse specification describes. What there is to say about the document goes to standard
 error, in Asciidoctor's words; `-q`, `-v` and `--failure-level` work as they do there. Exit status is 0 when the document
 came out, 1 when it could not, 2 when the command line was wrong.
@@ -144,6 +145,7 @@ Next to these, generated ids and the edges of bold, italic and other markup can 
 === What differs on purpose
 
 Only `adoc html` with the default profile or `asciidoctor-2.0` claims to be Asciidoctor.
+`asciidoctor-next` is `main` with xref:spec/asciidoctor-next.adoc[ten changes] its maintainers agreed on and have not made yet.
 `--profile eclipse`, the JSON and the re-emitted source come from another parser, the lossless one, which follows the Eclipse specification and has HTML of its own.
 
 .Where the eclipse profile deliberately does otherwise

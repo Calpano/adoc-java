@@ -9,6 +9,7 @@ MIT-licensed; its notice is in `src/main/resources/META-INF/LICENSE-asciidoctor`
 
 `Asciidoctor.Version` says which Asciidoctor to be: `MAIN`, or `V2_0` for release 2.0.26. What differs
 is asked with `document.v20` where it happens. When a release replaces 2.0.26, that goes.
+`NEXT` is `MAIN` with the changes in xref:../spec/asciidoctor-next.adoc[], asked with `document.next`.
 
 Not ported: extensions, custom converters and templates, highlighters that run on the server, the
 DocBook and man page backends, and reading from the network.

@@ -3,6 +3,7 @@ package com.calpano.adoc.asciidoctor;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -215,6 +216,11 @@ final class Table extends Block {
                     while (text.startsWith("\n")) {
                         text = text.substring(1);
                     }
+                    if (document.next) {
+                        List<String> lines = Str.lines(text);
+                        Parser.adjustIndentation(lines, -1, Str.toInt(document.attributes.get("tabsize")));
+                        text = String.join("\n", lines);
+                    }
                 } else {
                     normal = true;
                     text = text == null ? "" : Str.strip(text);
@@ -277,7 +283,7 @@ final class Table extends Block {
         }
 
         private void catalogAnchor() {
-            Matcher m = text.startsWith("[[") ? Rx.match(Rx.LEADING_INLINE_ANCHOR, text) : null;
+            Matcher m = Rx.leadingAnchor(text, document);
             if (m != null) {
                 Parser.catalogInlineAnchor(m.group(1), m.group(2), this, cursor);
             }
@@ -327,6 +333,9 @@ final class Table extends Block {
         private boolean cellOpen;
         private final List<Integer> activeRowspans = new ArrayList<>(List.of(0));
         private int columnVisits;
+        /** The columns that cells of the rows above reach into, for this row and those below. */
+        private final List<BitSet> taken = new ArrayList<>(List.of(new BitSet()));
+        private int nextColumn;
         private List<Cell> row = new ArrayList<>();
         private int linenum = -1;
         private final Reader.Cursor start;
@@ -439,6 +448,7 @@ final class Table extends Block {
             }
             for (int i = 1; i <= repeat; i++) {
                 Column column;
+                nextColumn = taken.getFirst().nextClearBit(nextColumn);
                 if (colcount == -1) {
                     column = new Column(table, table.columns.size() + i - 1, new Attrs());
                     table.columns.add(column);
@@ -450,7 +460,8 @@ final class Table extends Block {
                         }
                     }
                 } else {
-                    column = row.size() < table.columns.size() ? table.columns.get(row.size()) : null;
+                    int at = table.document.next ? nextColumn : row.size();
+                    column = at < table.columns.size() ? table.columns.get(at) : null;
                 }
                 if (column == null) {
                     // Beyond the last column: the cell is dropped with its row.
@@ -458,15 +469,21 @@ final class Table extends Block {
                 }
                 Cell cell = new Cell(column, text, spec, reader.cursorBeforeMark());
                 reader.mark();
+                int width = cell.colspan == null ? 1 : cell.colspan;
                 if (cell.rowspan != null && cell.rowspan != 1) {
                     for (int r = 1; r < cell.rowspan; r++) {
                         while (activeRowspans.size() <= r) {
                             activeRowspans.add(0);
                         }
-                        activeRowspans.set(r, activeRowspans.get(r) + (cell.colspan == null ? 1 : cell.colspan));
+                        activeRowspans.set(r, activeRowspans.get(r) + width);
+                        while (taken.size() <= r) {
+                            taken.add(new BitSet());
+                        }
+                        taken.get(r).set(nextColumn, nextColumn + width);
                     }
                 }
-                columnVisits += cell.colspan == null ? 1 : cell.colspan;
+                columnVisits += width;
+                nextColumn += width;
                 row.add(cell);
                 int status = colcount == -1
                         ? 0
@@ -497,6 +514,11 @@ final class Table extends Block {
             }
             columnVisits = 0;
             row = new ArrayList<>();
+            nextColumn = 0;
+            taken.removeFirst();
+            if (taken.isEmpty()) {
+                taken.add(new BitSet());
+            }
             activeRowspans.removeFirst();
             if (activeRowspans.isEmpty()) {
                 activeRowspans.add(0);

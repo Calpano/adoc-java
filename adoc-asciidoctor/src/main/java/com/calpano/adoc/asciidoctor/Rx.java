@@ -34,6 +34,7 @@ final class Rx {
             rx("^(" + W + "[" + WORD + "\\-'.]*)(?: +(" + W + "[" + WORD + "\\-'.]*))?(?: +(" + W + "[" + WORD
                     + "\\-'.]*))?(?: +<([^>]+)>)?$");
     static final Pattern AUTHOR_DELIMITER = rx(";(?: |$)");
+    static final Pattern AUTHOR_PART = rx("^(?:firstname|middlename|lastname|authorinitials)(?:_\\d+)?$");
     static final Pattern REVISION_INFO = rx("^(?:[^\\d{]*(.*?),)? *(?!:)(.*?)(?: *(?!^),?: *(.*))?$");
     static final Pattern MANPAGE_TITLE_VOLNUM = rx("^(.+?) *\\( *(.+?) *\\)$");
     static final Pattern MANPAGE_NAME_PURPOSE = rx("^(.+?) +- +(.+)$");
@@ -114,6 +115,21 @@ final class Rx {
                     + ")\\[(?:\\]|(.*?[^\\\\])\\])");
     static final Pattern LEADING_INLINE_ANCHOR = rx("^\\[\\[(" + ID + ")(?:, *(.+?))?\\]\\]");
     static final Pattern INLINE_BIBLIO_ANCHOR = rx("^\\[\\[\\[(" + ID + ")(?:, *(.+?))?\\]\\]\\]");
+    /** The anchors whose reference text may have an escaped bracket at its end. */
+    static final Pattern INLINE_ANCHOR_NEXT =
+            rx("(\\\\)?(?:\\[\\[(" + ID + ")(?:, *(.*?[^\\\\]))? ?\\]\\]|anchor:(" + ID + ")\\[(?:\\]|(.*?[^\\\\])\\]))");
+    static final Pattern INLINE_ANCHOR_SCAN_NEXT =
+            rx("(?:^|[^\\\\\\[])\\[\\[(" + ID + ")(?:, *(.*?[^\\\\]))? ?\\]\\]|(?:^|[^\\\\])anchor:(" + ID
+                    + ")\\[(?:\\]|(.*?[^\\\\])\\])");
+    static final Pattern LEADING_INLINE_ANCHOR_NEXT = rx("^\\[\\[(" + ID + ")(?:, *(.*?[^\\\\]))?\\]\\]");
+
+    /** The anchor a text starts with, or {@code null}. */
+    static Matcher leadingAnchor(String text, Document document) {
+        return text.startsWith("[[")
+                ? match(document.next ? LEADING_INLINE_ANCHOR_NEXT : LEADING_INLINE_ANCHOR, text)
+                : null;
+    }
+
     static final Pattern INLINE_EMAIL =
             rx("([\\\\>:/])?" + W + "(?:&amp;|[" + WORD + "\\-.%+])*@[" + ALNUM + "][" + ALNUM
                     + "_\\-.]*\\.[a-zA-Z]{2,5}\\b");

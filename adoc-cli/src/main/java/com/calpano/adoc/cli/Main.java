@@ -247,6 +247,7 @@ public final class Main {
                   --standalone    a whole HTML page rather than a fragment
                   --profile NAME  for html: asciidoctor, the default, writes what Asciidoctor's main
                                   branch writes, and asciidoctor-2.0 what its latest release does;
+                                  asciidoctor-next adds what is agreed on in its issue tracker;
                                   eclipse renders the document the Eclipse specification describes.
                                   The JSON is always the latter's.
                   --sanitize      no scripts in the HTML, whatever the document says: for input you
@@ -307,14 +308,16 @@ public final class Main {
                     }
                     case "--profile" -> {
                         String name = i + 1 < args.length ? args[++i] : "";
-                        if (!List.of("asciidoctor", "asciidoctor-2.0", "eclipse").contains(name)) {
+                        if (!List.of("asciidoctor", "asciidoctor-2.0", "asciidoctor-next", "eclipse").contains(name)) {
                             throw new IllegalArgumentException(
-                                    "--profile needs asciidoctor, asciidoctor-2.0 or eclipse");
+                                    "--profile needs asciidoctor, asciidoctor-2.0, asciidoctor-next or eclipse");
                         }
                         options.eclipse = name.equals("eclipse");
-                        options.version = name.equals("asciidoctor-2.0")
-                                ? Asciidoctor.Version.V2_0
-                                : Asciidoctor.Version.MAIN;
+                        options.version = switch (name) {
+                            case "asciidoctor-2.0" -> Asciidoctor.Version.V2_0;
+                            case "asciidoctor-next" -> Asciidoctor.Version.NEXT;
+                            default -> Asciidoctor.Version.MAIN;
+                        };
                     }
                     case "-a" -> {
                         if (i + 1 >= args.length) {

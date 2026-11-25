@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 /** Our side of fuzz.sh: {@code Convert DOCUMENTS OUT BASE_DIR}. */
@@ -16,7 +17,7 @@ public class Convert {
         ObjectMapper mapper = new ObjectMapper();
         Path base = Path.of(args[2]).toRealPath();
         ObjectNode out = mapper.createObjectNode();
-        for (Asciidoctor.Version version : Asciidoctor.Version.values()) {
+        for (Asciidoctor.Version version : List.of(Asciidoctor.Version.MAIN, Asciidoctor.Version.V2_0)) {
             ArrayNode results = out.putArray(version == Asciidoctor.Version.MAIN ? "main" : "release");
             for (JsonNode doc : mapper.readTree(Path.of(args[0]).toFile())) {
                 ObjectNode result = results.addObject();

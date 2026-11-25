@@ -56,11 +56,13 @@ final class Document extends Block {
 
     static final class Catalog {
         final Map<String, Node> refs;
-        final List<Footnote> footnotes = new ArrayList<>();
+        final List<Footnote> footnotes;
         final Callouts callouts;
         final Map<String, Boolean> includes;
 
-        Catalog(Catalog parent) {
+        /** @param shareFootnotes whether the footnotes are the parent's, rather than a cell's own */
+        Catalog(Catalog parent, boolean shareFootnotes) {
+            footnotes = shareFootnotes ? parent.footnotes : new ArrayList<>();
             refs = parent == null ? new LinkedHashMap<>() : parent.refs;
             callouts = parent == null ? new Callouts() : parent.callouts;
             includes = parent == null ? new HashMap<>() : parent.includes;
@@ -70,6 +72,8 @@ final class Document extends Block {
     final int safe;
     /** Whether to be Asciidoctor 2.0 rather than its main branch. */
     final boolean v20;
+    /** Whether to have the changes {@code spec/asciidoctor-next.adoc} lists. */
+    final boolean next;
     final Asciidoctor.Options options;
     final Document parentDocument;
     final Paths paths;
@@ -107,11 +111,12 @@ final class Document extends Block {
         this.document = this;
         this.options = options;
         this.v20 = options.version() == Asciidoctor.Version.V2_0;
+        this.next = options.version() == Asciidoctor.Version.NEXT;
         this.parentDocument = parent;
         Attrs attrs = attributes;
         String parentDoctype = null;
         if (parent != null) {
-            catalog = new Catalog(parent.catalog);
+            catalog = new Catalog(parent.catalog, next);
             overrides = new LinkedHashMap<>(parent.overrides);
             overrides.putAll(parent.attributes);
             overrides.remove("compat-mode");
@@ -134,7 +139,7 @@ final class Document extends Block {
             converter = parent.converter;
             syntaxHighlighter = parent.syntaxHighlighter;
         } else {
-            catalog = new Catalog(null);
+            catalog = new Catalog(null, false);
             overrides = new LinkedHashMap<>();
             options.attributes().forEach(this::override);
             safe = options.safe();
@@ -738,7 +743,7 @@ final class Document extends Block {
         attrs.put("backend-" + name, "");
         backend = name;
         attrs.put("backend", name);
-        converter = new Html5Converter("xml".equals(attrs.str("htmlsyntax")), v20);
+        converter = new Html5Converter("xml".equals(attrs.str("htmlsyntax")), v20, next);
         attrs.put("htmlsyntax", "xml".equals(attrs.str("htmlsyntax")) ? "xml" : "html");
         if (init) {
             attrs.orSet("outfilesuffix", ".html");

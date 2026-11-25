@@ -146,9 +146,12 @@ final class Parser {
             if (docAttrs.get("authorinitials") != null) {
                 authors.remove("authorinitials");
             }
+            keepOverrides(authors, document, new Attrs());
             docAttrs.putAll(authors);
         } else if (docAttrs.get("authors") != null) {
-            docAttrs.putAll(processAuthors(docAttrs.str("authors"), true, true));
+            Attrs authors = processAuthors(docAttrs.str("authors"), true, true);
+            keepOverrides(authors, document, new Attrs());
+            docAttrs.putAll(authors);
         } else {
             docAttrs.put("authorcount", 0);
         }
@@ -221,6 +224,7 @@ final class Parser {
         Attrs docAttrs = document.attributes;
         processAttributeEntries(reader, document);
         Attrs implicit = new Attrs();
+        Attrs derived = new Attrs();
         Integer authorCount = null;
         String implicitAuthor = null;
         String implicitInitials = null;
@@ -232,8 +236,9 @@ final class Parser {
             if (authorCount > 0) {
                 for (Map.Entry<String, Object> entry : implicit.entrySet()) {
                     if (!docAttrs.has(entry.getKey())) {
-                        docAttrs.put(entry.getKey(),
-                                document.applySubs(entry.getValue().toString(), Node.HEADER_SUBS));
+                        String value = document.applySubs(entry.getValue().toString(), Node.HEADER_SUBS);
+                        docAttrs.put(entry.getKey(), value);
+                        derived.put(entry.getKey(), value);
                     }
                 }
                 implicitAuthor = docAttrs.str("author");
@@ -316,10 +321,24 @@ final class Parser {
                 docAttrs.put("authorcount", 0);
             }
         } else {
+            keepOverrides(authors, document, derived);
             docAttrs.putAll(authors);
             if (!docAttrs.has("email") && docAttrs.has("email_1")) {
                 docAttrs.put("email", docAttrs.get("email_1"));
             }
+        }
+    }
+
+    /**
+     * Leaves alone what the document says about a part of an author's name.
+     *
+     * @param derived what it only says because of the author line
+     */
+    private static void keepOverrides(Attrs authors, Document document, Attrs derived) {
+        if (document.next) {
+            authors.keySet().removeIf(key -> Rx.matches(Rx.AUTHOR_PART, key)
+                    && document.attributes.has(key)
+                    && !document.attributes.str(key, "").equals(derived.str(key)));
         }
     }
 
@@ -960,7 +979,7 @@ final class Parser {
         Document document = parent.document;
         if (indented && style == null) {
             List<String> lines = readParagraphLines(reader, document.v20, adjacentList != null, textOnly);
-            adjustIndentation(lines, 0, 0);
+            adjustIndentation(lines, 0, document.next ? Str.toInt(document.attributes.get("tabsize")) : 0);
             return textOnly || "dlist".equals(adjacentList)
                     ? new Block(parent, "paragraph", "simple", lines, attributes)
                     : new Block(parent, "literal", "verbatim", lines, attributes);
@@ -1251,7 +1270,8 @@ final class Parser {
     }
 
     static void catalogInlineAnchor(String id, String given, Node node, Reader.Cursor at) {
-        String reftext = given != null && given.contains("{") ? node.document.subAttributes(given, null) : given;
+        String reftext = given != null && node.document.next ? given.replace("\\]", "]") : given;
+        reftext = reftext != null && reftext.contains("{") ? node.document.subAttributes(reftext, null) : reftext;
         if (!node.document.register(id, anchor(node, id, reftext, "ref"))) {
             node.document.log.warn(at, "id assigned to anchor already in use: " + id);
         }
@@ -1261,13 +1281,16 @@ final class Parser {
         if (!text.contains("[[") && !text.contains("or:")) {
             return;
         }
-        Matcher m = Rx.INLINE_ANCHOR_SCAN.matcher(text);
+        Matcher m = (document.next ? Rx.INLINE_ANCHOR_SCAN_NEXT : Rx.INLINE_ANCHOR_SCAN).matcher(text);
         while (m.find()) {
             String id = m.group(1);
             String reftext;
             boolean bracket = false;
             if (id != null) {
                 reftext = m.group(2);
+                if (reftext != null && document.next) {
+                    reftext = reftext.replace("\\]", "]");
+                }
                 // Their code tests the substituted text here and keeps the original.
                 if (reftext != null && reftext.contains("{")) {
                     reftext = document.subAttributes(reftext, null);
@@ -1289,7 +1312,7 @@ final class Parser {
             }
             if (!document.register(id, anchor(block, id, reftext, "ref"))) {
                 // Unescaping a bracket makes Ruby forget where the anchor was.
-                int offset = bracket ? 0 : Str.count(text.substring(0, m.start()), '\n') + (m.group().startsWith("\n") ? 1 : 0);
+                int offset = bracket && !document.next ? 0 : Str.count(text.substring(0, m.start()), '\n') + (m.group().startsWith("\n") ? 1 : 0);
                 document.log.warn(
                         reader.cursorAtMark().advance(offset), "id assigned to anchor already in use: " + id);
             }
@@ -1376,7 +1399,7 @@ final class Parser {
         if (dlist) {
             String text = m.group(1);
             term = new ListBlock.Item(list, text);
-            Matcher anchor = text.startsWith("[[") ? Rx.match(Rx.LEADING_INLINE_ANCHOR, text) : null;
+            Matcher anchor = Rx.leadingAnchor(text, list.document);
             if (anchor != null) {
                 catalogInlineAnchor(anchor.group(1),
                         anchor.group(2) != null ? anchor.group(2) : Str.lstrip(text.substring(anchor.end())), term,
@@ -1402,7 +1425,7 @@ final class Parser {
                             }
                         }
                     } else if (text.startsWith("[[")) {
-                        if ((anchor = Rx.match(Rx.LEADING_INLINE_ANCHOR, text)) != null) {
+                        if ((anchor = Rx.leadingAnchor(text, list.document)) != null) {
                             catalogInlineAnchor(anchor.group(1), anchor.group(2), item, reader.cursor());
                         }
                     } else if (text.startsWith("[ ] ") || text.startsWith("[x] ") || text.startsWith("[*] ")) {
@@ -1441,7 +1464,7 @@ final class Parser {
                     }
                 }
                 item.marker = marker;
-                Matcher anchor = text.startsWith("[[") ? Rx.match(Rx.LEADING_INLINE_ANCHOR, text) : null;
+                Matcher anchor = Rx.leadingAnchor(text, list.document);
                 if (anchor != null) {
                     catalogInlineAnchor(anchor.group(1), anchor.group(2), item, reader.cursor());
                 }

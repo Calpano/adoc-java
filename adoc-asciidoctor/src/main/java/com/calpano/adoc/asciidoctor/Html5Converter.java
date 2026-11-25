@@ -43,15 +43,44 @@ final class Html5Converter {
     private final boolean xml;
     private final String slash;
     private final boolean v20;
+    private final boolean next;
     private boolean resolvingXref;
 
-    Html5Converter(boolean xml, boolean v20) {
+    Html5Converter(boolean xml, boolean v20, boolean next) {
+        this.next = next;
         this.xml = xml;
         this.v20 = v20;
         this.slash = xml ? "/" : "";
     }
 
     String block(Block node) {
+        String html = tag(node);
+        return next && !node.context.equals("pass") && html.startsWith("<") && !html.startsWith("<!")
+                ? withData(node, html)
+                : html;
+    }
+
+    /** Puts the block's {@code data-} attributes at the end of the tag that the block starts with. */
+    private static String withData(Block node, String html) {
+        StringBuilder data = new StringBuilder();
+        node.attributes.forEach((name, value) -> {
+            if (name.startsWith("data-") && !name.endsWith("-option")) {
+                data.append(' ').append(name).append("=\"").append(encode(String.valueOf(value))).append('"');
+            }
+        });
+        if (data.isEmpty()) {
+            return html;
+        }
+        int end = 0;
+        boolean quoted = false;
+        while (quoted || html.charAt(end) != '>') {
+            quoted ^= html.charAt(end) == '"';
+            end++;
+        }
+        return new StringBuilder(html).insert(html.charAt(end - 1) == '/' ? end - 1 : end, data).toString();
+    }
+
+    private String tag(Block node) {
         return switch (node.context) {
             case "paragraph" -> paragraph(node);
             case "section" -> section((Section) node);
@@ -398,7 +427,9 @@ final class Html5Converter {
                     + orEmpty(outline(node, null, null)) + "\n</div>");
         }
         result.add(node.content());
-        footnotes(node, "", result);
+        if (!next || !node.isNested()) {
+            footnotes(node, "", result);
+        }
         return String.join("\n", result);
     }
 
@@ -706,6 +737,10 @@ final class Html5Converter {
         return "<" + tag + id(node) + " class=\"" + classes(node.style, node.role()) + "\">" + node.title() + "</" + tag + ">";
     }
 
+    private String lazy(Node node) {
+        return next && node.option("lazy") ? " loading=\"lazy\"" : "";
+    }
+
     private boolean isSvg(Node node, String target, String src) {
         return node.document.safe < Document.SECURE && (v20
                 ? node.isAttr("format", "svg") || target.contains(".svg")
@@ -721,7 +756,7 @@ final class Html5Converter {
 
     /** The {@code img}, {@code object} or {@code svg} of an image. */
     private String picture(Node node, String target, String src, String alt, String attrs) {
-        String img = "<img src=\"" + src + "\" alt=\"" + encode(alt) + "\"" + attrs + slash + ">";
+        String img = "<img src=\"" + src + "\" alt=\"" + encode(alt) + "\"" + attrs + lazy(node) + slash + ">";
         if (!isSvg(node, target, src)) {
             return img;
         }
@@ -732,7 +767,7 @@ final class Html5Converter {
         if (node.option("interactive")) {
             String fallback = node.hasAttr("fallback")
                     ? "<img src=\"" + node.imageUri(node.attr("fallback", ""), "imagesdir") + "\" alt=\"" + encode(alt) + "\""
-                            + attrs + slash + ">"
+                            + attrs + lazy(node) + slash + ">"
                     : "<span class=\"alt\">" + alt + "</span>";
             return "<object type=\"image/svg+xml\" data=\""
                     + (src == null ? node.imageUri(target, "imagesdir") : src) + "\"" + attrs + ">" + fallback + "</object>";
@@ -740,11 +775,14 @@ final class Html5Converter {
         return img;
     }
 
-    private String linked(Node node, String src, String img) {
-        if (!node.hasAttr("link")) {
+    private String linked(Node node, String src, String img, boolean icon) {
+        String href = node.attr("link");
+        if (href == null && next && !icon) {
+            href = node.document.attr("image-link");
+        }
+        if (href == null || href.isEmpty() && !node.hasAttr("link")) {
             return img;
         }
-        String href = node.attr("link", "");
         href = !v20 && href.equals("self") ? src : href;
         return href == null ? img : "<a class=\"image\" href=\"" + href + "\"" + linkConstraints(node) + ">" + img + "</a>";
     }
@@ -794,7 +832,7 @@ final class Html5Converter {
         String target = node.attr("target", "");
         String src = source(node, target);
         String img = picture(node, target, src, node.alt(), attribute(node, "width") + attribute(node, "height"));
-        img = linked(node, src, img);
+        img = linked(node, src, img, false);
         return "<div" + id(node) + " class=\"" + classes(
                         "imageblock",
                         node.hasAttr("float") ? node.attr("float", "") : null,
@@ -1188,21 +1226,24 @@ final class Html5Converter {
                 : (guard == null ? "" : guard) + "<b class=\"conum\">(" + node.text + ")</b>";
     }
 
-    private static String footnote(Inline node) {
+    private String footnote(Inline node) {
+        String tip = next ? node.document.attr("footnote-tip", "View footnote.") : "View footnote.";
+        String unresolved = "Unresolved footnote reference.";
+        unresolved = next ? node.document.attr("unresolved-footnoteref-tip", unresolved) : unresolved;
         String index = node.attr("index");
         boolean xref = "xref".equals(node.type);
         if (index == null) {
             return xref
-                    ? "<sup class=\"footnoteref red\" title=\"Unresolved footnote reference.\">[" + node.text + "]</sup>"
+                    ? "<sup class=\"footnoteref red\" title=\"" + unresolved + "\">[" + node.text + "]</sup>"
                     : "";
         }
         if (xref) {
             return "<sup class=\"footnoteref\">[<a class=\"footnote\" href=\"#_footnotedef_" + index
-                    + "\" title=\"View footnote.\">" + index + "</a>]</sup>";
+                    + "\" title=\"" + tip + "\">" + index + "</a>]</sup>";
         }
         return "<sup class=\"footnote\"" + (node.id == null ? "" : " id=\"_footnote_" + node.id + "\"")
                 + ">[<a id=\"_footnoteref_" + index + "\" class=\"footnote\" href=\"#_footnotedef_" + index
-                + "\" title=\"View footnote.\">" + index + "</a>]</sup>";
+                + "\" title=\"" + tip + "\">" + index + "</a>]</sup>";
     }
 
     private String inlineImage(Inline node) {
@@ -1213,7 +1254,8 @@ final class Html5Converter {
         if ("icon".equals(node.type)) {
             String icons = node.document.attr("icons");
             if ("font".equals(icons)) {
-                img = "<i class=\"fa fa-" + target + (node.hasAttr("size") ? " fa-" + node.attr("size", "") : "")
+                String set = next ? node.attr("set", "fa", "icon-set") : "fa";
+                img = "<i class=\"" + set + " fa-" + target + (node.hasAttr("size") ? " fa-" + node.attr("size", "") : "")
                         + (node.hasAttr("flip")
                                 ? " fa-flip-" + node.attr("flip", "")
                                 : node.hasAttr("rotate") ? " fa-rotate-" + node.attr("rotate", "") : "")
@@ -1228,7 +1270,7 @@ final class Html5Converter {
             src = source(node, target);
             img = picture(node, target, src, node.alt(), size);
         }
-        img = linked(node, src, img);
+        img = linked(node, src, img, "icon".equals(node.type));
         return "<span" + id(node) + " class=\""
                 + classes(node.type, node.hasAttr("float") ? node.attr("float", "") : null, node.role()) + "\">" + img
                 + "</span>";
