@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,844 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,845 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -66,12 +66,15 @@ $ mvn -q -pl adoc-cli -am package
 $ java -jar adoc-cli/target/adoc-all.jar html doc.adoc      # render
 $ java -jar adoc-cli/target/adoc-all.jar docbook doc.adoc   # DocBook 5
 $ java -jar adoc-cli/target/adoc-all.jar man cmd.adoc       # a man page
+$ java -jar adoc-cli/target/adoc-all.jar portable-text doc.adoc        # Portable Text, as JSON
+$ java -jar adoc-cli/target/adoc-all.jar from-portable-text doc.json   # and back to AsciiDoc
 $ java -jar adoc-cli/target/adoc-all.jar json doc.adoc      # the ASG
 $ java -jar adoc-cli/target/adoc-all.jar adoc doc.adoc      # re-emit, byte for byte
 $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
 ----
 
 `-o FILE` writes there. `-r asciidoctor-diagram` draws the PlantUML, Salt and Graphviz diagrams of the document.
+With `portable-text`, `--stored doc.json` keeps the keys of the Portable Text that the AsciiDoc was written from.
 `-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
 locations in the JSON, `--standalone` makes a whole HTML page. `--sanitize` keeps scripts out of the
 HTML, for input you do not trust, and reads no files. `--profile asciidoctor-2.0` writes what

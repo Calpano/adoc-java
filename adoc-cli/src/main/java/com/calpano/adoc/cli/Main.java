@@ -14,6 +14,11 @@ import com.calpano.adoc.model.Document;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.IncludeResolver;
 import com.calpano.adoc.parser.Processor;
+import com.calpano.adoc.portabletext.AdocEdit;
+import com.calpano.adoc.portabletext.AdocToPortableText;
+import com.calpano.adoc.portabletext.PortableTextToAdoc;
+import com.calpano.portabletext.Node;
+import com.calpano.portabletext.PortableText;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -35,8 +40,7 @@ import java.util.ServiceLoader;
  * The command line.
  *
  * <p>Everything this project does was reachable only from Java or from the TCK harness, which made
- * it hard to look at and impossible to use in a pipeline. The three things it does are the three
- * commands:
+ * it hard to look at and impossible to use in a pipeline. What it does are the commands:
  *
  * <pre>
  *   adoc adoc  FILE   re-emit the source            (byte for byte, unless --process)
@@ -44,6 +48,8 @@ import java.util.ServiceLoader;
  *   adoc html  FILE   render to HTML
  *   adoc docbook FILE convert to DocBook 5
  *   adoc man   FILE   convert to a man page
+ *   adoc portable-text      FILE   convert to Portable Text, as JSON
+ *   adoc from-portable-text FILE   convert Portable Text to AsciiDoc
  * </pre>
  *
  * <p>Reading from {@code -} is reading standard input, so it composes. Exit status is 0 when the
@@ -67,7 +73,7 @@ public final class Main {
             return args.length == 0 ? 2 : 0;
         }
         String command = args[0];
-        if (!List.of("adoc", "json", "html", "docbook", "man").contains(command)) {
+        if (!List.of("adoc", "json", "html", "docbook", "man", "portable-text", "from-portable-text").contains(command)) {
             err.println("unknown command: " + command);
             usage(err);
             return 2;
@@ -85,13 +91,22 @@ public final class Main {
             return 2;
         }
 
-        boolean other = List.of("docbook", "man").contains(command);
+        boolean portableText = command.endsWith("portable-text");
+        boolean other = portableText || List.of("docbook", "man").contains(command);
+        if (options.stored != null && !command.equals("portable-text")) {
+            err.println("--stored goes with portable-text");
+            return 2;
+        }
+        if ("-".equals(options.file) && "-".equals(options.stored)) {
+            err.println("only one of the files can be standard input");
+            return 2;
+        }
         if (other) {
             if (options.eclipse || options.sanitize) {
                 err.println(command + " does not go with --profile eclipse or --sanitize");
                 return 2;
             }
-            options.backend = command.equals("man") ? "manpage" : "docbook5";
+            options.backend = portableText ? null : command.equals("man") ? "manpage" : "docbook5";
         }
         boolean asciidoctor = other || "html".equals(command) && !options.eclipse;
         String source;
@@ -110,7 +125,11 @@ public final class Main {
         }
 
         if (asciidoctor) {
-            return asciidoctor(source, options, out, err);
+            return written(options, out, err, switch (command) {
+                case "portable-text" -> () -> portableText(source, options, err);
+                case "from-portable-text" -> () -> fromPortableText(source, options, err);
+                default -> () -> asciidoctor(source, options, err);
+            });
         }
         Document parsed = Asciidoc.parse(source, "-".equals(options.file) ? "<stdin>" : options.file);
         // `adoc` writes the document as parsed, because that is the one that round-trips; the
@@ -173,15 +192,20 @@ public final class Main {
         return new Processor.Options(options.attributes, resolver);
     }
 
-    /** What Asciidoctor would print. Its command line trusts the document, and so does this one. */
-    private static int asciidoctor(String source, Options options, PrintStream out, PrintStream err) {
+    @FunctionalInterface
+    private interface Conversion {
+        String convert() throws IOException;
+    }
+
+    /** Writes what a conversion gives to where it belongs. */
+    private static int written(Options options, PrintStream out, PrintStream err, Conversion conversion) {
         try {
-            String html = asciidoctor(source, options, err);
+            String text = conversion.convert();
             if (options.output == null) {
-                out.print(html.endsWith("\n") ? html : html + "\n");
+                out.print(text.endsWith("\n") ? text : text + "\n");
             } else {
                 Files.createDirectories(options.output.toAbsolutePath().getParent());
-                Files.writeString(options.output, html);
+                Files.writeString(options.output, text);
             }
         } catch (IOException | RuntimeException failed) {
             err.println("failed: " + failed);
@@ -190,7 +214,48 @@ public final class Main {
         return options.failed ? 1 : 0;
     }
 
+    private static String portableText(String source, Options options, PrintStream err) throws IOException {
+        AdocToPortableText.Options reading = AdocToPortableText.Options.defaults()
+                .withAsciidoctor(asciidoctorOptions(options, new Extensions(), err))
+                .withDegradations(report -> report(options, Severity.WARN, report.message(), err));
+        List<Node> nodes;
+        if (options.stored == null) {
+            nodes = AdocToPortableText.convert(source, reading);
+        } else {
+            String stored = new String("-".equals(options.stored)
+                    ? System.in.readAllBytes() : Files.readAllBytes(Path.of(options.stored)), StandardCharsets.UTF_8);
+            nodes = AdocEdit.apply(PortableText.parse(stored), source, AdocEdit.Options.defaults()
+                    .withReading(reading)
+                    .withReconciliation(report -> {
+                        if (!report.matched()) {
+                            report(options, Severity.WARN, "all keys are new: what is stored is not read back as it is", err);
+                        }
+                        report.hiddenLosses().forEach(it ->
+                                report(options, Severity.WARN, "gone from what is stored: " + it.message(), err));
+                    }));
+        }
+        return options.compact ? PortableText.write(nodes) : PortableText.writePretty(nodes);
+    }
+
+    private static String fromPortableText(String source, Options options, PrintStream err) {
+        return PortableTextToAdoc.convert(PortableText.parse(source), PortableTextToAdoc.Options.defaults()
+                .withDegradations(report -> report(options, Severity.WARN, report.message(), err)));
+    }
+
+    /** What Asciidoctor would print. */
     private static String asciidoctor(String source, Options options, PrintStream err) throws IOException {
+        Extensions extensions = new Extensions();
+        new TextMate().register(extensions);
+        String html = Asciidoctor.convert(source, asciidoctorOptions(options, extensions, err));
+        if (options.sanitize) {
+            html = options.standalone ? sanitizedPage(html) : HtmlSanitizer.sanitize(html);
+        }
+        return html;
+    }
+
+    /** Asciidoctor's command line trusts the document, and so does this one. */
+    private static Asciidoctor.Options asciidoctorOptions(Options options, Extensions extensions, PrintStream err)
+            throws IOException {
         Map<String, Object> attributes = new LinkedHashMap<>(options.attributes);
         Path dir = null;
         Instant modified = null;
@@ -210,8 +275,6 @@ public final class Main {
             attributes.put("outfile", output.toString());
             attributes.put("outdir", output.getParent().toString());
         }
-        Extensions extensions = new Extensions();
-        new TextMate().register(extensions);
         for (String name : options.required) {
             ServiceLoader.load(Extensions.Provider.class).stream()
                     .map(ServiceLoader.Provider::get)
@@ -220,7 +283,7 @@ public final class Main {
                     .orElseThrow(() -> new IllegalArgumentException("there is no extension called " + name))
                     .register(extensions);
         }
-        Asciidoctor.Options how = Asciidoctor.Options.defaults()
+        return Asciidoctor.Options.defaults()
                 .withAttributes(attributes)
                 .withBaseDir(dir)
                 .withModified(modified)
@@ -232,11 +295,6 @@ public final class Main {
                 .withSafe(options.noIncludes || options.sanitize
                         ? Asciidoctor.SafeMode.SECURE
                         : Asciidoctor.SafeMode.UNSAFE);
-        String html = Asciidoctor.convert(source, how);
-        if (options.sanitize) {
-            html = options.standalone ? sanitizedPage(html) : HtmlSanitizer.sanitize(html);
-        }
-        return html;
     }
 
     /** The page's title and the sanitized inside of its body; nothing else of its head is kept. */
@@ -264,13 +322,17 @@ public final class Main {
 
     private static void usage(PrintStream to) {
         to.println("""
-                adoc — AsciiDoc in, AsciiDoc, JSON or HTML out
+                adoc — AsciiDoc in, AsciiDoc, JSON, HTML or other formats out
 
                   adoc adoc FILE    re-emit the source, byte for byte
                   adoc json FILE    project to the ASG as JSON
                   adoc html FILE    render to HTML
                   adoc docbook FILE convert to DocBook 5, as Asciidoctor does
                   adoc man FILE     convert to a man page; with --standalone, to be read by man
+                  adoc portable-text FILE
+                                    convert to Portable Text, as JSON
+                  adoc from-portable-text FILE
+                                    convert Portable Text to AsciiDoc
 
                 FILE may be - to read standard input.
 
@@ -282,6 +344,8 @@ public final class Main {
                   --no-includes   refuse every include:: instead of reading it
                   --locations     include source locations in the JSON
                   --compact       JSON on one line
+                  --stored FILE   for portable-text: the Portable Text that the AsciiDoc was written
+                                  from before it was edited. What is still there keeps its keys.
                   --standalone    a whole HTML page rather than a fragment
                   --profile NAME  for html: asciidoctor, the default, writes what Asciidoctor's main
                                   branch writes, and asciidoctor-2.0 what its latest release does;
@@ -316,6 +380,7 @@ public final class Main {
         private boolean sanitize;
         private boolean eclipse;
         private Path output;
+        private String stored;
         private String backend;
         private final List<String> required = new ArrayList<>();
         /** The least severe message to show, or {@code null} for none. */
@@ -338,6 +403,12 @@ public final class Main {
                     case "--compact" -> options.compact = true;
                     case "--standalone" -> options.standalone = true;
                     case "--sanitize" -> options.sanitize = true;
+                    case "--stored" -> {
+                        if (i + 1 >= args.length) {
+                            throw new IllegalArgumentException("--stored needs a file");
+                        }
+                        options.stored = args[++i];
+                    }
                     case "-o" -> {
                         if (i + 1 >= args.length) {
                             throw new IllegalArgumentException("-o needs a file");

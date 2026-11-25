@@ -42,6 +42,36 @@ class CliTest {
     }
 
     @Test
+    @DisplayName("portable-text and back, and an edit that keeps keys")
+    void portableText(@TempDir Path dir) throws IOException {
+        Files.writeString(dir.resolve("part.adoc"), "included *line*\n", StandardCharsets.UTF_8);
+        Path file = write(dir, "= T\nJane Doe\n\ninclude::part.adoc[]\n");
+        Run json = run("portable-text", "--compact", file.toString());
+        assertThat(json.status).isZero();
+        assertThat(json.out).startsWith("[{\"_type\":\"block\",").contains("\"text\":\"included \"").endsWith("]\n");
+        assertThat(json.err).isEqualTo("AsciiDoc could not be converted without loss:\n"
+                + "- Dropped the author of the document: Portable Text has no header (\"Jane Doe\")\n");
+        assertThat(run("portable-text", "--no-includes", "-q", file.toString()).out).doesNotContain("included");
+        assertThat(run("portable-text", "--failure-level", "WARN", file.toString()).status).isOne();
+
+        Path stored = dir.resolve("stored.json");
+        Files.writeString(stored, json.out);
+        Path page = dir.resolve("page.adoc");
+        assertThat(run("from-portable-text", stored.toString(), "-o", page.toString()).status).isZero();
+        assertThat(Files.readString(page)).isEqualTo("= T\n\nincluded *line*");
+        Files.writeString(page, "= T\n\nincluded *word*\n");
+        assertThat(run("portable-text", "--compact", page.toString(), "--stored", stored.toString()).out)
+                .isEqualTo(json.out.replace("\"line\"", "\"word\""));
+
+        Path wrong = dir.resolve("wrong.json");
+        Files.writeString(wrong, "[{\"x\":1}]");
+        assertThat(run("from-portable-text", wrong.toString()).status).isOne();
+        assertThat(run("portable-text", page.toString(), "--stored", wrong.toString()).status).isOne();
+        assertThat(run("html", page.toString(), "--stored", stored.toString()).status).isEqualTo(2);
+        assertThat(run("portable-text", "--sanitize", page.toString()).status).isEqualTo(2);
+    }
+
+    @Test
     @DisplayName("--process flattens includes; attribute references are still written as they were")
     void processFlattensIncludes(@TempDir Path dir) throws IOException {
         Files.writeString(dir.resolve("part.adoc"), "included line\n", StandardCharsets.UTF_8);
