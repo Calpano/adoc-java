@@ -1,4 +1,5 @@
 = Eclipse projects and governance
+:toc:
 :url-wg-charter: https://www.eclipse.org/org/working-groups/asciidoc/charter/
 :url-tlp: https://projects.eclipse.org/projects/asciidoc
 :url-lang-pmi: https://projects.eclipse.org/projects/asciidoc.asciidoc-lang
@@ -10,7 +11,7 @@
 
 == The shape of it
 
-[source]
+[source,text]
 ----
 AsciiDoc Working Group  (eclipse-wg/asciidoc-wg)   <- funding, charter, asciidoc.org
 └── AsciiDoc Top-Level Project  (asciidoc)          <- projects.eclipse.org/projects/asciidoc

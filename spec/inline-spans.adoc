@@ -16,7 +16,7 @@ Both are unconstrained-only: a single `~` or `^` pair matches anywhere, as in `H
 `asg-ext.schema.json` adds the two values to the existing enum rather than defining a new node,
 through `x-enum-extensions`:
 
-[source,json]
+[source,json5]
 ----
 "x-enum-extensions": {
   "inlineSpan": { "variant": ["subscript", "superscript"] }

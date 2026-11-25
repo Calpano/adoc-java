@@ -23,7 +23,7 @@ cells:: The content, plus the span and the alignment that override the column's.
 The shape follows the normative schema's idiom rather than Asciidoctor's object graph: rows are
 nodes with a `variant`, the way a list has one, instead of three separate arrays.
 
-[source,json]
+[source,json5]
 ----
 {
   "name": "table", "type": "block", "form": "delimited", "delimiter": "|===",

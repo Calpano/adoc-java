@@ -9,7 +9,7 @@ toc::[]
 
 == How the TCK works
 
-[source]
+[source,text]
 ----
                         (Node.js, >= 20)
   TCK harness  --spawn--> our adapter (a CLI process)
@@ -25,7 +25,7 @@ JSON request object to its stdin, and reads the ASG JSON from its stdout.
 
 === The adapter request
 
-[source,json]
+[source,json5]
 ----
 { "contents": "= Title\n\nA paragraph.\n", "path": "…/foo-input.adoc", "type": "block" }
 ----
@@ -58,7 +58,7 @@ arguments. Expect this to change.
 
 *[verified]* Each test case is a *pair of files* in a category directory:
 
-[source]
+[source,text]
 ----
 tests/
 ├── block/

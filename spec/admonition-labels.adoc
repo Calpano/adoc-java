@@ -1,4 +1,5 @@
 = Admonition labels
+:toc:
 
 `NOTE: text` makes a paragraph an admonition. The draft schema only has a shape for the delimited
 form, so the graph keeps the paragraph with its label, and the HTML converter reads it. Here is

@@ -1,4 +1,5 @@
 = adoc-asciidoctor
+:toc:
 
 A Java port of Asciidoctor's reader, parser, substitutions and HTML 5 converter. It follows the Ruby
 code closely, class by class, because the goal is the same HTML down to the byte, and Asciidoctor's

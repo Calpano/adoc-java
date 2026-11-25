@@ -19,7 +19,7 @@ The xref:asg.adoc[ASG] is a *resolved, semantic* graph. It is deliberately lossy
 
 So the ASG cannot be our editing model. It is a *projection* of it:
 
-[source]
+[source,text]
 ----
                     ┌─ generate() ──────────► .adoc  (lossless)
 source .adoc ──parse──► DocumentModel ──┤

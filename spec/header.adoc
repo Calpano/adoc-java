@@ -1,4 +1,5 @@
 = The author and revision lines
+:toc:
 
 The draft schema has an `author` node and the language documentation describes the author line,
 but the specification does not say how a line is told apart from a paragraph, or taken apart.

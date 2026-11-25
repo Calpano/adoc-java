@@ -1,4 +1,5 @@
 = Where a cross reference goes
+:toc:
 
 The specification has no rule for which targets are in this document and which are in another
 one. Here is what Asciidoctor 2.0.26 does, checked by `AsciidoctorDiffTest`.

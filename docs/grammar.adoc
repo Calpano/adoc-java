@@ -1,4 +1,5 @@
 = The PEG grammar
+:toc:
 :url-lab: https://github.com/opendevise/asciidoc-parsing-lab
 :url-peggy: https://peggyjs.org/documentation.html
 
@@ -41,7 +42,7 @@ folded together.
 Useful as a checklist of what the grammar currently covers.
 
 .`asciidoc-block.pegjs`
-[source]
+[source,text]
 ----
 document header doctitle author_info_line author_info_item author_name
 attribute_entry attribute_name attribute_value body compound_block_contents
@@ -57,7 +58,7 @@ eol offset
 ----
 
 .`asciidoc-inline.pegjs`
-[source]
+[source,text]
 ----
 root node span code emphasis strong open macro
 unconstrained_{code,emphasis,strong,open}[_other]
@@ -69,7 +70,7 @@ colon space any offset
 ----
 
 .`asciidoc-attrlist.pegjs`
-[source]
+[source,text]
 ----
 block_attrlist block_attrlist_with_shorthands block_shorthand_attrs
 block_anchor block_style block_shorthand_attr block_attrs block_attr
@@ -78,7 +79,7 @@ double_quoted_attr_val single_quoted_attr_val unquoted_attr_val offset
 ----
 
 .`asciidoc-preprocessor.pegjs`
-[source]
+[source,text]
 ----
 document body block heading listing listing_delimiter_line literal
 literal_delimiter_line example example_delimiter_line sidebar

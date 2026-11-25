@@ -1,4 +1,5 @@
 = Specification status and roadmap
+:toc:
 :url-outline: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/blob/main/spec/outline.adoc
 :url-release-plan: https://gitlab.eclipse.org/eclipse/asciidoc-lang/asciidoc-lang/-/blob/main/process/release-plan.adoc
 :url-kickoff: https://www.eclipse.org/lists/asciidoc-lang-dev/msg00001.html
@@ -91,7 +92,7 @@ recovery and source locations under our control, which the ASG demands.
 
 *[inferred from the ASG and TCK evidence]* The pipeline the spec implies:
 
-[source]
+[source,text]
 ----
 source text
   -> preprocessor   (include::, ifdef/ifndef/ifeval, line-level)

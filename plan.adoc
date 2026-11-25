@@ -44,7 +44,7 @@ compatibility.
 
 One model, three exits.
 
-[source]
+[source,text]
 ----
                            ┌── generate() ─────────────────────────► .adoc  (lossless, splicing)
                            │
@@ -173,7 +173,7 @@ Mirrors the four grammars of the
 xref:docs/grammar.adoc[AsciiDoc Parsing Lab], because that split is a real
 design decision and not an accident:
 
-[source]
+[source,text]
 ----
   source text  ──►  LineEndings.normalise()   (CRLF -> LF; dominant ending recorded)
       │
