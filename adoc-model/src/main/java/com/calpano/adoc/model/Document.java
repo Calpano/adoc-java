@@ -43,6 +43,15 @@ public record Document(
         return Optional.empty();
     }
 
+    /** The authors the header's author line names; empty when it has none. */
+    public List<Author> authors() {
+        return blocks.stream()
+                .filter(Block.AuthorLine.class::isInstance)
+                .map(block -> ((Block.AuthorLine) block).authors())
+                .findFirst()
+                .orElse(List.of());
+    }
+
     /** Attribute entries that appear before the first content block. */
     public List<Block.AttributeEntry> headerAttributes() {
         List<Block.AttributeEntry> found = new java.util.ArrayList<>();
@@ -51,6 +60,8 @@ public record Document(
             switch (block) {
                 case Block.AttributeEntry entry -> found.add(entry);
                 case Block.LineComment ignored -> {}
+                case Block.AuthorLine ignored -> {}
+                case Block.RevisionLine ignored -> {}
                 case Block.Heading heading -> {
                     if (heading.level() != 0 || seenTitle) {
                         return List.copyOf(found);

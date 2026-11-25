@@ -1,0 +1,45 @@
+= The author and revision lines
+
+The draft schema has an `author` node and the language documentation describes the author line,
+but the specification does not say how a line is told apart from a paragraph, or taken apart.
+Here is what Asciidoctor 2.0.26 does, checked by `AsciidoctorDiffTest`.
+
+[#where]
+== Where they stand
+
+The author line is the first line below the document title that is not an attribute entry, a
+comment or a conditional. The revision line is the next such line below the author line. A blank
+line ends the header, so neither can follow one. Any text qualifies: a sentence right below the
+title *is* the author.
+
+Only the document's own header has them. An included file that does not start the document, and an
+`a|` table cell, have none.
+
+[#author]
+== Reading the author line
+
+Authors are separated by `;` and a space. Each is one to three names, and an address in angle
+brackets; an underscore stands for a space inside a name. Anything else is the author's name as a
+whole. The line sets `author`, `firstname`, `middlename`, `lastname`, `authorinitials`, `email`,
+`authors` and `authorcount`, and the same names with `_1`, `_2`, … when there are several authors --
+each unless it was set before.
+
+[#revision]
+== Reading the revision line
+
+`number, date: remark`. What precedes the first digit of the number is dropped. A line without a
+comma is a date, unless it starts with `v`. It sets `revnumber`, `revdate` and `revremark`.
+
+[#differences]
+== Where we differ
+
+A line that starts another block::
+Asciidoctor takes `* item`, `== Section` or `image::a.png[]` right below the title for an author's
+name. We read the block, because a name is never spelled like that and a lost section is worse. A
+single initial, `J. Doe`, is an author for us too.
+
+An `author` entry below the author line::
+It changes `\{author}`, as in Asciidoctor, but not the byline or the parts of the name.
+
+An include in the header::
+Below an `include::` the header is over, because the parser does not know what the file holds.

@@ -1,0 +1,12 @@
+= Admonition labels
+
+`NOTE: text` makes a paragraph an admonition. The draft schema only has a shape for the delimited
+form, so the graph keeps the paragraph with its label, and the HTML converter reads it. Here is
+what Asciidoctor 2.0.26 does, checked by `AsciidoctorDiffTest`.
+
+The label is one of the five words in upper case, a colon, and spaces or tabs, followed by text on
+the same line. It counts only at the start of a paragraph -- not in a list item, an indented line or
+a table cell that is not `a|`.
+
+A style that says what the paragraph is wins, and the label is then text: `[TIP]` above `NOTE: x`
+is a tip that reads "NOTE: x". A style Asciidoctor does not know is no such style.

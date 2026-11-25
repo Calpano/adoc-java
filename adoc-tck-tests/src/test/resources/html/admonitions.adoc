@@ -15,3 +15,6 @@ Read this.
 
 [CAUTION]
 And this.
+
+NOTE: A label makes one too,
+over two lines.

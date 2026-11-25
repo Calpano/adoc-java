@@ -40,9 +40,21 @@ public final class BlockParser {
     }
 
     public static Document parse(String raw, String origin) {
+        return parse(raw, origin, true);
+    }
+
+    /**
+     * Parses text that goes into the middle of a document: an include below the header, a table
+     * cell. It has no header of its own, so a line below a level-0 title is not an author.
+     */
+    static Document parseBody(String raw, String origin) {
+        return parse(raw, origin, false);
+    }
+
+    private static Document parse(String raw, String origin, boolean withHeader) {
         Source source = Source.of(raw, origin);
         BlockParser parser = new BlockParser(source);
-        Blocks blocks = parser.parseBlocks(null);
+        Blocks blocks = withHeader ? parser.parseDocument() : parser.parseBlocks(null);
         Document document =
                 new Document(blocks.blocks(), blocks.trailingGap(), source.endsWithNewline(), source);
         return InlinePass.apply(document);
@@ -68,6 +80,87 @@ public final class BlockParser {
             }
             blocks.add(parseBlock(consumeMeta(gap)));
         }
+    }
+
+    /** Where in the document header the parser is. */
+    private enum Header {
+        /** Only attribute entries, comments and conditionals so far. */
+        BEFORE_TITLE,
+        /** Right below the title: the next line may be the author line. */
+        AFTER_TITLE,
+        /** Right below the author line: the next line may be the revision line. */
+        AFTER_AUTHOR,
+        OVER
+    }
+
+    /** All blocks of a document, with the author and revision lines of its header recognised. */
+    private Blocks parseDocument() {
+        List<Block> blocks = new ArrayList<>();
+        Header header = Header.BEFORE_TITLE;
+        while (true) {
+            String gap = reader.consumeBlankLines();
+            if (reader.atEnd()) {
+                return new Blocks(blocks, gap);
+            }
+            if (header != Header.BEFORE_TITLE && !gap.isEmpty()) {
+                header = Header.OVER; // a blank line ends the header
+            }
+            Block line = headerLine(header, gap);
+            Block block = line == null ? parseBlock(consumeMeta(gap)) : line;
+            header = after(header, block);
+            blocks.add(block);
+        }
+    }
+
+    private static Header after(Header header, Block block) {
+        return switch (block) {
+            case Block.AuthorLine ignored -> Header.AFTER_AUTHOR;
+            case Block.Heading title
+                    when header == Header.BEFORE_TITLE
+                            && title.level() == 0
+                            && !title.isDiscrete() -> Header.AFTER_TITLE;
+            default -> staysInHeader(block) ? header : Header.OVER;
+        };
+    }
+
+    /** The author or revision line the reader stands at, consumed, or {@code null}. */
+    private Block headerLine(Header header, String gap) {
+        if (header != Header.AFTER_TITLE && header != Header.AFTER_AUTHOR) {
+            return null;
+        }
+        Line line = reader.peek();
+        SourceSpan span = new SourceSpan(line.start(), line.end());
+        if (header == Header.AFTER_TITLE
+                && (startsParagraph(line) || HeaderLines.looksLikeAuthor(line.text()))) {
+            reader.next();
+            return new Block.AuthorLine(
+                    BlockMeta.gap(gap), line.text(), HeaderLines.authors(line.text()), span);
+        }
+        if (header == Header.AFTER_AUTHOR && startsParagraph(line)) {
+            Block.RevisionLine revision =
+                    HeaderLines.revision(BlockMeta.gap(gap), line.text(), span);
+            if (revision != null) {
+                reader.next();
+            }
+            return revision;
+        }
+        return null;
+    }
+
+    /** Attribute entries, comments and conditionals may stand anywhere in the header. */
+    private static boolean staysInHeader(Block block) {
+        return switch (block) {
+            case Block.AttributeEntry ignored -> true;
+            case Block.LineComment ignored -> true;
+            case Block.Delimited delimited -> delimited.kind() == DelimiterKind.COMMENT;
+            case Block.Macro macro ->
+                    List.of("ifdef", "ifndef", "ifeval", "endif").contains(macro.name());
+            default -> false;
+        };
+    }
+
+    private boolean startsParagraph(Line line) {
+        return !interruptsParagraph(line) && !startsIndented(line) && metaLine(line) == null;
     }
 
     /**

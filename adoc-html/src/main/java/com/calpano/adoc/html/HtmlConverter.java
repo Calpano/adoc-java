@@ -2,6 +2,7 @@ package com.calpano.adoc.html;
 
 import com.calpano.adoc.model.Attachment;
 import com.calpano.adoc.model.AttrList;
+import com.calpano.adoc.model.Author;
 import com.calpano.adoc.model.Block;
 import com.calpano.adoc.model.TableStructure;
 import com.calpano.adoc.model.DListItem;
@@ -9,10 +10,15 @@ import com.calpano.adoc.model.Document;
 import com.calpano.adoc.model.Inline;
 import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.ListKind;
+import com.calpano.adoc.model.XrefTarget;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Renders the document model to HTML.
@@ -31,6 +37,9 @@ import java.util.Set;
  *
  * <p>Inline nodes are rendered when the parser produced them; a block built in code carries none,
  * and its text is then escaped and emitted verbatim.
+ *
+ * <p>Passthroughs are copied as they are by default. For a document that is not trusted, ask for
+ * {@link PassthroughHtml#SANITIZED} in the {@link Options}.
  */
 public final class HtmlConverter {
 
@@ -38,20 +47,95 @@ public final class HtmlConverter {
     private static final List<String> ADMONITIONS =
             List.of("NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION");
 
+    /** The label that makes a paragraph an admonition: {@code NOTE: text}. */
+    private static final Pattern ADMONITION_LABEL =
+            Pattern.compile("^(" + String.join("|", ADMONITIONS) + "):[ \\t]+(?=\\S)");
+
+    /** Paragraph styles that say what the paragraph is, so that a label in it is only text. */
+    private static final Set<String> PARAGRAPH_STYLES =
+            Set.of(
+                    "comment", "example", "literal", "listing", "open", "pass", "quote", "sidebar",
+                    "source", "verse", "abstract", "partintro", "stem", "latexmath", "asciimath");
+
+    /**
+     * @param passthrough what to do with HTML the document brings along
+     * @param attributes the attributes in force, as {@code Processor.Result} reports them. The
+     *     document's own header is read anyway; this adds what was set from outside.
+     */
+    public record Options(PassthroughHtml passthrough, Map<String, String> attributes) {
+
+        public Options {
+            attributes = Map.copyOf(attributes);
+        }
+
+        public static Options defaults() {
+            return new Options(PassthroughHtml.RAW, Map.of());
+        }
+
+        public Options withPassthrough(PassthroughHtml replacement) {
+            return new Options(replacement, attributes);
+        }
+
+        public Options withAttributes(Map<String, String> replacement) {
+            return new Options(passthrough, replacement);
+        }
+    }
+
     private final StringBuilder out = new StringBuilder();
     private final Set<String> usedIds = new LinkedHashSet<>();
+    private final PassthroughHtml passthrough;
+    private final Map<String, String> attributes;
 
-    private HtmlConverter() {}
+    private HtmlConverter(PassthroughHtml passthrough, Map<String, String> attributes) {
+        this.passthrough = passthrough;
+        this.attributes = attributes;
+    }
 
     /** The document as a body fragment. */
     public static String convert(Document document) {
-        HtmlConverter converter = new HtmlConverter();
+        return convert(document, Options.defaults());
+    }
+
+    /** The document as a body fragment. */
+    public static String convert(Document document, Options options) {
+        HtmlConverter converter =
+                new HtmlConverter(options.passthrough(), attributes(document, options));
         converter.document(document);
         return converter.out.toString();
     }
 
+    private static Map<String, String> attributes(Document document, Options options) {
+        Map<String, String> attributes = new LinkedHashMap<>();
+        document.sourceText()
+                .map(source -> source.origin())
+                .filter(origin -> origin != null && !origin.startsWith("<"))
+                .ifPresent(origin -> attributes.put("docname", docname(origin)));
+        for (Block.AttributeEntry entry : document.headerAttributes()) {
+            if (entry.unset()) {
+                attributes.remove(entry.name());
+            } else {
+                attributes.put(entry.name(), entry.value());
+            }
+        }
+        attributes.putAll(options.attributes());
+        return attributes;
+    }
+
+    /** The file name in {@code origin}, without directory and extension. */
+    private static String docname(String origin) {
+        String name = origin.substring(Math.max(origin.lastIndexOf('/'), origin.lastIndexOf('\\')) + 1);
+        return name.lastIndexOf('.') > 0 ? name.substring(0, name.lastIndexOf('.')) : name;
+    }
+
     /** The document as a standalone HTML5 page. */
     public static String page(Document document) {
+        return page(document, Options.defaults());
+    }
+
+    /** The document as a standalone HTML5 page. */
+    public static String page(Document document, Options options) {
+        String authors =
+                String.join(", ", document.authors().stream().map(Author::fullname).toList());
         String title = document.title().map(Block.Heading::titleRaw).orElse("Untitled");
         return "<!DOCTYPE html>\n"
                 + "<html lang=\"en\">\n"
@@ -61,9 +145,12 @@ public final class HtmlConverter {
                 + "<title>"
                 + escape(title)
                 + "</title>\n"
+                + (authors.isEmpty()
+                        ? ""
+                        : "<meta name=\"author\" content=\"" + escapeAttribute(authors) + "\"/>\n")
                 + "</head>\n"
                 + "<body>\n"
-                + convert(document)
+                + convert(document, options)
                 + "</body>\n"
                 + "</html>\n";
     }
@@ -77,8 +164,64 @@ public final class HtmlConverter {
                             out.append("<h1>")
                                     .append(inlines(title.title(), title.titleRaw()))
                                     .append("</h1>\n");
+                            details(body.stream().filter(HtmlConverter::isHeaderLine).toList());
+                            body.removeIf(HtmlConverter::isHeaderLine);
                         });
         sections(body, 1);
+    }
+
+    private static boolean isHeaderLine(Block block) {
+        return block instanceof Block.AuthorLine || block instanceof Block.RevisionLine;
+    }
+
+    /** The byline: who wrote the document, and which revision of it this is. */
+    private void details(List<Block> lines) {
+        List<String> spans = new ArrayList<>();
+        for (Block line : lines) {
+            switch (line) {
+                case Block.AuthorLine authors -> {
+                    for (Author author : authors.authors()) {
+                        detail(spans, "author", escape(author.fullname()));
+                        detail(spans, "email", address(author.address()));
+                    }
+                }
+                case Block.RevisionLine revision -> {
+                    detail(spans, "revnumber", prefixed("version ", revision.number()));
+                    detail(spans, "revdate", prefixed("", revision.date()));
+                    detail(spans, "revremark", prefixed("", revision.remark()));
+                }
+                default -> {}
+            }
+        }
+        if (!spans.isEmpty()) {
+            out.append("<div class=\"details\">\n");
+            out.append(String.join("<br/>\n", spans));
+            out.append("\n</div>\n");
+        }
+    }
+
+    private static void detail(List<String> spans, String styleClass, String html) {
+        if (html != null) {
+            spans.add("<span class=\"" + styleClass + "\">" + html + "</span>");
+        }
+    }
+
+    private static String prefixed(String prefix, String text) {
+        return text == null ? null : escape(prefix + text);
+    }
+
+    /** An author's address, linked when it is an email address or a web page. */
+    private static String address(String address) {
+        if (address == null) {
+            return null;
+        }
+        boolean web = address.startsWith("https://") || address.startsWith("http://");
+        boolean mail = address.matches("[^\\s@:/]+@[^\\s@:/]+");
+        if (!web && !mail) {
+            return escape(address);
+        }
+        return "<a href=\"" + escapeAttribute((mail ? "mailto:" : "") + address) + "\">"
+                + escape(address) + "</a>";
     }
 
     /**
@@ -205,6 +348,8 @@ public final class HtmlConverter {
                 case PAGE -> "<div class=\"page-break\"></div>\n";
             });
             case Block.Macro macro -> macro(macro);
+            case Block.AuthorLine line -> details(List.of(line));
+            case Block.RevisionLine line -> details(List.of(line));
             case Block.AttributeEntry ignored -> {}
             case Block.LineComment ignored -> {}
         }
@@ -213,23 +358,26 @@ public final class HtmlConverter {
     /**
      * Renders {@code [NOTE]} and its four siblings, and says whether it did.
      *
-     * <p>An admonition is a style, not a syntax: the same word turns a paragraph and an example
-     * block into one, and the ASG agrees — it has a single {@code admonition} node with a
-     * {@code variant}. Handling it before the switch is what keeps that in one place.
+     * <p>Two spellings: a style, which turns a paragraph or an example block into an admonition,
+     * and a label, {@code NOTE: text}, which only a paragraph has. The style wins when both are
+     * there, and the label is then text. Handling them before the switch is what keeps that in one
+     * place.
      */
     private boolean admonition(Block block) {
         String style = block.meta().style();
-        if (style == null || !ADMONITIONS.contains(style)) {
+        boolean styled = style != null && ADMONITIONS.contains(style);
+        String label = styled ? null : label(block);
+        if (!styled && label == null) {
             return false;
         }
-        String kind = style.toLowerCase(java.util.Locale.ROOT);
-        out.append("<div class=\"admonitionblock ").append(kind).append("\">\n");
+        String name = styled ? style : label.substring(0, label.indexOf(':'));
+        String kind = name.toLowerCase(java.util.Locale.ROOT);
+        out.append("<div").append(classes(block, "admonitionblock " + kind)).append(">\n");
         titled(block.meta().title());
-        out.append("<div class=\"icon\">").append(escape(style.charAt(0) + kind.substring(1)))
+        out.append("<div class=\"icon\">").append(escape(name.charAt(0) + kind.substring(1)))
                 .append("</div>\n<div class=\"content\">\n");
         switch (block) {
-            case Block.Paragraph paragraph ->
-                    tag("p", inlines(paragraph.inlines(), paragraph.text()));
+            case Block.Paragraph paragraph -> tag("p", admonitionText(paragraph, label));
             case Block.Delimited delimited -> delimited.blocks().forEach(this::block);
             // Anything else styled as an admonition renders as itself inside the wrapper, through
             // the body path, which is what keeps this from recursing back into the check.
@@ -237,6 +385,40 @@ public final class HtmlConverter {
         }
         out.append("</div>\n</div>\n");
         return true;
+    }
+
+    /** The label a paragraph starts with, up to the text it labels, or {@code null}. */
+    private static String label(Block block) {
+        if (!(block instanceof Block.Paragraph paragraph) || paragraph.lines().isEmpty()) {
+            return null;
+        }
+        String style = block.meta().style();
+        if (style != null && PARAGRAPH_STYLES.contains(style)) {
+            return null;
+        }
+        // Asked of the source line, so an attribute's value cannot make an admonition.
+        Matcher matcher = ADMONITION_LABEL.matcher(paragraph.lines().get(0));
+        if (!matcher.find()) {
+            return null;
+        }
+        // The label has to be text as well: in `NOTE: +` the space belongs to a line break.
+        List<Inline> inlines = paragraph.inlines();
+        boolean text = inlines.isEmpty()
+                || inlines.get(0) instanceof Inline.Text first
+                        && first.value().startsWith(matcher.group());
+        return text ? matcher.group() : null;
+    }
+
+    private String admonitionText(Block.Paragraph paragraph, String label) {
+        int skip = label == null ? 0 : label.length();
+        List<Inline> inlines = paragraph.inlines();
+        if (skip > 0 && !inlines.isEmpty()) {
+            Inline.Text first = (Inline.Text) inlines.get(0); // label() made sure
+
+            inlines = new ArrayList<>(inlines);
+            inlines.set(0, new Inline.Text(first.value().substring(skip), null));
+        }
+        return inlines(inlines, paragraph.text().substring(skip));
     }
 
     private void delimited(Block.Delimited block) {
@@ -256,7 +438,8 @@ public final class HtmlConverter {
                 titled(title);
                 tag("pre", escape(String.join("\n", block.rawLines())));
             }
-            case PASSTHROUGH -> out.append(String.join("\n", block.rawLines())).append('\n');
+            case PASSTHROUGH ->
+                    out.append(passthrough.apply(String.join("\n", block.rawLines()))).append('\n');
             case COMMENT -> {}
             case TABLE -> table(block);
             case QUOTE -> wrap("blockquote", title, block.blocks());
@@ -361,7 +544,7 @@ public final class HtmlConverter {
         if (cell.isAsciiDoc()) {
             // A whole document in a cell: render it with a converter of its own, so that nothing
             // it does can disturb the table being written here.
-            HtmlConverter nested = new HtmlConverter();
+            HtmlConverter nested = new HtmlConverter(passthrough, attributes);
             cell.blocks().forEach(nested::block);
             return nested.out.toString().strip();
         }
@@ -458,8 +641,25 @@ public final class HtmlConverter {
         }
         AttrList attrs = macro.attrs();
         String alt = attrs.positional().isEmpty() ? "" : attrs.positional().get(0);
-        out.append("<img src=\"").append(escapeAttribute(macro.target()))
-                .append("\" alt=\"").append(escapeAttribute(alt)).append("\"/>\n");
+        image(out, macro.target(), alt);
+        out.append('\n');
+    }
+
+    private void image(StringBuilder out, String source, String alt) {
+        out.append("<img");
+        if (passthrough.allowsImage(source)) {
+            out.append(" src=\"").append(escapeAttribute(source)).append('"');
+        }
+        out.append(" alt=\"").append(escapeAttribute(alt)).append("\"/>");
+    }
+
+    /** Opens a link, without a destination when it is one the options do not allow. */
+    private void openLink(StringBuilder out, String url) {
+        out.append("<a");
+        if (passthrough.allowsLink(url)) {
+            out.append(" href=\"").append(escapeAttribute(url)).append('"');
+        }
+        out.append('>');
     }
 
     /** The role attributes of a block as an HTML class list, or the empty string. */
@@ -489,7 +689,7 @@ public final class HtmlConverter {
     }
 
     /** Renders inline nodes, falling back to the escaped raw text when there are none. */
-    private static String inlines(List<Inline> inlines, String raw) {
+    private String inlines(List<Inline> inlines, String raw) {
         if (inlines.isEmpty()) {
             return escape(raw);
         }
@@ -500,12 +700,12 @@ public final class HtmlConverter {
         return out.toString();
     }
 
-    private static void inline(StringBuilder out, Inline inline) {
+    private void inline(StringBuilder out, Inline inline) {
         switch (inline) {
             case Inline.Text text -> out.append(escape(text.value()));
             case Inline.Escaped escaped -> out.append(escape(escaped.value()));
             // A passthrough is exactly the markup that must not be escaped.
-            case Inline.Passthrough passthrough -> out.append(passthrough.value());
+            case Inline.Passthrough pass -> out.append(passthrough.apply(pass.value()));
             case Inline.AttributeRef ref -> out.append(escape(ref.raw()));
             case Inline.LineBreak ignored -> out.append("<br/>");
             case Inline.Span span -> {
@@ -514,34 +714,53 @@ public final class HtmlConverter {
                 span.inlines().forEach(child -> inline(out, child));
                 out.append("</").append(tag).append('>');
             }
-            case Inline.Ref ref -> {
-                out.append("<a href=\"#").append(escapeAttribute(ref.target())).append("\">");
-                if (ref.inlines().isEmpty()) {
-                    out.append(escape(ref.target()));
-                } else {
-                    ref.inlines().forEach(child -> inline(out, child));
-                }
-                out.append("</a>");
-            }
+            case Inline.Ref ref -> ref(out, ref);
             case Inline.Macro macro -> inlineMacro(out, macro);
         }
     }
 
-    private static void inlineMacro(StringBuilder out, Inline.Macro macro) {
+    /**
+     * A cross reference, into this page or to the rendering of another document.
+     *
+     * <p>A document's rendering has the path of its source with {@code relfilesuffix}, else
+     * {@code outfilesuffix}, else {@code .html} as its extension, and {@code relfileprefix} in
+     * front.
+     */
+    private void ref(StringBuilder out, Inline.Ref ref) {
+        XrefTarget target = XrefTarget.of(ref);
+        boolean here =
+                target.path() == null
+                        || target.toSource() && target.path().equals(attributes.get("docname"));
+        String fragment = target.fragment() == null ? "" : target.fragment();
+        String file = null;
+        if (!here) {
+            String suffix =
+                    attributes.getOrDefault(
+                            "relfilesuffix", attributes.getOrDefault("outfilesuffix", ".html"));
+            file = attributes.getOrDefault("relfileprefix", "")
+                    + target.path()
+                    + (target.toSource() ? suffix : "");
+        }
+        openLink(out, (here ? "#" : file) + (here || fragment.isEmpty() ? "" : "#") + fragment);
+        if (!ref.inlines().isEmpty()) {
+            ref.inlines().forEach(child -> inline(out, child));
+        } else if (!here) {
+            out.append(escape(file));
+        } else {
+            out.append(escape(fragment.isEmpty() ? "[^top]" : fragment));
+        }
+        out.append("</a>");
+    }
+
+    private void inlineMacro(StringBuilder out, Inline.Macro macro) {
         String label = macro.label();
         switch (macro.name()) {
-            case "link" ->
-                    out.append("<a href=\"")
-                            .append(escapeAttribute(macro.target()))
-                            .append("\">")
-                            .append(escape(label == null || label.isEmpty() ? macro.target() : label))
-                            .append("</a>");
-            case "image" ->
-                    out.append("<img src=\"")
-                            .append(escapeAttribute(macro.target()))
-                            .append("\" alt=\"")
-                            .append(escapeAttribute(label == null ? "" : label))
-                            .append("\"/>");
+            case "link" -> {
+                openLink(out, macro.target());
+                out.append(escape(label == null || label.isEmpty() ? macro.target() : label))
+                        .append("</a>");
+            }
+            case "image" -> image(out, macro.target(), label == null ? "" : label);
             case "kbd" -> tagged(out, "kbd", label == null ? macro.target() : label);
             case "btn" -> tagged(out, "b", label == null ? macro.target() : label);
             case "footnote" -> tagged(out, "sup", label == null ? "" : label);

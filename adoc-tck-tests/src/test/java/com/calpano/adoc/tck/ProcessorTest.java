@@ -375,4 +375,72 @@ class ProcessorTest {
             collect(child, name, found);
         }
     }
+
+    @Test
+    @DisplayName("the author and revision lines set attributes, and reach the graph's header")
+    void authorLine() throws java.io.IOException {
+        Processor.Result result =
+                run("= T\n:mail: a@b.org\nA B. C <{mail}>; D\nv1, today\n\n{author} {email} {author_2} {revnumber}\n",
+                        Map.of());
+        var graph = AsgProjection.document(result.document(), true);
+        AsgSchemaTest.assertValid(graph, "a document with authors");
+        assertThat(graph.toString()).contains("A B. C a@b.org D 1");
+        assertThat(graph.get("header").get("authors").toString())
+                .isEqualTo("[{\"fullname\":\"A B. C\",\"initials\":\"ABC\",\"firstname\":\"A\","
+                        + "\"middlename\":\"B.\",\"lastname\":\"C\",\"address\":\"a@b.org\"},"
+                        + "{\"fullname\":\"D\",\"initials\":\"D\",\"firstname\":\"D\"}]");
+        assertThat(graph.get("header").get("location").get(1).get("line").asInt()).isEqualTo(4);
+        assertThat(graph.get("blocks")).hasSize(1);
+    }
+
+    @Test
+    @DisplayName("an attribute set before the author line wins over it")
+    void authorLineYields() {
+        assertThat(run(":author: Me\n= T\nA B\n\nx\n", Map.of()).attributes())
+                .containsEntry("author", "Me");
+    }
+
+    @Test
+    @DisplayName("only the document's own header has an author line")
+    void authorLineInAnInclude() {
+        Map<String, String> files = Map.of("part.adoc", "= Part\nFirst line\nsecond line\n");
+        Document body = run("= T\n\ninclude::part.adoc[leveloffset=+1]\n", files).document();
+        assertThat(body.authors()).isEmpty();
+        assertThat(text(body)).contains("First line\\nsecond line");
+
+        Document wrapper = run("include::part.adoc[]\n", files).document();
+        assertThat(wrapper.authors()).hasSize(1);
+        assertThat(process("|===\na|= T\nA B\n|===\n").authors()).isEmpty();
+        assertThat(text(process("|===\na|= T\nA B\n|===\n"))).contains("A B");
+    }
+
+    @Test
+    @DisplayName("a reference to an included file points at the included content")
+    void referenceIntoAnInclude() {
+        Map<String, String> files =
+                Map.of(
+                        "d/part.adoc", "[[x.y]]\n== Part\n\ninclude::sub.adoc[]\n",
+                        "sub.adoc", "[[s]]\n== Sub\n");
+        String html =
+                com.calpano.adoc.html.HtmlConverter.convert(
+                        run(
+                                "<<d/part.adoc#x.y>> xref:d/part.adoc#x.y[] <<d/sub.adoc#s>>"
+                                        + " <<sub.adoc#s>>\n\n|===\n| <<d/part.adoc#x.y>>\n|===\n\n"
+                                        + "include::d/part.adoc[]\n",
+                                files)
+                                .document());
+        assertThat(html)
+                .contains("<p><a href=\"#x.y\">Part</a> <a href=\"#x.y\">Part</a>"
+                        + " <a href=\"#s\">Sub</a> <a href=\"sub.html#s\">sub.html</a></p>")
+                .contains("<a href=\"#x.y\">Part</a></td>");
+    }
+
+    @Test
+    @DisplayName("a file included in part is still another document")
+    void referenceIntoAPartialInclude() {
+        Document document =
+                run("<<part.adoc#x>>\n\ninclude::part.adoc[lines=1]\n", Map.of("part.adoc", "a\nb\n"))
+                        .document();
+        assertThat(text(document)).contains("part.adoc#x");
+    }
 }

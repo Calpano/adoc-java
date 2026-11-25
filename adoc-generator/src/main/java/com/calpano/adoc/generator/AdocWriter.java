@@ -97,6 +97,8 @@ public final class AdocWriter {
                             .append(heading.titleRaw())
                             .append('\n');
             case Block.AttributeEntry entry -> out.append(entry.raw()).append('\n');
+            case Block.AuthorLine line -> out.append(line.raw()).append('\n');
+            case Block.RevisionLine line -> out.append(line.raw()).append('\n');
             case Block.LineComment comment -> out.append(comment.raw()).append('\n');
             case Block.Break aBreak -> out.append(aBreak.raw()).append('\n');
             case Block.Macro macro -> out.append(macro.raw()).append('\n');

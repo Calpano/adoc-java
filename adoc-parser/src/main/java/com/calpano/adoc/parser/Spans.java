@@ -92,6 +92,20 @@ final class Spans {
                             entry.value(),
                             entry.unset(),
                             span(entry.span(), origin));
+            case Block.AuthorLine line ->
+                    new Block.AuthorLine(
+                            meta(line.meta(), origin),
+                            line.raw(),
+                            line.authors(),
+                            span(line.span(), origin));
+            case Block.RevisionLine line ->
+                    new Block.RevisionLine(
+                            meta(line.meta(), origin),
+                            line.raw(),
+                            line.number(),
+                            line.date(),
+                            line.remark(),
+                            span(line.span(), origin));
             case Block.LineComment comment ->
                     new Block.LineComment(
                             meta(comment.meta(), origin), comment.raw(), span(comment.span(), origin));

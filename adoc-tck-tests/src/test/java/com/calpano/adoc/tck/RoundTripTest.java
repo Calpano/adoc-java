@@ -43,6 +43,8 @@ class RoundTripTest {
                 "Trailing spaces   \n",
                 "  indented paragraph\n",
                 "= Document Title\n:toc: macro\n:!sectids:\n\nBody.\n",
+                "= Title\nA B <a@b.org>;  C \n// c\n  v1.0,  today : x\n:a: b\n\nBody.\n",
+                "= Title\nA B\nv1.0",
                 "== Section\n\nText.\n\n=== Deeper\n\nMore.\n",
                 "// a line comment\n\nText.\n",
                 "////\nblock comment\n////\n",

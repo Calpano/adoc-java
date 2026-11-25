@@ -2,6 +2,7 @@ package com.calpano.adoc.asg;
 
 import com.calpano.adoc.model.Attachment;
 import com.calpano.adoc.model.AttrList;
+import com.calpano.adoc.model.Author;
 import com.calpano.adoc.model.Block;
 import com.calpano.adoc.model.BlockMeta;
 import com.calpano.adoc.model.DListItem;
@@ -110,9 +111,19 @@ public final class AsgProjection {
             for (Block.AttributeEntry entry : headerAttributes) {
                 headerSpan = extend(headerSpan, entry.span());
             }
+            for (Block block : document.blocks()) {
+                if (isHeaderLine(block)) {
+                    headerSpan = extend(headerSpan, block.span());
+                }
+            }
+            ArrayNode authors = JSON.arrayNode();
+            document.authors().forEach(author -> authors.add(author(author)));
+            if (!authors.isEmpty()) {
+                header.set("authors", authors);
+            }
             location(header, headerSpan);
             node.set("header", header);
-            body.removeIf(block -> block == title.get());
+            body.removeIf(block -> block == title.get() || isHeaderLine(block));
         }
 
         ArrayNode blocks = sectionise(body, 1);
@@ -127,6 +138,27 @@ public final class AsgProjection {
             }
         }
         return node;
+    }
+
+    private static boolean isHeaderLine(Block block) {
+        return block instanceof Block.AuthorLine || block instanceof Block.RevisionLine;
+    }
+
+    private static ObjectNode author(Author author) {
+        ObjectNode node = JSON.objectNode();
+        put(node, "fullname", author.fullname());
+        put(node, "initials", author.initials());
+        put(node, "firstname", author.firstname());
+        put(node, "middlename", author.middlename());
+        put(node, "lastname", author.lastname());
+        put(node, "address", author.address());
+        return node;
+    }
+
+    private static void put(ObjectNode node, String name, String value) {
+        if (value != null) {
+            node.put(name, value);
+        }
     }
 
     /**
@@ -202,6 +234,10 @@ public final class AsgProjection {
                     throw unsupported(
                             "attribute entry :" + entry.name() + ":",
                             "it must be applied by the processing phase");
+            // Reached only when there is no header to put them in: the title was conditional and
+            // the document was never processed.
+            case Block.AuthorLine line -> paragraphOf(line.raw(), line.meta(), line.span());
+            case Block.RevisionLine line -> paragraphOf(line.raw(), line.meta(), line.span());
             case Block.LineComment ignored ->
                     throw unsupported("line comment", "comments are not part of the ASG");
         };

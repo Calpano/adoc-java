@@ -17,6 +17,8 @@ public sealed interface Block extends Node
                 Block.ListBlock,
                 Block.DList,
                 Block.AttributeEntry,
+                Block.AuthorLine,
+                Block.RevisionLine,
                 Block.LineComment,
                 Block.Break,
                 Block.Macro {
@@ -269,6 +271,30 @@ public sealed interface Block extends Node
     /** {@code :name: value}, {@code :name!:} or {@code :!name:} */
     record AttributeEntry(
             BlockMeta meta, String raw, String name, String value, boolean unset, SourceSpan span)
+            implements Block {}
+
+    /**
+     * The author line of the document header, {@code Kismet R. Lee <kismet@example.org>}.
+     *
+     * <p>{@code raw} is what the generator emits; {@code authors} is what it says.
+     */
+    record AuthorLine(BlockMeta meta, String raw, List<Author> authors, SourceSpan span)
+            implements Block {
+        public AuthorLine {
+            authors = List.copyOf(authors);
+        }
+
+        public AuthorLine withAuthors(List<Author> replacement) {
+            return new AuthorLine(meta, raw, replacement, span);
+        }
+    }
+
+    /**
+     * The revision line below the author line, {@code v1.0, 2026-11-24: First}. Each part is
+     * {@code null} when the line does not give it.
+     */
+    record RevisionLine(
+            BlockMeta meta, String raw, String number, String date, String remark, SourceSpan span)
             implements Block {}
 
     /** A {@code //} line comment. Invisible to the ASG, mandatory for round-tripping. */

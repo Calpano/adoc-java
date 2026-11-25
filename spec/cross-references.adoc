@@ -1,0 +1,30 @@
+= Where a cross reference goes
+
+The specification has no rule for which targets are in this document and which are in another
+one. Here is what Asciidoctor 2.0.26 does, checked by `AsciidoctorDiffTest`.
+
+[cols="1,1,2",options="header"]
+|===
+| Shorthand | Macro | Goes to
+
+| `+<<id>>+`, `+<<#id>>+` | `+xref:id[]+`, `+xref:#id[]+` | the id in this document
+| `+<<other#>>+`, `+<<other#id>>+` | `+xref:other#id[]+` | the rendering of `other`
+| `+<<other.adoc#>>+`, `+<<other.adoc#id>>+` | `+xref:other.adoc[]+`, `+xref:other.adoc#id[]+`
+| the rendering of `other.adoc`
+| -- | `+xref:file.pdf[]+`, `+xref:file.pdf#p[]+` | the file itself
+|===
+
+The shorthand with a `#` also drops `.asciidoc`, `.asc`, `.ad` and `.txt`; the macro only `.adoc`.
+
+A rendering's path is `relfileprefix`, the path without its extension, and `relfilesuffix`, else
+`outfilesuffix`, else `.html`. A reference without text shows that path.
+
+A reference to this document's own file, or to one included whole, stays in the page.
+
+[#differences]
+== Where we differ
+
+`+<<other.adoc>>+`::
+Asciidoctor looks for an id of that name. The language documentation says that
+`+<<filename.adoc,link text>>+` resolves to the file, and we follow it: an id is never called that,
+and the link would be dead.

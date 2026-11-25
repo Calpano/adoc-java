@@ -1,6 +1,7 @@
 package com.calpano.adoc.parser;
 
 import com.calpano.adoc.model.Attachment;
+import com.calpano.adoc.model.Author;
 import com.calpano.adoc.model.Block;
 import com.calpano.adoc.model.TableStructure;
 import com.calpano.adoc.model.BlockMeta;
@@ -12,6 +13,9 @@ import com.calpano.adoc.model.LineIndex;
 import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.SourceSpan;
 import com.calpano.adoc.model.MetaLine;
+import com.calpano.adoc.model.XrefTarget;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -40,7 +44,9 @@ import java.util.regex.Pattern;
  *   <li>{@code include::} directives are replaced by the parsed content of their target;
  *   <li>comments, and the attribute entries outside the header, are removed — they are processing
  *       instructions, not content, and the graph has no shape for them;
- *   <li>a cross reference with no link text takes it from the block it points at.
+ *   <li>the author and revision lines set their attributes, unless something else already did;
+ *   <li>a cross reference with no link text takes it from the block it points at, and one to a
+ *       file that was included points at the included content.
  * </ul>
  *
  * <p><strong>Non-destructive.</strong> The pass returns a new document and never touches the one
@@ -154,6 +160,15 @@ public final class Processor {
          */
         private int levelOffset;
 
+        /** Whether nothing but header material has come out yet, so a title may still follow. */
+        private boolean headerOpen = true;
+
+        /** The directory the current include is in, relative to the outermost document. */
+        private String includeDir = "";
+
+        /** What was included whole, as a reference to it would spell it, without the extension. */
+        private final Set<String> included = new java.util.HashSet<>();
+
         Run(Options options) {
             this.options = options;
             this.attributes.putAll(options.attributes());
@@ -216,7 +231,8 @@ public final class Processor {
                 // it straight to the output would leave an attribute entry in the graph that the
                 // processing phase is supposed to have applied and removed.
                 if (keep) {
-                    out.addAll(blocks(foreign(Asciidoc.parse(substitute(body) + "\n").blocks()), origin));
+                    out.addAll(blocks(foreign(
+                            BlockParser.parseBody(substitute(body) + "\n", "<memory>").blocks()), origin));
                 }
                 return start + 1;
             }
@@ -385,9 +401,23 @@ public final class Processor {
             if (declared != null && !declared.isBlank()) {
                 levelOffset = offset(declared, outerOffset);
             }
+            String outerDir = includeDir;
+            String path = relativePath(outerDir, target);
+            boolean whole = attrs == null
+                    || attrs.named().keySet().stream()
+                            .noneMatch(Set.of("lines", "tag", "tags")::contains);
+            if (path != null) {
+                includeDir = path.substring(0, path.lastIndexOf('/') + 1);
+                if (whole) {
+                    included.add(XrefTarget.withoutExtension(path));
+                }
+            }
             includeStack.push(target);
             try {
-                Document included = Asciidoc.parse(selected, resolved.get().origin());
+                // Only a file that starts the document can bring the document's header.
+                Document included = headerOpen
+                        ? BlockParser.parse(selected, resolved.get().origin())
+                        : BlockParser.parseBody(selected, resolved.get().origin());
                 // The stack is the file property of every location in here: outermost include
                 // first, this one last. The offsets stay as parsed, because they are exact in the
                 // file they were parsed from.
@@ -399,6 +429,16 @@ public final class Processor {
             } finally {
                 includeStack.pop();
                 levelOffset = outerOffset; // an include's offset does not outlive the include
+                includeDir = outerDir;
+            }
+        }
+
+        /** An include target seen from the outermost document, or {@code null} if it is no path. */
+        private static String relativePath(String dir, String target) {
+            try {
+                return Path.of(dir).resolve(target).normalize().toString().replace('\\', '/');
+            } catch (InvalidPathException notAPath) {
+                return null;
             }
         }
 
@@ -441,9 +481,7 @@ public final class Processor {
                 case Block.Delimited delimited when delimited.kind() == DelimiterKind.COMMENT -> {
                     return null;
                 }
-                default -> {
-                    // fall through
-                }
+                default -> headerOpen = false;
             }
             return switch (block) {
                 case Block.Paragraph paragraph ->
@@ -466,6 +504,24 @@ public final class Processor {
                 case Block.DList list ->
                         list.withItems(list.items().stream().map(item -> item(item, origin)).toList())
                                 .withMeta(meta(list.meta()));
+                case Block.AuthorLine line -> {
+                    List<Author> authors =
+                            line.authors().stream().map(a -> a.map(this::substitute)).toList();
+                    HeaderLines.attributes(authors).forEach(attributes::putIfAbsent);
+                    yield line.withAuthors(authors);
+                }
+                case Block.RevisionLine line -> {
+                    Block.RevisionLine resolved =
+                            new Block.RevisionLine(
+                                    line.meta(),
+                                    line.raw(),
+                                    substitute(line.number()),
+                                    substitute(line.date()),
+                                    substitute(line.remark()),
+                                    line.span());
+                    HeaderLines.attributes(resolved).forEach(attributes::putIfAbsent);
+                    yield resolved;
+                }
                 case Block.Macro macro ->
                         new Block.Macro(
                                 meta(macro.meta()),
@@ -646,7 +702,9 @@ public final class Processor {
         List<Block> xrefs(List<Block> blocks) {
             Map<String, List<Inline>> targets = new LinkedHashMap<>();
             Xrefs.collect(blocks, targets);
-            return targets.isEmpty() ? blocks : Xrefs.resolve(blocks, targets);
+            return targets.isEmpty() && included.isEmpty()
+                    ? blocks
+                    : new Xrefs(targets, included).resolve(blocks);
         }
     }
 }

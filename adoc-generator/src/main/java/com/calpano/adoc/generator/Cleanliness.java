@@ -26,6 +26,8 @@ final class Cleanliness {
             case Block.Literal ignored -> true;
             case Block.Heading ignored -> true;
             case Block.AttributeEntry ignored -> true;
+            case Block.AuthorLine ignored -> true;
+            case Block.RevisionLine ignored -> true;
             case Block.LineComment ignored -> true;
             case Block.Break ignored -> true;
             case Block.Macro ignored -> true;

@@ -72,8 +72,8 @@ def node(block)
   when :listing, :literal, :verse, :pass, :stem
     out['source'] = block.source
   else
-    out['text'] = block.text if block.respond_to?(:content_model) &&
-                               block.content_model == :simple && block.respond_to?(:text)
+    out['text'] = block.content if block.respond_to?(:content_model) &&
+                                  block.content_model == :simple
   end
 
   if block.respond_to?(:blocks) && !block.blocks.empty? && block.context != :table

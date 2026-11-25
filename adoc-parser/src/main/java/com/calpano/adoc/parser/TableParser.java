@@ -518,7 +518,7 @@ final class TableParser {
 
         /** An {@code a|} cell holds a whole document, which may contain another table. */
         private static List<Block> nested(String content) {
-            return content.isEmpty() ? List.of() : Asciidoc.parse(content + "\n").blocks();
+            return content.isEmpty() ? List.of() : BlockParser.parseBody(content + "\n", "<memory>").blocks();
         }
     }
 }

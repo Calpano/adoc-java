@@ -16,6 +16,11 @@ toc::[]
 [#method]
 == The method
 
+NOTE: Since November 2026 the goal is full compatibility with Asciidoctor: its `main` branch, checked
+against its latest release, HTML included. That is the `asciidoctor` profile, and the module
+`adoc-asciidoctor`. This directory describes the other one, `eclipse`: the lossless model, the graph
+and the HTML made from them. There the rule "Subordinate" below still holds.
+
 Asciidoctor is the reference implementation the specification is being written *from*. Where the
 specification says nothing, Asciidoctor's behaviour is the standard, and this directory records
 it.
@@ -73,6 +78,18 @@ Eclipse spec:: the commit pinned in `upstream/pinned-commits.txt`
 | xref:inline-spans.adoc[Subscript and superscript]
 | The span variant enum names `strong`, `emphasis`, `code` and `mark`, and stops. AsciiDoc has two
   more, and a superscript wrapping a cross reference cannot be flattened to text.
+| --
+
+| xref:header.adoc[The author and revision lines]
+| The schema has an `author` node, and nothing says how the line is read.
+| --
+
+| xref:cross-references.adoc[Where a cross reference goes]
+| Nothing says which targets are in this document and which are in another one.
+| --
+
+| xref:admonition-labels.adoc[Admonition labels]
+| The schema's admonition is always delimited, and the most common one, `NOTE: text`, is not.
 | --
 
 | xref:undecided.adoc[Questions upstream has open]
