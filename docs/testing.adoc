@@ -59,6 +59,11 @@ toc::[]
 | Extensions, custom converters, templates, and server-side highlighters, which
   are left out of the corpus.
 
+| `FuzzTest`, `CorpusTest` in `adoc-portable-text`
+| That Portable Text is read back as it was from the AsciiDoc that is written for it: made up at random, and from
+  the documents of Asciidoctor's test suite. `-Dfuzz.seed=1 -Dfuzz.count=20000` for more.
+| That the AsciiDoc is what a person would write.
+
 | `HighlightTest`
 | That highlighted code has Asciidoctor's HTML for Rouge, apart from the tokens, over 200 documents that
   `scripts/asciidoctor-corpus/highlight.py` makes up. That TM4E's regex engine takes every pattern of every grammar.

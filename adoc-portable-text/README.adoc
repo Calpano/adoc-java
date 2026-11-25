@@ -1,0 +1,131 @@
+= adoc-portable-text
+:toc:
+
+AsciiDoc to Portable Text and back: what https://github.com/portabletext/markdown[@portabletext/markdown] does for Markdown.
+It reads AsciiDoc with xref:../adoc-asciidoctor/README.adoc[adoc-asciidoctor], so a document means what it means to Asciidoctor.
+
+[source,java]
+----
+List<Node> blocks = AdocToPortableText.convert("= Hello *world*");
+
+String adoc = PortableTextToAdoc.convert(blocks);
+
+List<Node> edited = AdocEdit.apply(blocks, adoc.replace("world", "you")); // <1>
+----
+<1> The same content as reading the edited AsciiDoc, with the keys that the blocks had.
+
+[[mapping]]
+== What becomes what
+
+The names are those of `@portabletext/markdown`, so that content from either can be handled alike.
+Those in the second table are for what Markdown does not have.
+
+[cols="2,3",options="header"]
+|===
+|AsciiDoc |Portable Text
+
+|Document title, sections, discrete headings |styles `h1` to `h6`
+|Paragraph |style `normal`
+|Quote, verse |style `blockquote`
+|List items |`listItem` `bullet`, `number`, or `task` with `checked`; `level`
+|`+*a*+`, `+_a_+`, `pass:c[`a`]` |decorators `strong`, `em`, `code`
+|`+[.underline]#a#+`, `+[.line-through]#a#+` |decorators `underline`, `strike-through`
+|Links, cross references |annotation `link` with `href` and `title`
+|Listing, literal block |`code` with `code` and `language`
+|Image |`image` with `src`, `alt`, `title`, `width`, `height`, `link`; as a block or inline
+|Thematic break |`horizontal-rule`
+|Passthrough block |`html`
+|Admonition |`callout` with `tone` and `content`
+|Table |`table` with `headerRows`, `alignment`, and `rows` of `cells`, each with a `value`
+|===
+
+[cols="2,3",options="header"]
+|===
+|AsciiDoc |Portable Text
+
+|`+#a# ~a~ ^a^+` |decorators `highlight`, `subscript`, `superscript`
+|Any other role of a text or a paragraph |the decorator or style of that name, when the schema has it
+|Id and title of a block |`anchor` and `title`
+|Definition list |`definition-list` with `items`, each with `terms` and `content`
+|Example, sidebar |`example`, `sidebar` with `content`
+|Stem, as a block or inline |`math` with `notation` and `formula`
+|Footnote |inline object `footnote` with `content`
+|Video, audio |`video`, `audio` with `src`
+|Footer row, spans of cells |`footerRows`, and `colSpan` and `rowSpan` of a cell
+|===
+
+Attributes are resolved, and so are includes and conditionals, as far as `Options.asciidoctor` lets the document reach files.
+By default it does not.
+
+[[round-trip]]
+== There and back
+
+. Reading keeps what a document says, not how it is written: a list item wrapped over two lines is on one afterwards, and `....` becomes `----`.
+. What is written is read back as it was, with other keys, and is written again the same.
+Each part is read while it is written, to be sure of that, and is escaped only as far as that takes.
+. An object that there is no AsciiDoc for is written as JSON, in a listing with the language `json:object` or in monospaced text with the role `json-object`, and read back from there.
+So is a block of text that no AsciiDoc can say, for example because of a control character in it.
+. Typographic replacements stay as they are written: `(C)` is `(C)`, and `don't` has the apostrophe that it has.
+With `Typography.UNICODE` they become the characters that Asciidoctor writes for them.
+
+What is lost all the same is said; see <<losses>>.
+
+[[schema]]
+== Schema, matchers and renderers
+
+`AdocToPortableText.Options` takes a `Schema`, and only what it has is used.
+`Matchers` say which of its types a construct becomes.
+Matchers for `list` and `blockquote` are for who wants an object rather than blocks of text.
+
+[source,java]
+----
+Schema schema = AdocSchema.DEFAULT.withStyles("normal", "heading 2");
+Matchers matchers = Matchers.defaults().withStyle("h2", context -> "heading 2");
+AdocToPortableText.convert(adoc, AdocToPortableText.Options.defaults()
+        .withSchema(schema)
+        .withMatchers(matchers));
+----
+
+`PortableTextToAdoc.Options` takes `Renderers` for styles, marks, list items and types.
+What they write is taken as it is, and not read back.
+
+[source,java]
+----
+Renderers renderers = Renderers.defaults()
+        .withType("chart", (object, inline, nested) -> "chart::" + object.get("id") + "[]");
+PortableTextToAdoc.convert(blocks, PortableTextToAdoc.Options.defaults().withRenderers(renderers));
+----
+
+[[losses]]
+== Losses
+
+Both directions tell `onDegradation`, once, what they could not keep, if there is anything.
+A callback that throws stops the conversion.
+
+Reading drops the author and the revision of the document, anchors within a text, terms for the index, the table of contents and page breaks, roles that the schema does not know, the formatting of titles, and how a list is numbered.
+It is silent about what is presentation only, such as the width of columns or line numbers of code.
+What is attached to a list item follows the item as a block of its own, which ends the list.
+
+Writing drops annotations other than links, fields of a block other than those above, and space at the ends of lines of code.
+Three things that Portable Text can say about lists are not in AsciiDoc: a level that is skipped, a style of an item, and a second change of kind within lists that are told apart by an open block already.
+
+[[edit]]
+== Editing without losing keys
+
+`AdocEdit.apply` takes what is stored and the AsciiDoc that was written for it, edited.
+A block that has not changed stays as it is stored, with all that AsciiDoc does not show of it.
+One that has moved, was rewritten in place, or is similar, keeps its key, and so do its spans, links and cells as far as they are the same.
+What is split leaves its key to the first part, and what is merged takes that of the first.
+The rest has new keys.
+
+`Options.onReconciliation` reports the keys that were kept, and what was lost.
+When `matched` is false, the stored value is not read back as it is, which can happen with renderers, and all keys are new.
+
+[[differences]]
+== Differences from @portabletext/markdown
+
+* A further paragraph of a list item is a paragraph after it, rather than a further item.
+* There are no line numbers with losses, because the engine does not know them.
+* An empty paragraph has a form in AsciiDoc, so it needs no restoring.
+* Cells of a table hold any block, as AsciiDoc rather than as JSON.
+* Edits are matched with one measure of similarity, not with the many of the original, and its report has less in it: no reason for a mismatch, no list of undeclared objects, and no regions that were given up on.

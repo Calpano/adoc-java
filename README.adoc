@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,755 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,844 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -115,7 +115,7 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 
 |Extensions in Ruby, custom converters and templates
 |Loaded with `-r`, or given to the API.
-|Extensions are written in Java, against xref:adoc-asciidoctor/README.adoc[the same kinds of extension points]. `-r asciidoctor-diagram` draws PlantUML, Salt and Graphviz; the other diagrams of asciidoctor-diagram are missing. Converters and templates are too.
+|Extensions are written in Java, against xref:adoc-asciidoctor/README.adoc[the same kinds of extension points]. `-r asciidoctor-diagram` draws PlantUML, Salt and Graphviz; the other diagrams of asciidoctor-diagram are missing. A converter is a Java class too, given to `Options.withConverter`. Templates are missing.
 |===
 
 [[differences-same-input]]
@@ -210,6 +210,8 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |`adoc-asciidoctor` |AsciiDoc to HTML exactly as Asciidoctor does it. A parser of its own.
 |`adoc-diagram` |PlantUML, Salt and Graphviz diagrams, as an extension of `adoc-asciidoctor`.
 |`adoc-highlight` |Colours for source code, from TextMate grammars, as an extension of `adoc-asciidoctor`.
+|`portable-text-java` |Portable Text: model, JSON and schemas. Zero dependencies, and no AsciiDoc.
+|`adoc-portable-text` |AsciiDoc to Portable Text and back, with `adoc-asciidoctor`.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

@@ -127,6 +127,11 @@ public abstract class Node {
 
     abstract String xreftext(String style);
 
+    /** What a cross reference to this says, or {@code null}. */
+    public String referenceText() {
+        return xreftext(null);
+    }
+
     // ------------------------------------------------------------------ paths
 
     String iconUri(String name) {
@@ -162,7 +167,7 @@ public abstract class Node {
         return document.v20 ? document.attr(dirKey) : attr(dirKey, null, dirKey);
     }
 
-    String imageUri(String target, String dirKey) {
+    public String imageUri(String target, String dirKey) {
         if (document.safe < Document.SECURE && document.hasAttr("data-uri")) {
             String image = target;
             if (Str.uriish(image)) {

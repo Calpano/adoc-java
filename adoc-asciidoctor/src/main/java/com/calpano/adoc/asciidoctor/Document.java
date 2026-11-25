@@ -865,6 +865,9 @@ public final class Document extends Block {
             default -> throw new UnsupportedOperationException(
                     "missing converter for backend '" + name + "'. Processing aborted.");
         }
+        if (options.converter() != null) {
+            converter = options.converter();
+        }
         if (init) {
             attrs.orSet("outfilesuffix", "." + filetype);
         } else if (!attributeLocked("outfilesuffix")) {

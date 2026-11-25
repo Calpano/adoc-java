@@ -12,7 +12,9 @@ MIT-licensed; its notice is in `src/main/resources/META-INF/LICENSE-asciidoctor`
 is asked with `document.v20` where it happens. When a release replaces 2.0.26, that goes.
 `NEXT` is `MAIN` with the changes in xref:../spec/asciidoctor-next.adoc[], asked with `document.next`.
 
-Not ported: custom converters and templates, and the adapters for CodeRay and Pygments.
+A `Converter` of your own is given to `Options.withConverter`; xref:../adoc-portable-text/README.adoc[adoc-portable-text] is one.
+
+Not ported: templates, and the adapters for CodeRay and Pygments.
 `CodeFormat` is the adapter for Rouge, over any `Highlighter` that finds the tokens; `adoc-highlight` has one.
 
 `Extensions` has Asciidoctor's extension points, for extensions in Java: processors of the source, the

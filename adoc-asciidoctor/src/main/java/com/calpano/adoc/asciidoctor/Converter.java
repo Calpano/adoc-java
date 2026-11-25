@@ -1,7 +1,7 @@
 package com.calpano.adoc.asciidoctor;
 
-/** Writes nodes in some format. */
-interface Converter {
+/** Writes nodes in some format. One that is given to {@link Asciidoctor.Options#withConverter} converts one document. */
+public interface Converter {
 
     /** A whole document, with what is around its content. */
     String document(Document node);

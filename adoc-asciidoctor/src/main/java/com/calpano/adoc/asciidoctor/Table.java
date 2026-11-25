@@ -49,6 +49,22 @@ public final class Table extends Block {
         }
     }
 
+    public List<Column> columns() {
+        return columns;
+    }
+
+    public List<List<Cell>> head() {
+        return head;
+    }
+
+    public List<List<Cell>> body() {
+        return body;
+    }
+
+    public List<List<Cell>> foot() {
+        return foot;
+    }
+
     /** {@code null} when there is no header row to be in. */
     private Header headerRow() {
         return header != Header.NO && header != Header.REVOKED && body.isEmpty() ? header : null;
@@ -303,12 +319,28 @@ public final class Table extends Block {
             }
         }
 
-        String text() {
+        /** How many columns it covers. */
+        public int colspan() {
+            return colspan == null ? 1 : colspan;
+        }
+
+        /** How many rows it covers. */
+        public int rowspan() {
+            return rowspan == null ? 1 : rowspan;
+        }
+
+        /** The document in an AsciiDoc cell, or {@code null}. */
+        public Document inner() {
+            return inner;
+        }
+
+        /** The converted text. */
+        public String text() {
             return applySubs(text, subs);
         }
 
         /** The converted paragraphs, or for an AsciiDoc cell the converted document. */
-        List<String> paragraphs() {
+        public List<String> paragraphs() {
             String subbed = text();
             List<String> parts = new ArrayList<>();
             if (text.contains("\n\n")) {

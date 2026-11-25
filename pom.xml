@@ -21,6 +21,8 @@
     <module>adoc-asciidoctor</module>
     <module>adoc-diagram</module>
     <module>adoc-highlight</module>
+    <module>portable-text-java</module>
+    <module>adoc-portable-text</module>
     <module>adoc-cli</module>
     <module>adoc-tck-adapter</module>
     <module>adoc-tck-tests</module>
@@ -130,6 +132,16 @@
         <groupId>net.sourceforge.plantuml</groupId>
         <artifactId>plantuml-mit</artifactId>
         <version>${plantuml.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.calpano.adoc</groupId>
+        <artifactId>portable-text-java</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.calpano.adoc</groupId>
+        <artifactId>adoc-portable-text</artifactId>
+        <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>com.calpano.adoc</groupId>
