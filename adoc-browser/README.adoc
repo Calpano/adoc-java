@@ -28,7 +28,7 @@ $ npm test
 Chrome 130 or later is needed, and 135 for scripts of one's own.
 
 The build is a plain script for Node.js, without a bundler, and needs no package.
-Four features use one, and are left out where `npm install` has not been run.
+Five features use one, and are left out where `npm install` has not been run.
 The build copies files of these packages, and runs nothing of them.
 
 .What the packages are for
