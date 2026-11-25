@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 
 /** {@code document.rb}. */
-final class Document extends Block {
+public final class Document extends Block {
 
     static final int SAFE = 1;
     static final int SERVER = 10;
@@ -78,6 +78,8 @@ final class Document extends Block {
     final Document parentDocument;
     final Paths paths;
     final Log log;
+    /** What is registered beyond AsciiDoc, or {@code null}. */
+    final Extensions extensions;
     final Catalog catalog;
     final String baseDir;
     boolean compatMode;
@@ -136,6 +138,7 @@ final class Document extends Block {
             outfilesuffix = parent.outfilesuffix;
             paths = parent.paths;
             log = parent.log;
+            extensions = parent.extensions;
             converter = parent.converter;
             syntaxHighlighter = parent.syntaxHighlighter;
         } else {
@@ -145,6 +148,7 @@ final class Document extends Block {
             safe = options.safe();
             compatMode = v20 ? overrides.containsKey("compat-mode") : truthy(overrides.get("compat-mode"));
             log = new Log(options.log());
+            extensions = options.extensions();
             paths = new Paths(v20, log);
         }
         standalone = parent == null && options.standalone();
@@ -298,16 +302,69 @@ final class Document extends Block {
         overrides.put(key.toLowerCase(java.util.Locale.ROOT), val);
     }
 
-    Document parse() {
+    public Document parse() {
         if (!parsed) {
+            if (extensions != null) {
+                extensions.preprocess(this, (PreprocessorReader) reader);
+            }
             Parser.parse(reader, this);
             restoreAttributes();
+            if (extensions != null) {
+                extensions.processTree(this);
+            }
             parsed = true;
         }
         return this;
     }
 
-    Object counter(String name, String seed) {
+    /** The section that has the document's title, or {@code null}. */
+    public Section header() {
+        return header;
+    }
+
+    public String doctype() {
+        return doctype;
+    }
+
+    public String backend() {
+        return backend;
+    }
+
+    /** The level of the safe mode. */
+    public int safe() {
+        return safe;
+    }
+
+    public String baseDir() {
+        return baseDir;
+    }
+
+    /** The document that has this one in a table cell, or {@code null}. */
+    public Document parentDocument() {
+        return parentDocument;
+    }
+
+    /** The node with an id, or {@code null}. */
+    public Node reference(String refId) {
+        return catalog.refs.get(refId);
+    }
+
+    /** An absolute path, from a path and where it starts; either may be {@code null}. */
+    public String resolvePath(String path, String base) {
+        return paths.systemPath(path == null ? base : path, path == null ? null : base, null, "path");
+    }
+
+    /** Where the block that is being read starts, as in {@code guide.adoc: line 12}. */
+    public String location() {
+        return reader.location();
+    }
+
+    /** Says something about the document, to whoever listens. */
+    public void log(Asciidoctor.Severity severity, String location, String text) {
+        log.add(severity, location, text);
+    }
+
+    public Object counter(String name, String seed) {
         if (parentDocument != null) {
             return parentDocument.counter(name, seed);
         }
@@ -380,7 +437,7 @@ final class Document extends Block {
     }
 
     @Override
-    boolean hasSections() {
+    public boolean hasSections() {
         return nextSectionIndex > 0;
     }
 
@@ -399,17 +456,17 @@ final class Document extends Block {
         return false;
     }
 
-    boolean isNested() {
+    public boolean isNested() {
         return parentDocument != null;
     }
 
     @Override
-    boolean hasTitle() {
+    public boolean hasTitle() {
         return title != null;
     }
 
     @Override
-    String title() {
+    public String title() {
         return doctitle(false, false);
     }
 
@@ -421,7 +478,7 @@ final class Document extends Block {
         header.setTitle(value);
     }
 
-    String doctitle(boolean sanitize, boolean useFallback) {
+    public String doctitle(boolean sanitize, boolean useFallback) {
         String val = attributes.str("title");
         if (val == null) {
             Section first = header != null ? header : sections().stream().findFirst().orElse(null);
@@ -496,7 +553,7 @@ final class Document extends Block {
     }
 
     /** The value as it was set, or {@code null} when the attribute is locked. */
-    String setAttribute(String name, String given) {
+    public String setAttribute(String name, String given) {
         if (attributeLocked(name)) {
             return null;
         }
@@ -518,7 +575,7 @@ final class Document extends Block {
         return value;
     }
 
-    boolean deleteAttribute(String name) {
+    public boolean deleteAttribute(String name) {
         if (attributeLocked(name)) {
             return false;
         }
@@ -537,8 +594,13 @@ final class Document extends Block {
     }
 
     @Override
-    String convert() {
+    public String convert() {
         parse();
+        String output = output();
+        return extensions == null || isNested() ? output : extensions.postprocess(this, output);
+    }
+
+    private String output() {
         if (doctype.equals("inline")) {
             Block block = blocks.isEmpty() ? header : blocks.getFirst();
             if (block == null) {
@@ -555,14 +617,23 @@ final class Document extends Block {
     }
 
     @Override
-    String content() {
+    public String content() {
         attributes.remove("title");
         return super.content();
     }
 
     String docinfo(String location) {
+        List<String> content = docinfoFiles(location);
+        if (extensions != null) {
+            content.addAll(extensions.docinfo(this, location));
+        }
+        return String.join("\n", content);
+    }
+
+    private List<String> docinfoFiles(String location) {
+        List<String> content = new ArrayList<>();
         if (safe >= SECURE) {
-            return "";
+            return content;
         }
         String value = attributes.str("docinfo");
         List<String> which = null;
@@ -578,14 +649,13 @@ final class Document extends Block {
             which = Arrays.stream(value.split(",")).map(Str::strip).toList();
         }
         if (which == null) {
-            return "";
+            return content;
         }
         String file = "docinfo" + (location.equals("head") ? "" : "-" + location) + outfilesuffix;
         String dir = attributes.str("docinfodir");
         List<String> docinfoSubs = attributes.has("docinfosubs")
                 ? resolveSubs(attributes.str("docinfosubs"), false, null, "docinfo")
                 : List.of("attributes");
-        List<String> content = new ArrayList<>();
         if (which.contains("shared") || which.contains("shared-" + location)) {
             String text = readAsset(normalizeSystemPath(file, dir, "path"), true, null);
             if (text != null) {
@@ -599,7 +669,7 @@ final class Document extends Block {
                 content.add(applySubs(text, docinfoSubs));
             }
         }
-        return String.join("\n", content);
+        return content;
     }
 
     private String attributeValueSubs(String given) {

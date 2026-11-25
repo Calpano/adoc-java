@@ -91,6 +91,7 @@ public final class Asciidoctor {
      * @param modified when the source was last changed, or {@code null} for the time it is
      * @param version which Asciidoctor to be
      * @param log who to tell what there is to say about the document, at any severity, or {@code null}
+     * @param extensions what to understand beyond AsciiDoc, or {@code null}
      */
     public record Options(
             Map<String, Object> attributes,
@@ -102,38 +103,69 @@ public final class Asciidoctor {
             Instant now,
             Instant modified,
             Version version,
-            Consumer<Message> log) {
+            Consumer<Message> log,
+            Extensions extensions) {
 
         public static Options defaults() {
-            return new Options(Map.of(), SafeMode.SECURE.level(), false, null, null, null, null, null, Version.MAIN, null);
+            return new Options(
+                    Map.of(), SafeMode.SECURE.level(), false, null, null, null, null, null, Version.MAIN, null, null);
         }
 
         public Options withAttributes(Map<String, Object> replacement) {
-            return new Options(replacement, safe, standalone, baseDir, doctype, backend, now, modified, version, log);
+            return new Options(
+                    replacement, safe, standalone, baseDir, doctype, backend, now, modified, version, log, extensions);
         }
 
         public Options withSafe(SafeMode mode) {
-            return new Options(attributes, mode.level(), standalone, baseDir, doctype, backend, now, modified, version, log);
+            return new Options(
+                    attributes, mode.level(), standalone, baseDir, doctype, backend, now, modified, version, log, extensions);
         }
 
         public Options withStandalone(boolean page) {
-            return new Options(attributes, safe, page, baseDir, doctype, backend, now, modified, version, log);
+            return new Options(attributes, safe, page, baseDir, doctype, backend, now, modified, version, log, extensions);
+        }
+
+        /** @param level the level of a safe mode, or one in between */
+        public Options withSafeLevel(int level) {
+            return new Options(
+                    attributes, level, standalone, baseDir, doctype, backend, now, modified, version, log, extensions);
+        }
+
+        public Options withDoctype(String name) {
+            return new Options(
+                    attributes, safe, standalone, baseDir, name, backend, now, modified, version, log, extensions);
+        }
+
+        public Options withNow(Instant when) {
+            return new Options(
+                    attributes, safe, standalone, baseDir, doctype, backend, when, modified, version, log, extensions);
         }
 
         public Options withModified(Instant when) {
-            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, when, version, log);
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, when, version, log, extensions);
         }
 
         public Options withVersion(Version which) {
-            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, modified, which, log);
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, modified, which, log, extensions);
         }
 
         public Options withLog(Consumer<Message> sink) {
-            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, modified, version, sink);
+            return new Options(
+                    attributes, safe, standalone, baseDir, doctype, backend, now, modified, version, sink, extensions);
+        }
+
+        public Options withExtensions(Extensions registry) {
+            return new Options(
+                    attributes, safe, standalone, baseDir, doctype, backend, now, modified, version, log, registry);
+        }
+
+        public Options withBackend(String name) {
+            return new Options(
+                    attributes, safe, standalone, baseDir, doctype, name, now, modified, version, log, extensions);
         }
 
         public Options withBaseDir(Path dir) {
-            return new Options(attributes, safe, standalone, dir, doctype, backend, now, modified, version, log);
+            return new Options(attributes, safe, standalone, dir, doctype, backend, now, modified, version, log, extensions);
         }
     }
 
@@ -144,6 +176,11 @@ public final class Asciidoctor {
      */
     public static String decode(byte[] source) throws CharacterCodingException {
         return Str.decode(source);
+    }
+
+    /** Reads a document, to look at it or to change it before it is converted. */
+    public static Document load(String source, Options options) {
+        return new Document(source, options).parse();
     }
 
     public static String convert(String source, Options options) {

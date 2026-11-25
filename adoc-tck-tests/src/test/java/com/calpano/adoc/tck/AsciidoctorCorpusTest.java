@@ -220,17 +220,16 @@ class AsciidoctorCorpusTest {
         JsonNode backend = c.options().path("backend");
         return Asciidoctor.convert(
                 c.source(),
-                new Asciidoctor.Options(
-                        attributes,
-                        c.options().path("safe").asInt(Asciidoctor.SafeMode.SECURE.level()),
-                        page,
-                        UPSTREAM.resolve(c.dir()),
-                        doctype.isMissingNode() ? null : doctype.asText(),
-                        backend.isMissingNode() ? null : backend.asText(),
-                        Instant.EPOCH,
-                        null,
-                        VERSIONS.get(version),
-                        log));
+                Asciidoctor.Options.defaults()
+                        .withAttributes(attributes)
+                        .withSafeLevel(c.options().path("safe").asInt(Asciidoctor.SafeMode.SECURE.level()))
+                        .withStandalone(page)
+                        .withBaseDir(UPSTREAM.resolve(c.dir()))
+                        .withDoctype(doctype.isMissingNode() ? null : doctype.asText())
+                        .withBackend(backend.isMissingNode() ? null : backend.asText())
+                        .withNow(Instant.EPOCH)
+                        .withVersion(VERSIONS.get(version))
+                        .withLog(log));
     }
 
     private static String text(String html) {

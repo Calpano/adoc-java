@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,704 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,730 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -69,6 +69,7 @@ $ java -jar adoc-cli/target/adoc-all.jar adoc doc.adoc      # re-emit, byte for 
 $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
 ----
 
+`-o FILE` writes there. `-r asciidoctor-diagram` draws the PlantUML, Salt and Graphviz diagrams of the document.
 `-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
 locations in the JSON, `--standalone` makes a whole HTML page. `--sanitize` keeps scripts out of the
 HTML, for input you do not trust, and reads no files. `--profile asciidoctor-2.0` writes what
@@ -110,9 +111,9 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 |DocBook, and man pages in roff.
 |HTML only, as `html5` or `xhtml5`. Any other backend is ignored without a message. The `manpage` doctype works.
 
-|Extensions, custom converters and templates
-|Written in Ruby or with Tilt. Diagrams, for example, come from an extension.
-|None. A block or macro that needs one is converted as it is without the extension.
+|Extensions in Ruby, custom converters and templates
+|Loaded with `-r`, or given to the API.
+|Extensions are written in Java, against xref:adoc-asciidoctor/README.adoc[the same kinds of extension points]. `-r asciidoctor-diagram` draws PlantUML, Salt and Graphviz; the other diagrams of asciidoctor-diagram are missing. Converters and templates are too.
 |===
 
 [[differences-same-input]]
@@ -126,6 +127,11 @@ adoc-java logs that the file is not readable, marks the directive as unresolved,
 `allow-uri-read` works for `http` and `https`, but not for `ftp`, and `cache-uri` is ignored.
 Where Asciidoctor aborts because a target is no valid URI, adoc-java logs that it cannot be read.
 
+.Diagrams
+The HTML, the names of the images and the messages are those of asciidoctor-diagram 3.2.1, and a PNG is the same for the same version of PlantUML.
+An SVG has its attributes in another order.
+A change in an included file is noticed, and a document at `SECURE` is not drawn.
+
 .Letters new in Unicode
 Ruby's character tables are newer than those of Java 25 and disagree with them on about 4,700 characters.
 Next to these, generated ids and the edges of bold, italic and other markup can differ.
@@ -134,7 +140,7 @@ Next to these, generated ids and the edges of bold, italic and other markup can 
 === The command line
 
 .How `adoc html` differs from the `asciidoctor` command
-* It writes to standard output. There is no `-o` or `-D`, and no stylesheet is copied next to the page.
+* It writes to standard output unless there is an `-o`. There is no `-D`, and no stylesheet is copied next to the page.
 * It writes a fragment unless there is a `--standalone`. Asciidoctor writes a page unless there is an `-e`.
 * It converts one file at a time.
 * `-b`, `-d` and `-S` do not exist. `-a backend=xhtml5` and `-a doctype=book` do the same as the first two.
@@ -192,6 +198,7 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |`adoc-asg` |Projection onto the official ASG. The only code allowed to drop information.
 |`adoc-html` |Model to HTML, for the `eclipse` profile.
 |`adoc-asciidoctor` |AsciiDoc to HTML exactly as Asciidoctor does it. A parser of its own.
+|`adoc-diagram` |PlantUML, Salt and Graphviz diagrams, as an extension of `adoc-asciidoctor`.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

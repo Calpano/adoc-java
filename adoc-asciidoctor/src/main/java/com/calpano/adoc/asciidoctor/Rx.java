@@ -106,6 +106,7 @@ final class Rx {
             rx("[ \\t]+(?:(\\d+(?:\\.\\d*)?|(?:\\d*\\.)?\\d+)([*+]))?([<^>](?:\\.[<^>]?)?|(?:[<^>]?\\.)?[<^>])?([a-z])?$");
     static final Pattern BLOCK_MEDIA_MACRO = rx("^(image|video|audio)::(\\S|\\S.*?\\S)\\[(.+)?\\]$");
     static final Pattern CUSTOM_BLOCK_MACRO = rx("^(" + W + "[" + WORD + "\\-]*)::(|\\S|\\S.*?\\S)\\[(.+)?\\]$");
+    static final Pattern MACRO_NAME = rx("\\A" + W + "[" + WORD + "\\-]*\\z");
     static final Pattern BLOCK_TOC_MACRO = rx("^toc::\\[(.+)?\\]$");
     private static final String ID = "[" + ALPHA + "_:][" + WORD + "\\-:.]*";
     static final Pattern INLINE_ANCHOR =

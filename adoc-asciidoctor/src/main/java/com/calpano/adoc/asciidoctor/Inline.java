@@ -1,9 +1,9 @@
 package com.calpano.adoc.asciidoctor;
 
 /** {@code inline.rb}. */
-final class Inline extends Node {
+public final class Inline extends Node {
 
-    final String text;
+    String text;
     final String type;
     String target;
 
@@ -22,7 +22,19 @@ final class Inline extends Node {
         return this;
     }
 
-    String convert() {
+    public String text() {
+        return text;
+    }
+
+    public String type() {
+        return type;
+    }
+
+    public String target() {
+        return target;
+    }
+
+    public String convert() {
         return document.converter.inline(this);
     }
 

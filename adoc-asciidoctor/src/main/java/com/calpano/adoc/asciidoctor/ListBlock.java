@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** {@code list.rb}. */
-final class ListBlock extends Block {
+public final class ListBlock extends Block {
 
     final List<Item> items = new ArrayList<>();
     /** The entries of a description list, which has these instead of {@link #items}. */
@@ -17,8 +17,30 @@ final class ListBlock extends Block {
         super(parent, context, "compound");
     }
 
+    /** The items, of a list that is not a description list. */
+    public List<Item> items() {
+        return items;
+    }
+
+    /** The entries of a description list. */
+    public List<Pair> pairs() {
+        return pairs;
+    }
+
     @Override
-    String convert() {
+    List<Block> children() {
+        List<Block> children = new ArrayList<>(items);
+        for (Pair pair : pairs) {
+            children.addAll(pair.terms);
+            if (pair.description != null) {
+                children.add(pair.description);
+            }
+        }
+        return children;
+    }
+
+    @Override
+    public String convert() {
         String result = super.convert();
         if (context.equals("colist")) {
             document.catalog.callouts.nextList();
@@ -26,12 +48,21 @@ final class ListBlock extends Block {
         return result;
     }
 
-    static final class Pair {
+    public static final class Pair {
         final List<Item> terms = new ArrayList<>();
         Item description;
+
+        public List<Item> terms() {
+            return terms;
+        }
+
+        /** The description, or {@code null}. */
+        public Item description() {
+            return description;
+        }
     }
 
-    static final class Item extends Block {
+    public static final class Item extends Block {
 
         private String text;
         String marker;
@@ -42,15 +73,16 @@ final class ListBlock extends Block {
             this.subs = new ArrayList<>(NORMAL_SUBS);
         }
 
-        boolean hasText() {
+        public boolean hasText() {
             return !Str.empty(text);
         }
 
-        String text() {
+        /** The converted text. */
+        public String text() {
             return text == null ? "" : applySubs(text, subs);
         }
 
-        void setText(String text) {
+        public void setText(String text) {
             this.text = text;
         }
 

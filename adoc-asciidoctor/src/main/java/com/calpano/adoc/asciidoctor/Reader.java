@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /** {@code reader.rb}: hands out lines, and takes them back. */
-class Reader {
+public class Reader {
 
     record Cursor(String file, String dir, String path, int lineno) {
 
@@ -118,7 +118,26 @@ class Reader {
         Collections.reverse(lines);
     }
 
-    boolean hasMoreLines() {
+    /** The lines to come, none of them touched. */
+    public List<String> lines() {
+        List<String> rest = new ArrayList<>(lines);
+        Collections.reverse(rest);
+        return rest;
+    }
+
+    /** Puts other lines in the place of those to come. */
+    public void setLines(List<String> replacement) {
+        lines = new ArrayList<>(replacement);
+        Collections.reverse(lines);
+        lookAhead = 0;
+    }
+
+    /** Where the block that is being read starts, as in {@code guide.adoc: line 12}. */
+    public String location() {
+        return cursorAtMark().toString();
+    }
+
+    public boolean hasMoreLines() {
         if (lines.isEmpty()) {
             lookAhead = 0;
             return false;
@@ -134,7 +153,7 @@ class Reader {
         return Str.empty(peekLine());
     }
 
-    final String peekLine() {
+    public final String peekLine() {
         return peekLine(false);
     }
 
@@ -177,11 +196,11 @@ class Reader {
         return result;
     }
 
-    String readLine() {
+    public String readLine() {
         return lookAhead > 0 || hasMoreLines() ? shift() : null;
     }
 
-    List<String> readLines() {
+    public List<String> readLines() {
         List<String> all = new ArrayList<>();
         while (hasMoreLines()) {
             all.add(shift());

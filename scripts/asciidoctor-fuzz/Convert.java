@@ -26,9 +26,15 @@ public class Convert {
                 try {
                     result.put("html", Asciidoctor.convert(
                             doc.get("source").asText(),
-                            new Asciidoctor.Options(
-                                    Map.of("linkcss", ""), doc.get("safe").asInt(), doc.get("standalone").asBoolean(),
-                                    base, doctype, null, Instant.EPOCH, null, version, m -> log.add(m.toString()))));
+                            Asciidoctor.Options.defaults()
+                                    .withAttributes(Map.of("linkcss", ""))
+                                    .withSafeLevel(doc.get("safe").asInt())
+                                    .withStandalone(doc.get("standalone").asBoolean())
+                                    .withBaseDir(base)
+                                    .withDoctype(doctype)
+                                    .withNow(Instant.EPOCH)
+                                    .withVersion(version)
+                                    .withLog(m -> log.add(m.toString()))));
                 } catch (RuntimeException | StackOverflowError crash) {
                     result.put("html", "CRASH " + crash + " "
                             + Arrays.stream(crash.getStackTrace()).limit(3).toList());

@@ -14,7 +14,7 @@ import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 
 /** {@code abstract_node.rb} and {@code substitutors.rb}: what every node has, and its substitutions. */
-abstract class Node {
+public abstract class Node {
 
     static final List<String> BASIC_SUBS = List.of("specialcharacters");
     static final List<String> HEADER_SUBS = List.of("specialcharacters", "attributes");
@@ -55,18 +55,43 @@ abstract class Node {
         this.attributes = attributes == null ? new Attrs() : new Attrs(attributes);
     }
 
+    public String context() {
+        return context;
+    }
+
+    public String id() {
+        return id;
+    }
+
+    public void setId(String value) {
+        id = value;
+    }
+
+    public Node parent() {
+        return parent;
+    }
+
+    public Document document() {
+        return document;
+    }
+
+    /** The attributes themselves, which may be changed. */
+    public Attrs attributes() {
+        return attributes;
+    }
+
     // ------------------------------------------------------------------ attributes
 
-    String attr(String name) {
+    public String attr(String name) {
         return attributes.str(name);
     }
 
-    String attr(String name, String fallback) {
+    public String attr(String name, String fallback) {
         return attributes.str(name, fallback);
     }
 
     /** The attribute here, or the document attribute {@code fallbackName}, or {@code fallback}. */
-    String attr(String name, String fallback, String fallbackName) {
+    public String attr(String name, String fallback, String fallbackName) {
         String value = attributes.str(name);
         if (value == null && parent != null) {
             value = document.attributes.str(fallbackName);
@@ -74,19 +99,19 @@ abstract class Node {
         return value == null ? fallback : value;
     }
 
-    boolean hasAttr(String name) {
+    public boolean hasAttr(String name) {
         return attributes.has(name);
     }
 
-    boolean isAttr(String name, String expected) {
+    public boolean isAttr(String name, String expected) {
         return expected.equals(attributes.str(name));
     }
 
-    boolean option(String name) {
+    public boolean option(String name) {
         return attributes.get(name + "-option") != null;
     }
 
-    String role() {
+    public String role() {
         return attributes.str("role");
     }
 
@@ -184,8 +209,12 @@ abstract class Node {
         }
     }
 
-    /** @param name what the path is, for messages */
-    String normalizeSystemPath(String target, String start, String name) {
+    /**
+     * The path of a file, kept inside the document's directory unless the safe mode trusts it.
+     *
+     * @param name what the path is, for messages
+     */
+    public String normalizeSystemPath(String target, String start, String name) {
         String from = start;
         String within = null;
         if (document.safe < Document.SAFE) {
@@ -259,11 +288,11 @@ abstract class Node {
 
     // ------------------------------------------------------------------ substitutions
 
-    String applySubs(String text) {
+    public String applySubs(String text) {
         return applySubs(text, NORMAL_SUBS);
     }
 
-    String applySubs(String source, List<String> subs) {
+    public String applySubs(String source, List<String> subs) {
         if (source.isEmpty() || subs == null) {
             return source;
         }
@@ -379,7 +408,7 @@ abstract class Node {
     }
 
     /** @param missing what to do about a missing attribute, or {@code null} for what the document says */
-    String subAttributes(String source, String missing) {
+    public String subAttributes(String source, String missing) {
         return subAttributes(source, missing, false);
     }
 
@@ -494,7 +523,7 @@ abstract class Node {
     }
 
     String subMacros(String source) {
-        String text = source;
+        String text = document.extensions == null ? source : document.extensions.inlineMacros(this, source);
         boolean square = text.contains("[");
         boolean colon = text.contains(":");
         boolean macroish = square && colon;
@@ -1297,6 +1326,15 @@ abstract class Node {
                     + String.join(", ", invalid));
         }
         return out;
+    }
+
+    /**
+     * The substitutions that a {@code subs} attribute names.
+     *
+     * @param subject what they are for, for the message about those that do not exist
+     */
+    public List<String> resolveBlockSubs(String subs, String subject) {
+        return resolveSubs(subs, false, null, subject);
     }
 
     /** Parses an attribute list, into {@code into} when that is given. */

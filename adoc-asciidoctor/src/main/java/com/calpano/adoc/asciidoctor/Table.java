@@ -11,7 +11,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** {@code table.rb}. */
-final class Table extends Block {
+public final class Table extends Block {
 
     final List<Column> columns = new ArrayList<>();
     final List<List<Cell>> head = new ArrayList<>();
@@ -132,7 +132,7 @@ final class Table extends Block {
         }
     }
 
-    static final class Column extends Node {
+    public static final class Column extends Node {
 
         final String style;
 
@@ -156,7 +156,7 @@ final class Table extends Block {
         }
     }
 
-    static final class Cell extends Block {
+    public static final class Cell extends Block {
 
         Integer colspan;
         Integer rowspan;

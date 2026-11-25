@@ -1,0 +1,57 @@
+= Title
+:x: y
+
+// preprocess me
+REPLACE here
+
+[shout,3,vol=2]
+.A title
+say it
+again
+
+[shout]
+====
+in example
+====
+
+[shout]
+--
+not simple
+
+two
+--
+
+[wrap]
+--
+para
+
+* list
+--
+
+[gone]
+----
+nothing
+----
+
+before emo:smile[size=2] and \emo:no[] and label:[a b] and emo:x[] gh#12 end
+
+.Titled
+gist::{x}/123[role=r,lang=ruby]
+
+gist::none[]
+
+text::abc[raw, text]
+
+[.role]
+include::virtual.thing[a=b]
+
+[boom]
+paragraph of unregistered
+
+unknown::target[]
+
+[capt]
+.Cap
+----
+code
+----

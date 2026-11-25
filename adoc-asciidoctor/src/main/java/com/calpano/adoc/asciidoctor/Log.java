@@ -14,10 +14,14 @@ final class Log {
         this.sink = sink;
     }
 
-    private void add(Severity severity, Reader.Cursor at, String text) {
+    void add(Severity severity, String location, String text) {
         if (sink != null) {
-            sink.accept(new Message(severity, at == null ? null : at.toString(), text));
+            sink.accept(new Message(severity, location, text));
         }
+    }
+
+    private void add(Severity severity, Reader.Cursor at, String text) {
+        add(severity, at == null ? null : at.toString(), text);
     }
 
     void debug(Reader.Cursor at, String text) {

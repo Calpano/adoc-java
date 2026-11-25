@@ -3,7 +3,7 @@ package com.calpano.adoc.asciidoctor;
 import java.util.Locale;
 
 /** {@code section.rb}. */
-final class Section extends Block {
+public final class Section extends Block {
 
     int index;
     String sectname;
@@ -22,8 +22,12 @@ final class Section extends Block {
     }
 
     @Override
-    boolean hasSections() {
+    public boolean hasSections() {
         return nextSectionIndex > 0;
+    }
+
+    public String name() {
+        return sectname;
     }
 
     /** @param append what follows the number, or {@code null} for the delimiter */

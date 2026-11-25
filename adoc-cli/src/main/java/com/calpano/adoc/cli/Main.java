@@ -2,6 +2,7 @@ package com.calpano.adoc.cli;
 
 import com.calpano.adoc.asciidoctor.Asciidoctor;
 import com.calpano.adoc.asciidoctor.Asciidoctor.Severity;
+import com.calpano.adoc.asciidoctor.Extensions;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.asg.UnsupportedAsgNodeException;
 import com.calpano.adoc.generator.AdocWriter;
@@ -27,6 +28,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.ServiceLoader;
 
 /**
  * The command line.
@@ -163,7 +165,13 @@ public final class Main {
     /** What Asciidoctor would print. Its command line trusts the document, and so does this one. */
     private static int asciidoctor(String source, Options options, PrintStream out, PrintStream err) {
         try {
-            out.print(asciidoctor(source, options, err));
+            String html = asciidoctor(source, options, err);
+            if (options.output == null) {
+                out.print(html.endsWith("\n") ? html : html + "\n");
+            } else {
+                Files.createDirectories(options.output.toAbsolutePath().getParent());
+                Files.writeString(options.output, html);
+            }
         } catch (IOException | RuntimeException failed) {
             err.println("failed: " + failed);
             return 1;
@@ -186,11 +194,26 @@ public final class Main {
             attributes.put("docname", dot > 0 ? name.substring(0, dot) : name);
             attributes.put("docfilesuffix", dot > 0 ? name.substring(dot) : "");
         }
+        if (options.output != null) {
+            Path output = options.output.toAbsolutePath().normalize();
+            attributes.put("outfile", output.toString());
+            attributes.put("outdir", output.getParent().toString());
+        }
+        Extensions extensions = new Extensions();
+        for (String name : options.required) {
+            ServiceLoader.load(Extensions.Provider.class).stream()
+                    .map(ServiceLoader.Provider::get)
+                    .filter(provider -> provider.name().equals(name))
+                    .findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("there is no extension called " + name))
+                    .register(extensions);
+        }
         Asciidoctor.Options how = Asciidoctor.Options.defaults()
                 .withAttributes(attributes)
                 .withBaseDir(dir)
                 .withModified(modified)
                 .withVersion(options.version)
+                .withExtensions(options.required.isEmpty() ? null : extensions)
                 .withLog(message -> report(options, message.severity(), "asciidoctor: " + message, err))
                 .withStandalone(options.standalone)
                 .withSafe(options.noIncludes || options.sanitize
@@ -200,7 +223,7 @@ public final class Main {
         if (options.sanitize) {
             html = options.standalone ? sanitizedPage(html) : HtmlSanitizer.sanitize(html);
         }
-        return html.endsWith("\n") ? html : html + "\n";
+        return html;
     }
 
     /** The page's title and the sanitized inside of its body; nothing else of its head is kept. */
@@ -253,6 +276,10 @@ public final class Main {
                   --sanitize      no scripts in the HTML, whatever the document says: for input you
                                   do not trust. With --profile eclipse, add --no-includes to keep it
                                   from reading files; otherwise that is included.
+                  -o FILE         write there instead of to standard output
+                  -r NAME         for html: use an extension. asciidoctor-diagram draws plantuml,
+                                  salt and graphviz blocks and macros; others are found on the
+                                  classpath. Not with --sanitize.
                   -q, --quiet     no messages about the document
                   -v, --verbose   all of them, rather than warnings and errors
                   --failure-level LEVEL
@@ -273,6 +300,8 @@ public final class Main {
         private boolean standalone;
         private boolean sanitize;
         private boolean eclipse;
+        private Path output;
+        private final List<String> required = new ArrayList<>();
         /** The least severe message to show, or {@code null} for none. */
         private Severity shown = Severity.WARN;
         /** The least severe message that makes for a failure, or {@code null} for none. */
@@ -293,6 +322,18 @@ public final class Main {
                     case "--compact" -> options.compact = true;
                     case "--standalone" -> options.standalone = true;
                     case "--sanitize" -> options.sanitize = true;
+                    case "-o" -> {
+                        if (i + 1 >= args.length) {
+                            throw new IllegalArgumentException("-o needs a file");
+                        }
+                        options.output = Path.of(args[++i]);
+                    }
+                    case "-r" -> {
+                        if (i + 1 >= args.length) {
+                            throw new IllegalArgumentException("-r needs the name of an extension");
+                        }
+                        options.required.add(args[++i]);
+                    }
                     case "-q", "--quiet" -> options.shown = null;
                     case "-v", "--verbose" -> options.shown = Severity.DEBUG;
                     case "--failure-level" -> {
@@ -335,6 +376,9 @@ public final class Main {
                         }
                     }
                 }
+            }
+            if (options.sanitize && !options.required.isEmpty()) {
+                throw new IllegalArgumentException("-r does not go with --sanitize: an extension may do anything");
             }
             if (rest.size() > 1) {
                 throw new IllegalArgumentException("one file at a time, not " + rest.size());

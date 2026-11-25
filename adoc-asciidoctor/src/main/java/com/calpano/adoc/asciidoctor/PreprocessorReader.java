@@ -21,7 +21,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 
 /** {@code PreprocessorReader}: resolves conditionals and includes as lines go by. */
-final class PreprocessorReader extends Reader {
+public final class PreprocessorReader extends Reader {
 
     private record Depth(int abs, int curr, int rel) {}
 
@@ -67,7 +67,7 @@ final class PreprocessorReader extends Reader {
     }
 
     @Override
-    boolean hasMoreLines() {
+    public boolean hasMoreLines() {
         return peekLine() != null;
     }
 
@@ -120,6 +120,18 @@ final class PreprocessorReader extends Reader {
             return super.shift().substring(1);
         }
         return super.shift();
+    }
+
+    /**
+     * Puts lines in front of those to come, as if they were included.
+     *
+     * @param includeFile the file they are from
+     * @param includePath what messages call it
+     * @param line the number of the first of them
+     * @param attrs the attributes of the include
+     */
+    public void pushInclude(List<String> data, String includeFile, String includePath, int line, Attrs attrs) {
+        pushInclude(data, new Source("file", includeFile, includePath), line, attrs);
     }
 
     private void pushInclude(
@@ -423,6 +435,14 @@ final class PreprocessorReader extends Reader {
                     log.warn(cursor(), why);
                     replaceNextLine("Unresolved directive in " + path + " - include::" + target + "[" + list + "]");
                 }
+                return true;
+            }
+        }
+        if (document.extensions != null) {
+            Extensions.IncludeProcessor processor = document.extensions.includeProcessor(document, expanded);
+            if (processor != null) {
+                shift();
+                processor.process(document, this, expanded, document.parseAttributes(attrlist, List.of(), null, true));
                 return true;
             }
         }

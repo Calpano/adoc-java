@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 /** {@code abstract_block.rb} and {@code block.rb}. */
-class Block extends Node {
+public class Block extends Node {
 
     static final Map<String, String> CAPTION_ATTRIBUTES = Map.of(
             "example", "example-caption", "figure", "figure-caption", "listing", "listing-caption", "table",
@@ -73,12 +73,12 @@ class Block extends Node {
         }
     }
 
-    String convert() {
+    public String convert() {
         document.playbackAttributes(attributes);
         return document.converter.block(this);
     }
 
-    String content() {
+    public String content() {
         return switch (contentModel) {
             case "compound" -> {
                 List<String> parts = new ArrayList<>();
@@ -106,11 +106,11 @@ class Block extends Node {
         };
     }
 
-    String source() {
+    public String source() {
         return String.join("\n", lines);
     }
 
-    void add(Block block) {
+    public void add(Block block) {
         if (block instanceof Section section && this instanceof Section) {
             assignNumeral(section);
         } else if (block instanceof Section section && this instanceof Document) {
@@ -123,7 +123,48 @@ class Block extends Node {
         blocks.add(block);
     }
 
-    List<Section> sections() {
+    public List<Block> blocks() {
+        return blocks;
+    }
+
+    public List<String> lines() {
+        return lines;
+    }
+
+    public String style() {
+        return style;
+    }
+
+    public void setStyle(String value) {
+        style = value;
+    }
+
+    public int level() {
+        return level == null ? 0 : level;
+    }
+
+    /** {@code compound}, {@code simple}, {@code verbatim}, {@code raw} or {@code empty}. */
+    public String contentModel() {
+        return contentModel;
+    }
+
+    /** The blocks of a kind, here and below, in the order of the document. */
+    public List<Block> find(String ofContext) {
+        List<Block> found = new ArrayList<>();
+        for (Block block : children()) {
+            if (block.context.equals(ofContext)) {
+                found.add(block);
+            }
+            found.addAll(block.find(ofContext));
+        }
+        return found;
+    }
+
+    List<Block> children() {
+        return blocks;
+    }
+
+    public List<Section> sections() {
         List<Section> sections = new ArrayList<>();
         for (Block block : blocks) {
             if (block instanceof Section section) {
@@ -133,11 +174,11 @@ class Block extends Node {
         return sections;
     }
 
-    boolean hasSections() {
+    public boolean hasSections() {
         return false;
     }
 
-    String alt() {
+    public String alt() {
         String text = attributes.str("alt");
         if (text == null) {
             return "";
@@ -150,22 +191,22 @@ class Block extends Node {
         return caption;
     }
 
-    String captionedTitle() {
+    public String captionedTitle() {
         return (caption == null ? "" : caption) + title();
     }
 
-    String title() {
+    public String title() {
         if (convertedTitle == null && title != null) {
             convertedTitle = applySubs(title);
         }
         return convertedTitle;
     }
 
-    boolean hasTitle() {
+    public boolean hasTitle() {
         return title != null;
     }
 
-    void setTitle(String value) {
+    public void setTitle(String value) {
         convertedTitle = null;
         title = value;
     }
@@ -193,7 +234,7 @@ class Block extends Node {
         return title();
     }
 
-    void assignCaption(String value, String captionContext) {
+    public void assignCaption(String value, String captionContext) {
         if (caption != null || title == null) {
             return;
         }

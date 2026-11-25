@@ -19,6 +19,7 @@
     <module>adoc-asg</module>
     <module>adoc-html</module>
     <module>adoc-asciidoctor</module>
+    <module>adoc-diagram</module>
     <module>adoc-cli</module>
     <module>adoc-tck-adapter</module>
     <module>adoc-tck-tests</module>
@@ -34,6 +35,7 @@
     <junit.version>5.11.4</junit.version>
     <assertj.version>3.26.3</assertj.version>
     <jqwik.version>1.9.2</jqwik.version>
+    <plantuml.version>1.2026.10</plantuml.version>
     <jackson.version>2.18.2</jackson.version>
     <!-- Validates our ASG output against the normative schema committed under upstream/.
          Test scope only: nothing we publish depends on it. -->
@@ -112,6 +114,16 @@
         <groupId>com.calpano.adoc</groupId>
         <artifactId>adoc-asciidoctor</artifactId>
         <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.calpano.adoc</groupId>
+        <artifactId>adoc-diagram</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.sourceforge.plantuml</groupId>
+        <artifactId>plantuml-mit</artifactId>
+        <version>${plantuml.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

@@ -768,6 +768,7 @@ final class Parser {
         boolean onlyText = textOnly && skipped == 0;
         Document document = parent.document;
         Attrs docAttrs = document.attributes;
+        Extensions extensions = document.extensions;
         if (parseMetadata) {
             while (parseBlockMetadataLine(reader, document, attributes, onlyText)) {
                 reader.shift();
@@ -795,6 +796,8 @@ final class Parser {
                     blockContext = style;
                 } else if (delimited.masq().contains("admonition") && ADMONITIONS.contains(style)) {
                     blockContext = "admonition";
+                } else if (extensions != null && extensions.block(style, blockContext) != null) {
+                    blockContext = style;
                 } else {
                     document.log.debug(reader.cursorAtMark(), "unknown style for " + blockContext + " block: " + style);
                     style = blockContext;
@@ -827,7 +830,14 @@ final class Parser {
                         } else if (line.startsWith("toc:") && (m = Rx.match(Rx.BLOCK_TOC_MACRO, line)) != null) {
                             block = new Block(parent, "toc", "empty");
                             block.parseAttributes(m.group(1), List.of(), attributes, true);
-                        } else if ((m = Rx.match(Rx.CUSTOM_BLOCK_MACRO, line)) != null) {
+                        } else if ((m = Rx.match(Rx.CUSTOM_BLOCK_MACRO, line)) != null
+                                && extensions != null && extensions.blockMacro(m.group(1)) != null) {
+                            block = blockMacro(extensions.blockMacro(m.group(1)), m, parent, attributes);
+                            if (block == null) {
+                                attributes.clear();
+                                return null;
+                            }
+                        } else if (m != null) {
                             document.log.debug(reader.cursorAtMark(), "unknown name for block macro: " + m.group(1));
                         }
                     }
@@ -879,6 +889,11 @@ final class Parser {
                     blockContext = "admonition";
                     cloaked = "paragraph";
                     reader.unshift(line);
+                } else if (style != null && !style.equals("normal")
+                        && extensions != null && extensions.block(style, "paragraph") != null) {
+                    blockContext = style;
+                    cloaked = "paragraph";
+                    reader.unshift(line);
                 } else {
                     if (style != null && !style.equals("normal")) {
                         document.log.debug(reader.cursorAtMark(), "unknown style for paragraph: " + style);
@@ -890,7 +905,10 @@ final class Parser {
             }
         }
         if (block == null) {
-            block = delimitedOrStyled(reader, parent, attributes, blockContext, cloaked, terminator, style, line);
+            Extensions.Syntax extension = extensions == null ? null : extensions.block(blockContext, cloaked);
+            block = extension != null && !blockContext.equals(cloaked)
+                    ? extensionBlock(extension, reader, parent, attributes, blockContext, cloaked, terminator)
+                    : delimitedOrStyled(reader, parent, attributes, blockContext, cloaked, terminator, style, line);
             if (block == null) {
                 attributes.clear();
                 return null;
@@ -921,6 +939,74 @@ final class Parser {
         block.commitSubs();
         if (block.subs.contains("callouts") && !catalogCallouts(block.source(), document)) {
             block.subs.remove("callouts");
+        }
+        return block;
+    }
+
+    private static void takeAttributes(Block block, Attrs attributes) {
+        Attrs own = new Attrs(block.attributes);
+        attributes.clear();
+        attributes.putAll(own);
+        // A title or id that was set on the block is not to be taken away again.
+        if (block.style != null) {
+            attributes.orSet("style", block.style);
+        }
+    }
+
+    private static Block blockMacro(Extensions.Syntax extension, Matcher m, Block parent, Attrs attributes) {
+        Document document = parent.document;
+        String target = m.group(2);
+        if (target.contains("{")) {
+            String expanded = parent.subAttributes(target, null);
+            if (expanded.isEmpty() && "drop-line".equals(document.attributes.str("attribute-missing", "skip"))
+                    && parent.subAttributes(target + " ", "drop-line", true).isEmpty()) {
+                return null;
+            }
+            target = expanded;
+        }
+        if (extension.contentModel.equals("attributes")) {
+            document.parseAttributes(m.group(3), extension.positional, attributes, true);
+        } else {
+            attributes.put("text", m.group(3) == null ? "" : m.group(3));
+        }
+        extension.defaults.forEach(attributes::putIfAbsent);
+        Block block = ((Extensions.BlockMacroProcessor) extension.processor).process(parent, target, attributes);
+        if (block == null || block == parent) {
+            return null;
+        }
+        takeAttributes(block, attributes);
+        return block;
+    }
+
+    private static Block extensionBlock(
+            Extensions.Syntax extension, Reader reader, Block parent, Attrs attributes, String context, String cloaked,
+            String terminator) {
+        boolean skip = extension.contentModel.equals("skip");
+        if (!skip) {
+            String[] names = new String[extension.positional.size() + 1];
+            for (int i = 1; i < names.length; i++) {
+                names[i] = extension.positional.get(i - 1);
+            }
+            AttributeList.rekey(attributes, names);
+            extension.defaults.forEach(attributes::orSet);
+            attributes.put("cloaked-context", cloaked);
+        }
+        Content content = readContent(context, extension.contentModel, terminator, null, parent, reader, attributes);
+        if (skip) {
+            return null;
+        }
+        attributes.remove("style");
+        Reader inner = content.reader() != null ? content.reader() : new Reader(content.lines(), null, reader.log);
+        Block block = ((Extensions.BlockProcessor) extension.processor).process(parent, inner, new Attrs(attributes));
+        if (block == null || block == parent) {
+            return null;
+        }
+        takeAttributes(block, attributes);
+        if (block.contentModel.equals("compound") && !block.lines.isEmpty()) {
+            List<String> lines = new ArrayList<>(block.lines);
+            parseBlocks(new Reader(lines, null, reader.log), block);
+        } else if (content.model().equals("compound") && content.reader() != null) {
+            parseBlocks(content.reader(), block);
         }
         return block;
     }
@@ -1189,6 +1275,23 @@ final class Parser {
     private static Block buildBlock(
             String context, String contentModel, String terminator, Reader inner, Block parent, Reader reader,
             Attrs attributes) {
+        Content content = readContent(context, contentModel, terminator, inner, parent, reader, attributes);
+        if (contentModel.equals("skip")) {
+            return null;
+        }
+        Block block = new Block(parent, context, content.model(), content.lines(), attributes);
+        if (content.model().equals("compound")) {
+            parseBlocks(content.reader(), block);
+        }
+        return block;
+    }
+
+    /** The content of a block: its lines, or a reader for those of a compound one. */
+    private record Content(String model, List<String> lines, Reader reader) {}
+
+    private static Content readContent(
+            String context, String contentModel, String terminator, Reader inner, Block parent, Reader reader,
+            Attrs attributes) {
         String model = contentModel;
         boolean skip = model.equals("skip");
         String parseAs = skip || model.equals("raw") ? "simple" : model;
@@ -1215,9 +1318,6 @@ final class Parser {
                 }
             }
         }
-        if (skip) {
-            return null;
-        }
         if (model.equals("verbatim")) {
             int tabSize = Str.toInt(attributes.get("tabsize") != null
                     ? attributes.get("tabsize") : parent.document.attributes.get("tabsize"));
@@ -1227,14 +1327,10 @@ final class Parser {
                 adjustIndentation(lines, -1, tabSize);
             }
         }
-        Block block = new Block(parent, context, model, lines, attributes);
-        if (model.equals("compound")) {
-            parseBlocks(blockReader, block);
-        }
-        return block;
+        return new Content(model, lines, blockReader);
     }
 
-    private static void parseBlocks(Reader reader, Block parent) {
+    static void parseBlocks(Reader reader, Block parent) {
         while (true) {
             Block block = nextBlock(reader, parent, new Attrs(), true, false, null);
             if (block != null) {

@@ -17,6 +17,7 @@
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asg</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-html</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
+    <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-diagram</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-tck-adapter</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-cli</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><scope>test</scope></dependency>

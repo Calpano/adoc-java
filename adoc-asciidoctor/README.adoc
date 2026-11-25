@@ -12,8 +12,23 @@ MIT-licensed; its notice is in `src/main/resources/META-INF/LICENSE-asciidoctor`
 is asked with `document.v20` where it happens. When a release replaces 2.0.26, that goes.
 `NEXT` is `MAIN` with the changes in xref:../spec/asciidoctor-next.adoc[], asked with `document.next`.
 
-Not ported: extensions, custom converters and templates, highlighters that run on the server, the
+Not ported: custom converters and templates, highlighters that run on the server, the
 DocBook and man page backends.
+
+`Extensions` has Asciidoctor's extension points, for extensions in Java: processors of the source, the
+tree, the output, the docinfo and includes, and blocks, block macros and inline macros. `Nodes` makes
+what they return, and a `Provider` on the classpath is what the command line's `-r` finds.
+
+[source,java]
+----
+Extensions extensions = new Extensions();
+extensions.block("shout", (parent, reader, attributes) ->
+        Nodes.block(parent, "paragraph",
+                reader.readLines().stream().map(String::toUpperCase).toList(), attributes))
+    .contexts("paragraph")
+    .contentModel("simple");
+String html = Asciidoctor.convert(source, Asciidoctor.Options.defaults().withExtensions(extensions));
+----
 
 Asciidoctor fails on a document that includes a file which is not text. We log that the file is not
 readable and go on.

@@ -4,26 +4,26 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Attributes by name; positional ones are named by their number. Values may be {@code null}. */
-final class Attrs extends LinkedHashMap<String, Object> {
+public final class Attrs extends LinkedHashMap<String, Object> {
 
-    Attrs() {}
+    public Attrs() {}
 
-    Attrs(Map<String, Object> other) {
+    public Attrs(Map<String, ?> other) {
         super(other);
     }
 
     /** The value as text, or {@code null} when there is none. */
-    String str(String name) {
+    public String str(String name) {
         Object value = get(name);
         return value == null ? null : value.toString();
     }
 
-    String str(String name, String fallback) {
+    public String str(String name, String fallback) {
         Object value = get(name);
         return value == null ? fallback : value.toString();
     }
 
-    boolean has(String name) {
+    public boolean has(String name) {
         return containsKey(name);
     }
 
