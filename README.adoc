@@ -200,6 +200,58 @@ $ ./run-tck.sh               # run the official harness; the source of truth (ne
 Published modules target Java 25. The build lowers the release level
 automatically on an older JDK so tests still run, but a release build must use 25.
 
+[[performance]]
+== JavaScript: compliance, speed and memory
+
+xref:adoc-js/README.adoc[`adoc-js`] is the engine as JavaScript, by J2CL.
+It is compared with both generations of Asciidoctor.js: 4.3.0, rewritten in JavaScript, and 3.0.4, compiled from Ruby by Opal.
+
+.Documents that come out to the byte as from Asciidoctor in Ruby
+[cols="3,2,2,2",options="header"]
+|===
+|Documents |adoc.js |Asciidoctor.js 4.3.0 |Asciidoctor.js 3.0.4
+
+|Asciidoctor's own tests, HTML |2,496 of 2,496 |2,477 of 2,496 |2,448 of 2,467
+|The same, messages |2,496 of 2,496 |2,447 of 2,496 |2,426 of 2,467
+|The same, DocBook |2,496 of 2,496 |2,476 of 2,496 |not included
+|The same, man pages |2,487 of 2,487 |2,431 of 2,487 |not included
+|Real documents, HTML |3,330 of 3,330 |3,317 of 3,330 |3,316 of 3,330
+|Made up at random, HTML |4,000 of 4,000 |3,962 of 4,000 |3,976 of 4,000
+|===
+
+The engine was made with all of these but the last, so only that row is independent.
+3.0.4 is compared with Asciidoctor 2.0.20, which it is made from, and the others with `main`.
+
+.Speed, in MB of AsciiDoc per second once warm, and time to start
+[cols="3,2,2,2",options="header"]
+|===
+|What |adoc.js |Asciidoctor.js 4.3.0 |Asciidoctor.js 3.0.4
+
+|Real documents, 24.6 MB in 3,330 |17.4 MB/s |8.4 MB/s |2.8 MB/s
+|One document of 1.6 MB |15.6 MB/s |7.7 MB/s |2.9 MB/s
+|Asciidoctor's own tests, which are small |4.1 MB/s |2.2 MB/s |0.6 MB/s
+|CPU time for the real documents |1.7 s |3.7 s |9.8 s
+|Loading, and the first line converted |12 ms |25 ms |68 ms
+|===
+
+.Memory
+[cols="3,2,2,2",options="header"]
+|===
+|What |adoc.js |Asciidoctor.js 4.3.0 |Asciidoctor.js 3.0.4
+
+|Heap, once loaded |1.9 MB |3.2 MB |7.4 MB
+|Live at the most, real documents |53 MB |51 MB |58 MB
+|Live at the most, one document of 1.6 MB |31 MB |33 MB |43 MB
+|Allocated for that document |180 MB |586 MB |519 MB
+|Resident at the most, that document once |159 MB |164 MB |203 MB
+|Resident at the most, that document again and again |320 MB |293 MB |286 MB
+|Resident at the most, real documents once |246 MB |453 MB |480 MB
+|File for browsers, with gzip |122 KB |230 KB |201 KB
+|===
+
+Measured with Node.js 26.12.0 on an Apple M4 Max, for embedded HTML, without extensions or highlighting.
+xref:adoc-js/README.adoc#compare[The module's README] has more numbers, how they were measured, and why one of them is higher than the others.
+
 == Modules
 
 [cols="1,3"]
