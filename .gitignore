@@ -19,3 +19,6 @@ adoc-tck-tests/official-tck/repository/
 .idea/
 *.iml
 .vscode/
+
+# What the JavaScript benchmark compares with.
+node_modules/

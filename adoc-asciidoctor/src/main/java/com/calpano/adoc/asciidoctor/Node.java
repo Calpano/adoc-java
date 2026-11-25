@@ -40,7 +40,8 @@ public abstract class Node {
     String context;
     String id;
     final Attrs attributes;
-    private final List<Pass> passthroughs = new ArrayList<>();
+    /** Made when there is one, which is rare. */
+    private List<Pass> passthroughs = List.of();
     private boolean passthroughsLocked;
 
     Node(Node parent, String context, Attrs attributes) {
@@ -334,7 +335,7 @@ public abstract class Node {
         if (restore) {
             text = restorePassthroughs(text);
             if (clear) {
-                passthroughs.clear();
+                passthroughs = List.of();
                 passthroughsLocked = false;
             }
         }
@@ -342,13 +343,15 @@ public abstract class Node {
     }
 
     static String subSpecialchars(String text) {
-        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        return Platform.escape(text);
     }
 
     String subQuotes(String source) {
         String text = source;
         for (Rx.Quote quote : document.compatMode ? Rx.Quoting.of(document).compatQuotes() : Rx.Quoting.of(document).quotes()) {
-            text = Rx.gsub(quote.pattern(), text, m -> quoted(m, quote));
+            if (text.contains(quote.mark())) {
+                text = Rx.gsub(quote.pattern(), text, m -> quoted(m, quote));
+            }
         }
         return text;
     }
@@ -504,6 +507,9 @@ public abstract class Node {
         }
         String text = source;
         for (Rx.Replacement r : Rx.REPLACEMENTS) {
+            if (!text.contains(r.mark())) {
+                continue;
+            }
             text = Rx.gsub(r.pattern(), text, m -> {
                 if (m.group().contains("\\")) {
                     return m.group().replaceFirst("\\\\", "");
@@ -748,7 +754,7 @@ public abstract class Node {
                 attrs = new Attrs();
                 attrs.put("terms", term.contains("=")
                         // 2.0 takes the text for a list, and so its letters for terms.
-                        ? document.v20 ? List.of(term.split("")) : List.of(term)
+                        ? document.v20 ? Str.chars(term) : List.of(term)
                         : simpleCsv(term));
             } else {
                 List<String> terms = new ArrayList<>();
@@ -1209,6 +1215,9 @@ public abstract class Node {
     // ------------------------------------------------------------------ passthroughs
 
     private String keep(String text, List<String> subs, String type, Attrs attrs) {
+        if (passthroughs.isEmpty()) {
+            passthroughs = new ArrayList<>();
+        }
         passthroughs.add(new Pass(text, subs, type, attrs));
         return PASS_START + (passthroughs.size() - 1) + PASS_END;
     }

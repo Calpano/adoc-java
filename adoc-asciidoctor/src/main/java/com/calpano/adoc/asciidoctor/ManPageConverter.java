@@ -35,7 +35,7 @@ final class ManPageConverter implements Converter {
     private static final Pattern XML_MARKUP = Rx.rx("&#?[a-z\\d]+;|<");
     private static final Pattern PCDATA = Rx.rx(
             "(&#?[a-z\\d]+;|<" + ESC + "\\\\f\\(CR.*?</" + ESC + "\\\\fP>|<[^>]+>)|([^&<]+)");
-    private static final Pattern SPACES = Rx.rx("(^)?  +");
+    private static final Pattern SPACES = Rx.rx("  +");
     private static final Map<String, String> MATH = Map.of("asciimath", "\\$", "latexmath", "\\[");
 
     private final boolean v20;
@@ -113,8 +113,11 @@ final class ManPageConverter implements Converter {
     /** Text for troff. A text must go through this once only. */
     private static String manify(String text, Space space) {
         String str = switch (space) {
-            case PRESERVE -> Rx.gsub(SPACES, text.replace("\t", "        "),
-                    m -> m.group(1) != null ? m.group() : ESC_BS + "&" + m.group());
+            case PRESERVE -> {
+                String spaced = text.replace("\t", "        ");
+                yield Rx.gsub(SPACES, spaced, m -> m.start() == 0 || spaced.charAt(m.start() - 1) == '\n'
+                        ? m.group() : ESC_BS + "&" + m.group());
+            }
             case NORMALIZE -> WRAPPED_INDENT.matcher(text).replaceAll("\n");
             case COLLAPSE -> collapse(text);
         };

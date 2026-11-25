@@ -64,7 +64,7 @@ final class Html5Converter implements Converter {
                 data.append(' ').append(name).append("=\"").append(encode(String.valueOf(value))).append('"');
             }
         });
-        if (data.isEmpty()) {
+        if (data.length() == 0) {
             return html;
         }
         int end = 0;
@@ -1140,7 +1140,7 @@ final class Html5Converter implements Converter {
 
         void add(String name, String value) {
             if (value != null) {
-                out.append(out.isEmpty() ? "?" : "&amp;").append(name).append('=').append(value);
+                out.append(out.length() == 0 ? "?" : "&amp;").append(name).append('=').append(value);
             }
         }
 

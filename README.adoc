@@ -10,7 +10,7 @@ toc::[]
 == Status
 
 All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,845 tests, none skipped. The official Eclipse TCK harness passes
+`mvn verify` is green: 1,848 tests, none skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -215,6 +215,7 @@ automatically on an older JDK so tests still run, but a release build must use 2
 |`adoc-highlight` |Colours for source code, from TextMate grammars, as an extension of `adoc-asciidoctor`.
 |`portable-text-java` |Portable Text: model, JSON and schemas. Zero dependencies, and no AsciiDoc.
 |`adoc-portable-text` |AsciiDoc to Portable Text and back, with `adoc-asciidoctor`.
+|`adoc-js` |`adoc-asciidoctor` as JavaScript, by J2CL, and how it compares with Asciidoctor.js. Built with `-Pjs`.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

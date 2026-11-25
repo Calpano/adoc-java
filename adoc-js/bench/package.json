@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Compares adoc.js with Asciidoctor.js; see ../README.adoc.",
+  "dependencies": {
+    "@asciidoctor/core": "4.3.0",
+    "asciidoctor-opal": "npm:@asciidoctor/core@3.0.4"
+  }
+}

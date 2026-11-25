@@ -173,7 +173,8 @@ final class Rx {
             rx("\\A(?:https://|http://|file://|data:|[" + ALPHA + "][" + ALNUM + ".+\\-]+:/{0,2})");
     static final Pattern XML_SANITIZE = rx("<[^>]+>");
 
-    record Quote(String type, boolean constrained, Pattern pattern) {}
+    /** @param mark what a text has to have for the pattern to be found in it */
+    record Quote(String type, boolean constrained, Pattern pattern, String mark) {}
 
     /** The patterns that start with an attribute list. */
     record Quoting(
@@ -199,8 +200,8 @@ final class Rx {
                     constrained("emphasis", ";:}", "_", "_", no, attrs),
                     unconstrained("mark", "##", attrs),
                     constrained("mark", "\\&;:}", "#", "#", no, attrs),
-                    new Quote("superscript", false, rx("\\\\?(?:" + attrs + ")?\\^(\\S+?)\\^")),
-                    new Quote("subscript", false, rx("\\\\?(?:" + attrs + ")?~(\\S+?)~")));
+                    new Quote("superscript", false, rx("\\\\?(?:" + attrs + ")?\\^(\\S+?)\\^"), "^"),
+                    new Quote("subscript", false, rx("\\\\?(?:" + attrs + ")?~(\\S+?)~"), "~"));
             List<Quote> compat = new java.util.ArrayList<>(List.of(
                     quotes.get(0),
                     quotes.get(1),
@@ -226,34 +227,38 @@ final class Rx {
         private static Quote constrained(
                 String type, String before, String open, String close, String after, String attrs) {
             return new Quote(type, true, rxm("(^|[^" + WORD + before + "])(?:" + attrs + ")?" + open
-                    + "(\\S|\\S.*?\\S)" + close + after));
+                    + "(\\S|\\S.*?\\S)" + close + after), open.replace("\\", ""));
         }
 
         private static Quote unconstrained(String type, String mark, String attrs) {
-            return new Quote(type, false, rxm("\\\\?(?:" + attrs + ")?" + mark + "(.+?)" + mark));
+            return new Quote(type, false, rxm("\\\\?(?:" + attrs + ")?" + mark + "(.+?)" + mark), mark.replace("\\", ""));
         }
     }
 
-    /** {@code restore} is 'n'one, 'l'eading or 'b'ounding. */
-    record Replacement(Pattern pattern, String text, char restore) {}
+    /**
+     * {@code restore} is 'n'one, 'l'eading or 'b'ounding.
+     *
+     * @param mark what a text has to have for the pattern to be found in it
+     */
+    record Replacement(Pattern pattern, String text, char restore, String mark) {}
 
     static final List<Replacement> REPLACEMENTS = List.of(
-            new Replacement(rx("\\\\?\\(C\\)"), "&#169;", 'n'),
-            new Replacement(rx("\\\\?\\(R\\)"), "&#174;", 'n'),
-            new Replacement(rx("\\\\?\\(TM\\)"), "&#8482;", 'n'),
-            new Replacement(rx("(?: |\\n|^|\\\\)--(?: |\\n|$)"), "&#8201;&#8212;&#8201;", 'n'),
-            new Replacement(rx("(" + W + ")\\\\?--(?=" + W + ")"), "&#8212;&#8203;", 'l'),
-            new Replacement(rx("\\\\?\\.\\.\\."), "&#8230;&#8203;", 'n'),
-            new Replacement(rx("\\\\?`'"), "&#8217;", 'n'),
-            new Replacement(rx("([" + ALNUM + "])\\\\?'(?=[" + ALPHA + "])"), "&#8217;", 'l'),
-            new Replacement(rx("\\\\?-&gt;"), "&#8594;", 'n'),
-            new Replacement(rx("\\\\?=&gt;"), "&#8658;", 'n'),
-            new Replacement(rx("\\\\?&lt;-"), "&#8592;", 'n'),
-            new Replacement(rx("\\\\?&lt;="), "&#8656;", 'n'),
+            new Replacement(rx("\\\\?\\(C\\)"), "&#169;", 'n', "(C)"),
+            new Replacement(rx("\\\\?\\(R\\)"), "&#174;", 'n', "(R)"),
+            new Replacement(rx("\\\\?\\(TM\\)"), "&#8482;", 'n', "(TM)"),
+            new Replacement(rx("(?: |\\n|^|\\\\)--(?: |\\n|$)"), "&#8201;&#8212;&#8201;", 'n', "--"),
+            new Replacement(rx("(" + W + ")\\\\?--(?=" + W + ")"), "&#8212;&#8203;", 'l', "--"),
+            new Replacement(rx("\\\\?\\.\\.\\."), "&#8230;&#8203;", 'n', "..."),
+            new Replacement(rx("\\\\?`'"), "&#8217;", 'n', "`'"),
+            new Replacement(rx("([" + ALNUM + "])\\\\?'(?=[" + ALPHA + "])"), "&#8217;", 'l', "'"),
+            new Replacement(rx("\\\\?-&gt;"), "&#8594;", 'n', "-&gt;"),
+            new Replacement(rx("\\\\?=&gt;"), "&#8658;", 'n', "=&gt;"),
+            new Replacement(rx("\\\\?&lt;-"), "&#8592;", 'n', "&lt;-"),
+            new Replacement(rx("\\\\?&lt;="), "&#8656;", 'n', "&lt;="),
             new Replacement(
                     rx("\\\\?(&)amp;((?:[a-zA-Z][a-zA-Z]+\\d{0,2}|#\\d\\d\\d{0,4}|#x[\\da-fA-F][\\da-fA-F][\\da-fA-F]{0,3});)"),
                     "",
-                    'b'));
+                    'b', "&amp;"));
 
     /** Ruby's {@code gsub} with a block. */
     static String gsub(Pattern pattern, String text, Function<MatchResult, String> block) {

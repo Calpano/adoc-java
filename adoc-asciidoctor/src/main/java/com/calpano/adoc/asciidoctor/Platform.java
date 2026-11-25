@@ -108,6 +108,11 @@ final class Platform {
         return known.newDecoder().decode(ByteBuffer.wrap(data, from, to - from)).toString();
     }
 
+    /** The text with the characters that mean something in XML replaced. */
+    static String escape(String text) {
+        return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
     static String base64(byte[] data) {
         return Base64.getEncoder().encodeToString(data);
     }

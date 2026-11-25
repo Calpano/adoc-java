@@ -51,6 +51,13 @@
   </properties>
 
   <profiles>
+    <!-- The engine as JavaScript, by J2CL. Downloads J2CL and Closure. -->
+    <profile>
+      <id>js</id>
+      <modules>
+        <module>adoc-js</module>
+      </modules>
+    </profile>
     <profile>
       <id>jdk-below-25</id>
       <activation>

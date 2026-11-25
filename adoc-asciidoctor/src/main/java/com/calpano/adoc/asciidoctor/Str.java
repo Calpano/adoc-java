@@ -71,6 +71,14 @@ final class Str {
         return parts;
     }
 
+    static List<String> chars(String s) {
+        List<String> chars = new ArrayList<>();
+        for (int i = 0; i < s.length(); i++) {
+            chars.add(s.substring(i, i + 1));
+        }
+        return chars;
+    }
+
     static List<String> words(String s) {
         List<String> words = new ArrayList<>();
         for (String word : strip(s).split("[ \\t\\n\\x0B\\f\\r]+")) {
