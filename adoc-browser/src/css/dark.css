@@ -1,45 +1,56 @@
-/* Over any theme of the extension: its colours in the dark. The selectors are as strong as those of asciidoctor.css. */
-html { color-scheme: dark; background: #1c1f23; }
-body { background: #1c1f23; color: #d6d9dd; }
-a { color: #7fb2ee; }
-a:hover, a:focus { color: #a9cdf6; }
-code, pre, kbd, .menuseq, .menuref, .keyseq, p a > code:hover, blockquote, blockquote p, table tr th, table tr td,
-table thead tr th, table thead tr td, table tfoot tr th, table tfoot tr td, tbody tr th, tbody tr th p, tfoot tr th, tfoot tr th p,
-.paragraph.lead > p, #preamble > .sectionbody > [class=paragraph]:first-of-type p, .quoteblock blockquote, .quoteblock p,
-.verseblock pre, .admonitionblock > table td.content, .exampleblock > .content { color: #d6d9dd; }
-h1, h2, h3, #toctitle, .sidebarblock > .content > .title, h4, h5, h6, .sidebarblock > .content > .title,
-#content h1 > a.link, h2 > a.link, h3 > a.link, #toctitle > a.link, h4 > a.link, h5 > a.link, h6 > a.link,
+/* Over any theme of the extension: its colours in the dark, which are those of Asciidoctor.js Live Preview.
+   The selectors are as strong as those of asciidoctor.css. */
+html { color-scheme: dark; background: #1e1e1e; }
+body { background: #1e1e1e; color: rgba(255, 255, 255, .8); }
+a { color: #6cb6ff; }
+a:hover, a:focus { color: #8cc8ff; }
+code, pre, kbd, p a > code:hover { color: rgba(255, 255, 255, .9); }
+.menuseq, .menuref { color: rgba(255, 255, 255, .8); }
+.keyseq { color: rgba(221, 221, 221, .8); }
+table tr th, table tr td, table thead tr th, table thead tr td, table tfoot tr th, table tfoot tr td,
+tbody tr th, tbody tr th p, tfoot tr th, tfoot tr th p { color: rgba(255, 255, 255, .8); }
+blockquote, blockquote p, .paragraph.lead > p, #preamble > .sectionbody > [class=paragraph]:first-of-type p,
+.quoteblock blockquote, .quoteblock p, .verseblock pre { color: rgba(255, 255, 255, .85); }
+.quoteblock .attribution, .verseblock .attribution { color: rgba(255, 255, 255, .8); }
+h1, h2, h3, #toctitle, .sidebarblock > .content > .title, h4, h5, h6,
+#content h1 > a.link, h2 > a.link, h3 > a.link, #toctitle > a.link, .sidebarblock > .content > .title > a.link,
+h4 > a.link, h5 > a.link, h6 > a.link,
 .subheader, .admonitionblock td.content > .title, .audioblock > .title, .exampleblock > .title, .imageblock > .title,
 .listingblock > .title, .literalblock > .title, .stemblock > .title, .openblock > .title, .paragraph > .title,
 .quoteblock > .title, table.tableblock > .title, .verseblock > .title, .videoblock > .title, .dlist > .title, .olist > .title,
-.ulist > .title, .qlist > .title, .hdlist > .title { color: #e79a7c; }
-#header > h1:first-child, #content > h1:first-child:not([class]) { color: #f0f2f4; }
-#header .details, #header .details span.email a, #header .details br + span.author::before, .quoteblock .attribution,
-.verseblock .attribution, .quoteblock .attribution cite, .verseblock .attribution cite, #footer-text { color: #a4aab1; }
-.quoteblock blockquote::before { color: #e79a7c; text-shadow: none; }
-:not(pre):not([class^=L]) > code { background: #2c3137; }
-kbd { background: #2c3137; border-color: #555c64; box-shadow: none; }
+.ulist > .title, .qlist > .title, .hdlist > .title { color: #e2775f; }
+#content h1 > a.link:hover, h2 > a.link:hover, h3 > a.link:hover, #toctitle > a.link:hover,
+.sidebarblock > .content > .title > a.link:hover, h4 > a.link:hover, h5 > a.link:hover, h6 > a.link:hover { color: #f0a08f; }
+h1 small, h2 small, h3 small, #toctitle small, .sidebarblock > .content > .title small, h4 small, h5 small, h6 small { color: #c98f83; }
+#header > h1:first-child, #content > h1:first-child:not([class]),
+#header .details span.email a, #header .details br + span.author::before { color: rgba(255, 255, 255, .85); }
+#header .details, .quoteblock .attribution cite, .verseblock .attribution cite, #footer-text { color: rgba(255, 255, 255, .6); }
+.quoteblock blockquote::before { color: #e2775f; text-shadow: none; }
+:not(pre):not([class^=L]) > code, .prettyprint { background: #2a2a2a; }
+kbd { background: #2a2a2a; border-color: #555; box-shadow: 0 1px 0 rgba(0, 0, 0, .4), inset 0 0 0 .1em #333; }
 .literalblock pre, .listingblock > .content > pre:not(.highlight), .listingblock > .content > pre[class=highlight],
-.listingblock > .content > pre[class^="highlight "], .prettyprint { background: #24282d; }
+.listingblock > .content > pre[class^="highlight "] { background: #2a2a2a; }
 .literalblock.output pre { background: #000; color: #e3e6e9; }
-#toc, #content #toc, #toc.toc2, .sidebarblock, .exampleblock > .content { background: #24282d; border-color: #3a4048 !important; box-shadow: none; }
-body.toc2 #toc.toc2, body.toc2.toc-right #toc.toc2 { border-color: #3a4048; }
-#toc { background: none; }
-#footer { background: #24282d; }
+#toc { border-color: #444; }
+#content #toc, #toc.toc2 { background: #181818; border-color: #333; box-shadow: none; }
+body.toc2 #toc.toc2, body.toc2.toc-right #toc.toc2 { border-color: #333; }
+.sidebarblock, .exampleblock > .content { background: #262626; border-color: #444; box-shadow: none; }
+#footer { background: #262626; }
 hr, abbr[title], blockquote, #header > h1:first-child + #toc, #header > h1:only-child, #header .details,
 #content > h1:first-child:not([class]), body.toc2 #header > h1:nth-last-child(2), .sect1 + .sect1,
 .admonitionblock > table td.content, .quoteblock.excerpt > blockquote, .quoteblock .quoteblock,
-.thumb, .th { border-color: #3a4048; }
-table { background: none; border-color: #444b53; }
-table.tableblock, th.tableblock, td.tableblock { border-color: #444b53; }
-table thead, table tfoot, tbody tr th { background: #2a2f35; }
+.thumb, .th { border-color: #444; }
+.admonitionblock > table td.content { color: rgba(255, 255, 255, .6); }
+table { background: #1e1e1e; border-color: #444; }
+table.tableblock, th.tableblock, td.tableblock { border-color: #444; }
+table thead, table tfoot, tbody tr th { background: #2a2a2a; }
 table tr.even, table tr.alt, table.stripes-all > tbody > tr, table.stripes-odd > tbody > tr:nth-of-type(odd),
-table.stripes-even > tbody > tr:nth-of-type(even), table.stripes-hover > tbody > tr:hover { background: #24282d; }
+table.stripes-even > tbody > tr:nth-of-type(even), table.stripes-hover > tbody > tr:hover { background: #262626; }
 .admonitionblock td.icon [class^="fa icon-"] { text-shadow: none; }
-.admonitionblock td.icon .icon-note::before { color: #6cb0e8; }
-.admonitionblock td.icon .icon-tip::before { color: #d9c34a; text-shadow: none; }
-.admonitionblock td.icon .icon-warning::before { color: #e09a45; }
-.admonitionblock td.icon .icon-caution::before { color: #e5694a; }
-.admonitionblock td.icon .icon-important::before { color: #e0525a; }
-.conum[data-value], .conum[data-value] * { background: #d6d9dd; color: #1c1f23 !important; }
+.admonitionblock td.icon .icon-note::before { color: #6cb6ff; }
+.admonitionblock td.icon .icon-tip::before { color: #f0d264; text-shadow: 1px 1px 2px rgba(0, 0, 0, .6); }
+.admonitionblock td.icon .icon-warning::before { color: #ffa94d; }
+.admonitionblock td.icon .icon-caution::before { color: #ff7452; }
+.admonitionblock td.icon .icon-important::before { color: #ff5c5c; }
+.conum[data-value], .conum[data-value] * { background: #d6d9dd; color: #1e1e1e !important; }
 mark { background: #6b5f12; color: #fff; }

@@ -115,7 +115,7 @@ The original was taken as it is in version 4.1.0: its manifest, its options page
 
 |13 themes, dark with the system in the default one
 |4 themes
-|`asciidoctor`, which is the style sheet that Asciidoctor puts into its pages, and `plain`, `serif` and `night`, which are ours. All are dark with the system. The others are work of others, and have not been copied.
+|`asciidoctor`, which is the style sheet that Asciidoctor puts into its pages, and `plain`, `serif` and `night`, which are ours. All are dark with the system, in the colours that the original has in the dark. The others are work of others, and have not been copied.
 
 |Style sheets of one's own, `:stylesheet:` and `?stylesheet=` to choose one
 |yes

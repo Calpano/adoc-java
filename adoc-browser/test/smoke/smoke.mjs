@@ -225,6 +225,12 @@ try {
       writeFileSync(join(dir, `shots/main-${scheme}.png`), await main.shot(scheme));
     }
   });
+  await step('the colours of Asciidoctor.js Live Preview', async () => {
+    for (const [scheme, colour] of [['dark', 'rgb(226, 119, 95)'], ['light', 'rgb(186, 57, 37)']]) {
+      await main.shot(scheme);
+      assert.equal(await main.run("getComputedStyle(document.querySelector('#content h2')).color"), colour);
+    }
+  });
   await step('a change in the document, and in an include, appears by itself; the place in it stays', async () => {
     await main.run('scrollTo(0, 500)');
     const before = requests.length;
@@ -379,7 +385,7 @@ try {
       await sleep(400);
       writeFileSync(join(dir, `shots/${theme}.png`), await main.shot('light'));
     }
-    assert.equal(await main.run('getComputedStyle(document.body).backgroundColor'), 'rgb(28, 31, 35)');
+    assert.equal(await main.run('getComputedStyle(document.body).backgroundColor'), 'rgb(30, 30, 30)');
     await set({});
   });
   await step('what is selected, in a page or in a field', async () => {
