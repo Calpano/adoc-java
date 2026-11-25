@@ -25,7 +25,7 @@ What works today:
   adapter jar that speaks the harness's wire protocol
 * *Asciidoctor's HTML, byte for byte*: a port of Asciidoctor in `adoc-asciidoctor`, which tracks its
   `main` branch and can be its release 2.0.26 instead, and matches both on all 2,357 documents of a
-  corpus made mostly from its test suite, down to the messages it logs
+  corpus made mostly from its test suite, down to the messages it logs; see <<differences>> for where it does not
 * an HTML converter for what the Eclipse specification describes: nested sections with generated ids, admonitions in both spellings, a byline,
   links to other documents, tables, roles, and a standalone-page mode — held still by golden files
 * sanitized passthrough: HTML for documents that are not trusted, with no scripts in it
@@ -83,6 +83,94 @@ came out, 1 when it could not, 2 when the command line was wrong.
 $ mvn -pl adoc-tck-tests -am test -Dtest=CorpusTest \
       -Dsurefire.failIfNoSpecifiedTests=false -Dcorpus.root=/path/to/docs
 ----
+
+[[differences]]
+== Differences from Asciidoctor
+
+For the same document, `adoc html` writes the same HTML and logs the same messages as Asciidoctor, apart from what this section lists.
+The reference is Asciidoctor's `main` branch at the commit in link:upstream/asciidoctor/pinned-commits.txt[], which reports itself as 2.1.0.alpha.0, or release 2.0.26 with `--profile asciidoctor-2.0`.
+Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --latest` moves the pin.
+
+[[differences-missing]]
+=== What is not implemented
+
+.Features of Asciidoctor that are missing
+[cols="1,2,2",options="header"]
+|===
+|Feature
+|Asciidoctor
+|adoc-java
+
+|Highlighting with Rouge, CodeRay or Pygments
+|Colours the code as it converts, and adds a stylesheet.
+|Writes the code as if there were no highlighter. highlight.js, prettify and html-pipeline work.
+
+|Other backends
+|DocBook, and man pages in roff.
+|HTML only, as `html5` or `xhtml5`. Any other backend is ignored without a message. The `manpage` doctype works.
+
+|Extensions, custom converters and templates
+|Written in Ruby or with Tilt. Diagrams, for example, come from an extension.
+|None. A block or macro that needs one is converted as it is without the extension.
+
+|Reading from the network
+|`allow-uri-read` includes remote files and embeds remote images.
+|Never. The include becomes a link, with an error in the log. A remote image stays a reference.
+
+|Source files in UTF-16
+|Converted when there is a byte order mark.
+|Refused. Only UTF-8 is read.
+|===
+
+[[differences-same-input]]
+=== Same input, different output
+
+.Dates
+`docdate`, `doctime` and what derives from them, such as _Last updated_ in the footer, are the time of the conversion.
+In Asciidoctor they are when the file was last changed, or `SOURCE_DATE_EPOCH`, which adoc-java does not read.
+From Java, `Options.now` sets the time; on the command line, set `docdate` and `doctime` with `-a`.
+
+.Including a file that is not text
+Asciidoctor stops with an error.
+adoc-java logs that the file is not readable, marks the directive as unresolved, and goes on.
+
+.Letters new in Unicode
+Ruby's character tables are newer than those of Java 25 and disagree with them on about 4,700 characters.
+Next to these, generated ids and the edges of bold, italic and other markup can differ.
+
+[[differences-command-line]]
+=== The command line
+
+.How `adoc html` differs from the `asciidoctor` command
+* It writes to standard output. There is no `-o` or `-D`, and no stylesheet is copied next to the page.
+* It writes a fragment unless there is a `--standalone`. Asciidoctor writes a page unless there is an `-e`.
+* It converts one file at a time.
+* `-b`, `-d` and `-S` do not exist. `-a backend=xhtml5` and `-a doctype=book` do the same as the first two.
+* The safe mode is `UNSAFE`, as in Asciidoctor, or `SECURE` with `--no-includes` or `--sanitize`. `SAFE` and `SERVER` are there from Java only.
+* `--sanitize` is ours. It takes the scripts out of the HTML, so that the result is no longer Asciidoctor's.
+
+[[differences-by-design]]
+=== What differs on purpose
+
+Only `adoc html` with the default profile or `asciidoctor-2.0` claims to be Asciidoctor.
+`--profile eclipse`, the JSON and the re-emitted source come from another parser, the lossless one, which follows the Eclipse specification and has HTML of its own.
+
+.Where the eclipse profile deliberately does otherwise
+* An xref to `other.adoc` links to the file, where Asciidoctor links to an anchor of that name in the same page; see xref:spec/cross-references.adoc[cross references].
+* A line below the title that starts another block is that block, where Asciidoctor takes it for an author; see xref:spec/header.adoc[the header].
+* Admonitions, tables and bylines have simpler markup, so Asciidoctor's stylesheet does not fit.
+
+xref:spec/README.adoc[The spec directory] has the rules, and what Asciidoctor was observed to do.
+
+[[differences-evidence]]
+=== How we know
+
+.What was compared with Asciidoctor itself, for both versions
+* The 2,357 documents of the corpus, most of them from Asciidoctor's own tests: HTML and messages identical. `mvn verify` checks this on every build. The corpus leaves out what is not implemented.
+* 3,330 real documents in five configurations: HTML identical but for 26 documents that use Rouge, CodeRay or Pygments, in the two configurations that let them. Messages identical in four configurations.
+* Random documents from `scripts/asciidoctor-fuzz/fuzz.sh`: none differed in the last run, over 15,000.
+
+This is evidence and not proof: a difference that none of these documents show is possible, and would be a bug.
 
 The research notes live in <<docs/index.adoc#,`docs/`>> and are written in AsciiDoc
 (dogfooding the format we intend to parse).
