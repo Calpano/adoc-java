@@ -210,6 +210,7 @@ class AsciidoctorCorpusTest {
                         doctype.isMissingNode() ? null : doctype.asText(),
                         backend.isMissingNode() ? null : backend.asText(),
                         Instant.EPOCH,
+                        null,
                         version.equals("main") ? Asciidoctor.Version.MAIN : Asciidoctor.Version.V2_0,
                         log));
     }

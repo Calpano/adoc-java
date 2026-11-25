@@ -2,6 +2,7 @@ package com.calpano.adoc.asciidoctor;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -687,22 +688,31 @@ final class Document extends Block {
 
     private void fillDatetime() {
         Attrs attrs = attributes;
-        Instant instant = options.now();
-        ZonedDateTime now = instant == null ? ZonedDateTime.now() : instant.atZone(ZoneOffset.UTC);
-        String date = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
-        String time = now.format(DateTimeFormatter.ofPattern("HH:mm:ss "))
-                + (now.getOffset().getTotalSeconds() == 0 ? "UTC" : now.format(DateTimeFormatter.ofPattern("xx")));
-        for (String kind : List.of("local", "doc")) {
-            String given = attrs.str(kind + "date");
-            if (given != null) {
-                attrs.orSet(kind + "year", given.indexOf('-') == 4 ? given.substring(0, 4) : null);
-            } else {
-                attrs.put(kind + "date", date);
-                attrs.orSet(kind + "year", String.valueOf(now.getYear()));
-            }
-            attrs.orSet(kind + "time", time);
-            attrs.orSet(kind + "datetime", attrs.str(kind + "date") + " " + attrs.str(kind + "time"));
+        Instant fixed = options.now();
+        String epoch = System.getenv("SOURCE_DATE_EPOCH");
+        if (fixed == null && !Str.empty(epoch)) {
+            fixed = Instant.ofEpochSecond(Long.parseLong(epoch));
         }
+        ZonedDateTime now = fixed == null ? ZonedDateTime.now() : fixed.atZone(ZoneOffset.UTC);
+        fillDatetime(attrs, "local", now);
+        fillDatetime(attrs, "doc", fixed != null || options.modified() == null
+                ? now
+                : options.modified().atZone(ZoneId.systemDefault()));
+    }
+
+    private static void fillDatetime(Attrs attrs, String kind, ZonedDateTime time) {
+        String date = attrs.str(kind + "date");
+        if (date != null) {
+            attrs.orSet(kind + "year", date.indexOf('-') == 4 ? date.substring(0, 4) : null);
+        } else {
+            date = time.format(DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+            attrs.put(kind + "date", date);
+            attrs.orSet(kind + "year", String.valueOf(time.getYear()));
+        }
+        attrs.orSet(kind + "time", time.format(DateTimeFormatter.ofPattern("HH:mm:ss "))
+                + (time.getOffset().getTotalSeconds() == 0
+                        ? "UTC" : time.format(DateTimeFormatter.ofPattern("xx"))));
+        attrs.orSet(kind + "datetime", date + " " + attrs.str(kind + "time"));
     }
 
     private void updateBackendAttributes(String given, boolean init) {

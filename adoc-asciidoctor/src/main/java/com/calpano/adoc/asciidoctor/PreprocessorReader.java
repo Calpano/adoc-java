@@ -431,8 +431,12 @@ final class PreprocessorReader extends Reader {
         Attrs attrs = document.parseAttributes(attrlist, List.of(), null, true);
         if (Str.uriish(expanded)) {
             if (document.hasAttr("allow-uri-read")) {
+                // There is no network here, so this is what Asciidoctor does when it fails to read.
                 log.error(cursor(), "include uri not readable: " + expanded);
-            } else if (!document.v20) {
+                replaceNextLine("Unresolved directive in " + path + " - include::" + expanded + "[" + list + "]");
+                return true;
+            }
+            if (!document.v20) {
                 log.warn(cursor(), "cannot include contents of URI: " + expanded
                         + " (allow-uri-read attribute not enabled)");
             }
@@ -453,8 +457,10 @@ final class PreprocessorReader extends Reader {
             return true;
         }
         List<String> all;
+        byte[] content;
         try {
-            all = rawLines(Files.readAllBytes(on), charset(attrs.str("encoding")));
+            content = Files.readAllBytes(on);
+            all = rawLines(content, charset(attrs.str("encoding")));
         } catch (IOException unreadable) {
             log.error(cursor(), "include file not readable: " + includePath);
             replaceNextLine(unresolved);
@@ -478,9 +484,21 @@ final class PreprocessorReader extends Reader {
         } else if (attrlist != null && !attrs.has("lines") && tags(attrs) != null) {
             includeTags(all, tags(attrs), includePath, relative, attrs, unresolved);
         } else {
-            takeInclude(all, includePath, relative, 1, attrs, unresolved);
+            takeInclude(wholeFile(content, all), includePath, relative, 1, attrs, unresolved);
         }
         return true;
+    }
+
+    /** The lines of a file that is included as a whole, which may be UTF-16. */
+    private static List<String> wholeFile(byte[] content, List<String> lines) {
+        if (!lines.contains(null)) {
+            return lines;
+        }
+        try {
+            return Str.sourceLines(Str.decode(content), false);
+        } catch (CharacterCodingException notText) {
+            return lines;
+        }
     }
 
     /** Puts the selected lines in the place of the directive, unless there is one that is not text. */

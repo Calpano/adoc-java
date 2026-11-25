@@ -16,9 +16,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -77,22 +80,31 @@ public final class Main {
             return 2;
         }
 
+        boolean asciidoctor = "html".equals(command) && !options.eclipse;
         String source;
         try {
-            source = read(options.file);
+            byte[] bytes = "-".equals(options.file)
+                    ? System.in.readAllBytes() : Files.readAllBytes(Path.of(options.file));
+            source = asciidoctor
+                    ? Asciidoctor.decode(bytes)
+                    : StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
+        } catch (CharacterCodingException notText) {
+            err.println("cannot read " + options.file + ": it is either binary or contains invalid Unicode data");
+            return 1;
         } catch (IOException unreadable) {
             err.println("cannot read " + options.file + ": " + unreadable.getMessage());
             return 1;
         }
 
+        if (asciidoctor) {
+            return asciidoctor(source, options, out, err);
+        }
         Document parsed = Asciidoc.parse(source, "-".equals(options.file) ? "<stdin>" : options.file);
         // `adoc` writes the document as parsed, because that is the one that round-trips; the
         // others want the resolved one, because a graph and a page are about what it means.
         // With --process it writes the resolved one too, which flattens includes -- the visible
         // part of resolving, since the generator still emits each node's own source text.
-        boolean resolve = "json".equals(command)
-                || "html".equals(command) && options.eclipse
-                || options.process;
+        boolean resolve = !"adoc".equals(command) || options.process;
         Document document = parsed;
         Map<String, String> attributes = Map.of();
         if (resolve) {
@@ -106,9 +118,7 @@ public final class Main {
             switch (command) {
                 case "adoc" -> out.print(AdocWriter.render(document));
                 case "json" -> out.println(json(document, options));
-                case "html" -> out.print(!options.eclipse
-                        ? asciidoctor(source, options, err)
-                        : options.standalone
+                case "html" -> out.print(options.standalone
                         ? HtmlConverter.page(document, htmlOptions(options, attributes))
                         : HtmlConverter.convert(document, htmlOptions(options, attributes)));
                 default -> throw new IllegalStateException(command);
@@ -151,14 +161,26 @@ public final class Main {
     }
 
     /** What Asciidoctor would print. Its command line trusts the document, and so does this one. */
-    private static String asciidoctor(String source, Options options, PrintStream err) {
+    private static int asciidoctor(String source, Options options, PrintStream out, PrintStream err) {
+        try {
+            out.print(asciidoctor(source, options, err));
+        } catch (IOException | RuntimeException failed) {
+            err.println("failed: " + failed);
+            return 1;
+        }
+        return options.failed ? 1 : 0;
+    }
+
+    private static String asciidoctor(String source, Options options, PrintStream err) throws IOException {
         Map<String, Object> attributes = new LinkedHashMap<>(options.attributes);
         Path dir = null;
+        Instant modified = null;
         if (!"-".equals(options.file)) {
             Path file = Path.of(options.file).toAbsolutePath().normalize();
             String name = file.getFileName().toString();
             int dot = name.lastIndexOf('.');
             dir = file.getParent();
+            modified = Files.getLastModifiedTime(file).toInstant();
             attributes.put("docfile", file.toString());
             attributes.put("docdir", dir.toString());
             attributes.put("docname", dot > 0 ? name.substring(0, dot) : name);
@@ -167,6 +189,7 @@ public final class Main {
         Asciidoctor.Options how = Asciidoctor.Options.defaults()
                 .withAttributes(attributes)
                 .withBaseDir(dir)
+                .withModified(modified)
                 .withVersion(options.version)
                 .withLog(message -> report(options, message.severity(), "asciidoctor: " + message, err))
                 .withStandalone(options.standalone)
@@ -197,13 +220,6 @@ public final class Main {
             Options options, Map<String, String> attributes) {
         return new HtmlConverter.Options(
                 options.sanitize ? PassthroughHtml.SANITIZED : PassthroughHtml.RAW, attributes);
-    }
-
-    private static String read(String file) throws IOException {
-        if ("-".equals(file)) {
-            return new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
-        }
-        return Files.readString(Path.of(file), StandardCharsets.UTF_8);
     }
 
     private static boolean isHelp(String arg) {

@@ -1,5 +1,6 @@
 package com.calpano.adoc.asciidoctor;
 
+import java.nio.charset.CharacterCodingException;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Map;
@@ -83,7 +84,9 @@ public final class Asciidoctor {
      * @param baseDir where relative paths start, or {@code null} for the working directory
      * @param doctype the document type, or {@code null} for what the document says
      * @param backend {@code html5} or {@code xhtml5}, or {@code null} for what the document says
-     * @param now the time to report, or {@code null} for the time it is
+     * @param now the time to report for the conversion and the source alike, or {@code null} for
+     *     {@code SOURCE_DATE_EPOCH} from the environment, or else the real times
+     * @param modified when the source was last changed, or {@code null} for the time it is
      * @param version which Asciidoctor to be
      * @param log who to tell what there is to say about the document, at any severity, or {@code null}
      */
@@ -95,36 +98,50 @@ public final class Asciidoctor {
             String doctype,
             String backend,
             Instant now,
+            Instant modified,
             Version version,
             Consumer<Message> log) {
 
         public static Options defaults() {
-            return new Options(Map.of(), SafeMode.SECURE.level(), false, null, null, null, null, Version.MAIN, null);
+            return new Options(Map.of(), SafeMode.SECURE.level(), false, null, null, null, null, null, Version.MAIN, null);
         }
 
         public Options withAttributes(Map<String, Object> replacement) {
-            return new Options(replacement, safe, standalone, baseDir, doctype, backend, now, version, log);
+            return new Options(replacement, safe, standalone, baseDir, doctype, backend, now, modified, version, log);
         }
 
         public Options withSafe(SafeMode mode) {
-            return new Options(attributes, mode.level(), standalone, baseDir, doctype, backend, now, version, log);
+            return new Options(attributes, mode.level(), standalone, baseDir, doctype, backend, now, modified, version, log);
         }
 
         public Options withStandalone(boolean page) {
-            return new Options(attributes, safe, page, baseDir, doctype, backend, now, version, log);
+            return new Options(attributes, safe, page, baseDir, doctype, backend, now, modified, version, log);
+        }
+
+        public Options withModified(Instant when) {
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, when, version, log);
         }
 
         public Options withVersion(Version which) {
-            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, which, log);
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, modified, which, log);
         }
 
         public Options withLog(Consumer<Message> sink) {
-            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, version, sink);
+            return new Options(attributes, safe, standalone, baseDir, doctype, backend, now, modified, version, sink);
         }
 
         public Options withBaseDir(Path dir) {
-            return new Options(attributes, safe, standalone, dir, doctype, backend, now, version, log);
+            return new Options(attributes, safe, standalone, dir, doctype, backend, now, modified, version, log);
         }
+    }
+
+    /**
+     * The text of a source file: UTF-8, or UTF-16 where a byte order mark says so.
+     *
+     * @throws CharacterCodingException when it is neither
+     */
+    public static String decode(byte[] source) throws CharacterCodingException {
+        return Str.decode(source);
     }
 
     public static String convert(String source, Options options) {

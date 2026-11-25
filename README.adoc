@@ -115,20 +115,11 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 
 |Reading from the network
 |`allow-uri-read` includes remote files and embeds remote images.
-|Never. The include becomes a link, with an error in the log. A remote image stays a reference.
-
-|Source files in UTF-16
-|Converted when there is a byte order mark.
-|Refused. Only UTF-8 is read.
+|Never. With `allow-uri-read` set, it is as if the read had failed.
 |===
 
 [[differences-same-input]]
 === Same input, different output
-
-.Dates
-`docdate`, `doctime` and what derives from them, such as _Last updated_ in the footer, are the time of the conversion.
-In Asciidoctor they are when the file was last changed, or `SOURCE_DATE_EPOCH`, which adoc-java does not read.
-From Java, `Options.now` sets the time; on the command line, set `docdate` and `doctime` with `-a`.
 
 .Including a file that is not text
 Asciidoctor stops with an error.

@@ -9,6 +9,8 @@ import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.time.Instant;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -113,6 +115,29 @@ class CliTest {
                 .doesNotContain("<script")
                 .doesNotContain("onerror")
                 .doesNotContain("javascript:");
+    }
+
+    @Test
+    @DisplayName("dates are the file's, and a byte order mark says what the encoding is")
+    void datesAndEncodings(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "{docdate} {docyear}\n\ninclude::part.adoc[]\n");
+        Files.setLastModifiedTime(file, FileTime.from(Instant.parse("2020-06-15T12:00:00Z")));
+        Files.write(dir.resolve("part.adoc"), "\uFEFFé".getBytes(StandardCharsets.UTF_16BE));
+        assertThat(run("html", file.toString()).out).contains("2020-06-15 2020").contains("<p>é</p>");
+        Files.write(file, "\uFEFFé".getBytes(StandardCharsets.UTF_16LE));
+        assertThat(run("html", file.toString()).out).contains("<p>é</p>");
+        Files.write(file, new byte[] {'a', (byte) 0xFF});
+        assertThat(run("html", file.toString()).status).isEqualTo(1);
+    }
+
+    @Test
+    @DisplayName("what cannot be read from the network is as unresolved as in Asciidoctor")
+    void network(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "include::http://example.invalid/x.adoc[]\n");
+        assertThat(run("html", "-q", file.toString()).out).contains("<a href=\"http://example.invalid/x.adoc\"");
+        Run run = run("html", "-a", "allow-uri-read", file.toString());
+        assertThat(run.out).contains("Unresolved directive in doc.adoc");
+        assertThat(run.err).contains("include uri not readable: http://example.invalid/x.adoc");
     }
 
     @Test

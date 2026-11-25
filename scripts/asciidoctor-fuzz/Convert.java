@@ -27,7 +27,7 @@ public class Convert {
                             doc.get("source").asText(),
                             new Asciidoctor.Options(
                                     Map.of("linkcss", ""), doc.get("safe").asInt(), doc.get("standalone").asBoolean(),
-                                    base, doctype, null, Instant.EPOCH, version, m -> log.add(m.toString()))));
+                                    base, doctype, null, Instant.EPOCH, null, version, m -> log.add(m.toString()))));
                 } catch (RuntimeException | StackOverflowError crash) {
                     result.put("html", "CRASH " + crash + " "
                             + Arrays.stream(crash.getStackTrace()).limit(3).toList());

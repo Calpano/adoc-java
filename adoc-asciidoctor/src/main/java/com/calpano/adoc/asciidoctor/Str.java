@@ -1,6 +1,9 @@
 package com.calpano.adoc.asciidoctor;
 
 import java.net.URLEncoder;
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -260,6 +263,26 @@ final class Str {
 
     private static boolean alnum(char x) {
         return x >= 'a' && x <= 'z' || x >= 'A' && x <= 'Z' || x >= '0' && x <= '9';
+    }
+
+    private static int at(byte[] data, int index) {
+        return index < data.length ? data[index] & 0xFF : -1;
+    }
+
+    /** Without a byte order mark, which says what the encoding is. */
+    static String decode(byte[] data) throws CharacterCodingException {
+        Charset charset = StandardCharsets.UTF_8;
+        int skip = 0;
+        if (at(data, 0) == 0xFF && at(data, 1) == 0xFE) {
+            charset = StandardCharsets.UTF_16LE;
+            skip = 2;
+        } else if (at(data, 0) == 0xFE && at(data, 1) == 0xFF) {
+            charset = StandardCharsets.UTF_16BE;
+            skip = 2;
+        } else if (at(data, 0) == 0xEF && at(data, 1) == 0xBB && at(data, 2) == 0xBF) {
+            skip = 3;
+        }
+        return charset.newDecoder().decode(ByteBuffer.wrap(data, skip, data.length - skip)).toString();
     }
 
     /** Source text as lines, each without trailing whitespace ({@code trim}) or line ending. */

@@ -136,15 +136,24 @@ abstract class Node {
         if (document.safe < Document.SECURE && document.hasAttr("data-uri")) {
             String image = target;
             if (Str.uriish(image)) {
-                return image.replace(" ", "%20");
+                return remoteImage(image.replace(" ", "%20"));
             }
             String base = assetDir(dirKey);
             if (base != null && Str.uriish(base)) {
-                return normalizeWebPath(image, base, false);
+                return remoteImage(normalizeWebPath(image, base, false));
             }
             return dataUri(image, dirKey);
         }
         return normalizeWebPath(target, assetDir(dirKey), true);
+    }
+
+    /** The image as it is, because there is no network here to fetch it from. */
+    private String remoteImage(String uri) {
+        if (document.hasAttr("allow-uri-read")
+                && (document.v20 || !(uri.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, uri)))) {
+            document.log.warn("could not retrieve image data from URI: " + uri);
+        }
+        return uri;
     }
 
     String mediaUri(String target) {
@@ -198,8 +207,9 @@ abstract class Node {
      */
     String readAsset(String path, boolean normalize, String label) {
         try {
-            String text = Files.readString(Path.of(path), StandardCharsets.UTF_8);
-            return normalize ? String.join("\n", Str.sourceLines(text, true)) : text;
+            return normalize
+                    ? String.join("\n", Str.sourceLines(Str.decode(Files.readAllBytes(Path.of(path))), true))
+                    : Files.readString(Path.of(path), StandardCharsets.UTF_8);
         } catch (IOException unreadable) {
             if (label != null) {
                 String docfile = (document.v20 ? this : document).attr("docfile", "<stdin>");
