@@ -1,5 +1,6 @@
 package com.calpano.adoc.asciidoctor;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.regex.MatchResult;
@@ -13,7 +14,9 @@ final class Rx {
     static final String ALNUM = "\\p{IsAlphabetic}\\p{Nd}";
     static final String WORD = "\\p{IsAlphabetic}\\p{M}\\p{Nd}\\p{Pc}\\u200C\\u200D";
     static final String W = "[" + WORD + "]";
-    static final String QUOTE_ATTRS = "\\[([^\\[\\]]+)\\]";
+    private static final String QUOTE_ATTRS = "\\[([^\\[\\]]+)\\]";
+    /** In Asciidoctor 2.0, what is in the brackets may have an opening one in it. */
+    private static final String QUOTE_ATTRS_20 = "\\[([^\\]]+)\\]";
 
     private Rx() {}
 
@@ -129,16 +132,6 @@ final class Rx {
     static final Pattern INLINE_MENU_MACRO =
             rxm("\\\\?menu:(" + W + "|[" + WORD + "&][^\\n\\[]*[^\\s\\[])\\[ *(?:|(.*?[^\\\\]))\\]");
     static final Pattern INLINE_MENU = rx("\\\\?\"([" + WORD + "&][^\"]*?[ \\n]+&gt;[ \\n]+[^\"]*)\"");
-    static final Pattern INLINE_PASS =
-            rxm("((?:^|[^" + WORD + ";:\\\\])(?=(\\[)|\\+)|\\\\(?=\\[)|(?=\\\\\\+))(?:\\2(x-|[^\\[\\]]+ x-)\\]|(?:"
-                    + QUOTE_ATTRS + ")?(?=(\\\\)?\\+))(\\5?(\\+|`)(\\S|\\S.*?\\S)\\7)(?!" + W + ")");
-    /** The old-style alternative {@code [x-]`text`} needs a backtick after the attributes. */
-    static final Pattern INLINE_PASS_COMPAT =
-            rxm("(^|[^`" + WORD + "])(?:(\\Z)()|" + QUOTE_ATTRS + "(?:(?=(\\\\)))?)?(\\5?(`)([^`\\s]|[^`\\s].*?\\S)\\7)(?![`"
-                    + WORD + "])");
-    static final Pattern INLINE_PASS_MACRO =
-            rxm("(?:(?:(\\\\?)" + QUOTE_ATTRS
-                    + ")?(\\\\{0,2})(\\+\\+\\+?|\\$\\$)(.*?)\\4|(\\\\?)pass:([a-z]+(?:,[a-z-]+)*)?\\[(|.*?[^\\\\])\\])");
     static final Pattern INLINE_XREF =
             rxm("\\\\?(?:&lt;&lt;([" + WORD + "#/.:{].*?)&gt;&gt;|xref:([" + WORD
                     + "#/.:{].*?)\\[(?:\\]|(.*?[^\\\\])\\]))");
@@ -156,48 +149,68 @@ final class Rx {
 
     record Quote(String type, boolean constrained, Pattern pattern) {}
 
-    private static Quote constrained(String type, String before, String open, String close, String after) {
-        return new Quote(type, true, rxm("(^|[^" + WORD + before + "])(?:" + QUOTE_ATTRS + ")?" + open
-                + "(\\S|\\S.*?\\S)" + close + after));
-    }
+    /** The patterns that start with an attribute list. */
+    record Quoting(
+            List<Quote> quotes, List<Quote> compatQuotes, Pattern pass, Pattern compatPass, Pattern passMacro) {
 
-    private static Quote unconstrained(String type, String mark) {
-        return new Quote(type, false, rxm("\\\\?(?:" + QUOTE_ATTRS + ")?" + mark + "(.+?)" + mark));
-    }
+        private static final Quoting MAIN = of(QUOTE_ATTRS, "[^\\[\\]]");
+        private static final Quoting V2_0 = of(QUOTE_ATTRS_20, "[^\\]]");
 
-    private static final String NW = "(?!" + W + ")";
-    static final java.util.List<Quote> QUOTES = java.util.List.of(
-            unconstrained("strong", "\\*\\*"),
-            constrained("strong", ";:}", "\\*", "\\*", NW),
-            constrained("double", ";:}", "\"`", "`\"", NW),
-            constrained("single", ";:`}", "'`", "`'", NW),
-            unconstrained("monospaced", "``"),
-            constrained("monospaced", ";:\"'`}", "`", "`", "(?![" + WORD + "\"'`])"),
-            unconstrained("emphasis", "__"),
-            constrained("emphasis", ";:}", "_", "_", NW),
-            unconstrained("mark", "##"),
-            constrained("mark", "\\&;:}", "#", "#", NW),
-            new Quote("superscript", false, rx("\\\\?(?:" + QUOTE_ATTRS + ")?\\^(\\S+?)\\^")),
-            new Quote("subscript", false, rx("\\\\?(?:" + QUOTE_ATTRS + ")?~(\\S+?)~")));
-    static final java.util.List<Quote> QUOTES_COMPAT = java.util.List.of(
-            QUOTES.get(0),
-            QUOTES.get(1),
-            constrained("double", ";:}", "``", "''", NW),
-            constrained("emphasis", ";:}", "'", "'", NW),
-            constrained("single", ";:}", "`", "'", NW),
-            unconstrained("monospaced", "\\+\\+"),
-            constrained("monospaced", ";:}", "\\+", "\\+", NW),
-            QUOTES.get(6),
-            QUOTES.get(7),
-            QUOTES.get(8),
-            QUOTES.get(9),
-            QUOTES.get(10),
-            QUOTES.get(11));
+        static Quoting of(Document document) {
+            return document.v20 ? V2_0 : MAIN;
+        }
+
+        private static Quoting of(String attrs, String inside) {
+            String no = "(?!" + W + ")";
+            List<Quote> quotes = List.of(
+                    unconstrained("strong", "\\*\\*", attrs),
+                    constrained("strong", ";:}", "\\*", "\\*", no, attrs),
+                    constrained("double", ";:}", "\"`", "`\"", no, attrs),
+                    constrained("single", ";:`}", "'`", "`'", no, attrs),
+                    unconstrained("monospaced", "``", attrs),
+                    constrained("monospaced", ";:\"'`}", "`", "`", "(?![" + WORD + "\"'`])", attrs),
+                    unconstrained("emphasis", "__", attrs),
+                    constrained("emphasis", ";:}", "_", "_", no, attrs),
+                    unconstrained("mark", "##", attrs),
+                    constrained("mark", "\\&;:}", "#", "#", no, attrs),
+                    new Quote("superscript", false, rx("\\\\?(?:" + attrs + ")?\\^(\\S+?)\\^")),
+                    new Quote("subscript", false, rx("\\\\?(?:" + attrs + ")?~(\\S+?)~")));
+            List<Quote> compat = new java.util.ArrayList<>(List.of(
+                    quotes.get(0),
+                    quotes.get(1),
+                    constrained("double", ";:}", "``", "''", no, attrs),
+                    constrained("emphasis", ";:}", "'", "'", no, attrs),
+                    constrained("single", ";:}", "`", "'", no, attrs),
+                    unconstrained("monospaced", "\\+\\+", attrs),
+                    constrained("monospaced", ";:}", "\\+", "\\+", no, attrs)));
+            compat.addAll(quotes.subList(6, 12));
+            return new Quoting(
+                    quotes,
+                    compat,
+                    rxm("((?:^|[^" + WORD + ";:\\\\])(?=(\\[)|\\+)|\\\\(?=\\[)|(?=\\\\\\+))(?:\\2(x-|" + inside
+                            + "+ x-)\\]|(?:" + attrs + ")?(?=(\\\\)?\\+))(\\5?(\\+|`)(\\S|\\S.*?\\S)\\7)(?!" + W + ")"),
+                    // The old-style alternative [x-]`text` needs a backtick after the attributes.
+                    rxm("(^|[^`" + WORD + "])(?:(\\Z)()|" + attrs
+                            + "(?:(?=(\\\\)))?)?(\\5?(`)([^`\\s]|[^`\\s].*?\\S)\\7)(?![`" + WORD + "])"),
+                    rxm("(?:(?:(\\\\?)" + attrs + ")?(\\\\{0,2})(\\+\\+\\+?|\\$\\$)(.*?)\\4"
+                            + "|(\\\\?)pass:([a-z]+(?:,[a-z-]+)*)?\\[(|.*?[^\\\\])\\])"));
+        }
+
+        private static Quote constrained(
+                String type, String before, String open, String close, String after, String attrs) {
+            return new Quote(type, true, rxm("(^|[^" + WORD + before + "])(?:" + attrs + ")?" + open
+                    + "(\\S|\\S.*?\\S)" + close + after));
+        }
+
+        private static Quote unconstrained(String type, String mark, String attrs) {
+            return new Quote(type, false, rxm("\\\\?(?:" + attrs + ")?" + mark + "(.+?)" + mark));
+        }
+    }
 
     /** {@code restore} is 'n'one, 'l'eading or 'b'ounding. */
     record Replacement(Pattern pattern, String text, char restore) {}
 
-    static final java.util.List<Replacement> REPLACEMENTS = java.util.List.of(
+    static final List<Replacement> REPLACEMENTS = List.of(
             new Replacement(rx("\\\\?\\(C\\)"), "&#169;", 'n'),
             new Replacement(rx("\\\\?\\(R\\)"), "&#174;", 'n'),
             new Replacement(rx("\\\\?\\(TM\\)"), "&#8482;", 'n'),

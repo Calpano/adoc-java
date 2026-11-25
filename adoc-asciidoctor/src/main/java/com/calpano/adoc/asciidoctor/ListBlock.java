@@ -10,6 +10,9 @@ final class ListBlock extends Block {
     /** The entries of a description list, which has these instead of {@link #items}. */
     final List<Pair> pairs = new ArrayList<>();
 
+    /** Whether the style was read off the first item's marker. */
+    boolean styleFromMarker;
+
     ListBlock(Node parent, String context) {
         super(parent, context, "compound");
     }

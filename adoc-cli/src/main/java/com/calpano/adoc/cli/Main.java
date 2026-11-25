@@ -157,6 +157,7 @@ public final class Main {
         Asciidoctor.Options how = Asciidoctor.Options.defaults()
                 .withAttributes(attributes)
                 .withBaseDir(dir)
+                .withVersion(options.version)
                 .withStandalone(options.standalone)
                 .withSafe(options.noIncludes || options.sanitize
                         ? Asciidoctor.SafeMode.SECURE
@@ -217,7 +218,8 @@ public final class Main {
                   --locations     include source locations in the JSON
                   --compact       JSON on one line
                   --standalone    a whole HTML page rather than a fragment
-                  --profile NAME  for html: asciidoctor, the default, writes what Asciidoctor writes;
+                  --profile NAME  for html: asciidoctor, the default, writes what Asciidoctor's main
+                                  branch writes, and asciidoctor-2.0 what its latest release does;
                                   eclipse renders the document the Eclipse specification describes.
                                   The JSON is always the latter's.
                   --sanitize      no scripts in the HTML, whatever the document says: for input you
@@ -238,6 +240,7 @@ public final class Main {
         private boolean standalone;
         private boolean sanitize;
         private boolean eclipse;
+        private Asciidoctor.Version version = Asciidoctor.Version.MAIN;
         private final Map<String, String> attributes = new LinkedHashMap<>();
 
         static Options of(String[] args) {
@@ -254,10 +257,14 @@ public final class Main {
                     case "--sanitize" -> options.sanitize = true;
                     case "--profile" -> {
                         String name = i + 1 < args.length ? args[++i] : "";
-                        if (!List.of("asciidoctor", "eclipse").contains(name)) {
-                            throw new IllegalArgumentException("--profile needs asciidoctor or eclipse");
+                        if (!List.of("asciidoctor", "asciidoctor-2.0", "eclipse").contains(name)) {
+                            throw new IllegalArgumentException(
+                                    "--profile needs asciidoctor, asciidoctor-2.0 or eclipse");
                         }
                         options.eclipse = name.equals("eclipse");
+                        options.version = name.equals("asciidoctor-2.0")
+                                ? Asciidoctor.Version.V2_0
+                                : Asciidoctor.Version.MAIN;
                     }
                     case "-a" -> {
                         if (i + 1 >= args.length) {

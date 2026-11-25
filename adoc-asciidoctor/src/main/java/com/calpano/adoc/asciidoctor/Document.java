@@ -21,7 +21,6 @@ final class Document extends Block {
     static final int SAFE = 1;
     static final int SERVER = 10;
     static final int SECURE = 20;
-    static final String VERSION = "2.1.0.alpha.0";
     static final List<String> ASCIIDOC_EXTENSIONS = List.of(".adoc", ".asciidoc", ".asc", ".ad", ".txt");
 
     private static final Map<String, String> DEFAULT_ATTRIBUTES = map(
@@ -68,6 +67,8 @@ final class Document extends Block {
     }
 
     final int safe;
+    /** Whether to be Asciidoctor 2.0 rather than its main branch. */
+    final boolean v20;
     final Asciidoctor.Options options;
     final Document parentDocument;
     final Paths paths;
@@ -103,6 +104,7 @@ final class Document extends Block {
         super(null, "document", "compound");
         this.document = this;
         this.options = options;
+        this.v20 = options.version() == Asciidoctor.Version.V2_0;
         this.parentDocument = parent;
         Attrs attrs = attributes;
         String parentDoctype = null;
@@ -133,8 +135,8 @@ final class Document extends Block {
             overrides = new LinkedHashMap<>();
             options.attributes().forEach(this::override);
             safe = options.safe();
-            compatMode = truthy(overrides.get("compat-mode"));
-            paths = new Paths();
+            compatMode = v20 ? overrides.containsKey("compat-mode") : truthy(overrides.get("compat-mode"));
+            paths = new Paths(v20);
         }
         standalone = parent == null && options.standalone();
         if (parent == null) {
@@ -160,7 +162,7 @@ final class Document extends Block {
             }
         }
         overrides.put("asciidoctor", "");
-        overrides.put("asciidoctor-version", VERSION);
+        overrides.put("asciidoctor-version", options.version().number());
         String safeName = safe >= SECURE ? "secure" : safe >= SERVER ? "server" : safe >= SAFE ? "safe" : "unsafe";
         overrides.put("safe-mode-name", safeName);
         overrides.put("safe-mode-" + safeName, "");
@@ -470,6 +472,9 @@ final class Document extends Block {
             } else {
                 attributes.put(entry.name(), entry.value());
             }
+            if (v20 && entry.name().equals("compat-mode")) {
+                compatMode = entry.value() != null;
+            }
         }
     }
 
@@ -494,7 +499,7 @@ final class Document extends Block {
         switch (name) {
             case "backend" -> updateBackendAttributes(value, modified.remove("htmlsyntax") && value.equals(backend));
             case "compat-mode" -> {
-                compatMode = true;
+                compatMode = compatMode || !v20;
                 attributes.put(name, value);
             }
             case "doctype" -> updateDoctypeAttributes(value);
@@ -509,9 +514,9 @@ final class Document extends Block {
             return false;
         }
         attributes.remove(name);
-        if (headerAttributes == null) {
+        if (headerAttributes == null || v20) {
             modified.add(name);
-            if (name.equals("compat-mode")) {
+            if (!v20 && name.equals("compat-mode")) {
                 compatMode = false;
             }
         }
@@ -652,6 +657,9 @@ final class Document extends Block {
                 attrs.put("icontype", icons);
             }
         }
+        if (v20) {
+            compatMode = attrs.has("compat-mode");
+        }
         if (compatMode && attrs.has("language")) {
             attrs.put("source-language", attrs.get("language"));
         }
@@ -711,7 +719,7 @@ final class Document extends Block {
         attrs.put("backend-" + name, "");
         backend = name;
         attrs.put("backend", name);
-        converter = new Html5Converter("xml".equals(attrs.str("htmlsyntax")));
+        converter = new Html5Converter("xml".equals(attrs.str("htmlsyntax")), v20);
         attrs.put("htmlsyntax", "xml".equals(attrs.str("htmlsyntax")) ? "xml" : "html");
         if (init) {
             attrs.orSet("outfilesuffix", ".html");

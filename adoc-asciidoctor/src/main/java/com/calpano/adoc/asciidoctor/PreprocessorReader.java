@@ -39,10 +39,7 @@ final class PreprocessorReader extends Reader {
         this.document = document;
         List<String> prepared = new ArrayList<>(data);
         if (document.attributes.get("skip-front-matter") != null) {
-            List<String> frontMatter = skipFrontMatter(prepared);
-            if (frontMatter != null) {
-                document.attributes.put("front-matter", String.join("\n", frontMatter));
-            }
+            frontMatter(prepared);
         }
         while (!prepared.isEmpty() && prepared.getLast().isEmpty()) {
             prepared.removeLast();
@@ -52,6 +49,13 @@ final class PreprocessorReader extends Reader {
         int depth = Str.toInt(document.attributes.get("max-include-depth") == null
                 ? 64 : document.attributes.get("max-include-depth"));
         maxDepth = depth > 0 ? new Depth(depth, depth, depth) : null;
+    }
+
+    private void frontMatter(List<String> prepared) {
+        List<String> matter = skipFrontMatter(prepared);
+        if (matter != null) {
+            document.attributes.put("front-matter", String.join("\n", matter));
+        }
     }
 
     @Override
@@ -114,7 +118,11 @@ final class PreprocessorReader extends Reader {
         for (String l : data) {
             prepared.add(processLines ? Str.rstrip(l) : Str.chomp(Str.chomp(l, "\n"), "\r"));
         }
-        if (attrs.has("skip-front-matter-option")) {
+        if (document.v20) {
+            if (document.attributes.get("skip-front-matter") != null) {
+                frontMatter(prepared);
+            }
+        } else if (attrs.has("skip-front-matter-option")) {
             skipFrontMatter(prepared);
         }
         if (attrs.get("indent") != null) {
@@ -278,7 +286,7 @@ final class PreprocessorReader extends Reader {
         boolean quoted = val.length() > 1
                 && (val.startsWith("\"") && val.endsWith("\"") || val.startsWith("'") && val.endsWith("'"));
         if (quoted) {
-            val = val.substring(1, val.length() - 1);
+            val = val.substring(1, document.v20 ? val.length() : val.length() - 1);
         }
         if (val.contains("{")) {
             val = document.subAttributes(val, "drop");
@@ -411,8 +419,8 @@ final class PreprocessorReader extends Reader {
     private void linkInstead(String target, String attrlist) {
         String to = target.contains(" ") ? "pass:c[" + target + "]" : target;
         String attrs = document.compatMode
-                ? attrlist == null ? "" : attrlist
-                : "role=include" + (attrlist == null ? "" : "," + attrlist);
+                ? attrlist == null || document.v20 ? "" : attrlist
+                : "role=include" + (attrlist == null || document.v20 ? "" : "," + attrlist);
         replaceNextLine("link:" + to + "[" + attrs + "]");
     }
 
@@ -535,7 +543,7 @@ final class PreprocessorReader extends Reader {
 
     private List<String> skipFrontMatter(List<String> data) {
         String delimiter = data.isEmpty() ? null : data.getFirst();
-        if (!"---".equals(delimiter) && !"+++".equals(delimiter)) {
+        if (!"---".equals(delimiter) && (document.v20 || !"+++".equals(delimiter))) {
             return null;
         }
         int end = data.subList(1, data.size()).indexOf(delimiter);

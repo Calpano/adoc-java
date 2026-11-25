@@ -27,11 +27,11 @@ enum SyntaxHighlighter {
         String pre = (this == HIGHLIGHTJS ? "highlightjs" : "prettyprint") + " highlight" + (nowrap ? " nowrap" : "");
         String code = "";
         if (this == HIGHLIGHTJS) {
-            if (node.hasAttr("nohighlight-option")) {
+            if (!node.document.v20 && node.hasAttr("nohighlight-option")) {
                 pre = pre.replaceFirst(" highlight", "");
             }
             code = " class=\"language-" + (lang == null ? "none" : lang) + " hljs\"";
-        } else if (node.option("linenums")) {
+        } else if (node.document.v20 ? node.hasAttr("linenums") : node.option("linenums")) {
             pre += " " + (node.attr("start") == null ? "linenums" : "linenums:" + node.attr("start"));
         }
         if (lang != null) {

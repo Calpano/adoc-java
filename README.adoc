@@ -24,7 +24,8 @@ What works today:
 * an ASG projection validated against the *normative* `asg/schema.json`, and a TCK
   adapter jar that speaks the harness's wire protocol
 * *Asciidoctor's HTML, byte for byte*: a port of Asciidoctor in `adoc-asciidoctor`, which tracks its
-  `main` branch and matches it on all 2,338 documents of the corpus made from its test suite
+  `main` branch and can be its release 2.0.26 instead, and matches both on all 2,338 documents of the
+  corpus made from its test suite
 * an HTML converter for what the Eclipse specification describes: nested sections with generated ids, admonitions in both spellings, a byline,
   links to other documents, tables, roles, and a standalone-page mode — held still by golden files
 * sanitized passthrough: HTML for documents that are not trusted, with no scripts in it
@@ -70,8 +71,9 @@ $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
 
 `-a NAME=VALUE` sets an attribute, `--process` flattens includes, `--locations` puts source
 locations in the JSON, `--standalone` makes a whole HTML page. `--sanitize` keeps scripts out of the
-HTML, for input you do not trust, and reads no files. `--profile eclipse` renders what the Eclipse
-specification describes instead of what Asciidoctor does. Exit status is 0 when the document
+HTML, for input you do not trust, and reads no files. `--profile asciidoctor-2.0` writes what
+Asciidoctor's latest release writes rather than its `main` branch, and `--profile eclipse` renders
+what the Eclipse specification describes. Exit status is 0 when the document
 came out, 1 when it could not, 2 when the command line was wrong.
 
 .Run the corpus sweep over any pile of AsciiDoc

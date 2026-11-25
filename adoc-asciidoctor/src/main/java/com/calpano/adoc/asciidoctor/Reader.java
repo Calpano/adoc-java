@@ -85,7 +85,7 @@ class Reader {
             file = cursor.file();
             if (file != null) {
                 dir = cursor.dir() == null ? Str.dirname(file) : cursor.dir();
-                path = cursor.path() == null ? Str.basename(file, false) : cursor.path();
+                path = cursor.path() == null ? Str.basename(file) : cursor.path();
             } else {
                 dir = cursor.dir() == null ? "." : cursor.dir();
                 path = cursor.path() == null ? "<stdin>" : cursor.path();

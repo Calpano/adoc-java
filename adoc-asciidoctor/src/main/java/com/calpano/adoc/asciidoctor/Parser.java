@@ -82,7 +82,7 @@ final class Parser {
         }
         Attrs docAttrs = document.attributes;
         boolean implicitTitle = nextLineIsDoctitle(reader, blockAttrs, docAttrs.get("leveloffset"));
-        if (implicitTitle && (blockAttrs.get("title") != null || blockAttrs.get("style") != null)) {
+        if (implicitTitle && (blockAttrs.get("title") != null || !document.v20 && blockAttrs.get("style") != null)) {
             docAttrs.put("authorcount", 0);
             return document.finalizeHeader(blockAttrs, false);
         }
@@ -107,6 +107,7 @@ final class Parser {
                 }
             }
             if (!parsed.atx()) {
+                // 2.0 sets the attribute alone, and looks at it once the header is read.
                 document.setAttribute("compat-mode", "");
             }
             String separator = blockAttrs.str("separator");
@@ -574,7 +575,7 @@ final class Parser {
             section.numbered = "true";
         }
         if (section.id != null) {
-            if (section.id.isEmpty()) {
+            if (section.id.isEmpty() && !document.v20) {
                 section.id = null;
             } else if (parsed.title().contains("{")) {
                 section.title();
@@ -661,13 +662,13 @@ final class Parser {
 
     // ------------------------------------------------------------------ blocks
 
-    private static boolean startsBlock(String line) {
-        return line.startsWith("[") && Rx.matches(Rx.BLOCK_ATTRIBUTE_LINE, line) || delimitedBlock(line) != null;
+    private static boolean startsBlock(String line, boolean v20) {
+        return line.startsWith("[") && Rx.matches(Rx.BLOCK_ATTRIBUTE_LINE, line) || delimitedBlock(line, v20) != null;
     }
 
-    private static Delimited delimitedBlock(String line) {
+    private static Delimited delimitedBlock(String line, boolean v20) {
         int length = line.length();
-        if (length < 2) {
+        if (length < 2 || v20 && line.startsWith("~")) {
             return null;
         }
         String tip;
@@ -733,7 +734,7 @@ final class Parser {
         String blockContext = null;
         String cloaked = null;
         String terminator = null;
-        Delimited delimited = delimitedBlock(line);
+        Delimited delimited = delimitedBlock(line, document.v20);
         if (delimited != null) {
             blockContext = cloaked = delimited.context();
             terminator = delimited.terminator();
@@ -795,7 +796,8 @@ final class Parser {
                     block = parseList(reader, "ulist", parent, style, null);
                 } else if (Rx.matches(Rx.ORDERED_LIST, line)) {
                     reader.unshift(line);
-                    block = parseList(reader, "olist", parent, style, attributes.remove("start"));
+                    block = parseList(reader, "olist", parent, style,
+                            document.v20 ? null : attributes.remove("start"));
                     if (block.style != null) {
                         attributes.put("style", block.style);
                     }
@@ -887,12 +889,12 @@ final class Parser {
             target = block.subAttributes(target, null);
         }
         if (context.equals("image")) {
-            attributes.orSet("imagesdir", document.attributes.get("imagesdir"));
+            block.setImagesdir(attributes);
             if (attributes.get("alt") == null) {
                 if (style != null) {
                     attributes.put("alt", style);
                 } else {
-                    String alt = Str.basename(target, true).replace('_', ' ').replace('-', ' ');
+                    String alt = Str.stem(target, document.v20).replace('_', ' ').replace('-', ' ');
                     attributes.put("default-alt", alt);
                     attributes.put("alt", alt);
                 }
@@ -919,13 +921,13 @@ final class Parser {
             boolean textOnly, String adjacentList) {
         Document document = parent.document;
         if (indented && style == null) {
-            List<String> lines = readParagraphLines(reader, adjacentList != null, textOnly);
+            List<String> lines = readParagraphLines(reader, document.v20, adjacentList != null, textOnly);
             adjustIndentation(lines, 0, 0);
             return textOnly || "dlist".equals(adjacentList)
                     ? new Block(parent, "paragraph", "simple", lines, attributes)
                     : new Block(parent, "literal", "verbatim", lines, attributes);
         }
-        List<String> lines = readParagraphLines(reader, adjacentList != null, true);
+        List<String> lines = readParagraphLines(reader, document.v20, adjacentList != null, true);
         Block block;
         if (textOnly) {
             if (indented && "normal".equals(style)) {
@@ -989,8 +991,12 @@ final class Parser {
         }
     }
 
-    private static void sourceOptions(Attrs attributes, Attrs docAttrs) {
-        if (!attributes.has("linenums-option")
+    private static void sourceOptions(Attrs attributes, Attrs docAttrs, boolean v20) {
+        if (v20 && !attributes.has("linenums")
+                && (attributes.get("linenums-option") != null || docAttrs.get("source-linenums-option") != null)) {
+            attributes.put("linenums", "");
+        }
+        if (!v20 && !attributes.has("linenums-option")
                 && (attributes.has("linenums") || docAttrs.has("source-linenums-option"))) {
             attributes.put("linenums-option", "");
         }
@@ -1023,7 +1029,7 @@ final class Parser {
                             attributes.put("cloaked-context", cloaked);
                         }
                     }
-                    sourceOptions(attributes, docAttrs);
+                    sourceOptions(attributes, docAttrs, parent.document.v20);
                 }
                 return buildBlock("listing", "verbatim", terminator, null, parent, reader, attributes);
             }
@@ -1053,7 +1059,7 @@ final class Parser {
                     attributes.put("language", docAttrs.get("source-language"));
                 }
                 attributes.put("cloaked-context", cloaked);
-                sourceOptions(attributes, docAttrs);
+                sourceOptions(attributes, docAttrs, parent.document.v20);
                 return buildBlock("listing", "verbatim", terminator.substring(0, 3), null, parent, reader, attributes);
             }
             case "table" -> {
@@ -1108,10 +1114,11 @@ final class Parser {
         }
     }
 
-    private static List<String> readParagraphLines(Reader reader, boolean breakAtList, boolean skipComments) {
+    private static List<String> readParagraphLines(
+            Reader reader, boolean v20, boolean breakAtList, boolean skipComments) {
         Predicate<String> breakOn = breakAtList
-                ? l -> startsBlock(l) || Rx.matches(Rx.ANY_LIST, l)
-                : Parser::startsBlock;
+                ? l -> startsBlock(l, v20) || Rx.matches(Rx.ANY_LIST, l)
+                : l -> startsBlock(l, v20);
         return reader.readLinesUntil(
                 Reader.Until.blank().continuation().preserveLast().skipComments(skipComments), breakOn);
     }
@@ -1133,7 +1140,8 @@ final class Parser {
                     model = model.equals("compound") ? "simple" : model;
                     Reader.Until until = Reader.Until.blank().continuation().preserveLast().skipComments(true)
                             .skipProcessing(skip);
-                    lines = reader.readLinesUntil(until, Parser::startsBlock);
+                    boolean v20 = parent.document.v20;
+                    lines = reader.readLinesUntil(until, l -> startsBlock(l, v20));
                 }
             } else {
                 Reader.Cursor cursor = reader.cursor();
@@ -1337,7 +1345,7 @@ final class Parser {
             } else {
                 if (type.equals("olist")) {
                     boolean first = list.items.isEmpty();
-                    if (first && list.attributes.get("start") == null) {
+                    if (first && !list.document.v20 && list.attributes.get("start") == null) {
                         int start = orderedStart(marker);
                         if (start != 1) {
                             list.attributes.put("start", start);
@@ -1346,6 +1354,7 @@ final class Parser {
                     String implicit = orderedStyle(marker);
                     marker = orderedMarker(marker);
                     if (first && style == null) {
+                        list.styleFromMarker = implicit != null;
                         list.style = implicit != null
                                 ? implicit
                                 : marker.length() <= ORDERED_STYLES.size()
@@ -1361,7 +1370,8 @@ final class Parser {
         }
         reader.shift();
         Reader.Cursor cursor = reader.cursor();
-        Reader itemReader = new Reader(readLinesForListItem(reader, type, marker, sibling, hasText), cursor);
+        Reader itemReader = new Reader(
+                readLinesForListItem(reader, list.document.v20, type, marker, sibling, hasText), cursor);
         if (itemReader.hasMoreLines()) {
             boolean adjacent = false;
             List<String> comments = itemReader.skipLineComments();
@@ -1411,7 +1421,7 @@ final class Parser {
     }
 
     private static List<String> readLinesForListItem(
-            Reader reader, String type, String marker, Pattern siblingPattern, boolean givenHasText) {
+            Reader reader, boolean v20, String type, String marker, Pattern siblingPattern, boolean givenHasText) {
         List<String> buffer = new ArrayList<>();
         boolean hasText = givenHasText;
         char continuation = 'i'; // inactive, active, frozen
@@ -1447,7 +1457,7 @@ final class Parser {
                     continue;
                 }
             }
-            Delimited delimited = delimitedBlock(line);
+            Delimited delimited = delimitedBlock(line, v20);
             if (delimited != null) {
                 if (continuation != 'a') {
                     break;
@@ -1461,7 +1471,7 @@ final class Parser {
                 boolean interrupt = false;
                 String next;
                 while ((next = reader.peekLine()) != null) {
-                    if (delimitedBlock(next) != null) {
+                    if (delimitedBlock(next, v20) != null) {
                         interrupt = true;
                     } else if (next.isEmpty() || next.startsWith("[") && Rx.matches(Rx.BLOCK_ATTRIBUTE_LINE, next)) {
                         attributeLines.add(reader.readLine());

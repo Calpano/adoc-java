@@ -38,14 +38,16 @@ final class Html5Converter {
     private static final Pattern SVG_START_TAG = Rx.rx("\\A<svg(?:\\s[^>]*)?>");
     private static final Pattern DIMENSION = Rx.rx("\\s(?:width|height|style)=([\"']).*?\\1");
     private static final String WEBFONTS =
-            "Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700";
+            "Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7C";
 
     private final boolean xml;
     private final String slash;
+    private final boolean v20;
     private boolean resolvingXref;
 
-    Html5Converter(boolean xml) {
+    Html5Converter(boolean xml, boolean v20) {
         this.xml = xml;
+        this.v20 = v20;
         this.slash = xml ? "/" : "";
     }
 
@@ -65,7 +67,7 @@ final class Html5Converter {
             case "floating_title" -> floatingTitle(node);
             case "image" -> image(node);
             case "open" -> open(node);
-            case "page_break" -> "<div class=\"page-break\"></div>";
+            case "page_break" -> v20 ? "<div style=\"page-break-after: always;\"></div>" : "<div class=\"page-break\"></div>";
             case "pass" -> node.content();
             case "preamble" -> preamble(node);
             case "quote" -> quote(node, "<blockquote>\n" + node.content() + "\n</blockquote>", "quoteblock");
@@ -73,7 +75,7 @@ final class Html5Converter {
                     + title(node) + node.content() + "\n</div>\n</div>";
             case "stem" -> stem(node);
             case "table" -> table((Table) node);
-            case "thematic_break" -> "<hr" + (node.role() == null ? "" : " class=\"" + node.role() + "\"") + slash + ">";
+            case "thematic_break" -> "<hr" + (v20 || node.role() == null ? "" : " class=\"" + node.role() + "\"") + slash + ">";
             case "toc" -> toc(node);
             case "verse" -> quote(node, "<pre class=\"content\">" + node.content() + "</pre>", "verseblock");
             case "video" -> video(node);
@@ -117,6 +119,11 @@ final class Html5Converter {
 
     private static String classes(String... names) {
         return String.join(" ", Arrays.stream(names).filter(java.util.Objects::nonNull).toList());
+    }
+
+    /** Asciidoctor 2.0 says how wide a column is in CSS. */
+    private String width(String percent) {
+        return v20 ? " style=\"width: " + percent + "%;\"" : " width=\"" + percent + "%\"";
     }
 
     private static String attribute(Node node, String name) {
@@ -168,7 +175,7 @@ final class Html5Converter {
         result.add("<head>\n<meta charset=\"" + node.attr("encoding", "UTF-8") + "\"" + slash + ">\n"
                 + "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"" + slash + ">\n"
                 + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"" + slash + ">");
-        if (!reproducible) {
+        if (v20 || !reproducible) {
             meta(result, "generator", "Asciidoctor " + node.attr("asciidoctor-version"));
         }
         meta(result, "application-name", node.attr("app-name"));
@@ -184,7 +191,7 @@ final class Html5Converter {
             if (href.isEmpty()) {
                 href = "favicon.ico";
             } else {
-                String ext = Str.extname(href, null);
+                String ext = Str.extname(href, null, v20);
                 type = ext == null || ext.equals(".ico") ? type : "image/" + ext.substring(1);
             }
             result.add("<link rel=\"icon\" type=\"" + type + "\" href=\"" + href + "\"" + slash + ">");
@@ -195,13 +202,13 @@ final class Html5Converter {
             String webfonts = node.attr("webfonts");
             if (webfonts != null) {
                 result.add("<link rel=\"stylesheet\" href=\"" + scheme + "//fonts.googleapis.com/css?family="
-                        + (webfonts.isEmpty() ? WEBFONTS : webfonts) + "\"" + slash + ">");
+                        + (webfonts.isEmpty() ? WEBFONTS + (v20 ? "Droid" : "Noto") + "+Sans+Mono:400,700" : webfonts) + "\"" + slash + ">");
             }
             if (linkcss) {
                 result.add("<link rel=\"stylesheet\" href=\""
                         + node.normalizeWebPath("asciidoctor.css", node.attr("stylesdir"), false) + "\"" + slash + ">");
             } else {
-                result.add("<style>\n" + defaultStylesheet() + "\n</style>");
+                result.add("<style>\n" + defaultStylesheet(v20) + "\n</style>");
             }
         } else if (stylesheet != null) {
             if (linkcss) {
@@ -323,8 +330,9 @@ final class Html5Converter {
         return text == null ? "" : text;
     }
 
-    private static String defaultStylesheet() {
-        try (InputStream in = Html5Converter.class.getResourceAsStream("asciidoctor-default.css")) {
+    private static String defaultStylesheet(boolean v20) {
+        try (InputStream in = Html5Converter.class.getResourceAsStream(
+                v20 ? "asciidoctor-2.0.css" : "asciidoctor-default.css")) {
             return Str.rstrip(new String(in.readAllBytes(), StandardCharsets.UTF_8));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -373,7 +381,7 @@ final class Html5Converter {
 
     String embedded(Document node) {
         List<String> result = new ArrayList<>();
-        String attrs = id(node) + (node.role() == null ? "" : " class=\"" + node.role() + "\"");
+        String attrs = id(node) + (v20 || node.role() == null ? "" : " class=\"" + node.role() + "\"");
         if (node.doctype.equals("manpage")) {
             if (!node.notitle()) {
                 result.add("<h1" + attrs + ">" + node.doctitle(false, false) + " Manual Page</h1>");
@@ -446,7 +454,7 @@ final class Html5Converter {
             return null;
         }
         List<Section> sections = node.sections();
-        boolean parts = node instanceof Document doc && doc.isMultipart();
+        boolean parts = !v20 && node instanceof Document doc && doc.isMultipart();
         int level = parts ? 0 : sections.getFirst().level;
         int numlevels = sectnumlevels == null ? sectnumlevels(node.document) : sectnumlevels;
         int levels;
@@ -454,22 +462,22 @@ final class Html5Converter {
             levels = toclevels;
         } else if (node.document.attributes.get("toclevels") != null) {
             levels = Str.toInt(node.document.attributes.get("toclevels"));
-            levels = levels < 1 && !parts ? 1 : levels;
+            levels = levels < 1 && !parts && !v20 ? 1 : levels;
         } else {
             levels = 2;
         }
         List<String> result = new ArrayList<>();
         result.add("<ul class=\"sectlevel" + level + "\">");
         for (Section section : sections) {
-            int own = section.hasAttr("toclevels") ? Str.toInt(section.attr("toclevels")) : levels;
-            if (section.level > own) {
+            int own = !v20 && section.hasAttr("toclevels") ? Str.toInt(section.attr("toclevels")) : levels;
+            if (!v20 && section.level > own) {
                 continue;
             }
             String title = numberedTitle(section, numlevels);
             if (title.contains("<a")) {
                 title = DROP_ANCHOR.matcher(title).replaceAll("");
             }
-            String open = section.level == level ? "<li>" : "<li class=\"sectlevel" + section.level + "\">";
+            String open = v20 || section.level == level ? "<li>" : "<li class=\"sectlevel" + section.level + "\">";
             String link = open + "<a href=\"#" + (section.id == null ? "" : section.id) + "\">" + title + "</a>";
             String child = section.level < own ? outline(section, own, numlevels) : null;
             if (child == null) {
@@ -480,7 +488,7 @@ final class Html5Converter {
                 result.add("</li>");
             }
         }
-        if (result.size() == 1) {
+        if (!v20 && result.size() == 1) {
             return null;
         }
         result.add("</ul>");
@@ -550,7 +558,7 @@ final class Html5Converter {
         } else if (node.document.isAttr("icons", "font") && !node.hasAttr("icon")) {
             label = "<i class=\"fa icon-" + name + "\" title=\"" + text + "\"></i>";
         } else {
-            label = "<img src=\"" + node.iconUri(name) + "\" title=\"" + text + "\" alt=\"" + text + "\"" + slash + ">";
+            label = "<img src=\"" + node.iconUri(name) + "\"" + (v20 ? "" : " title=\"" + text + "\"") + " alt=\"" + text + "\"" + slash + ">";
         }
         return "<div" + id(node) + " class=\"admonitionblock " + name + role(node)
                 + "\">\n<table>\n<tr>\n<td class=\"icon\">\n" + label + "\n</td>\n<td class=\"content\">\n" + title(node)
@@ -639,7 +647,7 @@ final class Html5Converter {
                 result.add("<colgroup>");
                 for (String name : List.of("labelwidth", "itemwidth")) {
                     result.add("<col" + (node.hasAttr(name)
-                            ? " width=\"" + Str.chomp(node.attr(name, ""), "%") + "%\"" : "") + slash + ">");
+                            ? width(Str.chomp(node.attr(name, ""), "%")) : "") + slash + ">");
                 }
                 result.add("</colgroup>");
             }
@@ -699,13 +707,16 @@ final class Html5Converter {
     }
 
     /** The {@code img}, {@code object} or {@code svg} of an image. */
-    private String picture(Node node, String src, String alt, String attrs) {
+    private String picture(Node node, String target, String src, String alt, String attrs) {
         String img = "<img src=\"" + src + "\" alt=\"" + encode(alt) + "\"" + attrs + slash + ">";
-        if (!"svg".equals(node.imageFormat(src)) || node.document.safe >= Document.SECURE) {
+        boolean isSvg = v20
+                ? node.isAttr("format", "svg") || target.contains(".svg")
+                : "svg".equals(node.imageFormat(src));
+        if (!isSvg || node.document.safe >= Document.SECURE) {
             return img;
         }
         if (node.option("inline")) {
-            String svg = svg(node, src);
+            String svg = svg(node, v20 ? target : src);
             return svg == null ? "<span class=\"alt\">" + alt + "</span>" : svg;
         }
         if (node.option("interactive")) {
@@ -718,18 +729,20 @@ final class Html5Converter {
         return img;
     }
 
-    private static String linked(Node node, String src, String img) {
+    private String linked(Node node, String src, String img) {
         if (!node.hasAttr("link")) {
             return img;
         }
         String href = node.attr("link", "");
-        href = href.equals("self") ? src : href;
+        href = !v20 && href.equals("self") ? src : href;
         return href == null ? img : "<a class=\"image\" href=\"" + href + "\"" + linkConstraints(node) + ">" + img + "</a>";
     }
 
-    private static String svg(Node node, String target) {
+    private String svg(Node node, String target) {
         String svg;
-        if (target.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, target)) {
+        if (v20) {
+            svg = node.readContents(target, node.document.attr("imagesdir"), true);
+        } else if (target.startsWith("data:") && Rx.matches(Rx.IMAGE_DATA_URI, target)) {
             try {
                 byte[] bytes = java.util.Base64.getMimeDecoder().decode(target.substring(target.indexOf(',') + 1));
                 // A decoder of its own, because String would replace what is not UTF-8.
@@ -766,8 +779,9 @@ final class Html5Converter {
     }
 
     private String image(Block node) {
-        String src = node.imageUri(node.attr("target", ""), "imagesdir");
-        String img = picture(node, src, node.alt(), attribute(node, "width") + attribute(node, "height"));
+        String target = node.attr("target", "");
+        String src = node.imageUri(target, "imagesdir");
+        String img = picture(node, target, src, node.alt(), attribute(node, "width") + attribute(node, "height"));
         img = linked(node, src, img);
         return "<div" + id(node) + " class=\"" + classes(
                         "imageblock",
@@ -829,7 +843,8 @@ final class Html5Converter {
         if (node.hasTitle()) {
             result.add("<div class=\"title\">" + node.title() + "</div>");
         }
-        String type = node.style == null ? null : switch (node.style) {
+        // 2.0 has no keyword for a style it took from the marker.
+        String type = node.style == null || v20 && node.styleFromMarker ? null : switch (node.style) {
             case "loweralpha" -> "a";
             case "lowerroman" -> "i";
             case "upperalpha" -> "A";
@@ -935,7 +950,7 @@ final class Html5Converter {
                         stripes == null ? null : "stripes-" + stripes,
                         widthClass,
                         node.hasAttr("float") ? node.attr("float", "") : null,
-                        node.role()) + "\"" + (widthClass == null ? " width=\"" + width + "%\"" : "") + ">");
+                        node.role()) + "\"" + (widthClass == null ? width(String.valueOf(width)) : "") + ">");
         if (node.hasTitle()) {
             result.add("<caption class=\"title\">" + node.captionedTitle() + "</caption>");
         }
@@ -944,7 +959,7 @@ final class Html5Converter {
             for (Table.Column column : node.columns) {
                 result.add(auto || column.option("autowidth")
                         ? "<col" + slash + ">"
-                        : "<col width=\"" + column.attr("colpcwidth") + "%\"" + slash + ">");
+                        : "<col" + width(column.attr("colpcwidth")) + slash + ">");
             }
             result.add("</colgroup>");
             node.sectionsOfRows().forEach((name, rows) -> {
@@ -999,7 +1014,8 @@ final class Html5Converter {
         String fullscreen = node.option("nofullscreen") ? "" : flag("allowfullscreen");
         String target = node.attr("target", "");
         Query query = new Query();
-        switch (node.attr("poster", "")) {
+        String service = node.attr("poster", "");
+        switch (v20 && service.equals("wistia") ? "" : service) {
             case "vimeo" -> {
                 String[] parts = target.split("/", 2);
                 query.add("h", parts.length > 1 ? parts[1] : node.attr("hash"));
@@ -1040,7 +1056,7 @@ final class Html5Converter {
                 rest.add("hl", node.hasAttr("lang") ? node.attr("lang", "") : null);
                 return open + "<iframe" + size + " src=\"" + scheme + "//www.youtube.com/embed/" + video + query + listParam
                         + rest.toString().replaceFirst("\\?", "&amp;")
-                        + "\" referrerpolicy=\"strict-origin-when-cross-origin\" frameborder=\"0\"" + fullscreen + "></iframe>"
+                        + (v20 ? "\"" : "\" referrerpolicy=\"strict-origin-when-cross-origin\"") + " frameborder=\"0\"" + fullscreen + "></iframe>"
                         + close;
             }
             case "wistia" -> {
@@ -1058,7 +1074,7 @@ final class Html5Converter {
                         + (Str.empty(poster) ? "" : " poster=\"" + node.mediaUri(poster) + "\"")
                         + flag(node, "autoplay", "autoplay") + flag(node, "muted", "muted")
                         + (node.option("nocontrols") ? "" : flag("controls")) + flag(node, "loop", "loop")
-                        + flag(node, "nopip", "disablepictureinpicture")
+                        + (v20 ? "" : flag(node, "nopip", "disablepictureinpicture"))
                         + (Str.empty(preload) ? "" : " preload=\"" + preload + "\"")
                         + ">\nYour browser does not support the video tag.\n</video>" + close;
             }
@@ -1194,7 +1210,7 @@ final class Html5Converter {
             }
         } else {
             src = node.imageUri(target, "imagesdir");
-            img = picture(node, src, node.alt(), size);
+            img = picture(node, target, src, node.alt(), size);
         }
         img = linked(node, src, img);
         return "<span" + id(node) + " class=\""

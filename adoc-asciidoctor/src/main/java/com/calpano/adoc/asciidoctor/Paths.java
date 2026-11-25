@@ -8,7 +8,12 @@ final class Paths {
 
     private record Parts(List<String> segments, String root) {}
 
+    private final boolean v20;
     private final String workingDir = System.getProperty("user.dir").replace('\\', '/');
+
+    Paths(boolean v20) {
+        this.v20 = v20;
+    }
 
     static boolean root(String path) {
         return path.startsWith("/");
@@ -36,12 +41,12 @@ final class Paths {
     }
 
     private Parts partition(String path, boolean web) {
-        String posix = path.contains("//") ? Str.squeeze(path, '/') : path;
+        String posix = !v20 && path.contains("//") ? Str.squeeze(path, '/') : path;
         String root = null;
         int length = 0;
         if (!web && path.startsWith("//")) {
             root = "//";
-            length = 1;
+            length = v20 ? 2 : 1;
         } else if (posix.startsWith("/")) {
             root = "/";
             length = 1;

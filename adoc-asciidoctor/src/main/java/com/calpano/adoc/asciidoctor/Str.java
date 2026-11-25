@@ -142,32 +142,31 @@ final class Str {
         return URLEncoder.encode(s, StandardCharsets.UTF_8).replace("+", "%20").replace("%7E", "~");
     }
 
-    static boolean hasExtname(String path) {
+    /** @param v20 whether a dot at the end is an extension, as it is in Asciidoctor 2.0 */
+    static boolean hasExtname(String path, boolean v20) {
         int idx = path.lastIndexOf('.');
-        return idx >= 0 && idx + 1 < path.length() && path.indexOf('/', idx + 1) < 0;
+        return idx >= 0 && (v20 || idx + 1 < path.length()) && path.indexOf('/', idx + 1) < 0;
     }
 
-    static String extname(String path, String fallback) {
-        return hasExtname(path) ? path.substring(path.lastIndexOf('.')) : fallback;
+    static String extname(String path, String fallback, boolean v20) {
+        return hasExtname(path, v20) ? path.substring(path.lastIndexOf('.')) : fallback;
     }
 
-    static String rootname(String path) {
-        return hasExtname(path) ? path.substring(0, path.lastIndexOf('.')) : path;
+    static String basename(String path) {
+        return path.substring(path.lastIndexOf('/') + 1);
     }
 
-    static String basename(String path, boolean dropExtension) {
+    /** The name without its extension. */
+    static String stem(String path, boolean v20) {
         String p = path;
         while (p.length() > 1 && p.endsWith("/")) {
             p = chop(p);
         }
         String base = p.substring(p.lastIndexOf('/') + 1);
-        if (dropExtension) {
-            String ext = extname(path, "");
-            if (!ext.isEmpty() && base.endsWith(ext) && !base.equals(ext)) {
-                return base.substring(0, base.length() - ext.length());
-            }
-        }
-        return base;
+        String ext = extname(path, "", v20);
+        return !ext.isEmpty() && base.endsWith(ext) && !base.equals(ext)
+                ? base.substring(0, base.length() - ext.length())
+                : base;
     }
 
     static String dirname(String path) {

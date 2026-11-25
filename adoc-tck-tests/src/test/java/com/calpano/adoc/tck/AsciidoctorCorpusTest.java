@@ -25,7 +25,7 @@ import org.junit.jupiter.params.provider.ValueSource;
  * How far our HTML is Asciidoctor's, over the documents of Asciidoctor's own test suite.
  *
  * <p>{@code scripts/sync-asciidoctor.sh} makes the corpus. {@code main} is the version we track,
- * {@code release} the reference. What does not match yet is listed in
+ * {@code release} the reference, and we can be either. What does not match yet is listed in
  * {@code asciidoctor/known-failures-*.txt}, and that list must be exact: a case that starts to fail
  * is a regression, and one that starts to pass has to be taken off. Run with
  * {@code -Dcorpus.update=true} to take passing cases off; a list never grows that way.
@@ -69,7 +69,7 @@ class AsciidoctorCorpusTest {
         for (Case c : cases) {
             String ours;
             try {
-                ours = convert(c);
+                ours = convert(c, version);
             } catch (RuntimeException | StackOverflowError broken) {
                 ours = "";
                 crashed.add(c.key() + ": " + broken);
@@ -79,7 +79,7 @@ class AsciidoctorCorpusTest {
             if (DUMP != null) {
                 dump(version, c, ours);
             }
-            if (normalise(ours).equals(normalise(c.expected()))) {
+            if (ours.strip().equals(c.expected().strip())) {
                 row[1]++;
             } else {
                 failing.add(c.key());
@@ -110,15 +110,15 @@ class AsciidoctorCorpusTest {
     }
 
     private static void dump(String version, Case c, String ours) throws IOException {
-        if (normalise(ours).equals(normalise(c.expected()))) {
+        if (ours.strip().equals(c.expected().strip())) {
             return;
         }
         Path dir = Files.createDirectories(Path.of(DUMP, version));
         String name = c.key().replace('/', '~');
         Files.writeString(
                 dir.resolve(name.length() > 200 ? name.substring(0, 200) : name),
-                c.source() + "\n=== " + c.options() + "\n--- theirs\n" + normalise(c.expected()) + "\n--- ours\n"
-                        + normalise(ours) + "\n");
+                c.source() + "\n=== " + c.options() + "\n--- theirs\n" + c.expected().strip() + "\n--- ours\n"
+                        + ours.strip() + "\n");
     }
 
     private static List<Case> cases(String version) throws IOException {
@@ -145,7 +145,7 @@ class AsciidoctorCorpusTest {
         return cases;
     }
 
-    private static String convert(Case c) {
+    private static String convert(Case c, String version) {
         Map<String, Object> attributes = new LinkedHashMap<>();
         // What the corpus was rendered with: a fixed home, and no stylesheet inside the page.
         boolean page = c.options().path("standalone").asBoolean()
@@ -174,13 +174,8 @@ class AsciidoctorCorpusTest {
                         UPSTREAM.resolve(c.dir()),
                         doctype.isMissingNode() ? null : doctype.asText(),
                         backend.isMissingNode() ? null : backend.asText(),
-                        Instant.EPOCH));
-    }
-
-    /** The version in the generator tag is Asciidoctor's own, and nothing to match. */
-    private static String normalise(String html) {
-        return html.replaceAll("<meta name=\"generator\" content=\"[^\"]*\"", "<meta name=\"generator\"")
-                .strip();
+                        Instant.EPOCH,
+                        version.equals("main") ? Asciidoctor.Version.MAIN : Asciidoctor.Version.V2_0));
     }
 
     private static String text(String html) {

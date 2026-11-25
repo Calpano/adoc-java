@@ -103,7 +103,7 @@ abstract class Node {
         String icon = attr("icon");
         if (icon == null) {
             icon = name + "." + document.attr("icontype", "png");
-        } else if (!Str.hasExtname(icon)) {
+        } else if (!Str.hasExtname(icon, document.v20)) {
             icon = icon + "." + document.attr("icontype", "png");
         }
         return imageUri(icon, "iconsdir");
@@ -118,7 +118,7 @@ abstract class Node {
             format = uri.substring(11, uri.indexOf(';'));
             return format.equals("svg+xml") ? "svg" : format;
         }
-        String ext = Str.extname(uri, null);
+        String ext = Str.extname(uri, null, document.v20);
         if (ext == null) {
             return null;
         }
@@ -127,28 +127,36 @@ abstract class Node {
                 : ext.substring(1);
     }
 
+    /** The directory of images and icons, which in Asciidoctor 2.0 only the document can say. */
+    private String assetDir(String dirKey) {
+        return document.v20 ? document.attr(dirKey) : attr(dirKey, null, dirKey);
+    }
+
     String imageUri(String target, String dirKey) {
         if (document.safe < Document.SECURE && document.hasAttr("data-uri")) {
             String image = target;
             if (Str.uriish(image)) {
                 return image.replace(" ", "%20");
             }
-            String base = attr(dirKey, null, dirKey);
+            String base = assetDir(dirKey);
             if (base != null && Str.uriish(base)) {
                 return normalizeWebPath(image, base, false);
             }
             return dataUri(image, dirKey);
         }
-        return normalizeWebPath(target, attr(dirKey, null, dirKey), true);
+        return normalizeWebPath(target, assetDir(dirKey), true);
     }
 
     String mediaUri(String target) {
-        return normalizeWebPath(target, attr("imagesdir", null, "imagesdir"), true);
+        return normalizeWebPath(target, assetDir("imagesdir"), true);
     }
 
     private String dataUri(String target, String dirKey) {
-        String path = normalizeSystemPath(target, attr(dirKey, null, dirKey), null);
-        String format = imageFormat(path);
+        String path = normalizeSystemPath(target, assetDir(dirKey), null);
+        String ext = Str.extname(target, null, document.v20);
+        String format = !document.v20
+                ? imageFormat(path)
+                : ext == null ? null : ext.equals(".svg") ? "svg" : ext.substring(1);
         String type = format == null
                 ? "application/octet-stream"
                 : format.equals("svg") ? "image/svg+xml" : "image/" + format;
@@ -248,7 +256,7 @@ abstract class Node {
 
     String subQuotes(String source) {
         String text = source;
-        for (Rx.Quote quote : document.compatMode ? Rx.QUOTES_COMPAT : Rx.QUOTES) {
+        for (Rx.Quote quote : document.compatMode ? Rx.Quoting.of(document).compatQuotes() : Rx.Quoting.of(document).quotes()) {
             text = Rx.gsub(quote.pattern(), text, m -> quoted(m, quote));
         }
         return text;
@@ -349,7 +357,7 @@ abstract class Node {
                 return docAttrs.str(key, "");
             }
             String intrinsic = Document.INTRINSIC_ATTRIBUTES.get(key);
-            if (intrinsic != null) {
+            if (intrinsic != null && !(document.v20 && key.equals("cxx"))) {
                 return intrinsic;
             }
             return switch (missing == null ? docAttrs.str("attribute-missing", "skip") : missing) {
@@ -563,16 +571,24 @@ abstract class Node {
                 normalizeText(m.group(2), true, true),
                 icon ? List.of("size") : List.of("alt", "width", "height"), null, false);
         if (!icon) {
-            attrs.orSet("imagesdir", document.attributes.get("imagesdir"));
+            setImagesdir(attrs);
         }
         if (attrs.get("alt") == null) {
-            String alt = Str.basename(target, true).replace('_', ' ').replace('-', ' ');
+            String alt = Str.stem(target, document.v20).replace('_', ' ').replace('-', ' ');
             attrs.put("default-alt", alt);
             attrs.put("alt", alt);
         }
         Inline image = new Inline(this, "image", null, icon ? "icon" : "image", attrs).target(target);
-        image.id = icon ? null : attrs.str("id");
+        image.id = icon || document.v20 ? null : attrs.str("id");
         return image.convert();
+    }
+
+    final void setImagesdir(Attrs attrs) {
+        if (document.v20) {
+            attrs.put("imagesdir", document.attributes.get("imagesdir"));
+        } else {
+            attrs.orSet("imagesdir", document.attributes.get("imagesdir"));
+        }
     }
 
     private static List<String> simpleCsv(String str) {
@@ -612,7 +628,7 @@ abstract class Node {
             }
             String term = normalizeText(m.group(2), true, true);
             if (term.contains("=")) {
-                String first = new AttributeList(term, this).parse(List.of()).str("1");
+                String first = new AttributeList(term, this, document.v20).parse(List.of()).str("1");
                 term = first == null ? term : first;
             }
             return new Inline(this, "indexterm", term, "visible").convert();
@@ -656,7 +672,7 @@ abstract class Node {
 
     /** The link's text and, through {@code attrs}, what else its brackets say. */
     private String attributesFromText(String text, String fallback, Attrs attrs) {
-        Attrs parsed = new AttributeList(text.replace('\n', ' '), this).parse(List.of());
+        Attrs parsed = new AttributeList(text.replace('\n', ' '), this, document.v20).parse(List.of());
         String first = parsed.str("1");
         if (first == null) {
             attrs.putAll(parsed);
@@ -846,7 +862,7 @@ abstract class Node {
                         path = path.substring(0, path.length() - 5);
                         toSource = true;
                     } else {
-                        toSource = !Str.hasExtname(path);
+                        toSource = !Str.hasExtname(path, document.v20);
                     }
                 } else {
                     toSource = true;
@@ -858,7 +874,7 @@ abstract class Node {
         } else if (macro && refid.endsWith(".adoc")) {
             path = refid.substring(0, refid.length() - 5);
             toSource = true;
-        } else if (macro && Str.hasExtname(refid)) {
+        } else if (macro && Str.hasExtname(refid, document.v20)) {
             path = refid;
         } else {
             fragment = refid;
@@ -1001,10 +1017,10 @@ abstract class Node {
         boolean compat = document.compatMode;
         String text = source;
         if (text.contains("++") || text.contains("$$") || text.contains("ss:")) {
-            text = Rx.gsub(Rx.INLINE_PASS_MACRO, text, this::passMacro);
+            text = Rx.gsub(Rx.Quoting.of(document).passMacro(), text, this::passMacro);
         }
         if (compat ? text.contains("`") : text.contains("+") || text.contains("-")) {
-            text = Rx.gsub(compat ? Rx.INLINE_PASS_COMPAT : Rx.INLINE_PASS, text, this::passInline);
+            text = Rx.gsub(compat ? Rx.Quoting.of(document).compatPass() : Rx.Quoting.of(document).pass(), text, this::passInline);
         }
         if (text.contains(":") && (text.contains("stem:") || text.contains("math:"))) {
             text = Rx.gsub(Rx.INLINE_STEM, text, m -> {
@@ -1197,7 +1213,7 @@ abstract class Node {
             return out;
         }
         String list = subInput && attrlist.contains("{") ? document.subAttributes(attrlist, null) : attrlist;
-        Attrs parsed = new AttributeList(list, block).parse(positional);
+        Attrs parsed = new AttributeList(list, block, document.v20).parse(positional);
         out.putAll(parsed);
         return out;
     }

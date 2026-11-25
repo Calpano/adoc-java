@@ -9,6 +9,7 @@ final class AttributeList {
 
     private static final Pattern BLANK = Pattern.compile("[ \\t]+");
     private static final Pattern NAME = Pattern.compile(Rx.W + "[" + Rx.WORD + "\\-]*");
+    private static final Pattern NAME_20 = Pattern.compile(Rx.W + "[" + Rx.WORD + "\\-.]*");
     private static final Pattern TO_DELIMITER = Rx.rx(".*?(?=[ \\t]*(,|$))");
     private static final Pattern DELIMITER = Rx.rx("[ \\t]*(,|$)");
     private static final Pattern TO_QUOT = Rx.rx(".*?[^\\\\](?=\")");
@@ -16,10 +17,12 @@ final class AttributeList {
 
     private final String source;
     private final Node block;
+    private final boolean v20;
     private int at;
     private Attrs attributes;
 
-    AttributeList(String source, Node block) {
+    AttributeList(String source, Node block, boolean v20) {
+        this.v20 = v20;
         this.source = source;
         this.block = block;
     }
@@ -83,7 +86,7 @@ final class AttributeList {
             name = value('\'');
             singleQuoted = !name.startsWith("'");
         } else {
-            name = scan(NAME);
+            name = scan(v20 ? NAME_20 : NAME);
             int skipped = name == null ? 0 : skipBlank();
             if (at >= source.length()) {
                 if (name == null && !Str.rstrip(source).endsWith(",")) {

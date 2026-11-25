@@ -75,6 +75,11 @@ class CliTest {
         assertThat(run("html", "--profile", "eclipse", file.toString()).out)
                 .contains("<table>")
                 .contains("<p>Hello 2.0.</p>");
+        Path rule = write(dir, "a\n\n<<<\n\nb\n");
+        assertThat(run("html", rule.toString()).out).contains("<div class=\"page-break\">");
+        assertThat(run("html", "--profile", "asciidoctor-2.0", rule.toString()).out)
+                .as("what the latest release writes")
+                .contains("<div style=\"page-break-after: always;\">");
         assertThat(run("html", "--profile", "other", file.toString()).status).isEqualTo(2);
         assertThat(run("html", "--standalone", file.toString()).out)
                 .as("a whole page, not a fragment")
