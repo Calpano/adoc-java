@@ -26,6 +26,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1",
+      "continued</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -64,6 +78,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -96,6 +125,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -132,6 +175,21 @@
       "<hr>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "</section>"
     ]
   },
   {
@@ -170,6 +228,27 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -198,6 +277,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1",
+      "continued</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -229,6 +322,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>detached</simpara>",
+      "</section>"
     ]
   },
   {
@@ -262,6 +369,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -305,6 +426,30 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -347,6 +492,23 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<sidebar>",
+      "<simpara>detached</simpara>",
+      "</sidebar>",
+      "</section>"
     ]
   },
   {
@@ -385,6 +547,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>para</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -424,6 +601,28 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -468,6 +667,31 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>nestedterm</term>",
+      "<listitem>",
+      "<simpara>nesteddef</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<section xml:id=\"_detached\">",
+      "<title>Detached</title>",
+      "",
+      "</section>",
+      "</section>"
     ]
   },
   {
@@ -498,6 +722,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1",
+      "continued",
+      "continued</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -526,6 +765,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1",
+      "continued</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -558,6 +811,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -594,6 +861,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>detached</simpara>",
+      "</section>"
     ]
   },
   {
@@ -633,6 +915,28 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<variablelist>",
+      "<title>title</title>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -665,6 +969,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -720,6 +1037,37 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label 1</term>",
+      "<listitem>",
+      "<simpara>description 1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>label 2</term>",
+      "<listitem>",
+      "<simpara>description 2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>paragraph</simpara>",
+      "</section>"
     ]
   },
   {
@@ -760,6 +1108,26 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -804,6 +1172,25 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "<simpara>nested list para</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>term1 para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -837,6 +1224,25 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -898,6 +1304,58 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Operating Systems</term>",
+      "<listitem>",
+      "<informaltable xml:id=\"variants\" tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Linux</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Fedora</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>BSD</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>OpenBSD</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Cloud Providers</term>",
+      "<listitem>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>PaaS</term>",
+      "<listitem>",
+      "<simpara>OpenShift</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>IaaS</term>",
+      "<listitem>",
+      "<simpara>AWS</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -945,6 +1403,36 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>TODO List</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>get groceries</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Grocery List</term>",
+      "<listitem>",
+      "<itemizedlist mark=\"square\">",
+      "<listitem>",
+      "<simpara>bread</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>milk</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>lettuce</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -973,6 +1461,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>== Another Section</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1002,6 +1503,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>'''</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1030,6 +1544,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>'''</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1064,6 +1591,25 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1094,6 +1640,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>'''",
+      "continued</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1123,6 +1683,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1154,6 +1727,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>desc</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara role=\"rolename\">detached</simpara>",
+      "</section>"
     ]
   },
   {
@@ -1182,6 +1769,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>NOTE: def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1225,6 +1825,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1253,6 +1868,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>.def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1296,6 +1924,22 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\">  literal",
+      "notnestedterm:::</literallayout>",
+      "<literallayout class=\"monospaced\">  literal",
+      "notnestedterm:::</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1335,6 +1979,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</section>"
     ]
   },
   {
@@ -1363,6 +2021,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1391,6 +2062,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara xml:id=\"id\">detached</simpara>",
+      "</section>"
     ]
   },
   {
@@ -1426,6 +2110,20 @@
       "<hr>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "</section>"
     ]
   },
   {
@@ -1457,6 +2155,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1486,6 +2197,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1513,6 +2237,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1543,6 +2280,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1576,6 +2326,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<informalexample>",
+      "<simpara>detached</simpara>",
+      "</informalexample>",
+      "</section>"
     ]
   },
   {
@@ -1636,6 +2401,58 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Operating Systems</term>",
+      "<listitem>",
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Linux</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Fedora</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>BSD</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>OpenBSD</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Cloud Providers</term>",
+      "<listitem>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>PaaS</term>",
+      "<listitem>",
+      "<simpara>OpenShift</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>IaaS</term>",
+      "<listitem>",
+      "<simpara>AWS</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1664,6 +2481,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1712,6 +2542,30 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1739,6 +2593,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1768,6 +2635,20 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "<blockquote>",
+      "<simpara>more description",
+      "not a term::: def</simpara>",
+      "</blockquote>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1810,6 +2691,29 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -1873,6 +2777,58 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Operating Systems</term>",
+      "<listitem>",
+      "<informaltable xml:id=\"variants\" tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Linux</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Fedora</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>BSD</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>OpenBSD</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Cloud Providers</term>",
+      "<listitem>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>PaaS</term>",
+      "<listitem>",
+      "<simpara>OpenShift</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>IaaS</term>",
+      "<listitem>",
+      "<simpara>AWS</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1928,6 +2884,37 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label 1</term>",
+      "<listitem>",
+      "<simpara>description 1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>label 2</term>",
+      "<listitem>",
+      "<simpara>description 2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>paragraph</simpara>",
+      "</section>"
     ]
   },
   {
@@ -1956,6 +2943,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<blockquote>",
+      "<literallayout>detached</literallayout>",
+      "</blockquote>",
+      "</section>"
     ]
   },
   {
@@ -1998,6 +3000,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<literallayout class=\"monospaced\">detached</literallayout>",
+      "</section>"
     ]
   },
   {
@@ -2033,6 +3049,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>desc</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<screen role=\"rolename\">detached</screen>",
+      "</section>"
     ]
   },
   {
@@ -2066,6 +3096,20 @@
       "<hr>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>para</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "</section>"
     ]
   },
   {
@@ -2092,6 +3136,18 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "<simpara>more description",
+      "not a term::: def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -2124,6 +3180,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -2171,6 +3240,35 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   },
   {
@@ -2200,6 +3298,23 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "<simpara>more description</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>not a term</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -2229,6 +3344,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_lists\">",
+      "<title>Lists</title>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>.def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</section>"
     ]
   }
 ]

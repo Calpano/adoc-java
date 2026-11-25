@@ -122,6 +122,20 @@ class CliTest {
     }
 
     @Test
+    @DisplayName("docbook, and no backend that does not exist")
+    void docbook(@TempDir Path dir) throws IOException {
+        Path file = write(dir, "= T\n\n== A\n\n((term)) *b*\n");
+        assertThat(run("docbook", file.toString()).out).contains("<section xml:id=\"_a\">", "<primary>term</primary>");
+        assertThat(run("docbook", "--standalone", file.toString()).out)
+                .startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+                .contains("<article xmlns=\"http://docbook.org/ns/docbook\"");
+        assertThat(run("docbook", "--sanitize", file.toString()).status).isEqualTo(2);
+        Run run = run("html", "-a", "backend=pdf", file.toString());
+        assertThat(run.status).isEqualTo(1);
+        assertThat(run.err).contains("missing converter for backend 'pdf'");
+    }
+
+    @Test
     @DisplayName("dates are the file's, and a byte order mark says what the encoding is")
     void datesAndEncodings(@TempDir Path dir) throws IOException {
         Path file = write(dir, "{docdate} {docyear}\n\ninclude::part.adoc[]\n");

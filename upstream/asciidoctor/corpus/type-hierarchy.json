@@ -12,6 +12,11 @@
       "second line",
       "third line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line",
+      "second line",
+      "third line</simpara>"
     ]
   }
 ]

@@ -69,6 +69,29 @@
     "main-log": [
       "ERROR: <stdin>: line 1: non-conforming manpage title",
       "ERROR: <stdin>: line 1: name section expected"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<refentry>",
+      "<refmeta>",
+      "<refentrytitle>command</refentrytitle>",
+      "<manvolnum>1</manvolnum>",
+      "<refmiscinfo class=\"source\">&#160;</refmiscinfo>",
+      "<refmiscinfo class=\"manual\">&#160;</refmiscinfo>",
+      "</refmeta>",
+      "<refnamediv>",
+      "<refname>command</refname>",
+      "</refnamediv>",
+      "<simpara>text</simpara>",
+      "</refentry>",
+      "</article>"
     ]
   },
   {
@@ -99,6 +122,16 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 6: id assigned to anchor already in use: tigers"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>one",
+      "<anchor xml:id=\"tigers\" xreflabel=\"[tigers]\"/>Tigers roam here.</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "<simpara>see <xref linkend=\"tigers\"/></simpara>",
+      "<simpara><anchor xml:id=\"tigers\" xreflabel=\"[tigers]\"/>Twice.</simpara>"
     ]
   },
   {
@@ -117,6 +150,11 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 1: id assigned to anchor already in use: foo"
+    ],
+    "docbook": [
+      "<simpara>text",
+      "<anchor xml:id=\"foo\" xreflabel=\"b[a]r\"/>about",
+      "<anchor xml:id=\"foo\" xreflabel=\"b[a]r\"/>about</simpara>"
     ]
   },
   {
@@ -144,6 +182,12 @@
     "main-log": [
       "ERROR: <stdin>: line 1: non-conforming manpage title",
       "ERROR: <stdin>: line 2: non-conforming name section body"
+    ],
+    "docbook": [
+      "<refsection xml:id=\"_section_title_2\">",
+      "<title>Section Title</title>",
+      "<simpara>text</simpara>",
+      "</refsection>"
     ]
   },
   {
@@ -157,6 +201,10 @@
       "<p><a id=\"tigers\"></a>Tigers roam here.",
       "[x-]<code>foo bar baz</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"tigers\" xreflabel=\"&quot;Tigers roam&quot;\"/>Tigers roam here.",
+      "[x-]<literal>foo bar baz</literal></simpara>"
     ]
   },
   {
@@ -184,6 +232,16 @@
       "<div class=\"paragraph\">",
       "<p>text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>item</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>/",
+      "== Section</simpara>",
+      "<simpara>text</simpara>"
     ]
   },
   {
@@ -262,6 +320,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>T</title>",
+      "<date>1970-01-01</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>1 is not 2</firstname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>{</authorinitials>",
+      "</info>",
+      "<simpara>text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -282,6 +358,17 @@
     "main-log": [
       "INFO: possible invalid reference: DNE",
       "INFO: possible invalid reference: DNE"
+    ],
+    "docbook": [
+      "<figure xml:id=\"p1\">",
+      "<title><xref linkend=\"DNE\"/></title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"a.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>a</phrase></textobject>",
+      "</mediaobject>",
+      "</figure>"
     ]
   },
   {
@@ -318,6 +405,32 @@
       "WARNING: <stdin>: SVG does not exist or cannot be read: {base}/no.svg",
       "WARNING: image to embed not found or not readable: {base}/no.png",
       "WARNING: image to embed not found or not readable: {base}/no.svg"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/svg+xml;base64,\"/>",
+      "</imageobject>",
+      "<textobject><phrase>no</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/svg+xml;base64,\"/>",
+      "</imageobject>",
+      "<textobject><phrase>no</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-main-log": [
+      "WARNING: image to embed not found or not readable: {base}/no.svg",
+      "WARNING: image to embed not found or not readable: {base}/no.svg"
+    ],
+    "docbook-release-log": [
+      "WARNING: image to embed not found or not readable: {base}/no.svg",
+      "WARNING: image to embed not found or not readable: {base}/no.svg"
     ]
   },
   {
@@ -339,6 +452,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"a.adoc\" class=\"bare include\">a.adoc</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"a.adoc\">a.adoc</link></simpara>"
     ]
   },
   {
@@ -362,6 +478,10 @@
       "WARNING: <stdin>: line 0: multiple ids detected in style attribute",
       "WARNING: <stdin>: line 0: invalid empty role detected in style attribute",
       "WARNING: <stdin>: line 3: invalid empty option detected in style attribute"
+    ],
+    "docbook": [
+      "<simpara xml:id=\"b\">text</simpara>",
+      "<simpara>text</simpara>"
     ]
   },
   {
@@ -406,6 +526,22 @@
     ],
     "main-log": [
       "WARNING: total column width must not exceed 100% when using autowidth columns; got 120%"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"0*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>a</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>b</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>c</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -424,6 +560,21 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 5: dropping cell because it exceeds specified number of columns"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"1\">",
+      "<colspec colname=\"col_1\" colwidth=\"100*\"/>",
+      "</tgroup>",
+      "</informaltable>"
+    ],
+    "docbook-main-log": [
+      "ERROR: <stdin>: line 5: dropping cell because it exceeds specified number of columns",
+      "WARNING: tables must have at least one body row"
+    ],
+    "docbook-release-log": [
+      "ERROR: <stdin>: line 5: dropping cell because it exceeds specified number of columns",
+      "WARNING: tables must have at least one body row"
     ]
   },
   {
@@ -460,6 +611,18 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 2: illegal table format: xsv"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"1\">",
+      "<colspec colname=\"col_1\" colwidth=\"100*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>a</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -500,6 +663,19 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 11: illegal block content outside of partintro block"
+    ],
+    "docbook": [
+      "<part xml:id=\"_part\">",
+      "<title>Part</title>",
+      "<partintro>",
+      "<simpara>intro</simpara>",
+      "</partintro>",
+      "<simpara>more</simpara>",
+      "<chapter xml:id=\"_chapter\">",
+      "<title>Chapter</title>",
+      "",
+      "</chapter>",
+      "</part>"
     ]
   },
   {
@@ -526,6 +702,12 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 3: non-conforming name section body"
+    ],
+    "docbook": [
+      "<refsection xml:id=\"_name_2\">",
+      "<title>NAME</title>",
+      "<simpara>text</simpara>",
+      "</refsection>"
     ]
   },
   {
@@ -544,6 +726,9 @@
     "main-log": [
       "WARNING: include file has illegal reference to ancestor of jail; recovering automatically",
       "ERROR: <stdin>: line 1: include file not found: {base}/no.adoc"
+    ],
+    "docbook": [
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::../../../no.adoc[]</simpara>"
     ]
   },
   {
@@ -589,6 +774,11 @@
       "INFO: <stdin>: line 11: include dropped due to missing attribute: include::{no}.adoc[]",
       "WARNING: <stdin>: line 15: include dropped because resolved target is blank: include::{no}[]",
       "WARNING: skipping reference to missing attribute: no"
+    ],
+    "docbook": [
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::{no}.adoc[]</simpara>",
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::{no}.adoc[]</simpara>",
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::[]</simpara>"
     ]
   },
   {
@@ -627,6 +817,18 @@
     "main-log": [
       "WARNING: <stdin>: line 6: no callout found for <2>",
       "WARNING: <stdin>: line 9: id assigned to block already in use: x"
+    ],
+    "docbook": [
+      "<screen>a <co xml:id=\"CO1-1\"/></screen>",
+      "<calloutlist xml:id=\"x\">",
+      "<callout arearefs=\"CO1-1\">",
+      "<para>one</para>",
+      "</callout>",
+      "<callout arearefs=\"\">",
+      "<para>two</para>",
+      "</callout>",
+      "</calloutlist>",
+      "<simpara xml:id=\"x\">text</simpara>"
     ]
   }
 ]

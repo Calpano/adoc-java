@@ -15,6 +15,9 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 2: unknown style for paragraph: foo"
+    ],
+    "docbook": [
+      "<simpara>bar</simpara>"
     ]
   },
   {
@@ -38,6 +41,13 @@
       "Last line of sidebar.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<sidebar>",
+      "<simpara>First line of sidebar.",
+      "The backend is docbook5.",
+      "Last line of sidebar.</simpara>",
+      "</sidebar>"
     ]
   },
   {
@@ -125,6 +135,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<note>",
+      "<simpara>This is a winner.</simpara>",
+      "</note>",
+      "</article>"
     ]
   },
   {
@@ -212,6 +236,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>This is a winner.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -299,6 +337,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<important>",
+      "<simpara>This is a winner.</simpara>",
+      "</important>",
+      "</article>"
     ]
   },
   {
@@ -386,6 +438,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<warning>",
+      "<simpara>This is a winner.</simpara>",
+      "</warning>",
+      "</article>"
     ]
   },
   {
@@ -473,6 +539,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<caution>",
+      "<simpara>This is a winner.</simpara>",
+      "</caution>",
+      "</article>"
     ]
   },
   {
@@ -566,6 +646,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<note>",
+      "<simpara>This is a winner.</simpara>",
+      "</note>",
+      "</article>"
     ]
   },
   {
@@ -659,6 +753,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>This is a winner.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -752,6 +860,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<important>",
+      "<simpara>This is a winner.</simpara>",
+      "</important>",
+      "</article>"
     ]
   },
   {
@@ -845,6 +967,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<warning>",
+      "<simpara>This is a winner.</simpara>",
+      "</warning>",
+      "</article>"
     ]
   },
   {
@@ -938,6 +1074,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<caution>",
+      "<simpara>This is a winner.</simpara>",
+      "</caution>",
+      "</article>"
     ]
   },
   {
@@ -1024,6 +1174,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<note>",
+      "<simpara>This is important, fool!</simpara>",
+      "</note>",
+      "</article>"
     ]
   },
   {
@@ -1110,6 +1274,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>This is important, fool!</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1196,6 +1374,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<important>",
+      "<simpara>This is important, fool!</simpara>",
+      "</important>",
+      "</article>"
     ]
   },
   {
@@ -1282,6 +1474,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<warning>",
+      "<simpara>This is important, fool!</simpara>",
+      "</warning>",
+      "</article>"
     ]
   },
   {
@@ -1368,6 +1574,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<caution>",
+      "<simpara>This is important, fool!</simpara>",
+      "</caution>",
+      "</article>"
     ]
   },
   {
@@ -1389,6 +1609,10 @@
       "<div class=\"paragraph\">",
       "<p>normal text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">literal text</literallayout>",
+      "<simpara>normal text</simpara>"
     ]
   },
   {
@@ -1406,6 +1630,9 @@
       "<pre class=\"highlight\"><code>use the source, luke!</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen linenumbering=\"unnumbered\">use the source, luke!</screen>"
     ]
   },
   {
@@ -1423,6 +1650,9 @@
       "<pre>image::not-an-image-block[]</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">image::not-an-image-block[]</literallayout>"
     ]
   },
   {
@@ -1443,6 +1673,10 @@
       "<div class=\"paragraph\">",
       "<p>+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">literal text</literallayout>",
+      "<simpara>+</simpara>"
     ]
   },
   {
@@ -1460,6 +1694,9 @@
       "<pre>this text is a listing</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>this text is a listing</screen>"
     ]
   },
   {
@@ -1486,6 +1723,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">literal text</literallayout>",
+      "<simpara>normal text</simpara>"
     ]
   },
   {
@@ -1503,6 +1744,9 @@
       "<pre>this text is literally literal</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">this text is literally literal</literallayout>"
     ]
   },
   {
@@ -1538,6 +1782,12 @@
       "<pre>AWESOME!</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>you know what?</simpara>",
+      "<literallayout class=\"monospaced\">LITERALS</literallayout>",
+      "<literallayout class=\"monospaced\">ARE LITERALLY</literallayout>",
+      "<literallayout class=\"monospaced\">AWESOME!</literallayout>"
     ]
   },
   {
@@ -1555,6 +1805,9 @@
       "<pre class=\"highlight\"><code class=\"language-perl\" data-lang=\"perl\">die 'zomg perl is tough';</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"perl\" linenumbering=\"unnumbered\">die 'zomg perl is tough';</programlisting>"
     ]
   },
   {
@@ -1583,6 +1836,12 @@
       "<div class=\"paragraph\">",
       "<p>You&#8217;re good to go!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Install instructions:</simpara>",
+      "<literallayout class=\"monospaced\">yum install ruby rubygems",
+      "gem install asciidoctor</literallayout>",
+      "<simpara>You&#8217;re good to go!</simpara>"
     ]
   },
   {
@@ -1599,6 +1858,10 @@
       "<p>paragraph",
       ". wrapped line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>paragraph",
+      ". wrapped line</simpara>"
     ]
   },
   {
@@ -1618,6 +1881,11 @@
       "my<br>",
       "lips</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>read<?asciidoc-br?>",
+      "my<?asciidoc-br?>",
+      "lips</simpara>"
     ]
   },
   {
@@ -1633,6 +1901,9 @@
       "<div class=\"paragraph\">",
       "<p>*&lt;Hey Jude&gt;*</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>*&lt;Hey Jude&gt;*</simpara>"
     ]
   },
   {
@@ -1649,6 +1920,10 @@
       "<p>paragraph",
       ".wrapped line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>paragraph",
+      ".wrapped line</simpara>"
     ]
   },
   {
@@ -1664,6 +1939,9 @@
       "<div class=\"paragraph\">",
       "<p>*&lt;Hey Jude&gt;*</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>*&lt;Hey Jude&gt;*</simpara>"
     ]
   },
   {
@@ -1682,6 +1960,10 @@
       "<div class=\"paragraph\">",
       "<p>+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>normal text</simpara>",
+      "<simpara>+</simpara>"
     ]
   },
   {
@@ -1699,6 +1981,40 @@
       "<p>Normal paragraph.",
       "Nothing special.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Normal paragraph.",
+      "Nothing special.</simpara>"
+    ]
+  },
+  {
+    "name": "Normal.does_not_automatically_promote_index_terms_in_DocBook_output_if_indexterm_promotion_option_is_not_set",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "The Siberian Tiger is one of the biggest living cats.",
+      "indexterm:[Big cats,Tigers,Siberian Tiger]",
+      "Note that multi-entry terms generate separate index entries.",
+      "(((Operating Systems,Linux)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>The Siberian Tiger is one of the biggest living cats.",
+      "",
+      "Note that multi-entry terms generate separate index entries.",
+      "</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>The Siberian Tiger is one of the biggest living cats.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary><tertiary>Siberian Tiger</tertiary>",
+      "</indexterm>",
+      "Note that multi-entry terms generate separate index entries.",
+      "<indexterm>",
+      "<primary>Operating Systems</primary><secondary>Linux</secondary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -1720,6 +2036,62 @@
       "<div class=\"paragraph\">",
       "<p>Winning.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Titled</title>",
+      "<para>Paragraph.</para>",
+      "</formalpara>",
+      "<simpara>Winning.</simpara>"
+    ]
+  },
+  {
+    "name": "Normal.automatically_promotes_index_terms_in_DocBook_output_if_indexterm_promotion_option_is_set",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "indexterm-promotion-option": ""
+      }
+    },
+    "source": [
+      "Here is an index entry for ((tigers)).",
+      "indexterm:[Big cats,Tigers,Siberian Tiger]",
+      "Here is an index entry for indexterm2:[Linux].",
+      "(((Operating Systems,Linux)))",
+      "Note that multi-entry terms generate separate index entries."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Here is an index entry for tigers.",
+      "",
+      "Here is an index entry for Linux.",
+      "",
+      "Note that multi-entry terms generate separate index entries.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>Here is an index entry for <indexterm>",
+      "<primary>tigers</primary>",
+      "</indexterm>tigers.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary><tertiary>Siberian Tiger</tertiary>",
+      "</indexterm>",
+      "<indexterm>",
+      "<primary>Tigers</primary><secondary>Siberian Tiger</secondary>",
+      "</indexterm>",
+      "<indexterm>",
+      "<primary>Siberian Tiger</primary>",
+      "</indexterm>",
+      "Here is an index entry for <indexterm>",
+      "<primary>Linux</primary>",
+      "</indexterm>Linux.",
+      "<indexterm>",
+      "<primary>Operating Systems</primary><secondary>Linux</secondary>",
+      "</indexterm>",
+      "<indexterm>",
+      "<primary>Linux</primary>",
+      "</indexterm>",
+      "Note that multi-entry terms generate separate index entries.</simpara>"
     ]
   },
   {
@@ -1739,6 +2111,10 @@
       "<div class=\"paragraph\">",
       "<p>Yep. Text. Plain and simple.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Plain text for the win!</simpara>",
+      "<simpara>Yep. Text. Plain and simple.</simpara>"
     ]
   },
   {
@@ -1770,6 +2146,14 @@
       "it",
       "back</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>make<?asciidoc-br?>",
+      "it<?asciidoc-br?>",
+      "so</simpara>",
+      "<simpara>roll",
+      "it",
+      "back</simpara>"
     ]
   },
   {
@@ -1794,6 +2178,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>normal text</simpara>",
+      "<simpara>text in open block</simpara>"
     ]
   },
   {
@@ -1815,6 +2203,10 @@
       "<pre>literal text</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>normal text</simpara>",
+      "<literallayout class=\"monospaced\">literal text</literallayout>"
     ]
   },
   {
@@ -1834,6 +2226,11 @@
       "  Nothing special.",
       "Last line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Normal paragraph.",
+      "  Nothing special.",
+      "Last line.</simpara>"
     ]
   },
   {
@@ -1851,6 +2248,10 @@
       "<p>normal paragraph,",
       "despite the leading indent</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>normal paragraph,",
+      "despite the leading indent</simpara>"
     ]
   },
   {
@@ -1979,6 +2380,27 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Preamble</simpara>",
+      "<section xml:id=\"_first_section\">",
+      "<title>First Section</title>",
+      "<simpara>Paragraph 1</simpara>",
+      "<simpara>Paragraph 2</simpara>",
+      "</section>",
+      "<section xml:id=\"_second_section\">",
+      "<title>Second Section</title>",
+      "<simpara>Last words</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -1996,6 +2418,433 @@
       "Make it what you want.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Make it what you want.</simpara>"
+    ]
+  },
+  {
+    "name": "Special.StyledParagraphs.should_wrap_text_in_simpara_for_styled_paragraphs_with_title_when_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Book",
+      ":doctype: book",
+      "",
+      "[preface]",
+      "= About this book",
+      "",
+      "[abstract]",
+      ".Abstract title",
+      "An abstract for the book.",
+      "",
+      "= Part 1",
+      "",
+      "[partintro]",
+      ".Part intro title",
+      "An intro to this part.",
+      "",
+      "== Chapter 1",
+      "",
+      "[sidebar]",
+      ".Sidebar title",
+      "Just a side note.",
+      "",
+      "[example]",
+      ".Example title",
+      "As you can see here.",
+      "",
+      "[quote]",
+      ".Quote title",
+      "Wise words from a wise person."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Book</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "<h1>Book</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_about_this_book\">About this book</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"quoteblock abstract\">",
+      "<div class=\"title\">Abstract title</div>",
+      "<blockquote>",
+      "An abstract for the book.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<h1 id=\"_part_1\" class=\"sect0\">Part 1</h1>",
+      "<div class=\"openblock partintro\">",
+      "<div class=\"title\">Part intro title</div>",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An intro to this part.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_chapter_1\">Chapter 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "<div class=\"title\">Sidebar title</div>",
+      "Just a side note.",
+      "</div>",
+      "</div>",
+      "<div class=\"exampleblock\">",
+      "<div class=\"title\">Example 1. Example title</div>",
+      "<div class=\"content\">",
+      "As you can see here.",
+      "</div>",
+      "</div>",
+      "<div class=\"quoteblock\">",
+      "<div class=\"title\">Quote title</div>",
+      "<blockquote>",
+      "Wise words from a wise person.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Book</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "<h1>Book</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_about_this_book\">About this book</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"quoteblock abstract\">",
+      "<div class=\"title\">Abstract title</div>",
+      "<blockquote>",
+      "An abstract for the book.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<h1 id=\"_part_1\" class=\"sect0\">Part 1</h1>",
+      "<div class=\"openblock partintro\">",
+      "<div class=\"title\">Part intro title</div>",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An intro to this part.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_chapter_1\">Chapter 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "<div class=\"title\">Sidebar title</div>",
+      "Just a side note.",
+      "</div>",
+      "</div>",
+      "<div class=\"exampleblock\">",
+      "<div class=\"title\">Example 1. Example title</div>",
+      "<div class=\"content\">",
+      "As you can see here.",
+      "</div>",
+      "</div>",
+      "<div class=\"quoteblock\">",
+      "<div class=\"title\">Quote title</div>",
+      "<blockquote>",
+      "Wise words from a wise person.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<title>Abstract title</title>",
+      "<simpara>An abstract for the book.</simpara>",
+      "</abstract>",
+      "</info>",
+      "<part xml:id=\"_part_1\">",
+      "<title>Part 1</title>",
+      "<partintro>",
+      "<title>Part intro title</title>",
+      "<simpara>An intro to this part.</simpara>",
+      "</partintro>",
+      "<chapter xml:id=\"_chapter_1\">",
+      "<title>Chapter 1</title>",
+      "<sidebar>",
+      "<title>Sidebar title</title>",
+      "<simpara>Just a side note.</simpara>",
+      "</sidebar>",
+      "<example>",
+      "<title>Example title</title>",
+      "<simpara>As you can see here.</simpara>",
+      "</example>",
+      "<blockquote>",
+      "<title>Quote title</title>",
+      "<simpara>Wise words from a wise person.</simpara>",
+      "</blockquote>",
+      "</chapter>",
+      "</part>",
+      "</book>"
+    ]
+  },
+  {
+    "name": "Special.StyledParagraphs.should_wrap_text_in_simpara_for_styled_paragraphs_when_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Book",
+      ":doctype: book",
+      "",
+      "[preface]",
+      "= About this book",
+      "",
+      "[abstract]",
+      "An abstract for the book.",
+      "",
+      "= Part 1",
+      "",
+      "[partintro]",
+      "An intro to this part.",
+      "",
+      "== Chapter 1",
+      "",
+      "[sidebar]",
+      "Just a side note.",
+      "",
+      "[example]",
+      "As you can see here.",
+      "",
+      "[quote]",
+      "Wise words from a wise person.",
+      "",
+      "[open]",
+      "Make it what you want."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Book</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "<h1>Book</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_about_this_book\">About this book</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"quoteblock abstract\">",
+      "<blockquote>",
+      "An abstract for the book.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<h1 id=\"_part_1\" class=\"sect0\">Part 1</h1>",
+      "<div class=\"openblock partintro\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An intro to this part.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_chapter_1\">Chapter 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "Just a side note.",
+      "</div>",
+      "</div>",
+      "<div class=\"exampleblock\">",
+      "<div class=\"content\">",
+      "As you can see here.",
+      "</div>",
+      "</div>",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "Wise words from a wise person.",
+      "</blockquote>",
+      "</div>",
+      "<div class=\"openblock\">",
+      "<div class=\"content\">",
+      "Make it what you want.",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Book</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "<h1>Book</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_about_this_book\">About this book</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"quoteblock abstract\">",
+      "<blockquote>",
+      "An abstract for the book.",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<h1 id=\"_part_1\" class=\"sect0\">Part 1</h1>",
+      "<div class=\"openblock partintro\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>An intro to this part.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_chapter_1\">Chapter 1</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"sidebarblock\">",
+      "<div class=\"content\">",
+      "Just a side note.",
+      "</div>",
+      "</div>",
+      "<div class=\"exampleblock\">",
+      "<div class=\"content\">",
+      "As you can see here.",
+      "</div>",
+      "</div>",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "Wise words from a wise person.",
+      "</blockquote>",
+      "</div>",
+      "<div class=\"openblock\">",
+      "<div class=\"content\">",
+      "Make it what you want.",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<simpara>An abstract for the book.</simpara>",
+      "</abstract>",
+      "</info>",
+      "<part xml:id=\"_part_1\">",
+      "<title>Part 1</title>",
+      "<partintro>",
+      "<simpara>An intro to this part.</simpara>",
+      "</partintro>",
+      "<chapter xml:id=\"_chapter_1\">",
+      "<title>Chapter 1</title>",
+      "<sidebar>",
+      "<simpara>Just a side note.</simpara>",
+      "</sidebar>",
+      "<informalexample>",
+      "<simpara>As you can see here.</simpara>",
+      "</informalexample>",
+      "<blockquote>",
+      "<simpara>Wise words from a wise person.</simpara>",
+      "</blockquote>",
+      "<simpara>Make it what you want.</simpara>",
+      "</chapter>",
+      "</part>",
+      "</book>"
     ]
   },
   {
@@ -2014,6 +2863,9 @@
     ],
     "main": [
       "<a href=\"http://asciidoc.org\">AsciiDoc</a> is a <em>lightweight</em> markup language&#8230;&#8203;"
+    ],
+    "docbook": [
+      "<link xl:href=\"http://asciidoc.org\">AsciiDoc</link> is a <emphasis>lightweight</emphasis> markup language&#8230;&#8203;"
     ]
   },
   {
@@ -2029,6 +2881,11 @@
       "<div class=\"verseblock\">",
       "<pre class=\"content\"><em>GET /groups/<a href=\"#group-id\">{group-id}</a></em></pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout><emphasis>GET /groups/<link xl:href=\"#group-id\">{group-id}</link></emphasis></literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -2050,6 +2907,12 @@
       "<div class=\"paragraph\">",
       "<p>+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<simpara>A famouse quote.</simpara>",
+      "</blockquote>",
+      "<simpara>+</simpara>"
     ]
   },
   {
@@ -2119,6 +2982,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<literallayout>Famous verse.</literallayout>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -2137,6 +3014,11 @@
       "*Hey Jude*",
       "</blockquote>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<simpara>*Hey Jude*</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -2210,6 +3092,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>Famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   }
 ]

@@ -15,7 +15,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** {@code converter/html5.rb}. */
-final class Html5Converter {
+final class Html5Converter implements Converter {
 
     private record Tags(String open, String close, boolean tag) {}
 
@@ -53,7 +53,8 @@ final class Html5Converter {
         this.slash = xml ? "/" : "";
     }
 
-    String block(Block node) {
+    @Override
+    public String block(Block node) {
         String html = tag(node);
         return next && !node.context.equals("pass") && html.startsWith("<") && !html.startsWith("<!")
                 ? withData(node, html)
@@ -112,7 +113,8 @@ final class Html5Converter {
         };
     }
 
-    String inline(Inline node) {
+    @Override
+    public String inline(Inline node) {
         return switch (node.context) {
             case "quoted" -> quoted(node);
             case "anchor" -> anchor(node);
@@ -190,7 +192,8 @@ final class Html5Converter {
 
     // ------------------------------------------------------------------ documents
 
-    String document(Document node) {
+    @Override
+    public String document(Document node) {
         String br = "<br" + slash + ">";
         String scheme = scheme(node);
         String cdn = scheme + "//cdnjs.cloudflare.com/ajax/libs";
@@ -408,7 +411,8 @@ final class Html5Converter {
         result.add("</div>");
     }
 
-    String embedded(Document node) {
+    @Override
+    public String embedded(Document node) {
         List<String> result = new ArrayList<>();
         String attrs = id(node) + (v20 || node.role() == null ? "" : " class=\"" + node.role() + "\"");
         if (node.doctype.equals("manpage")) {

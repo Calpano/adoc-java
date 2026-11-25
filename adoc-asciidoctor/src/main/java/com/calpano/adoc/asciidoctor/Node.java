@@ -117,7 +117,11 @@ public abstract class Node {
 
     String reftext() {
         String value = attributes.str("reftext");
-        return value == null ? null : applySubs(value, REFTEXT_SUBS);
+        return value == null ? null : applyReftextSubs(value);
+    }
+
+    String applyReftextSubs(String value) {
+        return applySubs(value, REFTEXT_SUBS);
     }
 
     abstract String xreftext(String style);
@@ -711,6 +715,17 @@ public abstract class Node {
         return values;
     }
 
+    private static void seeAlso(Attrs attrs) {
+        String also = attrs.str("see-also");
+        if (also != null) {
+            List<String> all = new ArrayList<>();
+            for (String item : also.contains(",") ? Str.split(also, ",") : List.of(also)) {
+                all.add(also.contains(",") ? Str.lstrip(item) : item);
+            }
+            attrs.put("see-also", all);
+        }
+    }
+
     private String indexterm(MatchResult m) {
         String all = m.group();
         boolean escaped = all.startsWith("\\");
@@ -718,15 +733,32 @@ public abstract class Node {
             if (escaped) {
                 return all.substring(1);
             }
-            if (m.group(1).equals("indexterm")) {
-                return ""; // hidden, and HTML has no index
-            }
             String term = normalizeText(m.group(2), true, true);
+            Attrs attrs = null;
             if (term.contains("=")) {
-                String first = new AttributeList(term, this, document.v20).parse(List.of()).str("1");
-                term = first == null ? term : first;
+                attrs = new AttributeList(term, this, document.v20).parse(List.of());
             }
-            return new Inline(this, "indexterm", term, "visible").convert();
+            boolean visible = m.group(1).equals("indexterm2");
+            String first = attrs == null ? null : attrs.str("1");
+            if (first == null) {
+                attrs = new Attrs();
+                attrs.put("terms", term.contains("=")
+                        // 2.0 takes the text for a list, and so its letters for terms.
+                        ? document.v20 ? List.of(term.split("")) : List.of(term)
+                        : simpleCsv(term));
+            } else {
+                List<String> terms = new ArrayList<>();
+                for (String number : List.of("1", "2", "3")) {
+                    if (attrs.get(number) == null) {
+                        break;
+                    }
+                    terms.add(attrs.str(number));
+                }
+                attrs.put("terms", terms);
+                seeAlso(attrs);
+                term = first;
+            }
+            return new Inline(this, "indexterm", visible ? term : null, visible ? "visible" : null, attrs).convert();
         }
         String text = m.group(3);
         boolean visible = true;
@@ -752,17 +784,25 @@ public abstract class Node {
             before = "";
             after = ")";
         }
-        String term = "";
-        if (visible) {
-            term = normalizeText(text, true, false);
-            if (term.contains(";&")) {
-                int see = term.indexOf(" &gt;&gt; ");
-                int also = term.indexOf(" &amp;&gt; ");
-                term = see >= 0 ? term.substring(0, see) : also >= 0 ? term.substring(0, also) : term;
+        String term = normalizeText(text, true, false);
+        Attrs attrs = new Attrs();
+        if (term.contains(";&")) {
+            int see = term.indexOf(" &gt;&gt; ");
+            if (see >= 0) {
+                attrs.put("see", term.substring(see + 10));
+                term = term.substring(0, see);
+            } else if (term.contains(" &amp;&gt; ")) {
+                List<String> parts = Str.split(term, " &amp;&gt; ");
+                term = parts.isEmpty() ? null : parts.removeFirst();
+                attrs.put("see-also", parts);
             }
-            term = new Inline(this, "indexterm", term, "visible").convert();
         }
-        return before == null ? term : before + term + after;
+        if (!visible) {
+            attrs.put("terms", simpleCsv(term));
+        }
+        String subbed =
+                new Inline(this, "indexterm", visible ? term : null, visible ? "visible" : null, attrs).convert();
+        return before == null ? subbed : before + subbed + after;
     }
 
     /** The link's text and, through {@code attrs}, what else its brackets say. */
@@ -1146,7 +1186,9 @@ public abstract class Node {
                 if (type.equals("latexmath") && content.startsWith("$") && content.endsWith("$")) {
                     content = content.length() < 2 ? "" : content.substring(1, content.length() - 1);
                 }
-                return keep(content, m.group(2) == null ? BASIC_SUBS : resolvePassSubs(m.group(2), "stem macro"), type, null);
+                return keep(content, m.group(2) != null
+                        ? resolvePassSubs(m.group(2), "stem macro")
+                        : "html".equals(document.attributes.str("basebackend")) ? BASIC_SUBS : null, type, null);
             });
         }
         return text;

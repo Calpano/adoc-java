@@ -18,6 +18,10 @@
       "puts 'Goodbye, World ;(' # <b class=\"conum\">(2)</b></code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, World!' <co xml:id=\"CO1-1\"/>",
+      "puts 'Goodbye, World ;(' <co xml:id=\"CO1-2\"/></programlisting>"
     ]
   },
   {
@@ -94,6 +98,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, World!'</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -170,6 +186,53 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, World!'</programlisting>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "should_set_starting_line_number_in_DocBook_output_if_linenums_option_is_enabled_and_start_attribute_is_set",
+    "options": {
+      "safe": 1,
+      "standalone": false
+    },
+    "source": [
+      "[source%linenums,java,start=3]",
+      "----",
+      "public class HelloWorld {",
+      "  public static void main(String[] args) {",
+      "    out.println(\"Hello, World!\");",
+      "  }",
+      "}",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code class=\"language-java\" data-lang=\"java\">public class HelloWorld {",
+      "  public static void main(String[] args) {",
+      "    out.println(\"Hello, World!\");",
+      "  }",
+      "}</code></pre>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"java\" linenumbering=\"numbered\" startinglinenumber=\"3\">public class HelloWorld {",
+      "  public static void main(String[] args) {",
+      "    out.println(\"Hello, World!\");",
+      "  }",
+      "}</programlisting>"
     ]
   },
   {
@@ -248,6 +311,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, World!'</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -267,6 +342,9 @@
     ],
     "main": [
       "ruby"
+    ],
+    "docbook": [
+      "ruby"
     ]
   },
   {
@@ -284,6 +362,9 @@
       "{source-language}"
     ],
     "main": [
+      "{source-language}"
+    ],
+    "docbook": [
       "{source-language}"
     ]
   },
@@ -379,6 +460,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">filters = [",
+      "HTML::Pipeline::AsciiDocFilter,",
+      "HTML::Pipeline::SanitizationFilter,",
+      "HTML::Pipeline::SyntaxHighlightFilter",
+      "]",
+      "",
+      "puts HTML::Pipeline.new(filters, {}).call(input)[:output]</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -473,6 +572,18 @@
       "</script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"html\" linenumbering=\"unnumbered\">&lt;p&gt;Highlight me!&lt;/p&gt;</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -576,6 +687,21 @@
       "</script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<screen linenumbering=\"unnumbered\">[numbers]",
+      "one",
+      "two",
+      "three</screen>",
+      "</article>"
     ]
   },
   {
@@ -605,6 +731,9 @@
       "<pre class=\"highlightjs highlight\"><code class=\"language-ruby hljs\" data-lang=\"ruby\">puts \"hi\"</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts \"hi\"</programlisting>"
     ]
   },
   {
@@ -627,6 +756,9 @@
       "<pre class=\"highlightjs highlight\"><code class=\"language-ruby hljs\" data-lang=\"ruby\">puts 'Hello, World!'</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, World!'</programlisting>"
     ]
   },
   {
@@ -726,6 +858,18 @@
       "</script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"yaml\" linenumbering=\"unnumbered\">key: value</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -748,6 +892,9 @@
       "<pre class=\"prettyprint highlight\"><code data-lang=\"ruby\">puts \"foo\"</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts \"foo\"</programlisting>"
     ]
   },
   {
@@ -770,6 +917,9 @@
       "<pre class=\"prettyprint highlight linenums:5\"><code data-lang=\"ruby\">puts \"foo\"</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"numbered\" startinglinenumber=\"5\">puts \"foo\"</programlisting>"
     ]
   }
 ]

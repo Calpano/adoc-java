@@ -8,6 +8,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"include-file.adoc\" class=\"bare include\">include-file.adoc</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"include-file.adoc\">include-file.adoc</link></simpara>"
     ]
   },
   {
@@ -44,6 +47,19 @@
       "<div class=\"paragraph\">",
       "<p>last line of included content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</simpara>",
+      "<simpara>snippetA content</simpara>",
+      "<simpara>non-tagged content</simpara>",
+      "<simpara>snippetB content</simpara>",
+      "<simpara>more non-tagged content</simpara>",
+      "<simpara>last line of included content</simpara>"
     ]
   },
   {
@@ -60,6 +76,9 @@
       "<div class=\"paragraph\">",
       "<p>first line of included content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line of included content</simpara>"
     ]
   },
   {
@@ -75,7 +94,8 @@
     "main": [],
     "main-log": [
       "WARNING: <stdin>: line 1: tag 'no-such-tag' not found in include file: {base}/test/fixtures/include-file.adoc"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "should_replace_include_directive_that_references_missing_file_with_message",
@@ -156,6 +176,19 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/no-such-file.adoc"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::fixtures/no-such-file.adoc[]</simpara>",
+      "<simpara>trailing content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -167,6 +200,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"foo bar baz.adoc\" class=\"bare include\">foo bar baz.adoc</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"foo bar baz.adoc\">foo bar baz.adoc</link></simpara>"
     ]
   },
   {
@@ -194,6 +230,13 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>preamble</simpara>",
+      "<section xml:id=\"_chapter_a\">",
+      "<title>Chapter A</title>",
+      "<simpara>content</simpara>",
+      "</section>"
     ]
   },
   {
@@ -218,6 +261,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -242,6 +292,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -263,6 +320,10 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "end</screen>"
     ]
   },
   {
@@ -282,6 +343,9 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 2: unexpected end tag 'a' at line 4 of include file: {base}/test/fixtures/unexpected-end-tag.adoc"
+    ],
+    "docbook": [
+      "a"
     ]
   },
   {
@@ -311,6 +375,18 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -330,6 +406,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc"
+    ],
+    "docbook": [
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</simpara>"
     ]
   },
   {
@@ -350,6 +429,13 @@
       "  <snippet>content</snippet>",
       "  <!-- end::snippet[] -->",
       "</root>"
+    ],
+    "docbook": [
+      "<root>",
+      "  <!-- tag::snippet[] -->",
+      "  <snippet>content</snippet>",
+      "  <!-- end::snippet[] -->",
+      "</root>"
     ]
   },
   {
@@ -365,6 +451,13 @@
       "++++"
     ],
     "main": [
+      "<root>",
+      "  <!-- tag::snippet[] -->",
+      "  <snippet>content</snippet>",
+      "  <!-- end::snippet[] -->",
+      "</root>"
+    ],
+    "docbook": [
       "<root>",
       "  <!-- tag::snippet[] -->",
       "  <snippet>content</snippet>",
@@ -445,6 +538,18 @@
     ],
     "main-log": [
       "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/{no-such-file}"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>trailing content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -527,6 +632,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">First\tSecond\tThird",
+      "a\tb\tc",
+      "1\t2\t",
+      "x\ty\tz</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -544,6 +664,10 @@
       "<p>snippetA content",
       "snippetB content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>snippetA content",
+      "snippetB content</simpara>"
     ]
   },
   {
@@ -568,6 +692,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -587,6 +718,9 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 2: detected unclosed tag 'a' starting at line 2 of include file: {base}/test/fixtures/unclosed-tag.adoc"
+    ],
+    "docbook": [
+      "a"
     ]
   },
   {
@@ -613,6 +747,10 @@
     ],
     "release-log": [
       "ERROR: <stdin>: line 4: include file not found: {base}/test/fixtures/not-a-file.adoc +\nhttp://example.org/team.adoc"
+    ],
+    "docbook": [
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::not-a-file.adoc<?asciidoc-br?>",
+      "<link xl:href=\"http://example.org/team.adoc\">http://example.org/team.adoc</link></simpara>"
     ]
   },
   {
@@ -641,6 +779,17 @@
       "&lt;/svg&gt;</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>&lt;?xml version=\"1.0\"?&gt;",
+      "&lt;!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\"&gt;",
+      "&lt;!-- An SVG of a black circle --&gt;",
+      "&lt;svg",
+      "viewBox=\"0 0 120 120\" version=\"1.1\"",
+      "xmlns=\"http://www.w3.org/2000/svg\" style=\"width:500px;height:500px\"",
+      "width=\"500px\" height=\"500px\"&gt;",
+      "  &lt;circle cx=\"60\" cy=\"60\" r=\"50\"/&gt;",
+      "&lt;/svg&gt;</screen>"
     ]
   },
   {
@@ -717,6 +866,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">Où est l'hôpital ?</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -739,6 +900,10 @@
       "&lt;holder&gt;Acme™, Inc.&lt;/holder&gt;</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"xml\" linenumbering=\"unnumbered\">&lt;year&gt;2013&lt;/year&gt;",
+      "&lt;holder&gt;Acme™, Inc.&lt;/holder&gt;</programlisting>"
     ]
   },
   {
@@ -821,6 +986,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>first line</simpara>",
+      "<simpara>Asciidoctor!</simpara>",
+      "<simpara>last line</simpara>",
+      "</article>"
     ]
   },
   {
@@ -845,6 +1024,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -920,6 +1106,18 @@
     ],
     "main-log": [
       "INFO: <stdin>: line 1: optional include dropped because include file not found: {base}/test/fixtures/no-such-file.adoc"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>trailing content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -946,6 +1144,15 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</screen>"
     ]
   },
   {
@@ -960,6 +1167,9 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 1: unknown name for block macro: include"
+    ],
+    "docbook": [
+      "<simpara>include::[]</simpara>"
     ]
   },
   {
@@ -976,6 +1186,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>include</term>",
+      "<listitem>",
+      "<simpara>[]</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -992,6 +1212,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>include</term>",
+      "<listitem>",
+      "<simpara>not-include[]</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1003,6 +1233,9 @@
       "<div class=\"paragraph\">",
       "<p>include::not-include []</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>include::not-include []</simpara>"
     ]
   },
   {
@@ -1023,6 +1256,10 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 2: mismatched end tag (expected 'b' but found 'a') at line 5 of include file: {base}/test/fixtures/mismatched-end-tag.adoc"
+    ],
+    "docbook": [
+      "a",
+      "b"
     ]
   },
   {
@@ -1039,6 +1276,9 @@
       "<div class=\"paragraph\">",
       "<p>snippetA content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>snippetA content</simpara>"
     ]
   },
   {
@@ -1055,6 +1295,9 @@
       "<pre>include::include-file.adoc[]</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">include::include-file.adoc[]</literallayout>"
     ]
   },
   {
@@ -1071,7 +1314,8 @@
     "main": [
       "<h1>人</h1>",
       ""
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "include_directive_selects_lines_between_tags_when_value_of_tags_attribute_is_wildcard",
@@ -1101,6 +1345,19 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</screen>"
     ]
   },
   {
@@ -1137,6 +1394,19 @@
       "<div class=\"paragraph\">",
       "<p>last line of included content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</simpara>",
+      "<simpara>snippetA content</simpara>",
+      "<simpara>non-tagged content</simpara>",
+      "<simpara>snippetB content</simpara>",
+      "<simpara>more non-tagged content</simpara>",
+      "<simpara>last line of included content</simpara>"
     ]
   },
   {
@@ -1213,6 +1483,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -1228,6 +1510,13 @@
       "++++"
     ],
     "main": [
+      "snippetA content",
+      "",
+      "non-tagged content",
+      "",
+      "snippetB content"
+    ],
+    "docbook": [
       "snippetA content",
       "",
       "non-tagged content",
@@ -1251,7 +1540,10 @@
     "main-log": [
       "WARNING: <stdin>: line 1: cannot include contents of URI: http://example.org/team.adoc (allow-uri-read attribute not enabled)"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<simpara><link xl:href=\"http://example.org/team.adoc\">http://example.org/team.adoc</link></simpara>"
+    ]
   },
   {
     "name": "include_directive_selects_all_lines_except_tags_which_are_negated_when_value_only_contains_negated_tags",
@@ -1272,6 +1564,10 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "end</screen>"
     ]
   },
   {
@@ -1283,6 +1579,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"include-file.adoc\" class=\"bare include\">include-file.adoc</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"include-file.adoc\">include-file.adoc</link></simpara>"
     ]
   },
   {
@@ -1304,7 +1603,10 @@
     "main-log": [
       "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.org/dist/info.adoc\">https://example.org/dist/info.adoc</link></simpara>"
+    ]
   },
   {
     "name": "include_directive_selects_lines_inside_tags_when_value_of_tags_attribute_is_wildcard_and_tag_surrounds_content",
@@ -1336,6 +1638,21 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -1366,6 +1683,19 @@
       "last line of outer</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">first line of outer",
+      "",
+      "first line of middle",
+      "",
+      "first line of inner",
+      "",
+      "last line of inner",
+      "",
+      "last line of middle",
+      "",
+      "last line of outer</literallayout>"
     ]
   },
   {
@@ -1399,6 +1729,16 @@
       "<div class=\"paragraph\">",
       "<p>last line of included content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</simpara>",
+      "<simpara>snippetA content</simpara>",
+      "<simpara>non-tagged content</simpara>",
+      "<simpara>snippetB content</simpara>",
+      "<simpara>more non-tagged content</simpara>",
+      "<simpara>last line of included content</simpara>"
     ]
   },
   {
@@ -1476,6 +1816,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"xml\" linenumbering=\"unnumbered\">&lt;snippet&gt;content&lt;/snippet&gt;</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -1553,6 +1905,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"xml\" linenumbering=\"unnumbered\">let s = SS.empty;;</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -1630,6 +1994,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"xml\" linenumbering=\"unnumbered\">&lt;p&gt;Welcome to the club.&lt;/p&gt;</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -1651,6 +2027,10 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "end</screen>"
     ]
   },
   {
@@ -1666,6 +2046,32 @@
       "++++"
     ],
     "main": [
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      "",
+      "// tag::snippet[]",
+      "// tag::snippetA[]",
+      "snippetA content",
+      "// end::snippetA[]",
+      "",
+      "non-tagged content",
+      "",
+      "// tag::snippetB[]",
+      "snippetB content",
+      "// end::snippetB[]",
+      "// end::snippet[]",
+      "",
+      "more non-tagged content",
+      "",
+      "last line of included content"
+    ],
+    "docbook": [
       "first line of included content",
       "second line of included content",
       "third line of included content",
@@ -1722,6 +2128,21 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -1839,6 +2260,30 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</simpara>",
+      "<simpara>snippetA content</simpara>",
+      "<simpara>non-tagged content</simpara>",
+      "<simpara>snippetB content</simpara>",
+      "<simpara>more non-tagged content</simpara>",
+      "<simpara>last line of included content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1856,6 +2301,9 @@
       "<div class=\"paragraph\">",
       "<p>snippetA content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>snippetA content</simpara>"
     ]
   },
   {
@@ -1879,6 +2327,9 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 3: unknown name for block macro: include"
+    ],
+    "docbook": [
+      "<simpara>include::include-file.adoc[]</simpara>"
     ]
   },
   {
@@ -1908,6 +2359,18 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -1926,7 +2389,10 @@
     "main-log": [
       "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/no such file.adoc (allow-uri-read attribute not enabled)"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.org/no such file.adoc\">https://example.org/no such file.adoc</link></simpara>"
+    ]
   },
   {
     "name": "include_directive_ignores_lines_attribute_if_empty",
@@ -1941,6 +2407,32 @@
       "++++"
     ],
     "main": [
+      "first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content",
+      "",
+      "// tag::snippet[]",
+      "// tag::snippetA[]",
+      "snippetA content",
+      "// end::snippetA[]",
+      "",
+      "non-tagged content",
+      "",
+      "// tag::snippetB[]",
+      "snippetB content",
+      "// end::snippetB[]",
+      "// end::snippet[]",
+      "",
+      "more non-tagged content",
+      "",
+      "last line of included content"
+    ],
+    "docbook": [
       "first line of included content",
       "second line of included content",
       "third line of included content",
@@ -1982,7 +2474,8 @@
     "main": [],
     "main-log": [
       "WARNING: <stdin>: line 2: tags 'no-such-tag-b, no-such-tag-a' not found in include file: {base}/test/fixtures/include-file.adoc"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "include_directive_is_disabled_when_max_include_depth_attribute_is_0",
@@ -2003,6 +2496,9 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 1: unknown name for block macro: include"
+    ],
+    "docbook": [
+      "<simpara>include::include-file.adoc[]</simpara>"
     ]
   },
   {
@@ -2019,6 +2515,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"include-file.adoc\" class=\"bare\">include-file.adoc</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"include-file.adoc\">include-file.adoc</link></simpara>"
     ]
   },
   {
@@ -2099,6 +2598,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Chapter A</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>content</simpara>",
+      "<simpara>trailing content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2137,6 +2649,21 @@
       "<div class=\"paragraph\">",
       "<p>last line of included content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line of included content",
+      "second line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "fifth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</simpara>",
+      "<simpara>snippetA content</simpara>",
+      "<simpara>non-tagged content</simpara>",
+      "<simpara>snippetB content</simpara>",
+      "<simpara>more non-tagged content</simpara>",
+      "<simpara>last line of included content</simpara>"
     ]
   },
   {
@@ -2158,6 +2685,10 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def bark",
+      "  end</screen>"
     ]
   },
   {
@@ -2183,6 +2714,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>def bark",
+      "  if @breed == 'beagle'",
+      "    'woof woof woof woof woof'",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2204,6 +2742,10 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def bark",
+      "  end</screen>"
     ]
   },
   {
@@ -2225,6 +2767,10 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def bark",
+      "  end</screen>"
     ]
   },
   {
@@ -2257,6 +2803,21 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2281,6 +2842,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2295,6 +2863,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://example.org/team.adoc\" class=\"bare include\">http://example.org/team.adoc</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://example.org/team.adoc\">http://example.org/team.adoc</link></simpara>"
     ]
   },
   {
@@ -2327,6 +2898,21 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2359,6 +2945,21 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2389,6 +2990,19 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2415,6 +3029,15 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</screen>"
     ]
   },
   {
@@ -2441,6 +3064,15 @@
       "  end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end</screen>"
     ]
   },
   {
@@ -2459,7 +3091,10 @@
     "main-log": [
       "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.org/dist/info.adoc\">https://example.org/dist/info.adoc</link></simpara>"
+    ]
   },
   {
     "name": "include_directive_does_not_select_lines_inside_tag_that_has_been_included_then_excluded",
@@ -2480,6 +3115,10 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "end</screen>"
     ]
   },
   {
@@ -2498,7 +3137,10 @@
     "main-log": [
       "WARNING: <stdin>: line 1: cannot include contents of URI: https://example.org/dist/info.adoc (allow-uri-read attribute not enabled)"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.org/dist/info.adoc\">https://example.org/dist/info.adoc</link></simpara>"
+    ]
   },
   {
     "name": "include_directive_ignores_spaces_between_line_ranges_in_quoted_attribute_value",
@@ -2534,6 +3176,19 @@
       "<div class=\"paragraph\">",
       "<p>last line of included content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line of included content",
+      "third line of included content",
+      "fourth line of included content",
+      "sixth line of included content",
+      "seventh line of included content",
+      "eighth line of included content</simpara>",
+      "<simpara>snippetA content</simpara>",
+      "<simpara>non-tagged content</simpara>",
+      "<simpara>snippetB content</simpara>",
+      "<simpara>more non-tagged content</simpara>",
+      "<simpara>last line of included content</simpara>"
     ]
   },
   {
@@ -2566,6 +3221,21 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "  def initialize breed",
+      "    @breed = breed",
+      "  end",
+      "",
+      "  def bark",
+      "    if @breed == 'beagle'",
+      "      'woof woof woof woof woof'",
+      "    else",
+      "      'woof woof'",
+      "    end",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2590,6 +3260,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>class Dog",
+      "",
+      "  def bark",
+      "  end",
+      "end</screen>"
     ]
   },
   {
@@ -2609,6 +3286,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: include file not found: {base}/test/fixtures/include file.adoc"
+    ],
+    "docbook": [
+      "<simpara>Unresolved directive in &lt;stdin&gt; - include::fixtures/include file.adoc[]</simpara>"
     ]
   }
 ]

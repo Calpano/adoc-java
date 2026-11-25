@@ -28,8 +28,10 @@ final class Callouts {
         return id;
     }
 
-    boolean contains(int ordinal) {
-        return current().stream().anyMatch(callout -> callout.ordinal() == ordinal);
+    /** The ids of the callouts with a number, one after the other; empty for none. */
+    String ids(int ordinal) {
+        return current().stream().filter(callout -> callout.ordinal() == ordinal).map(Callout::id)
+                .collect(java.util.stream.Collectors.joining(" "));
     }
 
     private List<Callout> current() {

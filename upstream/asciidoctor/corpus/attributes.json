@@ -66,6 +66,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"role1\">A normal paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -160,6 +172,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Section</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"foo\">",
+      "<title>Section</title>",
+      "<simpara>paragraph</simpara>",
+      "<section xml:id=\"coolio\">",
+      "<title>Section</title>",
+      "",
+      "</section>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -237,6 +268,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist mark=\"none\">",
+      "<listitem>",
+      "<simpara>&#10003; checked</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -308,6 +355,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"role2 role3\">Text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -381,6 +440,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout xml:id=\"first\" role=\"lead\" class=\"monospaced\">A literal paragraph.</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -450,6 +521,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"lead\">A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -519,6 +602,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"role1 role2\">Text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -588,6 +683,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"story lead\">A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -656,6 +763,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>A normal paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -672,6 +791,12 @@
       "<div class=\"title\"><strong>title</strong></div>",
       "<p>content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title><emphasis role=\"strong\">title</emphasis></title>",
+      "<para>content</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -759,6 +884,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "author",
+      "<citetitle><link xl:href=\"http://wikipedia.org\">source</link></citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -827,6 +970,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>a paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -897,6 +1052,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -967,6 +1134,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"role1 role2 role3\">Text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1037,6 +1216,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1052,6 +1243,9 @@
       "<div class=\"paragraph\">",
       "<p>content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>"
     ]
   },
   {
@@ -1179,6 +1373,29 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Section One</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"one\">",
+      "<title>Section One</title>",
+      "<simpara>paragraph</simpara>",
+      "<section xml:id=\"sub\">",
+      "<title>Sub-section</title>",
+      "<simpara>paragraph</simpara>",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_section_two\" role=\"classy\">",
+      "<title>Section Two</title>",
+      "<simpara>content</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -1249,6 +1466,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1336,6 +1565,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "author",
+      "<citetitle>source</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -1423,6 +1670,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "author",
+      "<citetitle><link xl:href=\"http://wikipedia.org\">source</link></citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -1499,6 +1764,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout xml:id=\"first\" role=\"lead\" class=\"monospaced\">A literal paragraph.</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -1514,6 +1791,9 @@
       "<div class=\"paragraph\">",
       "<p>content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>"
     ]
   },
   {
@@ -1583,6 +1863,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"role1 role2\">A normal paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1653,6 +1945,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1722,6 +2026,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"lead abstract\">A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1809,6 +2125,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "author",
+      "<citetitle>source</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -1879,6 +2213,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara xml:id=\"id\" role=\"role\">Text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1949,6 +2295,114 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara xml:id=\"foo\" role=\"lead\">A paragraph.</simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "BlockAttributes.id_attribute_specified_using_shorthand_syntax_should_not_create_a_special_section",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[#idname]",
+      "== Section",
+      "",
+      "content"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Section</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"sect1\">",
+      "<h2 id=\"idname\">Section</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Section</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"sect1\">",
+      "<h2 id=\"idname\">Section</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Section</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"idname\">",
+      "<title>Section</title>",
+      "<simpara>content</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -2020,6 +2474,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"lead\">A paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2041,6 +2507,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<dedication xml:id=\"dedication\" role=\"small\">",
+      "<title>Section</title>",
+      "<simpara>Content.</simpara>",
+      "</dedication>"
     ]
   },
   {
@@ -2128,6 +2600,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote role=\"famous\">",
+      "<attribution>",
+      "author",
+      "<citetitle>source</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -2197,6 +2687,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2282,6 +2784,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>[ quote]</simpara>",
+      "<blockquote>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -2369,6 +2886,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote role=\"famous\">",
+      "<attribution>",
+      "author",
+      "<citetitle>source</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -2470,6 +3005,34 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Title</title>",
+      "<date>2010-01-01</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>Author</firstname>",
+      "<surname>Name</surname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>AN</authorinitials>",
+      "<revhistory>",
+      "<revision>",
+      "<revnumber>1.0</revnumber>",
+      "<date>2010-01-01</date>",
+      "<authorinitials>AN</authorinitials>",
+      "<revremark>First release!</revremark>",
+      "</revision>",
+      "</revhistory>",
+      "</info>",
+      "<simpara>value == value</simpara>",
+      "<simpara>2010-01-01 == 2010-01-01</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2490,6 +3053,9 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: bogus-attribute"
+    ],
+    "docbook": [
+      "<simpara>Line 1: This line should appear in the output.</simpara>"
     ]
   },
   {
@@ -2513,6 +3079,10 @@
       "<div class=\"paragraph\">",
       "<p>Belly up to the {foo}.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Crossing the bar.</simpara>",
+      "<simpara>Belly up to the {foo}.</simpara>"
     ]
   },
   {
@@ -2560,6 +3130,16 @@
       "<div id=\"paragraph-c\" class=\"paragraph\">",
       "<p><code>{foo}</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara xml:id=\"paragraph-a\"><literal>{foo}</literal></simpara>",
+      "<simpara xml:id=\"paragraph-b\"><literal>{foo}</literal></simpara>",
+      "<simpara xml:id=\"paragraph-c\"><literal>{foo}</literal></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara xml:id=\"paragraph-a\"><literal>{foo}</literal></simpara>",
+      "<simpara xml:id=\"paragraph-b\"><literal>bar</literal></simpara>",
+      "<simpara xml:id=\"paragraph-c\"><literal>{foo}</literal></simpara>"
     ]
   },
   {
@@ -2577,6 +3157,9 @@
       "<div class=\"paragraph\">",
       "<p>Line 1: This line should appear in the output.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Line 1: This line should appear in the output.</simpara>"
     ]
   },
   {
@@ -2598,6 +3181,12 @@
       "<div class=\"title\">Require the <code>asciidoctor</code> gem</div>",
       "<p>To use asciidoctor, the first thing to do is to import it in your Ruby source file.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Require the <literal>asciidoctor</literal> gem</title>",
+      "<para>To use asciidoctor, the first thing to do is to import it in your Ruby source file.</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -2616,6 +3205,12 @@
       "<div class=\"title\">Require the <code>asciidoctor</code> gem</div>",
       "<p>To use asciidoctor, the first thing to do is to import it in your Ruby source file.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Require the <literal>asciidoctor</literal> gem</title>",
+      "<para>To use asciidoctor, the first thing to do is to import it in your Ruby source file.</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -2633,6 +3228,10 @@
       "<p>Line 1",
       "Line 2</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Line 1",
+      "Line 2</simpara>"
     ]
   },
   {
@@ -2655,6 +3254,10 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: foobarbaz"
+    ],
+    "docbook": [
+      "<simpara>This is",
+      "all there is.</simpara>"
     ]
   },
   {
@@ -2674,6 +3277,10 @@
       "<p>Line 1: This line should appear in the output.",
       "Line 2: This line should appear in the output.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Line 1: This line should appear in the output.",
+      "Line 2: This line should appear in the output.</simpara>"
     ]
   },
   {
@@ -2743,6 +3350,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is a {foo} day.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2763,6 +3382,10 @@
       "<p>Line 1",
       "Line 2</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Line 1",
+      "Line 2</simpara>"
     ]
   },
   {
@@ -2837,6 +3460,17 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 3: unterminated comment block"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -2861,6 +3495,10 @@
       "<div class=\"paragraph\">",
       "<p>She-Ra: The Princess of Power</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>He-Man: The most powerful man in the universe</simpara>",
+      "<simpara>She-Ra: The Princess of Power</simpara>"
     ]
   },
   {
@@ -2875,6 +3513,9 @@
       "<div class=\"paragraph\">",
       "<p>bar</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bar</simpara>"
     ]
   },
   {
@@ -2891,6 +3532,10 @@
       "<p>Line 1: This line should appear in the output.",
       "Line 2: A {bogus-attribute}! This time, this line should appear in the output.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Line 1: This line should appear in the output.",
+      "Line 2: A {bogus-attribute}! This time, this line should appear in the output.</simpara>"
     ]
   },
   {
@@ -2965,6 +3610,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Main Header</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Yo, Tanglefoot!</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3044,6 +3701,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">You insert the text {foo} to expand the value",
+      "of the attribute named foo in your document.</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -3118,6 +3788,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Yo, Tanglefoot!",
+      "Beat Spiderman!</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3200,6 +3883,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Cool Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_cool_title\">",
+      "<title>Cool Title</title>",
+      "<simpara>content</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -3215,6 +3913,9 @@
       "<div class=\"paragraph\">",
       "<p>yes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>yes</simpara>"
     ]
   },
   {
@@ -3230,6 +3931,9 @@
       "<div class=\"paragraph\">",
       "<p>yes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>yes</simpara>"
     ]
   },
   {
@@ -3251,6 +3955,9 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: foo"
+    ],
+    "docbook": [
+      "<simpara></simpara>"
     ]
   },
   {
@@ -3335,6 +4042,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>snort at the bar</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>yawn</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -3404,6 +4130,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is a {foo} day.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3474,6 +4212,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>R is for Ruby!</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3550,6 +4300,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<screen>puts 'The forecast for today is {forecast}'</screen>",
+      "</article>"
     ]
   },
   {
@@ -3620,6 +4382,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -3639,6 +4413,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://github.com\" class=\"bare\">https://github.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://github.com\">https://github.com</link></simpara>"
     ]
   },
   {
@@ -3707,6 +4484,17 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: version"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -3772,6 +4560,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -3837,6 +4636,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -3905,6 +4715,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -3973,6 +4794,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>foo:bar</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3991,6 +4824,9 @@
       "<div class=\"paragraph\">",
       "<p>bigfoot</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bigfoot</simpara>"
     ]
   },
   {
@@ -4066,6 +4902,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section>",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4143,6 +4994,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_heading\">",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4218,6 +5084,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section>",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4295,6 +5176,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_heading\">",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4370,6 +5266,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section>",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4447,6 +5358,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_heading\">",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4522,6 +5448,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section>",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4599,6 +5540,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_heading\">",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4674,6 +5630,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section>",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4751,6 +5722,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Heading</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_heading\">",
+      "<title>Heading</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4815,6 +5801,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -4886,6 +5883,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Linux Hacker</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -4955,6 +5963,17 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: version"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5023,6 +6042,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5042,6 +6072,71 @@
     ],
     "main": [
       "./etc/images"
+    ],
+    "docbook": [
+      "./etc/images"
+    ]
+  },
+  {
+    "name": "Assignment.backend_attributes_are_updated_if_backend_attribute_is_defined_in_document_and_safe_mode_is_less_than_SERVER",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Document Title",
+      "Author Name",
+      ":backend: docbook",
+      ":doctype: book",
+      "",
+      "content"
+    ],
+    "main": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>Author</firstname>",
+      "<surname>Name</surname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>AN</authorinitials>",
+      "</info>",
+      "<preface>",
+      "<title></title>",
+      "<simpara>content</simpara>",
+      "</preface>",
+      "</book>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>Author</firstname>",
+      "<surname>Name</surname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>AN</authorinitials>",
+      "</info>",
+      "<preface>",
+      "<title></title>",
+      "<simpara>content</simpara>",
+      "</preface>",
+      "</book>"
     ]
   },
   {
@@ -5124,6 +6219,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The holy grail has been found!</simpara>",
+      "<simpara>Buggers! What happened to the grail?</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5142,6 +6250,121 @@
     ],
     "main": [
       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "docbook": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  {
+    "name": "Assignment.backend_and_doctype_attributes_are_set_by_default_in_custom_configuration",
+    "options": {
+      "doctype": "book",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Document Title",
+      "Author Name",
+      "",
+      "content"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<meta name=\"author\" content=\"Author Name\">",
+      "<title>Document Title</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "<h1>Document Title</h1>",
+      "<div class=\"details\">",
+      "<span id=\"author\" class=\"author\">Author Name</span><br>",
+      "</div>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<meta name=\"author\" content=\"Author Name\">",
+      "<title>Document Title</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "<h1>Document Title</h1>",
+      "<div class=\"details\">",
+      "<span id=\"author\" class=\"author\">Author Name</span><br>",
+      "</div>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div id=\"preamble\">",
+      "<div class=\"sectionbody\">",
+      "<div class=\"paragraph\">",
+      "<p>content</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>Author</firstname>",
+      "<surname>Name</surname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>AN</authorinitials>",
+      "</info>",
+      "<preface>",
+      "<title></title>",
+      "<simpara>content</simpara>",
+      "</preface>",
+      "</book>"
     ]
   },
   {
@@ -5206,6 +6429,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5223,6 +6457,9 @@
       "Go {user-home}!"
     ],
     "main": [
+      "Go /home!"
+    ],
+    "docbook": [
       "Go /home!"
     ]
   },
@@ -5289,6 +6526,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5354,6 +6602,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5419,6 +6678,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5484,6 +6754,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5549,6 +6830,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5567,6 +6859,9 @@
       "{name}"
     ],
     "main": [
+      "日本"
+    ],
+    "docbook": [
       "日本"
     ]
   },
@@ -5633,6 +6928,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5698,6 +7004,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5763,6 +7080,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5828,6 +7156,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5892,6 +7231,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -5956,6 +7306,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6020,6 +7381,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6085,6 +7457,94 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "Assignment.backend_attributes_defined_in_document_options_overrides_backend_attribute_in_document",
+    "options": {
+      "safe": 1,
+      "standalone": true,
+      "attributes": {
+        "backend": "html5",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      ":backend: docbook5"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6151,6 +7611,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6174,6 +7645,10 @@
       "<div class=\"paragraph\">",
       "<p><em>big</em>foot</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>",
+      "<simpara><emphasis>big</emphasis>foot</simpara>"
     ]
   },
   {
@@ -6243,6 +7718,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -6308,6 +7795,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6373,6 +7871,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6451,6 +7960,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>:foo</term>",
+      "<listitem>",
+      "<simpara>bar</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -6519,6 +8047,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>:foo:bar: baz</simpara>",
+      "</article>"
     ]
   },
   {
@@ -6537,6 +8077,9 @@
       "{name}"
     ],
     "main": [
+      "日本"
+    ],
+    "docbook": [
       "日本"
     ]
   },
@@ -6603,6 +8146,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6668,6 +8222,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6733,6 +8298,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6814,6 +8390,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>Author</firstname>",
+      "<surname>Name</surname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>AN</authorinitials>",
+      "</info>",
+      "<simpara>content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -6878,6 +8473,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6897,6 +8503,9 @@
     ],
     "main": [
       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "docbook": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     ]
   },
   {
@@ -6913,6 +8522,9 @@
       "Go {user-home}!"
     ],
     "main": [
+      "Go /home!"
+    ],
+    "docbook": [
       "Go /home!"
     ]
   },
@@ -6978,6 +8590,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7042,6 +8665,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7106,6 +8740,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7170,6 +8815,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7235,6 +8891,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7251,6 +8918,9 @@
       "<div class=\"paragraph\">",
       "<p>a coffee shop</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a coffee shop</simpara>"
     ]
   },
   {
@@ -7267,6 +8937,9 @@
       "<div class=\"paragraph\">",
       "<p>سازمان مردمنهاد</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>سازمان مردمنهاد</simpara>"
     ]
   },
   {
@@ -7332,6 +9005,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7401,6 +9085,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -7466,6 +9162,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7531,6 +9238,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -7550,6 +9268,9 @@
     ],
     "main": [
       "/home/user/etc/images"
+    ],
+    "docbook": [
+      "/home/user/etc/images"
     ]
   },
   {
@@ -7564,6 +9285,9 @@
       "<div class=\"paragraph\">",
       "<p>65 is one more than 64</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>65 is one more than 64</simpara>"
     ]
   },
   {
@@ -7660,6 +9384,54 @@
       "</div>",
       "<div class=\"title\">Figure 4. Title for Qux</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<figure>",
+      "<title>Title for Foo</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"foo.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>foo</phrase></textobject>",
+      "</mediaobject>",
+      "</figure>",
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><figure>",
+      "<title>Title for Bar</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"bar.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>bar</phrase></textobject>",
+      "</mediaobject>",
+      "</figure></entry>",
+      "<entry align=\"left\" valign=\"top\"><figure>",
+      "<title>Title for Baz</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"baz.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>baz</phrase></textobject>",
+      "</mediaobject>",
+      "</figure></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>",
+      "<figure>",
+      "<title>Title for Qux</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"qux.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>qux</phrase></textobject>",
+      "</mediaobject>",
+      "</figure>"
     ]
   },
   {
@@ -7738,6 +9510,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>before: 1</simpara>",
+      "<simpara>after: 11</simpara>",
+      "</article>"
     ]
   },
   {
@@ -7759,6 +9544,12 @@
       "1y",
       "1z",
       "1z"
+    ],
+    "docbook": [
+      "1x",
+      "1y",
+      "1z",
+      "1z"
     ]
   },
   {
@@ -7776,6 +9567,9 @@
       "<div class=\"paragraph\">",
       "<p>bar</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bar</simpara>"
     ]
   },
   {
@@ -7793,6 +9587,12 @@
       "++++"
     ],
     "main": [
+      "1",
+      "2",
+      "3",
+      "3"
+    ],
+    "docbook": [
       "1",
       "2",
       "3",
@@ -7865,6 +9665,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>&lt;node&gt;&amp;&lt;/node&gt;</simpara>",
+      "</article>"
     ]
   },
   {
@@ -7945,6 +9757,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>before: 1 2 3</simpara>",
+      "<simpara>after: 1</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8023,6 +9848,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>1</simpara>",
+      "<simpara>1</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8037,6 +9875,9 @@
       "<div class=\"paragraph\">",
       "<p>64</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>64</simpara>"
     ]
   },
   {
@@ -8105,6 +9946,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara></simpara>",
+      "</article>"
     ]
   },
   {
@@ -8173,6 +10026,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara></simpara>",
+      "</article>"
     ]
   },
   {
@@ -8189,6 +10054,9 @@
       "<div class=\"paragraph\">",
       "<p>A</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>A</simpara>"
     ]
   },
   {
@@ -8210,6 +10078,12 @@
       "-1",
       "0",
       "0"
+    ],
+    "docbook": [
+      "-2",
+      "-1",
+      "0",
+      "0"
     ]
   },
   {
@@ -8226,6 +10100,9 @@
       "<div class=\"paragraph\">",
       "<p>1</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>1</simpara>"
     ]
   },
   {
@@ -8243,6 +10120,12 @@
       "++++"
     ],
     "main": [
+      "é",
+      "ê",
+      "ë",
+      "ë"
+    ],
+    "docbook": [
       "é",
       "ê",
       "ë",
@@ -8315,6 +10198,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a [ is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8383,6 +10278,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a ] is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8451,6 +10358,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a | is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8519,6 +10438,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a ^ is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8587,6 +10518,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a * is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8655,6 +10598,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a ~ is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8723,6 +10678,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#43; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8791,6 +10758,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a \\ is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8859,6 +10838,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a ` is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8927,6 +10918,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a  is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8995,6 +10998,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a  is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9063,6 +11078,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a   is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9131,6 +11158,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a :: is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9199,6 +11238,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a ;; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9267,6 +11318,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#160; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9335,6 +11398,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#176; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9403,6 +11478,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#8203; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9471,6 +11558,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#34; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9539,6 +11638,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#39; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9607,6 +11718,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#8216; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9675,6 +11798,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#8217; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9743,6 +11878,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#8220; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9811,6 +11958,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#8221; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9879,6 +12038,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#8288; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -9947,6 +12118,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#166; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10015,6 +12198,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a &#43;&#43; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10083,6 +12278,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a C&#43;&#43; is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10151,6 +12358,30 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a C&#43;&#43; is here</simpara>",
+      "</article>"
+    ],
+    "docbook-release": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a {cxx} is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10219,6 +12450,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a & is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10287,6 +12530,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a < is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10355,6 +12610,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Look, a > is here</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10372,6 +12639,9 @@
       "<div class=\"paragraph\">",
       "<p>bas is not bar</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bas is not bar</simpara>"
     ]
   },
   {
@@ -10440,6 +12710,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>happy&#160;together</simpara>",
+      "</article>"
     ]
   },
   {
@@ -10508,6 +12790,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara></simpara>",
+      "</article>"
     ]
   },
   {
@@ -10529,6 +12823,12 @@
       "😌",
       "😍",
       "😍"
+    ],
+    "docbook": [
+      "😋",
+      "😌",
+      "😍",
+      "😍"
     ]
   },
   {
@@ -10546,6 +12846,12 @@
       "++++"
     ],
     "main": [
+      "A",
+      "B",
+      "C",
+      "C"
+    ],
+    "docbook": [
       "A",
       "B",
       "C",
@@ -10618,6 +12924,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>1</simpara>",
+      "</article>"
     ]
   }
 ]

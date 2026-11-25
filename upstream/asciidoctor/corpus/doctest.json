@@ -17,6 +17,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<note>",
+      "<simpara>This is a note.</simpara>",
+      "</note>"
     ]
   },
   {
@@ -39,6 +44,12 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<note>",
+      "<title>Title of note</title>",
+      "<simpara>This is a note with title.</simpara>",
+      "</note>"
     ]
   },
   {
@@ -60,6 +71,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<note xml:id=\"note-1\" role=\"yellow\">",
+      "<simpara>This is a note with id and role.</simpara>",
+      "</note>"
     ]
   },
   {
@@ -94,6 +110,16 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<note>",
+      "<simpara>This is a note with complex content.</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>It contains a list.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</note>"
     ]
   },
   {
@@ -114,6 +140,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip>",
+      "<simpara>This is a tip.</simpara>",
+      "</tip>"
     ]
   },
   {
@@ -136,6 +167,12 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip>",
+      "<title>Title of tip</title>",
+      "<simpara>This is a tip with title.</simpara>",
+      "</tip>"
     ]
   },
   {
@@ -157,6 +194,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip xml:id=\"tip-1\" role=\"blue\">",
+      "<simpara>This is a tip with id and role.</simpara>",
+      "</tip>"
     ]
   },
   {
@@ -191,6 +233,16 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip>",
+      "<simpara>This is a tip with complex content.</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>It contains a list.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</tip>"
     ]
   },
   {
@@ -211,6 +263,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<important>",
+      "<simpara>This is an important notice.</simpara>",
+      "</important>"
     ]
   },
   {
@@ -233,6 +290,12 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<important>",
+      "<title>Title of important notice</title>",
+      "<simpara>This is an important notice with title.</simpara>",
+      "</important>"
     ]
   },
   {
@@ -254,6 +317,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<important xml:id=\"important-1\" role=\"red\">",
+      "<simpara>This is an important notice with id and role.</simpara>",
+      "</important>"
     ]
   },
   {
@@ -288,6 +356,16 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<important>",
+      "<simpara>This is an important notice with complex content.</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>It contains a list.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</important>"
     ]
   },
   {
@@ -308,6 +386,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<caution>",
+      "<simpara>This is a caution.</simpara>",
+      "</caution>"
     ]
   },
   {
@@ -330,6 +413,12 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<caution>",
+      "<title>Title of caution</title>",
+      "<simpara>This is a caution with title.</simpara>",
+      "</caution>"
     ]
   },
   {
@@ -351,6 +440,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<caution xml:id=\"caution-1\" role=\"red\">",
+      "<simpara>This is a caution with id and role.</simpara>",
+      "</caution>"
     ]
   },
   {
@@ -385,6 +479,16 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<caution>",
+      "<simpara>This is a caution with complex content.</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>It contains a list.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</caution>"
     ]
   },
   {
@@ -405,6 +509,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<warning>",
+      "<simpara>This is a warning.</simpara>",
+      "</warning>"
     ]
   },
   {
@@ -427,6 +536,12 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<warning>",
+      "<title>Title of warning</title>",
+      "<simpara>This is a warning with title.</simpara>",
+      "</warning>"
     ]
   },
   {
@@ -448,6 +563,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<warning xml:id=\"warning-1\" role=\"red\">",
+      "<simpara>This is a warning with id and role.</simpara>",
+      "</warning>"
     ]
   },
   {
@@ -482,6 +602,16 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<warning>",
+      "<simpara>This is a warning with complex content.</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>It contains a list.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</warning>"
     ]
   },
   {
@@ -497,7 +627,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "audio.with-all-options",
@@ -512,7 +643,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "audio.with-title",
@@ -529,7 +661,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "audio.with-id-and-role",
@@ -545,7 +678,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "dlist.basic",
@@ -569,6 +703,23 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Asciidoctor</term>",
+      "<listitem>",
+      "<simpara>An implementation of the AsciiDoc processor in Ruby.</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Asciidoc</term>",
+      "<listitem>",
+      "<simpara>A text document format for writing notes, documentation, articles, books,",
+      "ebooks, slideshows, web pages, man pages and blogs.</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -610,6 +761,31 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>About</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>An implementation of the AsciiDoc processor in Ruby.</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Fast text processor and publishing toolchain.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Authors</term>",
+      "<listitem>",
+      "<simpara>Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.</simpara>",
+      "<simpara>AsciiDoc was started by Stuart Rackham.</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -623,6 +799,15 @@
       "<dt class=\"hdlist1\">Definition without a description</dt>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Definition without a description</term>",
+      "<listitem>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -641,6 +826,17 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<title>Asciidoctor</title>",
+      "<varlistentry>",
+      "<term>License</term>",
+      "<listitem>",
+      "<simpara>MIT</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -658,6 +854,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist xml:id=\"licenses\" role=\"open\">",
+      "<varlistentry>",
+      "<term>License</term>",
+      "<listitem>",
+      "<simpara>MIT</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -681,6 +887,26 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<qandaset>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>What is Asciidoctor?</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>An implementation of the AsciiDoc processor in Ruby.</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>What is the answer to the Ultimate Question?</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>42</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
     ]
   },
   {
@@ -723,6 +949,35 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<qandaset>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>What is Asciidoctor?</simpara>",
+      "</question>",
+      "<answer>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>An implementation of the AsciiDoc processor in Ruby.</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Fast text processor and publishing toolchain.</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</answer>",
+      "</qandaentry>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>Who is behind Asciidoctor?</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>Asciidoctor is lead by Dan Allen and Sarah White and has received contributions",
+      "from many other individuals in Asciidoctor’s awesome community.</simpara>",
+      "<simpara>AsciiDoc was started by Stuart Rackham.</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
     ]
   },
   {
@@ -739,6 +994,17 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<qandaset>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>Who knows the answer?</simpara>",
+      "</question>",
+      "<answer>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
     ]
   },
   {
@@ -758,6 +1024,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<qandaset>",
+      "<title>The most important questions</title>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>What is the answer to the Ultimate Question?</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>42</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
     ]
   },
   {
@@ -775,6 +1054,18 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<qandaset xml:id=\"faq\" role=\"galaxy\">",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>What is the answer to the Ultimate Question?</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>42</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
     ]
   },
   {
@@ -805,6 +1096,32 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Hard drive</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Permanent storage for operating system and/or user files.</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>RAM</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Temporarily stores information the CPU uses during operation.</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -865,6 +1182,32 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"20*\"/>",
+      "<colspec colwidth=\"50%*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Hard drive</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Permanent storage for operating system and/or user files.</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>RAM</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Temporarily stores information the CPU uses during operation.</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -897,6 +1240,33 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<table tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<title>Computer terminology for noobs</title>",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Hard drive</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Permanent storage for operating system and/or user files.</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>RAM</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Temporarily stores information the CPU uses during operation.</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</table>"
     ]
   },
   {
@@ -927,6 +1297,32 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<informaltable xml:id=\"computer\" role=\"terms\" tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>Hard drive</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Permanent storage for operating system and/or user files.</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>RAM</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>Temporarily stores information the CPU uses during operation.</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -1039,6 +1435,89 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Operating Systems</term>",
+      "<listitem>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>Linux</term>",
+      "<listitem>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Fedora</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Desktop</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Ubuntu</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Desktop</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Server</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>BSD</term>",
+      "<listitem>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>FreeBSD</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>NetBSD</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>Cloud Providers</term>",
+      "<listitem>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>PaaS</term>",
+      "<listitem>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>OpenShift</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>CloudBees</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>IaaS</term>",
+      "<listitem>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Amazon EC2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Rackspace</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1046,7 +1525,8 @@
     "source": [
       "= The Dangerous and Thrilling Documentation Chronicles"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.title-with-author",
@@ -1054,7 +1534,8 @@
       "= The Dangerous and Thrilling Documentation Chronicles",
       "Kismet Rainbow Chameleon <kismet@asciidoctor.org>"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.title-with-author-no-email",
@@ -1062,7 +1543,8 @@
       "= The Dangerous and Thrilling Documentation Chronicles",
       "Kismet Rainbow Chameleon"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.title-with-multiple-authors",
@@ -1070,7 +1552,8 @@
       "= The Dangerous and Thrilling Documentation Chronicles",
       "Kismet Rainbow Chameleon <kismet@asciidoctor.org>; Lazarus het_Draeke <lazarus@asciidoctor.org>"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.title-with-revnumber",
@@ -1079,7 +1562,8 @@
       "Kismet Chameleon",
       "v1.0"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.title-with-revdate",
@@ -1088,7 +1572,8 @@
       "Kismet Chameleon",
       "v1.0, 2013-10-02"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.title-with-revremark",
@@ -1097,7 +1582,8 @@
       "Kismet Chameleon",
       "v1.0, October 2, 2013: First incarnation"
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "document.footnotes",
@@ -1130,6 +1616,12 @@
     "main-log": [
       "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
       "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
+    ],
+    "docbook": [
+      "<simpara>The hail-and-rainbow protocol can be initiated at five levels: double, tertiary, supernumerary,",
+      "supermassive, and apocalyptic party.<footnote><simpara>The double hail-and-rainbow level makes my toes tingle.</simpara></footnote>",
+      "A bold statement.<footnote xml:id=\"disclaimer\"><simpara>Opinions are my own.</simpara></footnote></simpara>",
+      "<simpara>Another outrageous statement.<footnoteref linkend=\"disclaimer\"/></simpara>"
     ]
   },
   {
@@ -1154,6 +1646,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_cavern_glow\">",
+      "<title>Cavern Glow</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -1165,7 +1663,8 @@
     "main": [
       "<h1>The Dangerous and Thrilling Documentation Chronicles</h1>",
       ""
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "example.basic",
@@ -1184,6 +1683,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalexample>",
+      "<simpara>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -1210,6 +1715,14 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<example>",
+      "<title>Sample document</title>",
+      "<simpara>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.</simpara>",
+      "<simpara>The document header is useful, but not required.</simpara>",
+      "</example>"
     ]
   },
   {
@@ -1230,6 +1743,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalexample xml:id=\"lorem\" role=\"ipsum\">",
+      "<simpara>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor",
+      "incididunt ut labore et dolore magna aliqua.</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -1240,6 +1759,9 @@
     ],
     "main": [
       "<h2 id=\"_discrete_title_level_1\" class=\"discrete\">Discrete Title Level 1</h2>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"_discrete_title_level_1\" renderas=\"sect1\">Discrete Title Level 1</bridgehead>"
     ]
   },
   {
@@ -1250,6 +1772,9 @@
     ],
     "main": [
       "<h3 id=\"_discrete_title_level_2\" class=\"discrete\">Discrete Title Level 2</h3>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"_discrete_title_level_2\" renderas=\"sect2\">Discrete Title Level 2</bridgehead>"
     ]
   },
   {
@@ -1260,6 +1785,9 @@
     ],
     "main": [
       "<h4 id=\"_discrete_title_level_3\" class=\"discrete\">Discrete Title Level 3</h4>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"_discrete_title_level_3\" renderas=\"sect3\">Discrete Title Level 3</bridgehead>"
     ]
   },
   {
@@ -1270,6 +1798,9 @@
     ],
     "main": [
       "<h5 id=\"_discrete_title_level_4\" class=\"discrete\">Discrete Title Level 4</h5>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"_discrete_title_level_4\" renderas=\"sect4\">Discrete Title Level 4</bridgehead>"
     ]
   },
   {
@@ -1280,6 +1811,9 @@
     ],
     "main": [
       "<h6 id=\"_discrete_title_level_5\" class=\"discrete\">Discrete Title Level 5</h6>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"_discrete_title_level_5\" renderas=\"sect5\">Discrete Title Level 5</bridgehead>"
     ]
   },
   {
@@ -1290,6 +1824,9 @@
     ],
     "main": [
       "<h2 id=\"flying\" class=\"discrete\">Discrete Title Level 1</h2>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"flying\" renderas=\"sect1\">Discrete Title Level 1</bridgehead>"
     ]
   },
   {
@@ -1300,6 +1837,9 @@
     ],
     "main": [
       "<h3 id=\"_discrete_title_level_2\" class=\"discrete flying circus\">Discrete Title Level 2</h3>"
+    ],
+    "docbook": [
+      "<bridgehead xml:id=\"_discrete_title_level_2\" role=\"flying circus\" renderas=\"sect2\">Discrete Title Level 2</bridgehead>"
     ]
   },
   {
@@ -1313,6 +1853,16 @@
       "<img src=\"sunset.jpg\" alt=\"sunset\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1326,6 +1876,16 @@
       "<img src=\"sunset.jpg\" alt=\"Shining sun\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Shining sun</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1339,6 +1899,16 @@
       "<img src=\"sunset.jpg\" alt=\"sunset\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\" align=\"center\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1352,6 +1922,16 @@
       "<img src=\"sunset.jpg\" alt=\"sunset\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1365,6 +1945,16 @@
       "<img src=\"sunset.jpg\" alt=\"Shining sun\" width=\"300\" height=\"200\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\" contentwidth=\"300\" contentdepth=\"200\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Shining sun</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1378,6 +1968,26 @@
       "<a class=\"image\" href=\"http://www.flickr.com/photos/javh/5448336655\"><img src=\"sunset.jpg\" alt=\"sunset\"></a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"http://www.flickr.com/photos/javh/5448336655\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1393,6 +2003,17 @@
       "</div>",
       "<div class=\"title\">Figure 1. A mountain sunset</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<figure>",
+      "<title>A mountain sunset</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</figure>"
     ]
   },
   {
@@ -1407,6 +2028,16 @@
       "<img src=\"sunset.jpg\" alt=\"sunset\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure xml:id=\"img-sunset\">",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1420,6 +2051,16 @@
       "<img src=\"sunset.jpg\" alt=\"sunset\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure role=\"right text-center\">",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -1431,6 +2072,9 @@
       "<div class=\"paragraph\">",
       "<p><a id=\"bookmark-a\"></a> Inline anchors make arbitrary content referenceable.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"bookmark-a\" xreflabel=\"[bookmark-a]\"/> Inline anchors make arbitrary content referenceable.</simpara>"
     ]
   },
   {
@@ -1445,6 +2089,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: page-break"
+    ],
+    "docbook": [
+      "<simpara>The section <xref linkend=\"page-break\"/> describes how to add a page break.</simpara>"
     ]
   },
   {
@@ -1456,6 +2103,9 @@
       "<div class=\"paragraph\">",
       "<p>The section <a href=\"manual.html#page-break\">manual.html</a> describes how to add a page break.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The section <link xl:href=\"manual.xml#page-break\">manual.xml</link> describes how to add a page break.</simpara>"
     ]
   },
   {
@@ -1470,6 +2120,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: page-break"
+    ],
+    "docbook": [
+      "<simpara>The section <link linkend=\"page-break\">Page break</link> describes how to add a page break.</simpara>"
     ]
   },
   {
@@ -1489,6 +2142,13 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Refer to <xref linkend=\"_section_a\"/>.</simpara>",
+      "<section xml:id=\"_section_a\">",
+      "<title>Section A</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -1509,6 +2169,13 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Refer to <xref linkend=\"install\"/>.</simpara>",
+      "<section xml:id=\"install\" xreflabel=\"Installation Procedure\">",
+      "<title>Installation</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -1520,6 +2187,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://www.asciidoctor.org\" class=\"bare\">http://www.asciidoctor.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://www.asciidoctor.org\">http://www.asciidoctor.org</link></simpara>"
     ]
   },
   {
@@ -1531,6 +2201,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"irc://irc.freenode.org/#asciidoctor\">Asciidoctor IRC channel</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"irc://irc.freenode.org/#asciidoctor\">Asciidoctor IRC channel</link></simpara>"
     ]
   },
   {
@@ -1542,6 +2215,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"view-source:asciidoctor.org\" target=\"_blank\" rel=\"noopener\">Asciidoctor homepage</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"view-source:asciidoctor.org\">Asciidoctor homepage</link></simpara>"
     ]
   },
   {
@@ -1554,6 +2230,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://discuss.asciidoctor.org/\" class=\"green\"><strong>mailing list</strong></a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://discuss.asciidoctor.org/\"><emphasis role=\"strong\">mailing list</emphasis></link></simpara>"
     ]
   },
   {
@@ -1567,6 +2246,10 @@
       "<p>Rubies are red,<br>",
       "Topazes are blue.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Rubies are red,<?asciidoc-br?>",
+      "Topazes are blue.</simpara>"
     ]
   },
   {
@@ -1581,6 +2264,10 @@
       "<p>Ruby is red.<br>",
       "Java is black.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Ruby is red.<?asciidoc-br?>",
+      "Java is black.</simpara>"
     ]
   },
   {
@@ -1593,6 +2280,9 @@
       "<div class=\"paragraph\">",
       "<p><b class=\"button\">OK</b></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><guibutton>OK</guibutton></simpara>"
     ]
   },
   {
@@ -1609,6 +2299,9 @@
       "<pre class=\"highlight\"><code>\"Hello world!\" // <b class=\"conum\">(1)</b></code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen linenumbering=\"unnumbered\">\"Hello world!\" <co xml:id=\"CO1-1\"/></screen>"
     ]
   },
   {
@@ -1626,6 +2319,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. The double hail-and-rainbow level makes my toes tingle.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Apocalyptic party.<footnote><simpara>The double hail-and-rainbow level makes my toes tingle.</simpara></footnote></simpara>"
     ]
   },
   {
@@ -1649,6 +2345,10 @@
     "main-log": [
       "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer,Opinions are my own.]; use footnote macro with target instead",
       "WARNING: found deprecated footnoteref macro: footnoteref:[disclaimer]; use footnote macro with target instead"
+    ],
+    "docbook": [
+      "<simpara>A bold statement.<footnote xml:id=\"disclaimer\"><simpara>Opinions are my own.</simpara></footnote>",
+      "Another outrageous statement.<footnoteref linkend=\"disclaimer\"/></simpara>"
     ]
   },
   {
@@ -1664,6 +2364,9 @@
     "main-log": [
       "WARNING: found deprecated footnoteref macro: footnoteref:[foobar]; use footnote macro with target instead",
       "WARNING: invalid footnote reference: foobar"
+    ],
+    "docbook": [
+      "<simpara>A bold statement.<footnoteref linkend=\"foobar\"/></simpara>"
     ]
   },
   {
@@ -1675,6 +2378,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"linux.svg\" alt=\"linux\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"linux.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>linux</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1686,6 +2397,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"linux.svg\" alt=\"Tux\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"linux.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tux</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1697,6 +2416,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"linux.svg\" alt=\"Tux\" width=\"25\" height=\"35\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"linux.svg\" contentwidth=\"25\" contentdepth=\"35\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tux</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1708,6 +2435,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image right\"><img src=\"linux.svg\" alt=\"linux\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"linux.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>linux</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1719,6 +2454,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><a class=\"image\" href=\"http://inkscape.org/doc/examples/tux.svg\"><img src=\"linux.svg\" alt=\"linux\"></a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://inkscape.org/doc/examples/tux.svg\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"linux.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>linux</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -1730,6 +2473,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image black\"><img src=\"linux.svg\" alt=\"linux\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject role=\"black\">",
+      "<imageobject>",
+      "<imagedata fileref=\"linux.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>linux</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1742,6 +2493,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\">[tags&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/tags.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tags</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1754,6 +2513,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\">[tags&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/tags.png\" contentwidth=\"35\" contentdepth=\"25\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tags</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1766,6 +2533,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon right\">[heart&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/heart.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>heart</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1778,6 +2553,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><a class=\"image\" href=\"http://rubygems.org/downloads/asciidoctor-1.5.2.gem\">[download&#93;</a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/download.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>download</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1790,6 +2573,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\">[heart&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/heart.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>heart</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1802,6 +2593,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon blue\">[tags&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject role=\"blue\">",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/tags.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tags</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1813,6 +2612,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\">[tags&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/tags.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tags</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -1825,6 +2632,9 @@
       "<div class=\"paragraph\">",
       "<p><kbd>F11</kbd></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycap>F11</keycap></simpara>"
     ]
   },
   {
@@ -1837,6 +2647,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>N</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -1849,6 +2662,9 @@
       "<div class=\"paragraph\">",
       "<p><b class=\"menuref\">File</b></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><guimenu>File</guimenu></simpara>"
     ]
   },
   {
@@ -1861,6 +2677,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>File</guimenu> <guimenuitem>Save</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -1873,6 +2692,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">View</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Zoom</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Reset</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>View</guimenu> <guisubmenu>Zoom</guisubmenu> <guimenuitem>Reset</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -1884,6 +2706,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"why\">chunky bacon</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"why\">chunky bacon</phrase></simpara>"
     ]
   },
   {
@@ -1895,6 +2720,9 @@
       "<div class=\"paragraph\">",
       "<p><em>chunky bacon</em></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis>chunky bacon</emphasis></simpara>"
     ]
   },
   {
@@ -1906,6 +2734,9 @@
       "<div class=\"paragraph\">",
       "<p><em class=\"why\">chunky bacon</em></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis><phrase role=\"why\">chunky bacon</phrase></emphasis></simpara>"
     ]
   },
   {
@@ -1917,6 +2748,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>chunky bacon</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">chunky bacon</emphasis></simpara>"
     ]
   },
   {
@@ -1928,6 +2762,9 @@
       "<div class=\"paragraph\">",
       "<p><strong class=\"why\">chunky bacon</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\"><phrase role=\"why\">chunky bacon</phrase></emphasis></simpara>"
     ]
   },
   {
@@ -1939,6 +2776,9 @@
       "<div class=\"paragraph\">",
       "<p><code>hello world!</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal>hello world!</literal></simpara>"
     ]
   },
   {
@@ -1950,6 +2790,9 @@
       "<div class=\"paragraph\">",
       "<p><code class=\"why\">hello world!</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal role=\"why\">hello world!</literal></simpara>"
     ]
   },
   {
@@ -1961,6 +2804,9 @@
       "<div class=\"paragraph\">",
       "<p><sup>super</sup>chunky bacon</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><superscript>super</superscript>chunky bacon</simpara>"
     ]
   },
   {
@@ -1972,6 +2818,9 @@
       "<div class=\"paragraph\">",
       "<p><sup class=\"why\">super</sup>chunky bacon</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><superscript role=\"why\">super</superscript>chunky bacon</simpara>"
     ]
   },
   {
@@ -1983,6 +2832,9 @@
       "<div class=\"paragraph\">",
       "<p><sub>sub</sub>chunky bacon</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><subscript>sub</subscript>chunky bacon</simpara>"
     ]
   },
   {
@@ -1994,6 +2846,9 @@
       "<div class=\"paragraph\">",
       "<p><sub class=\"why\">sub</sub>chunky bacon</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><subscript role=\"why\">sub</subscript>chunky bacon</simpara>"
     ]
   },
   {
@@ -2005,6 +2860,9 @@
       "<div class=\"paragraph\">",
       "<p><mark>chunky bacon</mark></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"marked\">chunky bacon</emphasis></simpara>"
     ]
   },
   {
@@ -2016,6 +2874,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;chunky bacon&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">chunky bacon</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>chunky bacon</quote></simpara>"
     ]
   },
   {
@@ -2027,6 +2891,12 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"why\">&#8220;chunky bacon&#8221;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\"><phrase role=\"why\">chunky bacon</phrase></quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote><phrase role=\"why\">chunky bacon</phrase></quote></simpara>"
     ]
   },
   {
@@ -2038,6 +2908,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;chunky bacon&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">chunky bacon</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>chunky bacon</quote></simpara>"
     ]
   },
   {
@@ -2049,6 +2925,12 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"why\">&#8216;chunky bacon&#8217;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\"><phrase role=\"why\">chunky bacon</phrase></quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote><phrase role=\"why\">chunky bacon</phrase></quote></simpara>"
     ]
   },
   {
@@ -2060,6 +2942,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$sqrt(4) = 2\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -2071,6 +2956,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -2082,6 +2970,9 @@
       "<div class=\"paragraph\">",
       "<p><em id=\"why\">chunky bacon</em></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"why\"/><emphasis>chunky bacon</emphasis></simpara>"
     ]
   },
   {
@@ -2093,6 +2984,9 @@
       "<div class=\"paragraph\">",
       "<p><code><strong><em>monospace bold italic phrase</em></strong></code> and le<code><strong><em>tt</em></strong></code>ers</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal><emphasis role=\"strong\"><emphasis>monospace bold italic phrase</emphasis></emphasis></literal> and le<literal><emphasis role=\"strong\"><emphasis>tt</emphasis></emphasis></literal>ers</simpara>"
     ]
   },
   {
@@ -2112,6 +3006,11 @@
       "echo \"Hello, $name!\"</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"</screen>"
     ]
   },
   {
@@ -2133,6 +3032,16 @@
       "echo \"Hello, $name!\"</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Reading user input</title>",
+      "<para>",
+      "<screen>echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -2149,6 +3058,9 @@
       "<pre class=\"nowrap\">ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\"</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>ruby -e \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)\"</screen>"
     ]
   },
   {
@@ -2169,6 +3081,11 @@
       "echo \"Hello, $name!\"</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen xml:id=\"code\" role=\"example\">echo -n \"Please enter your name: \"",
+      "read name",
+      "echo \"Hello, $name!\"</screen>"
     ]
   },
   {
@@ -2189,6 +3106,11 @@
       "end</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen linenumbering=\"unnumbered\">5.times do",
+      "  print \"Odelay!\"",
+      "end</screen>"
     ]
   },
   {
@@ -2211,6 +3133,16 @@
       "end</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Odelay!</title>",
+      "<para>",
+      "<screen linenumbering=\"unnumbered\">5.times do",
+      "  print \"Odelay!\"",
+      "end</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -2231,6 +3163,11 @@
       "end</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">5.times do",
+      "  print \"Odelay!\"",
+      "end</programlisting>"
     ]
   },
   {
@@ -2265,6 +3202,18 @@
       "}</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"java\" linenumbering=\"unnumbered\">public class ApplicationConfigurationProvider extends HttpConfigurationProvider {",
+      "",
+      "   public Configuration getConfiguration(ServletContext context) {",
+      "      return ConfigurationBuilder.begin()",
+      "               .addRule()",
+      "               .when(Direction.isInbound().and(Path.matches(\"/{path}\")))",
+      "               .perform(Log.message(Level.INFO, \"Client requested path: {path}\"))",
+      "               .where(\"path\").matches(\".*\");",
+      "   }",
+      "}</programlisting>"
     ]
   },
   {
@@ -2284,6 +3233,11 @@
       "would you like to die again? y/n</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</literallayout>"
     ]
   },
   {
@@ -2305,6 +3259,16 @@
       "would you like to die again? y/n</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Die again?</title>",
+      "<para>",
+      "<literallayout class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</literallayout>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -2325,6 +3289,11 @@
       "would you like to die again? y/n</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout xml:id=\"error\" role=\"fatal\" class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</literallayout>"
     ]
   },
   {
@@ -2345,6 +3314,11 @@
       "would you like to die again? y/n</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">error: The requested operation returned error: 1954 Forbidden search for defensive operations manual",
+      "absolutely fatal: operation initiation lost in the dodecahedron of doom",
+      "would you like to die again? y/n</literallayout>"
     ]
   },
   {
@@ -2368,6 +3342,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Step 1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2392,6 +3379,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\" startingnumber=\"6\">",
+      "<listitem>",
+      "<simpara>Step 1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2416,6 +3416,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Step 1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2468,6 +3481,33 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"decimal\">",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "<orderedlist numeration=\"upperalpha\">",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "<orderedlist numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>level 3</simpara>",
+      "<orderedlist numeration=\"lowerroman\">",
+      "<listitem>",
+      "<simpara>level 4</simpara>",
+      "<orderedlist numeration=\"lowergreek\">",
+      "<listitem>",
+      "<simpara>level 5</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2493,6 +3533,20 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<title>Steps</title>",
+      "<listitem>",
+      "<simpara>Step 1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2517,6 +3571,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist xml:id=\"steps\" role=\"green\" numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Step 1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Step 3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2568,6 +3635,36 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "<orderedlist numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "<orderedlist numeration=\"lowerroman\">",
+      "<listitem>",
+      "<simpara>level 3</simpara>",
+      "<orderedlist numeration=\"upperalpha\">",
+      "<listitem>",
+      "<simpara>level 4</simpara>",
+      "<orderedlist numeration=\"upperroman\">",
+      "<listitem>",
+      "<simpara>level 5</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2614,6 +3711,28 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Every list item has at least one paragraph of content,",
+      "which may be wrapped, even using a hanging indent.</simpara>",
+      "<simpara>Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>list continuation</term>",
+      "<listitem>",
+      "<simpara>a plus sign (<literal>&#43;</literal>) on a line by itself</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>A literal paragraph does not require a list continuation.</simpara>",
+      "<literallayout class=\"monospaced\">$ gem install asciidoctor</literallayout>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -2633,6 +3752,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>An open block can be an anonymous container,",
+      "or it can masquerade as any other block.</simpara>"
     ]
   },
   {
@@ -2654,6 +3777,15 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>An open block</title>",
+      "<para>",
+      "<simpara>An open block can be an anonymous container,",
+      "or it can masquerade as any other block.</simpara>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -2674,6 +3806,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<para xml:id=\"open\" role=\"example\">",
+      "<simpara>An open block can be an anonymous container,",
+      "or it can masquerade as any other block.</simpara>",
+      "</para>"
     ]
   },
   {
@@ -2692,7 +3830,8 @@
       "</div>",
       "</blockquote>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "open.abstract-with-title",
@@ -2714,7 +3853,8 @@
       "</div>",
       "</blockquote>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "open.abstract-with-id-and-role",
@@ -2734,7 +3874,8 @@
       "</div>",
       "</blockquote>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "outline.basic",
@@ -2789,6 +3930,26 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_1\">",
+      "<title>Section 1</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_section_2\">",
+      "<title>Section 2</title>",
+      "<section xml:id=\"_section_2_1\">",
+      "<title>Section 2.1</title>",
+      "<section xml:id=\"_section_2_1_1\">",
+      "<title>Section 2.1.1</title>",
+      "",
+      "</section>",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_section_3\">",
+      "<title>Section 3</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -2832,6 +3993,22 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_1\">",
+      "<title>Section 1</title>",
+      "<section xml:id=\"_section_1_1\">",
+      "<title>Section 1.1</title>",
+      "<section xml:id=\"_section_1_1_1\">",
+      "<title>Section 1.1.1</title>",
+      "",
+      "</section>",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_section_2\">",
+      "<title>Section 2</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -2896,6 +4073,27 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_1\">",
+      "<title>Section 1</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_unnumbered_section\">",
+      "<title>Unnumbered Section</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_section_2\">",
+      "<title>Section 2</title>",
+      "<section xml:id=\"_section_2_1\">",
+      "<title>Section 2.1</title>",
+      "",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_section_3\">",
+      "<title>Section 3</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -2949,6 +4147,22 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_1\">",
+      "<title>Section 1</title>",
+      "<section xml:id=\"_section_1_1\">",
+      "<title>Section 1.1</title>",
+      "<section xml:id=\"_section_1_1_1\">",
+      "<title>Section 1.1.1</title>",
+      "",
+      "</section>",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_section_2\">",
+      "<title>Section 2</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -2977,6 +4191,11 @@
       "<div class=\"paragraph\">",
       "<p>was breaked!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Text on the first page</simpara>",
+      "<simpara><?asciidoc-pagebreak?></simpara>",
+      "<simpara>was breaked!</simpara>"
     ]
   },
   {
@@ -2995,6 +4214,11 @@
       "<div class=\"paragraph\">",
       "<p>To begin a new paragraph, separate it by at least one blank line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.</simpara>",
+      "<simpara>To begin a new paragraph, separate it by at least one blank line.</simpara>"
     ]
   },
   {
@@ -3015,6 +4239,14 @@
       "<div class=\"paragraph\">",
       "<p>To begin a new paragraph, separate it by at least one blank line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Paragraphs</title>",
+      "<para>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.</para>",
+      "</formalpara>",
+      "<simpara>To begin a new paragraph, separate it by at least one blank line.</simpara>"
     ]
   },
   {
@@ -3029,6 +4261,10 @@
       "<p>Paragraphs don&#8217;t require any special markup in AsciiDoc.",
       "A paragraph is just one or more lines of consecutive text.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara xml:id=\"para-1\" role=\"red\">Paragraphs don&#8217;t require any special markup in AsciiDoc.",
+      "A paragraph is just one or more lines of consecutive text.</simpara>"
     ]
   },
   {
@@ -3040,6 +4276,10 @@
       "++++"
     ],
     "main": [
+      "<p>Allons-y!</p>",
+      "image:tiger.png[]"
+    ],
+    "docbook": [
       "<p>Allons-y!</p>",
       "image:tiger.png[]"
     ]
@@ -3072,6 +4312,14 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.</simpara>",
+      "<section xml:id=\"_cavern_glow\">",
+      "<title>Cavern Glow</title>",
+      "<simpara>The river rages through the cavern, rattling its content.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -3109,6 +4357,14 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This journey begins on a bleary Monday morning.",
+      "Our intrepid team is in desperate need of double shot mochas, but the milk expired eight days ago.</simpara>",
+      "<section xml:id=\"_cavern_glow\">",
+      "<title>Cavern Glow</title>",
+      "<simpara>The river rages through the cavern, rattling its content.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -3125,6 +4381,12 @@
       "on this continent a new nation&#8230;&#8203;",
       "</blockquote>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<simpara>Four score and seven years ago our fathers brought forth",
+      "on this continent a new nation&#8230;&#8203;</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -3142,6 +4404,14 @@
       "&#8212; Albert Einstein",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<attribution>",
+      "Albert Einstein",
+      "</attribution>",
+      "<simpara>A person who never made a mistake never tried anything new.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -3160,6 +4430,15 @@
       "<cite>Star Trek IV: The Voyage Home</cite>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<attribution>",
+      "Captain James T. Kirk",
+      "<citetitle>Star Trek IV: The Voyage Home</citetitle>",
+      "</attribution>",
+      "<simpara>Everybody remember where we parked.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -3176,6 +4455,12 @@
       "Everybody remember where we parked.",
       "</blockquote>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<title>After landing the cloaked Klingon bird of prey in Golden Gate park:</title>",
+      "<simpara>Everybody remember where we parked.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -3190,6 +4475,11 @@
       "Everybody remember where we parked.",
       "</blockquote>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote xml:id=\"parking\" role=\"startrek\">",
+      "<simpara>Everybody remember where we parked.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -3217,6 +4507,13 @@
       "</div>",
       "</blockquote>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<simpara>Dennis: Come and see the violence inherent in the system. Help! Help! I&#8217;m being repressed!</simpara>",
+      "<simpara>King Arthur: Bloody peasant!</simpara>",
+      "<simpara>Dennis: Oh, what a giveaway! Did you hear that? Did you hear that, eh? That&#8217;s what I&#8217;m on about! Did you see him repressing me? You saw him, Didn&#8217;t you?</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -3231,6 +4528,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_level_1\">",
+      "<title>Section Level 1</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3243,6 +4546,12 @@
       "<h3 id=\"_section_level_2\">Section Level 2</h3>",
       "",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_level_2\">",
+      "<title>Section Level 2</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3255,6 +4564,12 @@
       "<h4 id=\"_section_level_3\">Section Level 3</h4>",
       "",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_level_3\">",
+      "<title>Section Level 3</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3267,6 +4582,12 @@
       "<h5 id=\"_section_level_4\">Section Level 4</h5>",
       "",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_level_4\">",
+      "<title>Section Level 4</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3279,6 +4600,12 @@
       "<h6 id=\"_section_level_5\">Section Level 5</h6>",
       "",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_level_5\">",
+      "<title>Section Level 5</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3319,6 +4646,28 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_level_1\">",
+      "<title>Section Level 1</title>",
+      "<section xml:id=\"_section_level_2\">",
+      "<title>Section Level 2</title>",
+      "<section xml:id=\"_section_level_3\">",
+      "<title>Section Level 3</title>",
+      "<section xml:id=\"_section_level_4\">",
+      "<title>Section Level 4</title>",
+      "<section xml:id=\"_section_level_5\">",
+      "<title>Section Level 5</title>",
+      "",
+      "</section>",
+      "</section>",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_section_level_2_2\">",
+      "<title>Section Level 2</title>",
+      "",
+      "</section>",
+      "</section>"
     ]
   },
   {
@@ -3334,6 +4683,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"foo\">",
+      "<title>Section Title</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3349,6 +4704,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_title\" role=\"center red\">",
+      "<title>Section Title</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3364,6 +4725,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_title_with_anchor\">",
+      "<title>Title with anchor</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3379,6 +4746,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_linked_title\">",
+      "<title>Linked title</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3395,6 +4768,12 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_linked_title_with_anchor\">",
+      "<title>Linked title with anchor</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3447,6 +4826,33 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_introduction_to_asciidoctor\">",
+      "<title>Introduction to Asciidoctor</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_quick_starts\">",
+      "<title>Quick Starts</title>",
+      "<section xml:id=\"_usage\">",
+      "<title>Usage</title>",
+      "<section xml:id=\"_using_the_command_line_interface\">",
+      "<title>Using the Command Line Interface</title>",
+      "<section xml:id=\"_processing_your_content\">",
+      "<title>Processing Your Content</title>",
+      "",
+      "</section>",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_syntax\">",
+      "<title>Syntax</title>",
+      "",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_terms_and_concepts\">",
+      "<title>Terms and Concepts</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3495,6 +4901,30 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_introduction_to_asciidoctor\">",
+      "<title>Introduction to Asciidoctor</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_quick_starts\">",
+      "<title>Quick Starts</title>",
+      "<section xml:id=\"_usage\">",
+      "<title>Usage</title>",
+      "<section xml:id=\"_using_the_command_line_interface\">",
+      "<title>Using the Command Line Interface</title>",
+      "",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_syntax\">",
+      "<title>Syntax</title>",
+      "",
+      "</section>",
+      "</section>",
+      "<section xml:id=\"_terms_and_concepts\">",
+      "<title>Terms and Concepts</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3516,6 +4946,13 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<sidebar>",
+      "<simpara>AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.</simpara>",
+      "</sidebar>"
     ]
   },
   {
@@ -3539,6 +4976,14 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<sidebar>",
+      "<title>AsciiDoc history</title>",
+      "<simpara>AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.</simpara>",
+      "</sidebar>"
     ]
   },
   {
@@ -3561,6 +5006,13 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<sidebar xml:id=\"origin\" role=\"center\">",
+      "<simpara>AsciiDoc was first released in Nov 2002 by Stuart Rackham.",
+      "It was designed from the start to be a shorthand syntax",
+      "for producing professional documents like DocBook and LaTeX.</simpara>",
+      "</sidebar>"
     ]
   },
   {
@@ -3578,6 +5030,11 @@
       "\\$sqrt(4) = 2\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -3595,6 +5052,12 @@
       "\\[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt>",
+      "<mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -3614,6 +5077,12 @@
       "\\$sqrt(4) = 2\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<equation>",
+      "<title>Equation</title>",
+      "<mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase>",
+      "</equation>"
     ]
   },
   {
@@ -3631,6 +5100,11 @@
       "\\$sqrt(4) = 2\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation xml:id=\"sqrt\" role=\"right\">",
+      "<mathphrase><![CDATA[sqrt(4) = 2]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -3676,6 +5150,24 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 2</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 2</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3713,6 +5205,20 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"sides\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3750,6 +5256,20 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"0\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3787,6 +5307,20 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3824,6 +5358,23 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<?dbhtml table-width=\"80\"?>",
+      "<?dbfo table-width=\"80\"?>",
+      "<?dblatex table-width=\"80\"?>",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"170*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"170*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3847,6 +5398,20 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3884,6 +5449,23 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<?dbhtml table-width=\"80\"?>",
+      "<?dbfo table-width=\"80\"?>",
+      "<?dblatex table-width=\"80\"?>",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"170*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"170*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3923,6 +5505,21 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<table frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<title>Table FTW!</title>",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</table>"
     ]
   },
   {
@@ -3960,6 +5557,20 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable xml:id=\"tabular\" role=\"center\" frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4020,6 +5631,30 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<thead>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\">Name of Column 1</entry>",
+      "<entry align=\"left\" valign=\"top\">Name of Column 2</entry>",
+      "</row>",
+      "</thead>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 2</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 2</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4079,6 +5714,30 @@
       "</tr>",
       "</tfoot>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"50*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 2</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 2</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "<tfoot>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Footer in column 1, row 3</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Footer in column 2, row 3</simpara></entry>",
+      "</row>",
+      "</tfoot>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4122,6 +5781,22 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"50*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"20*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"30*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 3, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4165,6 +5840,22 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"33.3334*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"center\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "<entry align=\"right\" valign=\"top\"><simpara>Cell in column 3, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4208,6 +5899,22 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"33.3334*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"middle\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"bottom\"><simpara>Cell in column 3, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4274,6 +5981,35 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"6\">",
+      "<colspec colname=\"col_1\" colwidth=\"16.6666*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"16.6666*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"16.6666*\"/>",
+      "<colspec colname=\"col_4\" colwidth=\"16.6666*\"/>",
+      "<colspec colname=\"col_5\" colwidth=\"16.6666*\"/>",
+      "<colspec colname=\"col_6\" colwidth=\"16.667*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>AsciiDoc content</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara><emphasis>Emphasized text</emphasis></simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara><emphasis role=\"strong\">Styled like a header</emphasis></simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><literallayout class=\"monospaced\">Literal block</literallayout></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara><literal>Monospaced text</literal></simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara><emphasis role=\"strong\">Strong text</emphasis></simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4326,6 +6062,26 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"33.3334*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 3, row 1</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\" namest=\"col_1\" nameend=\"col_2\"><simpara>Content in a single cell that spans columns 1 and 3</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 3, row 1</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4391,6 +6147,31 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"33.3334*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 1, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 1</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 3, row 1</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\" morerows=\"1\"><simpara>Content in a single cell that spans rows 2 and 3</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 2</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 3, row 2</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 2, row 3</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Cell in column 3, row 3</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4436,6 +6217,21 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"1\">",
+      "<colspec colname=\"col_1\" colwidth=\"100*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Single paragraph on row 1</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>First paragraph on row 2</simpara><simpara>Second paragraph on row 2</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4502,6 +6298,30 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"3\">",
+      "<colspec colname=\"col_1\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_2\" colwidth=\"33.3333*\"/>",
+      "<colspec colname=\"col_3\" colwidth=\"33.3334*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"center\" valign=\"top\"><simpara>Prefix the {vbar} with {caret} to center content horizontally</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Prefix the {vbar} with &lt; to align the content to the left horizontally</simpara></entry>",
+      "<entry align=\"right\" valign=\"top\"><simpara>Prefix the {vbar} with &gt; to align the content to the right horizontally</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"left\" valign=\"middle\"><simpara>Prefix the {vbar} with a . and {caret} to center the content in the cell vertically</simpara></entry>",
+      "<entry align=\"left\" valign=\"top\"><simpara>Prefix the {vbar} with a . and &lt; to align the content to the top of the cell</simpara></entry>",
+      "<entry align=\"left\" valign=\"bottom\"><simpara>Prefix the {vbar} with a . and &gt; to align the content to the bottom of the cell</simpara></entry>",
+      "</row>",
+      "<row>",
+      "<entry align=\"center\" valign=\"middle\" namest=\"col_1\" nameend=\"col_3\"><simpara>This content spans three columns (3{plus}) and is centered horizontally ({caret}) and vertically (.{caret}) within the cell.</simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -4511,6 +6331,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -4549,6 +6372,16 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "",
+      "<section xml:id=\"_the_ravages_of_writing\">",
+      "<title>The Ravages of Writing</title>",
+      "<section xml:id=\"_a_recipe_for_potion\">",
+      "<title>A Recipe for Potion</title>",
+      "",
+      "</section>",
+      "</section>"
     ]
   },
   {
@@ -4582,6 +6415,16 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_introduction\">",
+      "<title>Introduction</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_the_ravages_of_writing\">",
+      "<title>The Ravages of Writing</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -4620,6 +6463,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_introduction\">",
+      "<title>Introduction</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_the_ravages_of_writing\">",
+      "<title>The Ravages of Writing</title>",
+      "<section xml:id=\"_a_recipe_for_potion\">",
+      "<title>A Recipe for Potion</title>",
+      "",
+      "</section>",
+      "</section>"
     ]
   },
   {
@@ -4653,6 +6509,16 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_introduction\">",
+      "<title>Introduction</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_the_ravages_of_writing\">",
+      "<title>The Ravages of Writing</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -4665,7 +6531,8 @@
     ],
     "main": [
       "<!-- toc disabled -->"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "ulist.basic",
@@ -4688,6 +6555,19 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Edgar Allen Poe</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Sheri S. Tepper</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Bill Bryson</simpara>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -4713,6 +6593,20 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<title>Writers</title>",
+      "<listitem>",
+      "<simpara>Edgar Allen Poe</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Sheri S. Tepper</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Bill Bryson</simpara>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -4737,6 +6631,19 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist xml:id=\"authors\" role=\"green\">",
+      "<listitem>",
+      "<simpara>Edgar Allen Poe</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Sheri S. Tepper</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Bill Bryson</simpara>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -4788,6 +6695,36 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 3</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 4</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 5</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -4834,6 +6771,28 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Every list item has at least one paragraph of content,",
+      "which may be wrapped, even using a hanging indent.</simpara>",
+      "<simpara>Additional paragraphs or blocks are adjoined by putting",
+      "a list continuation on a line adjacent to both blocks.</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>list continuation</term>",
+      "<listitem>",
+      "<simpara>a plus sign (<literal>&#43;</literal>) on a line by itself</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>A literal paragraph does not require a list continuation.</simpara>",
+      "<literallayout class=\"monospaced\">$ gem install asciidoctor</literallayout>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -4861,6 +6820,22 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist mark=\"none\">",
+      "<listitem>",
+      "<simpara>&#10003; checked</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10003; also checked</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10063; not checked</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>normal list item</simpara>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -4875,6 +6850,12 @@
       "<pre class=\"content\">The fog comes",
       "on little cat feet.</pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout>The fog comes",
+      "on little cat feet.</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -4892,6 +6873,15 @@
       "&#8212; Carl Sandburg",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<attribution>",
+      "Carl Sandburg",
+      "</attribution>",
+      "<literallayout>The fog comes",
+      "on little cat feet.</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -4910,6 +6900,16 @@
       "<cite>two lines from the poem Fog</cite>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<attribution>",
+      "Carl Sandburg",
+      "<citetitle>two lines from the poem Fog</citetitle>",
+      "</attribution>",
+      "<literallayout>The fog comes",
+      "on little cat feet.</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -4926,6 +6926,13 @@
       "<pre class=\"content\">The fog comes",
       "on little cat feet.</pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<title>Poetry</title>",
+      "<literallayout>The fog comes",
+      "on little cat feet.</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -4940,6 +6947,12 @@
       "<pre class=\"content\">The fog comes",
       "on little cat feet.</pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote xml:id=\"sandburg\" role=\"center\">",
+      "<literallayout>The fog comes",
+      "on little cat feet.</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -4966,6 +6979,17 @@
       "on silent haunches",
       "and then moves on.</pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout>The fog comes",
+      "on little cat feet.",
+      "",
+      "It sits looking",
+      "over harbor and city",
+      "on silent haunches",
+      "and then moves on.</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -4981,7 +7005,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-poster",
@@ -4996,7 +7030,20 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4\"/>",
+      "</videoobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"sunset.jpg\"/>",
+      "</imageobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-dimensions",
@@ -5011,7 +7058,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4\" contentwidth=\"640\" contentdepth=\"480\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-start",
@@ -5026,7 +7083,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4#t=10\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-end",
@@ -5041,7 +7108,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4#t=,60\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-options",
@@ -5056,7 +7133,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-title",
@@ -5073,7 +7160,18 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<figure>",
+      "<title>Must watch!</title>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</figure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "video.with-id-and-role",
@@ -5088,6 +7186,16 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure xml:id=\"lindsey\" role=\"watch\">",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"video_file.mp4\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   }
 ]

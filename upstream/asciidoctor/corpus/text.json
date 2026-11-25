@@ -65,6 +65,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>A <emphasis role=\"strong\">BOLD</emphasis> word.  An <emphasis>italic</emphasis> word.  A <literal>mono</literal> word.  <superscript>superscript!</superscript> and some <subscript>subscript</subscript>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -134,6 +146,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><emphasis role=\"strong\">B</emphasis><emphasis>I</emphasis><literal>M</literal><literal role=\"role\">M</literal></simpara>",
+      "</article>"
     ]
   },
   {
@@ -202,6 +226,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><emphasis role=\"strong\">B</emphasis><emphasis>I</emphasis><literal>M</literal><literal role=\"role\">M</literal></simpara>",
+      "</article>"
     ]
   },
   {
@@ -271,6 +307,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Winning <emphasis role=\"strong\">big <emphasis>time</emphasis></emphasis> in the <literal>city <emphasis role=\"strong\">boyeeee</emphasis></literal>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -339,6 +387,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Winning <emphasis role=\"strong\">big <emphasis>time</emphasis></emphasis> in the <literal>city <emphasis role=\"strong\">boyeeee</emphasis></literal>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -353,6 +413,9 @@
       "<div class=\"paragraph\">",
       "<p>bold <strong>要</strong> bold</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bold <emphasis role=\"strong\">要</emphasis> bold</simpara>"
     ]
   },
   {
@@ -367,6 +430,9 @@
       "<div class=\"paragraph\">",
       "<p>bold <strong>素</strong> bold</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bold <emphasis role=\"strong\">素</emphasis> bold</simpara>"
     ]
   },
   {
@@ -381,6 +447,9 @@
       "<div class=\"paragraph\">",
       "<p>bold <strong>要素</strong> bold</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>bold <emphasis role=\"strong\">要素</emphasis> bold</simpara>"
     ]
   },
   {
@@ -449,6 +518,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is passed through.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -518,6 +599,172 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is <literal>passed through and monospaced</literal>.</simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "proper_encoding_to_handle_utf8_characters_in_document_using_docbook_backend",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "xmlns": "",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "",
+      "https://github.com/foo-users/foo",
+      "へと `vicmd` キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      "",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      "",
+      "== Überschrift",
+      "",
+      "* Codierungen sind verrückt auf älteren Versionen von Ruby"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Überschrift</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com/foo-users/foo\" class=\"bare\">https://github.com/foo-users/foo</a>",
+      "へと <code>vicmd</code> キーマップを足してみている試み、",
+      "アニメーションgifです。</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_überschrift\">Überschrift</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Codierungen sind verrückt auf älteren Versionen von Ruby</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Überschrift</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com/foo-users/foo\" class=\"bare\">https://github.com/foo-users/foo</a>",
+      "へと <code>vicmd</code> キーマップを足してみている試み、",
+      "アニメーションgifです。</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_überschrift\">Überschrift</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Codierungen sind verrückt auf älteren Versionen von Ruby</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Überschrift</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</simpara>",
+      "<simpara><link xl:href=\"https://github.com/foo-users/foo\">https://github.com/foo-users/foo</link>",
+      "へと <literal>vicmd</literal> キーマップを足してみている試み、",
+      "アニメーションgifです。</simpara>",
+      "<simpara>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</simpara>",
+      "<section xml:id=\"_überschrift\">",
+      "<title>Überschrift</title>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Codierungen sind verrückt auf älteren Versionen von Ruby</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -535,6 +782,12 @@
     ],
     "main": [
       "&#8220;Our business is constantly changing&#8221; or &#8220;We need faster time to market.&#8221;"
+    ],
+    "docbook": [
+      "<quote role=\"double\">Our business is constantly changing</quote> or <quote role=\"double\">We need faster time to market.</quote>"
+    ],
+    "docbook-release": [
+      "<quote>Our business is constantly changing</quote> or <quote>We need faster time to market.</quote>"
     ]
   },
   {
@@ -551,6 +804,12 @@
     ],
     "main": [
       "&#8220;Our business is constantly changing&#8221; or &#8220;We need faster time to market.&#8221;"
+    ],
+    "docbook": [
+      "<quote role=\"double\">Our business is constantly changing</quote> or <quote role=\"double\">We need faster time to market.</quote>"
+    ],
+    "docbook-release": [
+      "<quote>Our business is constantly changing</quote> or <quote>We need faster time to market.</quote>"
     ]
   },
   {
@@ -619,6 +878,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This library is <emphasis>awesome</emphasis></simpara>",
+      "</article>"
     ]
   },
   {
@@ -690,6 +961,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Well this is<?asciidoc-br?>",
+      "just fine and dandy, isn&#8217;t it?</simpara>",
+      "</article>"
     ]
   },
   {
@@ -817,6 +1101,101 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Überschrift</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</simpara>",
+      "<simpara><link xl:href=\"https://github.com/foo-users/foo\">https://github.com/foo-users/foo</link>",
+      "へと <literal>vicmd</literal> キーマップを足してみている試み、",
+      "アニメーションgifです。</simpara>",
+      "<simpara>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</simpara>",
+      "<section xml:id=\"_überschrift\">",
+      "<title>Überschrift</title>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Codierungen sind verrückt auf älteren Versionen von Ruby</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</section>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "proper_encoding_to_handle_utf8_characters_in_embedded_document_using_docbook_backend",
+    "options": {
+      "standalone": false,
+      "attributes": {}
+    },
+    "source": [
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "",
+      "https://github.com/foo-users/foo",
+      "へと `vicmd` キーマップを足してみている試み、",
+      "アニメーションgifです。",
+      "",
+      "tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]",
+      "",
+      "== Überschrift",
+      "",
+      "* Codierungen sind verrückt auf älteren Versionen von Ruby"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p><a href=\"https://github.com/foo-users/foo\" class=\"bare\">https://github.com/foo-users/foo</a>",
+      "へと <code>vicmd</code> キーマップを足してみている試み、",
+      "アニメーションgifです。</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</p>",
+      "</div>",
+      "<div class=\"sect1\">",
+      "<h2 id=\"_überschrift\">Überschrift</h2>",
+      "<div class=\"sectionbody\">",
+      "<div class=\"ulist\">",
+      "<ul>",
+      "<li>",
+      "<p>Codierungen sind verrückt auf älteren Versionen von Ruby</p>",
+      "</li>",
+      "</ul>",
+      "</div>",
+      "</div>",
+      "</div>"
+    ],
+    "main-log": [
+      "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "docbook": [
+      "<simpara>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</simpara>",
+      "<simpara><link xl:href=\"https://github.com/foo-users/foo\">https://github.com/foo-users/foo</link>",
+      "へと <literal>vicmd</literal> キーマップを足してみている試み、",
+      "アニメーションgifです。</simpara>",
+      "<simpara>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</simpara>",
+      "<section xml:id=\"_überschrift\">",
+      "<title>Überschrift</title>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Codierungen sind verrückt auf älteren Versionen von Ruby</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</section>"
     ]
   },
   {
@@ -885,6 +1264,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>An <emphasis>emphatic</emphasis> no</simpara>",
+      "</article>"
     ]
   },
   {
@@ -953,6 +1344,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><emphasis>drop</emphasis> it</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1004,6 +1407,23 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 7: unknown name for block macro: tag"
+    ],
+    "docbook": [
+      "<simpara>Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.</simpara>",
+      "<simpara><link xl:href=\"https://github.com/foo-users/foo\">https://github.com/foo-users/foo</link>",
+      "へと <literal>vicmd</literal> キーマップを足してみている試み、",
+      "アニメーションgifです。</simpara>",
+      "<simpara>tag::romé[]",
+      "Gregory Romé has written an AsciiDoc plugin for the Redmine project management application.",
+      "end::romé[]</simpara>",
+      "<section xml:id=\"_überschrift\">",
+      "<title>Überschrift</title>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>Codierungen sind verrückt auf älteren Versionen von Ruby</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</section>"
     ]
   },
   {
@@ -1073,6 +1493,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>It&#8217;s <emphasis>Johnny&#8217;s</emphasis> phone</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1141,6 +1573,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>It&#8217;s 'Johnny&#8217;s' phone</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1155,6 +1599,9 @@
       "<div class=\"paragraph\">",
       "<p>+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>+</simpara>"
     ]
   },
   {
@@ -1169,6 +1616,9 @@
       "<div class=\"paragraph\">",
       "<p>+=</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>+=</simpara>"
     ]
   },
   {
@@ -1237,6 +1687,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Let's do it!</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1254,6 +1716,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;Where?,&#8221; she said, flipping through her copy of &#8216;The New Yorker.&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">Where?,</quote> she said, flipping through her copy of <quote role=\"single\">The New Yorker.</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Where?,</quote> she said, flipping through her copy of <quote>The New Yorker.</quote></simpara>"
     ]
   },
   {
@@ -1268,6 +1736,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;Where?,&#8221; she said, flipping through her copy of &#8216;The New Yorker.&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">Where?,</quote> she said, flipping through her copy of <quote role=\"single\">The New Yorker.</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Where?,</quote> she said, flipping through her copy of <quote>The New Yorker.</quote></simpara>"
     ]
   },
   {
@@ -1336,6 +1810,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><emphasis>check it</emphasis></simpara>",
+      "</article>"
     ]
   },
   {
@@ -1353,6 +1839,9 @@
     ],
     "main": [
       "run <code>foo</code> <em>dog</em>"
+    ],
+    "docbook": [
+      "run <literal>foo</literal> <emphasis>dog</emphasis>"
     ]
   },
   {
@@ -1369,6 +1858,9 @@
     ],
     "main": [
       "run <code>foo</code> 'dog'"
+    ],
+    "docbook": [
+      "run <literal>foo</literal> 'dog'"
     ]
   },
   {
@@ -1384,6 +1876,9 @@
       "run \\`foo` 'dog'"
     ],
     "main": [
+      "run `foo` 'dog'"
+    ],
+    "docbook": [
       "run `foo` 'dog'"
     ]
   },
@@ -1401,6 +1896,12 @@
     ],
     "main": [
       "run &#8216;foo` 'dog&#8217;"
+    ],
+    "docbook": [
+      "run <quote role=\"single\">foo` 'dog</quote>"
+    ],
+    "docbook-release": [
+      "run <quote>foo` 'dog</quote>"
     ]
   },
   {
@@ -1417,6 +1918,9 @@
     ],
     "main": [
       "run '`foo` 'dog`'"
+    ],
+    "docbook": [
+      "run '`foo` 'dog`'"
     ]
   },
   {
@@ -1431,6 +1935,9 @@
       "<div class=\"paragraph\">",
       "<p>&amp;#44;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&amp;#44;</simpara>"
     ]
   },
   {
@@ -1445,6 +1952,9 @@
       "<div class=\"paragraph\">",
       "<p>one&amp;#44;two</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>one&amp;#44;two</simpara>"
     ]
   },
   {
@@ -1513,6 +2023,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>An <emphasis role=\"marked\">unquoted</emphasis> word</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1530,6 +2052,9 @@
       "<div class=\"paragraph\">",
       "<p>A 'single quoted string' example</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>A 'single quoted string' example</simpara>"
     ]
   },
   {
@@ -1547,6 +2072,9 @@
       "<div class=\"paragraph\">",
       "<p>'single quoted string'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>'single quoted string'</simpara>"
     ]
   },
   {
@@ -1561,6 +2089,9 @@
       "<div class=\"paragraph\">",
       "<p>A \\'single quoted string' example</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>A \\'single quoted string' example</simpara>"
     ]
   },
   {
@@ -1575,6 +2106,9 @@
       "<div class=\"paragraph\">",
       "<p>\\'single quoted string'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\\'single quoted string'</simpara>"
     ]
   },
   {
@@ -1597,6 +2131,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1665,6 +2204,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>All your &lt;em&gt;inline&lt;/em&gt; markup belongs to &lt;strong&gt;us&lt;/strong&gt;!</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1693,6 +2244,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>- - -</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1721,6 +2281,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>- - -</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1749,6 +2318,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>- - -</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1777,6 +2355,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>- - -</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1805,6 +2392,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>* * *</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1833,6 +2429,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>* * *</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1861,6 +2466,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>* * *</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1889,6 +2503,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>* * *</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1913,6 +2536,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara>_ _ _ _</simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1939,6 +2567,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<literallayout class=\"monospaced\">_ _ _ _</literallayout>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1965,6 +2598,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<literallayout class=\"monospaced\">_ _ _ _</literallayout>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -1991,6 +2629,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<literallayout class=\"monospaced\">_ _ _ _</literallayout>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2019,6 +2662,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>- -</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2047,6 +2699,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>- -</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2075,6 +2736,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>* *</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2103,6 +2773,15 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>* *</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2129,6 +2808,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<literallayout class=\"monospaced\">_ _ _</literallayout>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2155,6 +2839,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by something that is not a horizontal rule&#8230;&#8203;</simpara>",
+      "<literallayout class=\"monospaced\">_ _ _</literallayout>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2177,6 +2866,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2199,6 +2893,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2221,6 +2920,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2243,6 +2947,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2265,6 +2974,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2287,6 +3001,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2309,6 +3028,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2331,6 +3055,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2353,6 +3082,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2375,6 +3109,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2397,6 +3136,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2419,6 +3163,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2441,6 +3190,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2463,6 +3217,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2485,6 +3244,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2507,6 +3271,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2529,6 +3298,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2551,6 +3325,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2573,6 +3352,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2595,6 +3379,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2617,6 +3406,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2639,6 +3433,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2661,6 +3460,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2683,6 +3487,11 @@
       "<div class=\"paragraph\">",
       "<p>&#8230;&#8203;from this line.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This line is separated by a horizontal rule&#8230;&#8203;</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>&#8230;&#8203;from this line.</simpara>"
     ]
   },
   {
@@ -2752,6 +3561,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>It&#8217;s <emphasis>Johnny's</emphasis> phone</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2820,6 +3641,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>It's 'Johnny's' phone</simpara>",
+      "</article>"
     ]
   }
 ]

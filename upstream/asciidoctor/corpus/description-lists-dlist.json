@@ -93,6 +93,37 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>A</term>",
+      "<listitem>",
+      "<simpara>a</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>B</term>",
+      "<listitem>",
+      "<simpara>b b</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>C</term>",
+      "<listitem>",
+      "<simpara>c</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -109,6 +140,9 @@
       "<pre>::</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">::</literallayout>"
     ]
   },
   {
@@ -128,6 +162,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>include</term>",
+      "<listitem>",
+      "<simpara>[]</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -236,6 +280,33 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>A new paragraph</simpara>",
+      "<simpara>Another new paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -336,6 +407,75 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "SimpleLists.consecutive_terms_share_same_varlistentry_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "term::",
+      "alt term::",
+      "description",
+      "",
+      "last::"
+    ],
+    "main": [
+      "<div class=\"dlist\">",
+      "<dl>",
+      "<dt class=\"hdlist1\">term</dt>",
+      "<dt class=\"hdlist1\">alt term</dt>",
+      "<dd>",
+      "<p>description</p>",
+      "</dd>",
+      "<dt class=\"hdlist1\">last</dt>",
+      "</dl>",
+      "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<term>alt term</term>",
+      "<listitem>",
+      "<simpara>description</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>last</term>",
+      "<listitem>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -420,6 +560,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>paragraph</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -448,6 +607,21 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>a</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>///b</term>",
+      "<listitem>",
+      "<simpara>c</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -535,6 +709,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -566,6 +765,17 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>item</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "<section xml:id=\"_section\">",
+      "<title>Section</title>",
+      "<simpara>section text</simpara>",
+      "</section>"
     ]
   },
   {
@@ -587,6 +797,10 @@
       "<div class=\"paragraph\">",
       "<p>after</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>before</simpara>",
+      "<simpara>after</simpara>"
     ]
   },
   {
@@ -603,6 +817,15 @@
       "<dt class=\"hdlist1\"></dt>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term></term>",
+      "<listitem>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -700,6 +923,32 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>more detail</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -729,6 +978,18 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\"> line 1",
+      "// not a comment",
+      " line 3</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -840,6 +1101,32 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>Open block as description of term.</simpara>",
+      "<simpara>And some more detail&#8230;&#8203;</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>anotherterm</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -927,6 +1214,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>;; def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>;; def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1024,6 +1336,34 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "<blockquote>",
+      "<literallayout>la la la</literallayout>",
+      "</blockquote>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1065,6 +1405,24 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>desc</simpara>",
+      "<literallayout class=\"monospaced\">&lt;code&gt;text&lt;/code&gt;</literallayout>",
+      "<literallayout class=\"monospaced\">more &lt;code&gt;text&lt;/code&gt;</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>another term</term>",
+      "<listitem>",
+      "<simpara>&lt;code&gt;text&lt;/code&gt; in a paragraph</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1084,6 +1442,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term;</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1175,6 +1543,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1194,6 +1587,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>include</term>",
+      "<listitem>",
+      "<simpara>${placeholder}</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1283,6 +1686,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1371,6 +1799,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1401,6 +1854,16 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: unresolved"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>paragraph</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1513,6 +1976,33 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>A new paragraph.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1635,6 +2125,43 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1665,6 +2192,18 @@
       "<div class=\"paragraph\">",
       "<p>after</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>before</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>foo</term>",
+      "<listitem>",
+      "<simpara>bar</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>after</simpara>"
     ]
   },
   {
@@ -1754,6 +2293,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1776,6 +2340,17 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>a</term>",
+      "<term>///b</term>",
+      "<listitem>",
+      "<simpara>c</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1795,6 +2370,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>A term:</term>",
+      "<listitem>",
+      "<simpara>a description</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -1891,6 +2476,37 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>A</term>",
+      "<listitem>",
+      "<simpara>a</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>B</term>",
+      "<listitem>",
+      "<simpara>b </simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>C</term>",
+      "<listitem>",
+      "<simpara>c</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1978,6 +2594,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -1992,6 +2633,9 @@
       "<div class=\"paragraph\">",
       "<p>::</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>::</simpara>"
     ]
   },
   {
@@ -2117,6 +2761,36 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<screen>listing, line 1",
+      "",
+      "listing, line 2</screen>",
+      "<screen>listing, line 1",
+      "",
+      "listing, line 2</screen>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>anotherterm</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2213,6 +2887,32 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<simpara>more detail</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2308,6 +3008,32 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The highest peak in the Front Range is <xref linkend=\"grays-peak\"/>, which tops <xref linkend=\"mount-evans\"/> by just a few feet.</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term><anchor xml:id=\"mount-evans\" xreflabel=\"Mount Evans\"/>Mount Evans</term>",
+      "<listitem>",
+      "<simpara>14,271 feet</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term><anchor xml:id=\"grays-peak\" xreflabel=\"[grays-peak]\"/>Grays Peak</term>",
+      "<listitem>",
+      "<simpara>14,278 feet</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2413,6 +3139,33 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\">literal, line 1",
+      "",
+      "literal, line 2</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>anotherterm</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2519,6 +3272,33 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<literallayout class=\"monospaced\">literal, line 1",
+      "",
+      "literal, line 2</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>anotherterm</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2606,6 +3386,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2704,6 +3509,33 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2806,6 +3638,32 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<literallayout class=\"monospaced\">literal</literallayout>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2905,6 +3763,34 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<variablelist>",
+      "<title>Some more</title>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -2935,6 +3821,23 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2",
+      "def2 continued</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -3059,6 +3962,43 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>level 2</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>level 1</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -3141,6 +4081,26 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -3229,6 +4189,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -3300,6 +4285,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>term1::def1",
+      "term2::def2</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3328,6 +4326,22 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1&#8201;&#8212;&#8201;and a note</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -3353,6 +4367,18 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>category a</term>",
+      "<term>category b</term>",
+      "<term>///term</term>",
+      "<listitem>",
+      "<simpara>def</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -3461,6 +4487,33 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>A new paragraph</simpara>",
+      "<simpara>Another new paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3480,6 +4533,13 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc>[[[1984]]] George Orwell. <emphasis>1984</emphasis>. New American Library. 1950.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>"
     ]
   },
   {
@@ -3505,10 +4565,87 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<glossentry>",
+      "<glossterm>term 1</glossterm>",
+      "<glossdef>",
+      "<simpara>def 1</simpara>",
+      "</glossdef>",
+      "</glossentry>",
+      "<glossentry>",
+      "<glossterm>term 2</glossterm>",
+      "<glossdef>",
+      "<simpara>def 2</simpara>",
+      "</glossdef>",
+      "</glossentry>"
     ]
   },
   {
-    "name": "SpecialLists.should_set_col_widths_of_item_and_label_if_specified",
+    "name": "SpecialLists.consecutive_terms_in_horizontal_list_should_share_same_entry_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[horizontal]",
+      "term::",
+      "alt term::",
+      "description",
+      "",
+      "last::"
+    ],
+    "main": [
+      "<div class=\"hdlist\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "term",
+      "<br>",
+      "alt term",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>description</p>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "last",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>term</simpara>",
+      "<simpara>alt term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>description</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>last</simpara>",
+      "</entry>",
+      "<entry>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
+    ]
+  },
+  {
+    "name": "SpecialLists.should_set_col_widths_of_item_and_label_in_docbook_if_specified",
     "options": {
       "standalone": false
     },
@@ -3552,6 +4689,24 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"25*\"/>",
+      "<colspec colwidth=\"75*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>def</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3593,6 +4748,29 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<qandaset>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>Question 1</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>Answer 1.</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>Question 2</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>Answer 2.</simpara>",
+      "<note>",
+      "<simpara>A note about Answer 2.</simpara>",
+      "</note>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
     ]
   },
   {
@@ -3612,6 +4790,13 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"_1984\" xreflabel=\"[_1984]\"/>[_1984] George Orwell. <emphasis>1984</emphasis>. New American Library. 1950.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>"
     ]
   },
   {
@@ -3636,43 +4821,24 @@
       "</tr>",
       "</table>",
       "</div>"
-    ]
-  },
-  {
-    "name": "SpecialLists.consecutive_terms_in_horizontal_list_should_share_same_cell",
-    "options": {
-      "standalone": false
-    },
-    "source": [
-      "[horizontal]",
-      "term::",
-      "alt term::",
-      "description",
-      "",
-      "last::"
     ],
-    "main": [
-      "<div class=\"hdlist\">",
-      "<table>",
-      "<tr>",
-      "<td class=\"hdlist1\">",
-      "term",
-      "<br>",
-      "alt term",
-      "</td>",
-      "<td class=\"hdlist2\">",
-      "<p>description</p>",
-      "</td>",
-      "</tr>",
-      "<tr>",
-      "<td class=\"hdlist1\">",
-      "last",
-      "</td>",
-      "<td class=\"hdlist2\">",
-      "</td>",
-      "</tr>",
-      "</table>",
-      "</div>"
+    "docbook": [
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>def</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -3800,6 +4966,38 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Bibliography</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<bibliography xml:id=\"_bibliography\">",
+      "<title>Bibliography</title>",
+      "<bibliodiv>",
+      "<title>Books</title>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"taoup\" xreflabel=\"[taoup]\"/>[taoup] Eric Steven Raymond. <emphasis>The Art of Unix",
+      "Programming</emphasis>. Addison-Wesley. ISBN 0-13-142901-9.</bibliomisc>",
+      "</bibliomixed>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"walsh-muellner\" xreflabel=\"[walsh-muellner]\"/>[walsh-muellner] Norman Walsh &amp; Leonard Muellner.",
+      "<emphasis>DocBook - The Definitive Guide</emphasis>. O&#8217;Reilly &amp; Associates. 1999.",
+      "ISBN 1-56592-580-7.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>",
+      "<bibliodiv>",
+      "<title>Periodicals</title>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"doc-writer\" xreflabel=\"[doc-writer]\"/>[doc-writer] Doc Writer. <emphasis>Documentation As Code</emphasis>. Static Times, 54. August 2016.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>",
+      "</bibliography>",
+      "</article>"
     ]
   },
   {
@@ -3909,6 +5107,114 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Article Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Please read <xref linkend=\"Fowler_1997\"/>.</simpara>",
+      "<bibliography xml:id=\"_references\">",
+      "<title>References</title>",
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"Fowler_1997\" xreflabel=\"[Fowler_1997]\"/>[Fowler_1997] Fowler M. <emphasis>Analysis Patterns: Reusable Object Models</emphasis>. Addison-Wesley. 1997.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>",
+      "</bibliography>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "SpecialLists.consecutive_questions_should_share_same_question_element_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[qanda]",
+      "question::",
+      "follow-up question::",
+      "response",
+      "",
+      "last question::"
+    ],
+    "main": [
+      "<div class=\"qlist qanda\">",
+      "<ol>",
+      "<li>",
+      "<p><em>question</em></p>",
+      "<p><em>follow-up question</em></p>",
+      "<p>response</p>",
+      "</li>",
+      "<li>",
+      "<p><em>last question</em></p>",
+      "</li>",
+      "</ol>",
+      "</div>"
+    ],
+    "docbook": [
+      "<qandaset>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>question</simpara>",
+      "<simpara>follow-up question</simpara>",
+      "</question>",
+      "<answer>",
+      "<simpara>response</simpara>",
+      "</answer>",
+      "</qandaentry>",
+      "<qandaentry>",
+      "<question>",
+      "<simpara>last question</simpara>",
+      "</question>",
+      "<answer>",
+      "</answer>",
+      "</qandaentry>",
+      "</qandaset>"
+    ]
+  },
+  {
+    "name": "SpecialLists.consecutive_glossary_terms_should_share_same_glossentry_element_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[glossary]",
+      "term::",
+      "alt term::",
+      "description",
+      "",
+      "last::"
+    ],
+    "main": [
+      "<div class=\"dlist glossary\">",
+      "<dl>",
+      "<dt>term</dt>",
+      "<dt>alt term</dt>",
+      "<dd>",
+      "<p>description</p>",
+      "</dd>",
+      "<dt>last</dt>",
+      "</dl>",
+      "</div>"
+    ],
+    "docbook": [
+      "<glossentry>",
+      "<glossterm>term</glossterm>",
+      "<glossterm>alt term</glossterm>",
+      "<glossdef>",
+      "<simpara>description</simpara>",
+      "</glossdef>",
+      "</glossentry>",
+      "<glossentry>",
+      "<glossterm>last</glossterm>",
+      "<glossdef>",
+      "</glossdef>",
+      "</glossentry>"
     ]
   },
   {
@@ -3939,6 +5245,18 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 4: id assigned to bibliography anchor already in use: Fowler"
+    ],
+    "docbook": [
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"Fowler\" xreflabel=\"[Fowler]\"/>[Fowler] Fowler M. <emphasis>Analysis Patterns: Reusable Object Models</emphasis>.",
+      "Addison-Wesley. 1997.</bibliomisc>",
+      "</bibliomixed>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"Fowler\" xreflabel=\"[Fowler]\"/>[Fowler] Fowler M. <emphasis>Analysis Patterns: Reusable Object Models</emphasis>.",
+      "Addison-Wesley. 1997.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>"
     ]
   },
   {
@@ -3982,10 +5300,25 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Begin with <xref linkend=\"TMMM\"/>.",
+      "Then move on to <xref linkend=\"Fowler_1997\"/>.</simpara>",
+      "<bibliography xml:id=\"_references\">",
+      "<title>References</title>",
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"TMMM\" xreflabel=\"[TMMM]\"/>[TMMM] Brooks F. <emphasis>The Mythical Man-Month</emphasis>. Addison-Wesley. 1975.</bibliomisc>",
+      "</bibliomixed>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"Fowler_1997\" xreflabel=\"[1]\"/>[1] Fowler M. <emphasis>Analysis Patterns: Reusable Object Models</emphasis>. Addison-Wesley. 1997.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>",
+      "</bibliography>"
     ]
   },
   {
-    "name": "SpecialLists.should_convert_bibliography_list_with_proper_semantics",
+    "name": "SpecialLists.should_convert_bibliography_list_with_proper_semantics_to_DocBook",
     "options": {
       "standalone": false
     },
@@ -4011,6 +5344,19 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"taoup\" xreflabel=\"[taoup]\"/>[taoup] Eric Steven Raymond. <emphasis>The Art of Unix",
+      "Programming</emphasis>. Addison-Wesley. ISBN 0-13-142901-9.</bibliomisc>",
+      "</bibliomixed>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"walsh-muellner\" xreflabel=\"[walsh-muellner]\"/>[walsh-muellner] Norman Walsh &amp; Leonard Muellner.",
+      "<emphasis>DocBook - The Definitive Guide</emphasis>. O&#8217;Reilly &amp; Associates. 1999.",
+      "ISBN 1-56592-580-7.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>"
     ]
   },
   {
@@ -4050,6 +5396,128 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<informaltable tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>first term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>description</simpara>",
+      "<simpara>more detail</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>second term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>description</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
+    ]
+  },
+  {
+    "name": "SpecialLists.should_convert_horizontal_list_in_docbook_with_proper_markup",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ".Terms",
+      "[horizontal]",
+      "first term:: description",
+      "+",
+      "more detail",
+      "",
+      "second term:: description"
+    ],
+    "main": [
+      "<div class=\"hdlist\">",
+      "<div class=\"title\">Terms</div>",
+      "<table>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "first term",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>description</p>",
+      "<div class=\"paragraph\">",
+      "<p>more detail</p>",
+      "</div>",
+      "</td>",
+      "</tr>",
+      "<tr>",
+      "<td class=\"hdlist1\">",
+      "second term",
+      "</td>",
+      "<td class=\"hdlist2\">",
+      "<p>description</p>",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ],
+    "docbook": [
+      "<table tabstyle=\"horizontal\" frame=\"none\" colsep=\"0\" rowsep=\"0\">",
+      "<title>Terms</title>",
+      "<tgroup cols=\"2\">",
+      "<colspec colwidth=\"15*\"/>",
+      "<colspec colwidth=\"85*\"/>",
+      "<tbody valign=\"top\">",
+      "<row>",
+      "<entry>",
+      "<simpara>first term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>description</simpara>",
+      "<simpara>more detail</simpara>",
+      "</entry>",
+      "</row>",
+      "<row>",
+      "<entry>",
+      "<simpara>second term</simpara>",
+      "</entry>",
+      "<entry>",
+      "<simpara>description</simpara>",
+      "</entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</table>"
+    ]
+  },
+  {
+    "name": "SpecialLists.should_assign_reftext_of_bibliography_anchor_to_xreflabel_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[bibliography]",
+      "* [[[Fowler_1997,1]]] Fowler M. _Analysis Patterns: Reusable Object Models_. Addison-Wesley. 1997."
+    ],
+    "main": [
+      "<div class=\"ulist bibliography\">",
+      "<ul class=\"bibliography\">",
+      "<li>",
+      "<p><a id=\"Fowler_1997\"></a>[1] Fowler M. <em>Analysis Patterns: Reusable Object Models</em>. Addison-Wesley. 1997.</p>",
+      "</li>",
+      "</ul>",
+      "</div>"
+    ],
+    "docbook": [
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"Fowler_1997\" xreflabel=\"[1]\"/>[1] Fowler M. <emphasis>Analysis Patterns: Reusable Object Models</emphasis>. Addison-Wesley. 1997.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>"
     ]
   },
   {
@@ -4081,6 +5549,25 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1",
+      "continued</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -4101,6 +5588,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>t</term>",
+      "<listitem>",
+      "<simpara>;;</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -4139,6 +5636,23 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>category</term>",
+      "<listitem>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term 1</term>",
+      "<listitem>",
+      "<simpara>def 1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -4246,6 +5760,39 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -4350,6 +5897,39 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -4468,6 +6048,45 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>label2</term>",
+      "<listitem>",
+      "<simpara>detail2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -4575,6 +6194,39 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -4689,6 +6341,45 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>label2</term>",
+      "<listitem>",
+      "<simpara>detail2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -4794,6 +6485,39 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -4900,6 +6624,39 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -5038,6 +6795,55 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>name1</term>",
+      "<listitem>",
+      "<simpara>value1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>item1</term>",
+      "<listitem>",
+      "<simpara>price1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -5060,6 +6866,17 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>t</term>",
+      "<listitem>",
+      "<simpara>desc",
+      "  ;;</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -5164,6 +6981,39 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term1</term>",
+      "<listitem>",
+      "<simpara>def1</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label1</term>",
+      "<listitem>",
+      "<simpara>detail1</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "<varlistentry>",
+      "<term>term2</term>",
+      "<listitem>",
+      "<simpara>def2</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -5198,6 +7048,25 @@
       "<div class=\"paragraph\">",
       "<p>paragraph</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>term</term>",
+      "<listitem>",
+      "<simpara>text</simpara>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>nested term</term>",
+      "<listitem>",
+      "<simpara>text</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "<simpara>paragraph</simpara>"
     ]
   }
 ]

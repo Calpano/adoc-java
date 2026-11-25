@@ -13,6 +13,10 @@
       "<p>content",
       "Asciidoctor!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>content",
+      "Asciidoctor!</simpara>"
     ]
   },
   {
@@ -23,7 +27,8 @@
       "endif::foobar[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "exclude_with_nested_include_using_shorthand_end",
@@ -49,6 +54,10 @@
       "<p>poof",
       "gone</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>poof",
+      "gone</simpara>"
     ]
   },
   {
@@ -65,6 +74,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: malformed preprocessor directive - target not permitted: ifeval::target[1 == 1]"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>"
     ]
   },
   {
@@ -88,6 +100,9 @@
     "main-log": [
       "ERROR: <stdin>: line 8: detected unterminated preprocessor conditional directive: ifdef::not-set[]",
       "ERROR: <stdin>: line 8: detected unterminated preprocessor conditional directive: ifeval::[1 == 2]"
+    ],
+    "docbook": [
+      "<simpara>before</simpara>"
     ]
   },
   {
@@ -98,7 +113,8 @@
       "endif::[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "ifndef_with_one_alternative_attribute_set_does_not_include_content",
@@ -113,7 +129,8 @@
       "endif::holygrail,swallow[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "include_with_nested_exclude_of_inverted_condition",
@@ -137,6 +154,10 @@
       "<p>holy",
       "grail</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>holy",
+      "grail</simpara>"
     ]
   },
   {
@@ -147,7 +168,8 @@
       "endif::foobar[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "peek_line_advances_cursor_to_next_conditional_line_of_content",
@@ -161,6 +183,9 @@
       "<div class=\"paragraph\">",
       "<p>Asciidoctor!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Asciidoctor!</simpara>"
     ]
   },
   {
@@ -180,6 +205,9 @@
       "<div class=\"paragraph\">",
       "<p>One ring to rule them all!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>One ring to rule them all!</simpara>"
     ]
   },
   {
@@ -205,6 +233,10 @@
     "main-log": [
       "ERROR: <stdin>: line 3: malformed preprocessor directive - text not permitted: endif::on-quest[complete!]",
       "ERROR: <stdin>: line 4: detected unterminated preprocessor conditional directive: ifdef::on-quest[]"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!",
+      "fin</simpara>"
     ]
   },
   {
@@ -222,6 +254,10 @@
       "<p>before",
       "after</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>before",
+      "after</simpara>"
     ]
   },
   {
@@ -232,7 +268,8 @@
       "endif::[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "should_not_warn_about_invalid_ifdef_preprocessor_directive_if_already_skipping",
@@ -249,6 +286,9 @@
       "<div class=\"paragraph\">",
       "<p>baz</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>baz</simpara>"
     ]
   },
   {
@@ -264,7 +304,8 @@
       "endif::[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "ifdef_with_missing_required_attributes_does_not_include_content",
@@ -279,7 +320,8 @@
       "endif::holygrail+swallow[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "should_log_error_with_start_location_if_preprocessor_conditional_directive_is_unterminated_and_sourcemap_is_set",
@@ -299,6 +341,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 6: detected unterminated preprocessor conditional directive: ifdef::not-set[]"
+    ],
+    "docbook": [
+      "<simpara>before</simpara>"
     ]
   },
   {
@@ -319,7 +364,11 @@
       "<p>Asciidoctor it is!</p>",
       "</div>"
     ],
-    "release": []
+    "release": [],
+    "docbook": [
+      "<simpara>Asciidoctor it is!</simpara>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "ifndef_with_no_required_attributes_set_includes_content",
@@ -333,6 +382,9 @@
       "<div class=\"paragraph\">",
       "<p>Our quest is complete!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -343,7 +395,8 @@
       "endif::[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "should_log_error_if_ifeval_is_missing_expression",
@@ -359,6 +412,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: malformed preprocessor directive - missing expression: ifeval::[]"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>"
     ]
   },
   {
@@ -379,6 +435,10 @@
       "<p>On our quest we go&#8230;&#8203;",
       "There was no rejoicing.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>On our quest we go&#8230;&#8203;",
+      "There was no rejoicing.</simpara>"
     ]
   },
   {
@@ -395,6 +455,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: malformed preprocessor directive - invalid expression: ifeval::[1 | 2]"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>"
     ]
   },
   {
@@ -412,7 +475,8 @@
       "endif::grail[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "should_log_warning_if_endif_is_unmatched",
@@ -433,6 +497,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 2: unmatched preprocessor directive: endif::on-quest[]"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -452,6 +519,9 @@
       "<div class=\"paragraph\">",
       "<p>Our quest is complete!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -466,6 +536,9 @@
       "<div class=\"paragraph\">",
       "<p>No foo for you!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>No foo for you!</simpara>"
     ]
   },
   {
@@ -480,6 +553,9 @@
       "<div class=\"paragraph\">",
       "<p>Our quest is complete!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -496,7 +572,8 @@
       "endif::holygrail,swallow[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "ifndef_with_undefined_attribute_includes_block",
@@ -510,6 +587,9 @@
       "<div class=\"paragraph\">",
       "<p>Our quest continues to find the holy grail!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Our quest continues to find the holy grail!</simpara>"
     ]
   },
   {
@@ -529,6 +609,9 @@
       "<div class=\"paragraph\">",
       "<p>Asciidoctor it is!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Asciidoctor it is!</simpara>"
     ]
   },
   {
@@ -548,6 +631,9 @@
       "<div class=\"paragraph\">",
       "<p>The script is shown!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The script is shown!</simpara>"
     ]
   },
   {
@@ -562,6 +648,9 @@
       "<div class=\"paragraph\">",
       "<p>That version will do!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>That version will do!</simpara>"
     ]
   },
   {
@@ -581,6 +670,9 @@
       "<div class=\"paragraph\">",
       "<p>Our quest is complete!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -597,7 +689,8 @@
       "endif::holygrail+swallow[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "should_log_warning_if_endif_is_mismatched",
@@ -620,6 +713,9 @@
     "main-log": [
       "ERROR: <stdin>: line 3: mismatched preprocessor directive: endif::on-journey[], expected endif::on-quest[]",
       "ERROR: <stdin>: line 3: detected unterminated preprocessor conditional directive: ifdef::on-quest[]"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -634,6 +730,10 @@
       "<p>The Asciidoctor",
       "is in.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The Asciidoctor",
+      "is in.</simpara>"
     ]
   },
   {
@@ -653,6 +753,9 @@
       "<div class=\"paragraph\">",
       "<p>Asciidoctor it is!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Asciidoctor it is!</simpara>"
     ]
   },
   {
@@ -670,6 +773,9 @@
       "<div class=\"paragraph\">",
       "<p>baz</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>baz</simpara>"
     ]
   },
   {
@@ -680,7 +786,8 @@
       "endif::[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "ifeval_matching_numeric_inequality_includes_content",
@@ -699,6 +806,9 @@
       "<div class=\"paragraph\">",
       "<p>One ring to rule them all!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>One ring to rule them all!</simpara>"
     ]
   },
   {
@@ -719,6 +829,9 @@
       "<div class=\"paragraph\">",
       "<p>Our quest is complete!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Our quest is complete!</simpara>"
     ]
   },
   {
@@ -738,6 +851,9 @@
       "<div class=\"paragraph\">",
       "<p>There is a holy grail!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>There is a holy grail!</simpara>"
     ]
   },
   {
@@ -5758,6 +5874,10 @@
       "<div class=\"paragraph\">",
       "<p>after</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>before</simpara>",
+      "<simpara>after</simpara>"
     ]
   },
   {
@@ -5784,6 +5904,10 @@
       "<p>poof",
       "gone</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>poof",
+      "gone</simpara>"
     ]
   },
   {
@@ -5798,6 +5922,9 @@
       "<div class=\"paragraph\">",
       "<p>Of course it&#8217;s the same!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Of course it&#8217;s the same!</simpara>"
     ]
   },
   {
@@ -5817,6 +5944,11 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 1: unknown name for block macro: ifdef"
+    ],
+    "docbook": [
+      "<simpara>ifdef::holygrail[]",
+      "content",
+      "endif::holygrail[]</simpara>"
     ]
   },
   {
@@ -5831,6 +5963,9 @@
       "<div class=\"paragraph\">",
       "<p>That version will do!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>That version will do!</simpara>"
     ]
   },
   {
@@ -5901,6 +6036,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5971,6 +6118,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -6037,6 +6196,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6103,6 +6273,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6173,6 +6354,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -6239,6 +6432,17 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -6249,7 +6453,8 @@
       "endif::holygrail,swallow[]",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "ifdef_with_defined_attribute_processes_include_directive_in_brackets",
@@ -6264,6 +6469,9 @@
       "<div class=\"paragraph\">",
       "<p>snippetA content</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>snippetA content</simpara>"
     ]
   },
   {
@@ -6285,6 +6493,11 @@
       "There is a holy grail!",
       "There was much rejoicing.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>On our quest we go&#8230;&#8203;",
+      "There is a holy grail!",
+      "There was much rejoicing.</simpara>"
     ]
   },
   {
@@ -6301,6 +6514,9 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 1: malformed preprocessor directive - missing target: ifdef::[]"
+    ],
+    "docbook": [
+      "<simpara>content</simpara>"
     ]
   },
   {
@@ -6325,6 +6541,10 @@
       "<p>holy",
       "grail</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>holy",
+      "grail</simpara>"
     ]
   }
 ]

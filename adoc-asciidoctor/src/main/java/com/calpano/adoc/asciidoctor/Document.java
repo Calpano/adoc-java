@@ -49,7 +49,9 @@ public final class Document extends Block {
 
     record Footnote(Object index, String id, String text) {}
 
-    record Author(String name, String email) {}
+    /** Some parts may be {@code null}. */
+    record Author(
+            String name, String firstname, String middlename, String lastname, String initials, String email) {}
 
     /** An attribute entry in the body, kept with the block below it and replayed on conversion. */
     record AttributeEntry(String name, Object value) {}
@@ -86,7 +88,7 @@ public final class Document extends Block {
     String backend;
     String doctype;
     String outfilesuffix;
-    Html5Converter converter;
+    Converter converter;
     SyntaxHighlighter syntaxHighlighter;
     Section header;
     private final boolean standalone;
@@ -505,12 +507,22 @@ public final class Document extends Block {
     List<Author> authors() {
         List<Author> authors = new ArrayList<>();
         if (attributes.has("author")) {
-            authors.add(new Author(attributes.str("author", ""), attributes.str("email")));
+            authors.add(author(""));
             for (int i = 2; i <= Str.toInt(attributes.get("authorcount")); i++) {
-                authors.add(new Author(attributes.str("author_" + i, ""), attributes.str("email_" + i)));
+                authors.add(author("_" + i));
             }
         }
         return authors;
+    }
+
+    private Author author(String suffix) {
+        return new Author(
+                attributes.str("author" + suffix, ""),
+                attributes.str("firstname" + suffix),
+                attributes.str("middlename" + suffix),
+                attributes.str("lastname" + suffix),
+                attributes.str("authorinitials" + suffix),
+                attributes.str("email" + suffix));
     }
 
     boolean notitle() {
@@ -749,7 +761,15 @@ public final class Document extends Block {
             attrs.put("source-language", attrs.get("language"));
         }
         if (parentDocument == null) {
-            String highlighter = attrs.str("source-highlighter");
+            String basebackend = attrs.str("basebackend");
+            String highlighter = "html".equals(basebackend) ? attrs.str("source-highlighter") : null;
+            if ("docbook".equals(basebackend)) {
+                for (String name : List.of("toc", "sectnums")) {
+                    if (!attributeLocked(name) && !modified.contains(name)) {
+                        attrs.put(name, "");
+                    }
+                }
+            }
             if (highlighter != null && attrs.get(highlighter + "-unavailable") == null) {
                 syntaxHighlighter = SyntaxHighlighter.of(highlighter);
             }
@@ -802,8 +822,7 @@ public final class Document extends Block {
         } else if (name.startsWith("html")) {
             attrs.orSet("htmlsyntax", "html");
         }
-        // HTML is all this can do, so any other backend stays what it was.
-        name = "html5";
+        name = name.equals("html") ? "html5" : name.equals("docbook") ? "docbook5" : name;
         if (backend != null) {
             attrs.remove("backend-" + backend);
             attrs.remove("backend-" + backend + "-doctype-" + doctype);
@@ -813,18 +832,49 @@ public final class Document extends Block {
         attrs.put("backend-" + name, "");
         backend = name;
         attrs.put("backend", name);
-        converter = new Html5Converter("xml".equals(attrs.str("htmlsyntax")), v20, next);
-        attrs.put("htmlsyntax", "xml".equals(attrs.str("htmlsyntax")) ? "xml" : "html");
-        if (init) {
-            attrs.orSet("outfilesuffix", ".html");
-        } else if (!attributeLocked("outfilesuffix")) {
-            attrs.put("outfilesuffix", ".html");
+        String oldBase = attrs.str("basebackend");
+        String base;
+        String filetype;
+        switch (name) {
+            case "html5" -> {
+                base = "html";
+                filetype = "html";
+                boolean xml = "xml".equals(attrs.str("htmlsyntax"));
+                converter = new Html5Converter(xml, v20, next);
+                attrs.put("htmlsyntax", xml ? "xml" : "html");
+            }
+            case "docbook5" -> {
+                base = "docbook";
+                filetype = "xml";
+                converter = new Docbook5Converter(v20);
+            }
+            default -> throw new UnsupportedOperationException(
+                    "missing converter for backend '" + name + "'. Processing aborted.");
         }
-        attrs.put("filetype", "html");
-        attrs.put("filetype-html", "");
-        attrs.put("basebackend-html-doctype-" + doctype, "");
-        attrs.put("basebackend-html", "");
-        attrs.put("basebackend", "html");
+        if (init) {
+            attrs.orSet("outfilesuffix", "." + filetype);
+        } else if (!attributeLocked("outfilesuffix")) {
+            attrs.put("outfilesuffix", "." + filetype);
+        }
+        if (attrs.str("filetype") != null) {
+            attrs.remove("filetype-" + attrs.str("filetype"));
+        }
+        attrs.put("filetype", filetype);
+        attrs.put("filetype-" + filetype, "");
+        if (base.equals("docbook")) {
+            attrs.put("pagewidth", 425);
+        } else {
+            attrs.remove("pagewidth");
+        }
+        if (!base.equals(oldBase)) {
+            if (oldBase != null) {
+                attrs.remove("basebackend-" + oldBase);
+                attrs.remove("basebackend-" + oldBase + "-doctype-" + doctype);
+            }
+            attrs.put("basebackend-" + base + "-doctype-" + doctype, "");
+            attrs.put("basebackend-" + base, "");
+            attrs.put("basebackend", base);
+        }
     }
 
     private void updateDoctypeAttributes(String name) {

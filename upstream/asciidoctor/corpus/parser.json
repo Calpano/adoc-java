@@ -83,6 +83,21 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 5: id assigned to anchor already in use: in-use"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara xml:id=\"in-use\">A paragraph with an id.</simpara>",
+      "<simpara>Another paragraph",
+      "<anchor xml:id=\"in-use\" xreflabel=\"[in-use]\"/>that uses an id",
+      "which is already in use.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -170,6 +185,32 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>2018-05-15</date>",
+      "<author>",
+      "<personname>",
+      "<firstname>Author</firstname>",
+      "<surname>Name</surname>",
+      "</personname>",
+      "</author>",
+      "<authorinitials>AN</authorinitials>",
+      "<revhistory>",
+      "<revision>",
+      "<revnumber>1.0.1</revnumber>",
+      "<date>2018-05-15</date>",
+      "<authorinitials>AN</authorinitials>",
+      "<revremark>The one you can count on!</revremark>",
+      "</revision>",
+      "</revhistory>",
+      "</info>",
+      "</article>"
     ]
   }
 ]

@@ -11,6 +11,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;html&gt;&#8201;&#8212;&#8201;the root of all web</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;html&gt;&#8201;&#8212;&#8201;the root of all web</simpara>"
     ]
   },
   {
@@ -23,6 +26,9 @@
       "*raw*"
     ],
     "main": [
+      "*raw*"
+    ],
+    "docbook": [
       "*raw*"
     ]
   },
@@ -43,6 +49,11 @@
       "is<br>",
       "&#8594; {program}</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>this<?asciidoc-br?>",
+      "is<?asciidoc-br?>",
+      "&#8594; {program}</simpara>"
     ]
   },
   {
@@ -61,6 +72,11 @@
       "&#167; Making <u>documentation</u> together<br>",
       "since &#169; {inception_year}.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis><phrase role=\"blue\"><link xl:href=\"http://asciidoc.org\">AsciiDoc</link></phrase></emphasis> &amp; <emphasis role=\"strong\"><phrase role=\"red\">Ruby</phrase></emphasis>",
+      "&#167; Making <u>documentation</u> together<?asciidoc-br?>",
+      "since &#169; {inception_year}.</simpara>"
     ]
   },
   {
@@ -79,6 +95,11 @@
       "<strong>bold</strong>",
       "2 &gt; 1</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>{program}",
+      "<emphasis role=\"strong\">bold</emphasis>",
+      "2 &gt; 1</simpara>"
     ]
   },
   {
@@ -96,6 +117,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>]</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>]</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -113,6 +137,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>+</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>+</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -130,6 +157,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>,</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>,</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -147,6 +177,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>T</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -164,6 +197,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>T</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -181,6 +217,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>\\</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>\\</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -198,6 +237,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>T</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -215,6 +257,9 @@
       "<div class=\"paragraph\">",
       "<p><kbd>te,</kbd></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycap>te,</keycap></simpara>"
     ]
   },
   {
@@ -232,6 +277,9 @@
       "<div class=\"paragraph\">",
       "<p><kbd>\\</kbd></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycap>\\</keycap></simpara>"
     ]
   },
   {
@@ -249,10 +297,13 @@
       "<div class=\"paragraph\">",
       "<p><kbd>,te</kbd></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycap>,te</keycap></simpara>"
     ]
   },
   {
-    "name": "Macros.KeyboardMacro.kbd_macro_with_single_key",
+    "name": "Macros.KeyboardMacro.kbd_macro_with_single_key_docbook_backend",
     "options": {
       "standalone": false,
       "attributes": {
@@ -266,6 +317,9 @@
       "<div class=\"paragraph\">",
       "<p><kbd>F3</kbd></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycap>F3</keycap></simpara>"
     ]
   },
   {
@@ -283,6 +337,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>Shift</keycap><keycap>T</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -300,6 +357,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>,</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>,</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -318,6 +378,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>T</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -335,6 +398,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"keyseq\"><kbd>Ctrl</kbd>+<kbd>+</kbd>+<kbd>Shift</kbd></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><keycombo><keycap>Ctrl</keycap><keycap>+</keycap><keycap>Shift</keycap></keycombo></simpara>"
     ]
   },
   {
@@ -352,6 +418,9 @@
       "<div class=\"paragraph\">",
       "<p><b class=\"button\">Save</b></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><guibutton>Save</guibutton></simpara>"
     ]
   },
   {
@@ -370,6 +439,9 @@
       "<div class=\"paragraph\">",
       "<p><b class=\"button\">Rebase and merge</b></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><guibutton>Rebase and merge</guibutton></simpara>"
     ]
   },
   {
@@ -384,6 +456,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -398,6 +473,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$a &lt; b\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[a < b]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -415,6 +493,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x != 0\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x != 0]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -429,6 +510,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -446,6 +530,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$1\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[1]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -463,6 +550,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$\\infty-(\\infty)\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[\\infty-(\\infty)]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -480,6 +570,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$+\\infty-(+\\infty)\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[+\\infty-(+\\infty)]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -497,6 +590,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -514,6 +610,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -531,6 +630,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(C = \\alpha + \\beta Y^{\\gamma} + \\epsilon\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></alt><mathphrase><![CDATA[C = \\alpha + \\beta Y^{\\gamma} + \\epsilon]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -545,6 +647,9 @@
       "<div class=\"paragraph\">",
       "<p>stem:[]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>stem:[]</simpara>"
     ]
   },
   {
@@ -562,6 +667,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(\\sqrt{4} = 2\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[\\sqrt{4} = 2]]></alt><mathphrase><![CDATA[\\sqrt{4} = 2]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -576,6 +684,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(a &lt; b\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[a < b]]></alt><mathphrase><![CDATA[a < b]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -590,6 +701,9 @@
       "<div class=\"paragraph\">",
       "<p>asciimath:[]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>asciimath:[]</simpara>"
     ]
   },
   {
@@ -608,6 +722,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$sqrt(x) &lt;=&gt; 13\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[sqrt(x) &lt;=&gt; 13]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -626,6 +743,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$sqrt(x) &lt;=&gt; 13\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[sqrt(x) &lt;=&gt; 13]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -643,6 +763,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x/x={(1,if x!=0),(text{undefined},if x=0):}]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -661,6 +784,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x/x={(1,if x!=0),(text{undefined},if x=0):}]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -679,6 +805,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x/x={(1,if x!=0),(text{undefined},if x=0):}]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -697,6 +826,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x/x={(1,if x!=0),(text{undefined},if x=0):}]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -714,6 +846,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$+\\$ and \\$+\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[+]]></mathphrase></inlineequation> and <inlineequation><mathphrase><![CDATA[+]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -731,6 +866,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$+1+\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[+1+]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -751,6 +889,9 @@
     ],
     "main-log": [
       "WARNING: invalid substitution type for stem macro: bogus"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x^2]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -765,6 +906,9 @@
       "<div class=\"paragraph\">",
       "<p>\\(\\sqrt[3]{x}\\)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><alt><![CDATA[\\sqrt[3]{x}]]></alt><mathphrase><![CDATA[\\sqrt[3]{x}]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -782,6 +926,9 @@
       "<div class=\"paragraph\">",
       "<p>stem:,[x^2]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>stem:,[x^2]</simpara>"
     ]
   },
   {
@@ -799,6 +946,9 @@
       "<div class=\"paragraph\">",
       "<p>stem:42[x^2]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>stem:42[x^2]</simpara>"
     ]
   },
   {
@@ -816,6 +966,9 @@
       "<div class=\"paragraph\">",
       "<p>stem:a,[x^2]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>stem:a,[x^2]</simpara>"
     ]
   },
   {
@@ -830,6 +983,9 @@
       "<div class=\"paragraph\">",
       "<p>latexmath:[]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>latexmath:[]</simpara>"
     ]
   },
   {
@@ -847,6 +1003,9 @@
       "<div class=\"paragraph\">",
       "<p>\\$x/x={(1,if x!=0),(text{undefined},if x=0):}\\$</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlineequation><mathphrase><![CDATA[x/x={(1,if x!=0),(text{undefined},if x=0):}]]></mathphrase></inlineequation></simpara>"
     ]
   },
   {
@@ -864,6 +1023,9 @@
       "<div class=\"paragraph\">",
       "<p>the text <code>asciimath:[x = y]</code> should be passed through as <code>literal</code> text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the text <literal>asciimath:[x = y]</literal> should be passed through as <literal>literal</literal> text</simpara>"
     ]
   },
   {
@@ -878,6 +1040,9 @@
       "<div class=\"paragraph\">",
       "<p>the text <code>asciimath:[x = y]</code> should be passed through as <code>literal</code> text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the text <literal>asciimath:[x = y]</literal> should be passed through as <literal>literal</literal> text</simpara>"
     ]
   },
   {
@@ -892,6 +1057,9 @@
       "<div class=\"paragraph\">",
       "<p>the text <code>asciimath:[x = y]</code> should be passed through as <code>literal</code> text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the text <literal>asciimath:[x = y]</literal> should be passed through as <literal>literal</literal> text</simpara>"
     ]
   },
   {
@@ -906,6 +1074,9 @@
       "<div class=\"paragraph\">",
       "<p><span id=\"bond\">007</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"bond\"/>007</simpara>"
     ]
   },
   {
@@ -923,6 +1094,9 @@
       "<div class=\"paragraph\">",
       "<p>call <code class=\"method\">save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call <literal role=\"method\">save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -937,6 +1111,9 @@
       "<div class=\"paragraph\">",
       "<p>call <code class=\"method\">save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call <literal role=\"method\">save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -951,6 +1128,9 @@
       "<div class=\"paragraph\">",
       "<p>call <code class=\"method\">save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call <literal role=\"method\">save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -967,6 +1147,27 @@
       "<p><em>a few",
       "emphasized words</em></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis>a few",
+      "emphasized words</emphasis></simpara>"
+    ]
+  },
+  {
+    "name": "Quotes.quoted_text_with_id_and_role_shorthand_using_docbook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[#bond.white.red-background]#007#"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"bond\"/><phrase role=\"white red-background\">007</phrase></simpara>"
     ]
   },
   {
@@ -985,6 +1186,9 @@
       "<div class=\"paragraph\">",
       "<p><code>a few &lt;{monospaced}&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal>a few &lt;{monospaced}&gt; words</literal></simpara>"
     ]
   },
   {
@@ -1002,6 +1206,9 @@
       "<div class=\"paragraph\">",
       "<p><code>a few &lt;monospaced&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal>a few &lt;monospaced&gt; words</literal></simpara>"
     ]
   },
   {
@@ -1016,6 +1223,9 @@
       "<div class=\"paragraph\">",
       "<p>x<sup>2</sup> = x * x, e = mc<sup>2</sup>, there&#8217;s a 1<sup>st</sup> time for everything</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>x<superscript>2</superscript> = x * x, e = mc<superscript>2</superscript>, there&#8217;s a 1<superscript>st</superscript> time for everything</simpara>"
     ]
   },
   {
@@ -1033,6 +1243,9 @@
       "<div class=\"paragraph\">",
       "<p>Git<code>Hub</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<literal>Hub</literal></simpara>"
     ]
   },
   {
@@ -1047,6 +1260,9 @@
       "<div class=\"paragraph\">",
       "<p>Git<code>Hub</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<literal>Hub</literal></simpara>"
     ]
   },
   {
@@ -1061,6 +1277,9 @@
       "<div class=\"paragraph\">",
       "<p>Git<code>Hub</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<literal>Hub</literal></simpara>"
     ]
   },
   {
@@ -1084,6 +1303,12 @@
       "u",
       "b</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<literal>",
+      "H",
+      "u",
+      "b</literal></simpara>"
     ]
   },
   {
@@ -1104,6 +1329,12 @@
       "u",
       "b</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<literal>",
+      "H",
+      "u",
+      "b</literal></simpara>"
     ]
   },
   {
@@ -1124,6 +1355,12 @@
       "u",
       "b</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<literal>",
+      "H",
+      "u",
+      "b</literal></simpara>"
     ]
   },
   {
@@ -1144,6 +1381,12 @@
       "t",
       "</strong>Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">G",
+      "i",
+      "t",
+      "</emphasis>Hub</simpara>"
     ]
   },
   {
@@ -1158,6 +1401,9 @@
       "<div class=\"paragraph\">",
       "<p>\\'a few emphasized words'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\\'a few emphasized words'</simpara>"
     ]
   },
   {
@@ -1175,6 +1421,9 @@
       "<div class=\"paragraph\">",
       "<p><em>Here's Johnny!</em></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis>Here's Johnny!</emphasis></simpara>"
     ]
   },
   {
@@ -1189,6 +1438,9 @@
       "<div class=\"paragraph\">",
       "<p>'Here's Johnny!'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>'Here's Johnny!'</simpara>"
     ]
   },
   {
@@ -1206,6 +1458,9 @@
       "<div class=\"paragraph\">",
       "<p>`a few quoted words'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>`a few quoted words'</simpara>"
     ]
   },
   {
@@ -1220,6 +1475,9 @@
       "<div class=\"paragraph\">",
       "<p>'`a few quoted words&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>'`a few quoted words&#8217;</simpara>"
     ]
   },
   {
@@ -1234,6 +1492,9 @@
       "<div class=\"paragraph\">",
       "<p>H<sub>2</sub>O</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>H<subscript>2</subscript>O</simpara>"
     ]
   },
   {
@@ -1248,6 +1509,9 @@
       "<div class=\"paragraph\">",
       "<p>[x-]+leave it alone+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[x-]+leave it alone+</simpara>"
     ]
   },
   {
@@ -1262,20 +1526,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>*Git</strong>*Hub</p>",
       "</div>"
-    ]
-  },
-  {
-    "name": "Quotes.quoted_text_with_id_and_role_shorthand",
-    "options": {
-      "standalone": false
-    },
-    "source": [
-      "[#bond.white.red-background]#007#"
     ],
-    "main": [
-      "<div class=\"paragraph\">",
-      "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
-      "</div>"
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">*Git</emphasis>*Hub</simpara>"
     ]
   },
   {
@@ -1294,6 +1547,11 @@
       "-",
       "1)^</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>x^(n",
+      "-",
+      "1)^</simpara>"
     ]
   },
   {
@@ -1308,6 +1566,12 @@
       "<div class=\"paragraph\">",
       "<p>111 <mark>mark a</mark> 222 &#8220;quote a&#8221; 333 <mark>mark b</mark> 444</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>111 <emphasis role=\"marked\">mark a</emphasis> 222 <quote role=\"double\">quote a</quote> 333 <emphasis role=\"marked\">mark b</emphasis> 444</simpara>"
+    ],
+    "docbook-release": [
+      "<simpara>111 <emphasis role=\"marked\">mark a</emphasis> 222 <quote>quote a</quote> 333 <emphasis role=\"marked\">mark b</emphasis> 444</simpara>"
     ]
   },
   {
@@ -1322,6 +1586,9 @@
       "<div class=\"paragraph\">",
       "<p>Git<strong class=\"blue\">Hub</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git<emphasis role=\"strong\"><phrase role=\"blue\">Hub</phrase></emphasis></simpara>"
     ]
   },
   {
@@ -1336,6 +1603,9 @@
       "<div class=\"paragraph\">",
       "<p><em class=\"gray\">Git</em>Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis><phrase role=\"gray\">Git</phrase></emphasis>Hub</simpara>"
     ]
   },
   {
@@ -1352,6 +1622,10 @@
       "<p><strong>a few",
       "strong words</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">a few",
+      "strong words</emphasis></simpara>"
     ]
   },
   {
@@ -1369,6 +1643,9 @@
       "<div class=\"paragraph\">",
       "<p>[input]<code>a few &lt;monospaced&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[input]<literal>a few &lt;monospaced&gt; words</literal></simpara>"
     ]
   },
   {
@@ -1383,6 +1660,9 @@
       "<div class=\"paragraph\">",
       "<p>[input]<code>a few &lt;monospaced&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[input]<literal>a few &lt;monospaced&gt; words</literal></simpara>"
     ]
   },
   {
@@ -1400,6 +1680,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;I told him, <em>Just go for it!</em>&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">I told him, <emphasis>Just go for it!</emphasis></quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>I told him, <emphasis>Just go for it!</emphasis></quote></simpara>"
     ]
   },
   {
@@ -1414,6 +1700,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;I told him, 'Just go for it!'&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">I told him, 'Just go for it!'</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>I told him, 'Just go for it!'</quote></simpara>"
     ]
   },
   {
@@ -1428,6 +1720,9 @@
       "<div class=\"paragraph\">",
       "<p>##--anything goes ##</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>##--anything goes ##</simpara>"
     ]
   },
   {
@@ -1442,6 +1737,9 @@
       "<div class=\"paragraph\">",
       "<p>x^2^ = x * x</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>x^2^ = x * x</simpara>"
     ]
   },
   {
@@ -1456,6 +1754,9 @@
       "<div class=\"paragraph\">",
       "<p>H~2~O</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>H~2~O</simpara>"
     ]
   },
   {
@@ -1472,6 +1773,10 @@
       "<p><mark>a few",
       "words</mark></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"marked\">a few",
+      "words</emphasis></simpara>"
     ]
   },
   {
@@ -1486,6 +1791,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"red\">alert</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"red\">alert</phrase></simpara>"
     ]
   },
   {
@@ -1500,6 +1808,9 @@
       "<div class=\"paragraph\">",
       "<p><strong id=\"idname\">blah</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"idname\"/><emphasis role=\"strong\">blah</emphasis></simpara>"
     ]
   },
   {
@@ -1516,6 +1827,10 @@
       "<p><mark>--anything",
       "goes </mark></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"marked\">--anything",
+      "goes </emphasis></simpara>"
     ]
   },
   {
@@ -1530,6 +1845,9 @@
       "<div class=\"paragraph\">",
       "<p>__GitHub__</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>__GitHub__</simpara>"
     ]
   },
   {
@@ -1544,6 +1862,9 @@
       "<div class=\"paragraph\">",
       "<p>[gray]__Git__Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[gray]__Git__Hub</simpara>"
     ]
   },
   {
@@ -1558,6 +1879,9 @@
       "<div class=\"paragraph\">",
       "<p><mark>a few words</mark></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"marked\">a few words</emphasis></simpara>"
     ]
   },
   {
@@ -1575,6 +1899,9 @@
       "<div class=\"paragraph\">",
       "<p>call +save()+ to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call +save()+ to persist the changes</simpara>"
     ]
   },
   {
@@ -1589,6 +1916,9 @@
       "<div class=\"paragraph\">",
       "<p>call `save()` to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call `save()` to persist the changes</simpara>"
     ]
   },
   {
@@ -1603,6 +1933,9 @@
       "<div class=\"paragraph\">",
       "<p>__Git__Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>__Git__Hub</simpara>"
     ]
   },
   {
@@ -1620,6 +1953,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;a few quoted words&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">a few quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few quoted words</quote></simpara>"
     ]
   },
   {
@@ -1634,6 +1973,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;a few quoted words&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">a few quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few quoted words</quote></simpara>"
     ]
   },
   {
@@ -1648,6 +1993,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"white red-background\">alert</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"white red-background\">alert</phrase></simpara>"
     ]
   },
   {
@@ -1662,6 +2010,9 @@
       "<div class=\"paragraph\">",
       "<p>[x-]<code>just <strong>mono</strong></code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[x-]<literal>just <emphasis role=\"strong\">mono</emphasis></literal></simpara>"
     ]
   },
   {
@@ -1679,6 +2030,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;Here`s Johnny!&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">Here`s Johnny!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Here`s Johnny!</quote></simpara>"
     ]
   },
   {
@@ -1693,6 +2050,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;Here`s Johnny!&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">Here`s Johnny!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Here`s Johnny!</quote></simpara>"
     ]
   },
   {
@@ -1707,6 +2070,9 @@
       "<div class=\"paragraph\">",
       "<p><mark>--anything goes </mark></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"marked\">--anything goes </emphasis></simpara>"
     ]
   },
   {
@@ -1724,6 +2090,9 @@
       "<div class=\"paragraph\">",
       "<p>[input]`a few &lt;monospaced&gt; words`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[input]`a few &lt;monospaced&gt; words`</simpara>"
     ]
   },
   {
@@ -1738,6 +2107,9 @@
       "<div class=\"paragraph\">",
       "<p>[input]`a few &lt;monospaced&gt; words`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[input]`a few &lt;monospaced&gt; words`</simpara>"
     ]
   },
   {
@@ -1752,6 +2124,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>bl*ck</strong>-eye</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">bl*ck</emphasis>-eye</simpara>"
     ]
   },
   {
@@ -1766,6 +2141,9 @@
       "<div class=\"paragraph\">",
       "<p><span id=\"idname\" class=\"rolename\">pass</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"idname\"/><phrase role=\"rolename\">pass</phrase></simpara>"
     ]
   },
   {
@@ -1780,6 +2158,9 @@
       "<div class=\"paragraph\">",
       "<p><span id=\"idname\" class=\"rolename\">pass</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"idname\"/><phrase role=\"rolename\">pass</phrase></simpara>"
     ]
   },
   {
@@ -1794,6 +2175,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"red\">alert</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"red\">alert</phrase></simpara>"
     ]
   },
   {
@@ -1808,6 +2192,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>黑*眼圈</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">黑*眼圈</emphasis></simpara>"
     ]
   },
   {
@@ -1827,6 +2214,14 @@
       "<p>&#8220;a few",
       "quoted words&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">a few",
+      "quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few",
+      "quoted words</quote></simpara>"
     ]
   },
   {
@@ -1843,6 +2238,14 @@
       "<p>&#8220;a few",
       "quoted words&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">a few",
+      "quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few",
+      "quoted words</quote></simpara>"
     ]
   },
   {
@@ -1857,6 +2260,9 @@
       "<div class=\"paragraph\">",
       "<p>#a few words#</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>#a few words#</simpara>"
     ]
   },
   {
@@ -1871,6 +2277,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>Git</strong>Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">Git</emphasis>Hub</simpara>"
     ]
   },
   {
@@ -1885,6 +2294,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>bl*ck</strong>-eye</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">bl*ck</emphasis>-eye</simpara>"
     ]
   },
   {
@@ -1899,6 +2311,9 @@
       "<div class=\"paragraph\">",
       "<p>anonymous</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>anonymous</simpara>"
     ]
   },
   {
@@ -1916,6 +2331,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;`a few quoted words&#8217;'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">`a few quoted words</quote>'</simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>`a few quoted words</quote>'</simpara>"
     ]
   },
   {
@@ -1933,6 +2354,9 @@
       "<div class=\"paragraph\">",
       "<p>``a few quoted words''</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>``a few quoted words''</simpara>"
     ]
   },
   {
@@ -1947,6 +2371,9 @@
       "<div class=\"paragraph\">",
       "<p>\"`a few quoted words`\"</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\"`a few quoted words`\"</simpara>"
     ]
   },
   {
@@ -1961,6 +2388,9 @@
       "<div class=\"paragraph\">",
       "<p>\\\"`a few quoted words`\"</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\\\"`a few quoted words`\"</simpara>"
     ]
   },
   {
@@ -1975,6 +2405,9 @@
       "<div class=\"paragraph\">",
       "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"bond\"/><phrase role=\"white red-background\">007</phrase></simpara>"
     ]
   },
   {
@@ -1989,6 +2422,9 @@
       "<div class=\"paragraph\">",
       "<p>Git[blue]<strong>*Hub</strong>*</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git[blue]<emphasis role=\"strong\">*Hub</emphasis>*</simpara>"
     ]
   },
   {
@@ -2009,6 +2445,10 @@
       "<p><code>a few",
       "&lt;{monospaced}&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal>a few",
+      "&lt;{monospaced}&gt; words</literal></simpara>"
     ]
   },
   {
@@ -2028,6 +2468,10 @@
       "<p><code>a few",
       "&lt;monospaced&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal>a few",
+      "&lt;monospaced&gt; words</literal></simpara>"
     ]
   },
   {
@@ -2048,6 +2492,12 @@
       "t",
       "</em>Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis>G",
+      "i",
+      "t",
+      "</emphasis>Hub</simpara>"
     ]
   },
   {
@@ -2062,6 +2512,9 @@
       "<div class=\"paragraph\">",
       "<p><em>a few emphasized words</em></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis>a few emphasized words</emphasis></simpara>"
     ]
   },
   {
@@ -2079,6 +2532,9 @@
       "<div class=\"paragraph\">",
       "<p>call [method]+save()+ to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call [method]+save()+ to persist the changes</simpara>"
     ]
   },
   {
@@ -2093,6 +2549,9 @@
       "<div class=\"paragraph\">",
       "<p>call [method]`save()` to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call [method]`save()` to persist the changes</simpara>"
     ]
   },
   {
@@ -2107,6 +2566,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://www.abc.com/~def\">DEF</a> and <a href=\"http://www.abc.com/~ghi\">GHI</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://www.abc.com/~def\">DEF</link> and <link xl:href=\"http://www.abc.com/~ghi\">GHI</link></simpara>"
     ]
   },
   {
@@ -2124,6 +2586,9 @@
       "<div class=\"paragraph\">",
       "<p>\\[input]`a few &lt;monospaced&gt; words`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\\[input]`a few &lt;monospaced&gt; words`</simpara>"
     ]
   },
   {
@@ -2138,6 +2603,9 @@
       "<div class=\"paragraph\">",
       "<p>\\[input]`a few &lt;monospaced&gt; words`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\\[input]`a few &lt;monospaced&gt; words`</simpara>"
     ]
   },
   {
@@ -2152,6 +2620,9 @@
       "<div class=\"paragraph\">",
       "<p>Night <sup>A poem by Jane Kondo</sup>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Night <superscript>A poem by Jane Kondo</superscript>.</simpara>"
     ]
   },
   {
@@ -2166,6 +2637,9 @@
       "<div class=\"paragraph\">",
       "<p><em>Git</em>Hub</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis>Git</emphasis>Hub</simpara>"
     ]
   },
   {
@@ -2180,6 +2654,9 @@
       "<div class=\"paragraph\">",
       "<p><span id=\"bond\" class=\"white red-background\">007</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"bond\"/><phrase role=\"white red-background\">007</phrase></simpara>"
     ]
   },
   {
@@ -2194,6 +2671,9 @@
       "<div class=\"paragraph\">",
       "<p>[x-]`leave it alone`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[x-]`leave it alone`</simpara>"
     ]
   },
   {
@@ -2210,6 +2690,9 @@
     ],
     "main": [
       "<span class=\"red\">phrase</span>"
+    ],
+    "docbook": [
+      "<phrase role=\"red\">phrase</phrase>"
     ]
   },
   {
@@ -2229,6 +2712,12 @@
     ],
     "release": [
       "nums = <span class=\"1\">4</span>]"
+    ],
+    "docbook": [
+      "nums = [1, 2, 3, <phrase role=\"blue\">4</phrase>]"
+    ],
+    "docbook-release": [
+      "nums = <phrase role=\"1\">4</phrase>]"
     ]
   },
   {
@@ -2243,6 +2732,9 @@
       "<div class=\"paragraph\">",
       "<p>a ^^ b</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a ^^ b</simpara>"
     ]
   },
   {
@@ -2260,6 +2752,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;That isn&#8217;t what I did.&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">That isn&#8217;t what I did.</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>That isn&#8217;t what I did.</quote></simpara>"
     ]
   },
   {
@@ -2274,6 +2772,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;That isn&#8217;t what I did.&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">That isn&#8217;t what I did.</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>That isn&#8217;t what I did.</quote></simpara>"
     ]
   },
   {
@@ -2291,6 +2795,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;Here`s Johnny!&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">Here`s Johnny!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Here`s Johnny!</quote></simpara>"
     ]
   },
   {
@@ -2305,6 +2815,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;Here`s Johnny!&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">Here`s Johnny!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Here`s Johnny!</quote></simpara>"
     ]
   },
   {
@@ -2319,6 +2835,9 @@
       "<div class=\"paragraph\">",
       "<p><strong class=\"rolename\">blah</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\"><phrase role=\"rolename\">blah</phrase></emphasis></simpara>"
     ]
   },
   {
@@ -2333,6 +2852,9 @@
       "<div class=\"paragraph\">",
       "<p><strong>a few strong words</strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\">a few strong words</emphasis></simpara>"
     ]
   },
   {
@@ -2350,6 +2872,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;Here&#8217;s Johnny!&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">Here&#8217;s Johnny!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Here&#8217;s Johnny!</quote></simpara>"
     ]
   },
   {
@@ -2364,6 +2892,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;Here&#8217;s Johnny!&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\">Here&#8217;s Johnny!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>Here&#8217;s Johnny!</quote></simpara>"
     ]
   },
   {
@@ -2378,6 +2912,9 @@
       "<div class=\"paragraph\">",
       "<p>*a few strong words*</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>*a few strong words*</simpara>"
     ]
   },
   {
@@ -2392,6 +2929,9 @@
       "<div class=\"paragraph\">",
       "<p>_a few emphasized words_</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>_a few emphasized words_</simpara>"
     ]
   },
   {
@@ -2411,6 +2951,12 @@
       "<div class=\"paragraph\">",
       "<p>key: <span class=\"<strong>before [.redacted\">redacted</span> after</strong> ]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>key: [ <emphasis role=\"strong\">before <phrase role=\"redacted\">redacted</phrase> after</emphasis> ]</simpara>"
+    ],
+    "docbook-release": [
+      "<simpara>key: <phrase role=\"<emphasis role=\"strong\">before [.redacted\">redacted</phrase> after</emphasis> ]</simpara>"
     ]
   },
   {
@@ -2428,6 +2974,9 @@
       "<div class=\"paragraph\">",
       "<p>call [method]<code>save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call [method]<literal>save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -2442,6 +2991,9 @@
       "<div class=\"paragraph\">",
       "<p>call [method]<code>save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call [method]<literal>save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -2461,6 +3013,14 @@
       "<p>&#8216;a few",
       "quoted words&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">a few",
+      "quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few",
+      "quoted words</quote></simpara>"
     ]
   },
   {
@@ -2477,6 +3037,14 @@
       "<p>&#8216;a few",
       "quoted words&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">a few",
+      "quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few",
+      "quoted words</quote></simpara>"
     ]
   },
   {
@@ -2494,6 +3062,9 @@
       "<div class=\"paragraph\">",
       "<p>`a few &lt;monospaced&gt; words`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>`a few &lt;monospaced&gt; words`</simpara>"
     ]
   },
   {
@@ -2508,6 +3079,9 @@
       "<div class=\"paragraph\">",
       "<p>`a few &lt;monospaced&gt; words`</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>`a few &lt;monospaced&gt; words`</simpara>"
     ]
   },
   {
@@ -2522,6 +3096,9 @@
       "<div class=\"paragraph\">",
       "<p>a ~~ b</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a ~~ b</simpara>"
     ]
   },
   {
@@ -2536,6 +3113,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"statement\">a few words</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"statement\">a few words</phrase></simpara>"
     ]
   },
   {
@@ -2550,6 +3130,9 @@
       "<div class=\"paragraph\">",
       "<p>Night <sup>A poem by Jane Kondo</sup>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Night <superscript>A poem by Jane Kondo</superscript>.</simpara>"
     ]
   },
   {
@@ -2567,6 +3150,9 @@
       "<div class=\"paragraph\">",
       "<p>call \\[method]+save()+ to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call \\[method]+save()+ to persist the changes</simpara>"
     ]
   },
   {
@@ -2581,6 +3167,9 @@
       "<div class=\"paragraph\">",
       "<p>call \\[method]`save()` to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call \\[method]`save()` to persist the changes</simpara>"
     ]
   },
   {
@@ -2595,6 +3184,9 @@
       "<div class=\"paragraph\">",
       "<p><code class=\"foox-\">leave it alone</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal role=\"foox-\">leave it alone</literal></simpara>"
     ]
   },
   {
@@ -2612,6 +3204,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;a few quoted words&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">a few quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few quoted words</quote></simpara>"
     ]
   },
   {
@@ -2626,6 +3224,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8216;a few quoted words&#8217;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"single\">a few quoted words</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote>a few quoted words</quote></simpara>"
     ]
   },
   {
@@ -2640,6 +3244,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://localhost\" target=\"_blank\" rel=\"noopener\">Text</a> on the 21<sup>st</sup> and 22<sup>nd</sup></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://localhost\">Text</link> on the 21<superscript>st</superscript> and 22<superscript>nd</superscript></simpara>"
     ]
   },
   {
@@ -2658,6 +3265,9 @@
       "<div class=\"paragraph\">",
       "<p><code class=\"input\">a few &lt;{monospaced}&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal role=\"input\">a few &lt;{monospaced}&gt; words</literal></simpara>"
     ]
   },
   {
@@ -2675,6 +3285,9 @@
       "<div class=\"paragraph\">",
       "<p><code class=\"input\">a few &lt;monospaced&gt; words</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal role=\"input\">a few &lt;monospaced&gt; words</literal></simpara>"
     ]
   },
   {
@@ -2693,6 +3306,11 @@
       "on",
       "GitHub~</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>project~ view",
+      "on",
+      "GitHub~</simpara>"
     ]
   },
   {
@@ -2710,6 +3328,9 @@
       "<div class=\"paragraph\">",
       "<p>call <code>save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call <literal>save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -2724,6 +3345,9 @@
       "<div class=\"paragraph\">",
       "<p>call <code>save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call <literal>save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -2738,6 +3362,9 @@
       "<div class=\"paragraph\">",
       "<p>call <code>save()</code> to persist the changes</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>call <literal>save()</literal> to persist the changes</simpara>"
     ]
   },
   {
@@ -2752,6 +3379,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;`E=mc<sup>2</sup>` is the solution!&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\"><literal>E=mc<superscript>2</superscript></literal> is the solution!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote><literal>E=mc<superscript>2</superscript></literal> is the solution!</quote></simpara>"
     ]
   },
   {
@@ -2766,6 +3399,12 @@
       "<div class=\"paragraph\">",
       "<p>&#8220;<code>E=mc<sup>2</sup></code> is the solution!&#8221;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><quote role=\"double\"><literal>E=mc<superscript>2</superscript></literal> is the solution!</quote></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><quote><literal>E=mc<superscript>2</superscript></literal> is the solution!</quote></simpara>"
     ]
   },
   {
@@ -2783,6 +3422,9 @@
       "<div class=\"paragraph\">",
       "<p>Git+<code>Hub</code>+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git+<literal>Hub</literal>+</simpara>"
     ]
   },
   {
@@ -2800,6 +3442,9 @@
       "<div class=\"paragraph\">",
       "<p>Git++Hub++</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git++Hub++</simpara>"
     ]
   },
   {
@@ -2814,6 +3459,9 @@
       "<div class=\"paragraph\">",
       "<p>Git``Hub``</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Git``Hub``</simpara>"
     ]
   },
   {
@@ -2831,6 +3479,9 @@
       "<div class=\"paragraph\">",
       "<p>First line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>First line</simpara>"
     ]
   },
   {
@@ -2850,6 +3501,10 @@
       "<p>First line<br>",
       "Second line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>First line<?asciidoc-br?>",
+      "Second line</simpara>"
     ]
   },
   {
@@ -2869,6 +3524,10 @@
       "<p>First line<br>",
       "Second line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>First line<?asciidoc-br?>",
+      "Second line</simpara>"
     ]
   },
   {
@@ -2885,6 +3544,10 @@
       "<p>First line<br>",
       "Second line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>First line<?asciidoc-br?>",
+      "Second line</simpara>"
     ]
   },
   {
@@ -2899,6 +3562,9 @@
       "<div class=\"paragraph\">",
       "<p><code class=\"baz\">foo--bar</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal role=\"baz\">foo--bar</literal></simpara>"
     ]
   },
   {
@@ -2913,6 +3579,9 @@
       "<div class=\"paragraph\">",
       "<p>[x-]<code><strong>foo</strong> bar baz</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[x-]<literal><emphasis role=\"strong\">foo</emphasis> bar baz</literal></simpara>"
     ]
   },
   {
@@ -2929,6 +3598,9 @@
     ],
     "main": [
       "<code></code>"
+    ],
+    "docbook": [
+      "<literal></literal>"
     ]
   },
   {
@@ -2947,6 +3619,11 @@
       "{code}",
       "&lt;/code&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;code&gt;",
+      "{code}",
+      "&lt;/code&gt;</simpara>"
     ]
   },
   {
@@ -2963,6 +3640,9 @@
     ],
     "main": [
       "Print the version using <span class=\"var\">{asciidoctor-version}</span>."
+    ],
+    "docbook": [
+      "Print the version using <phrase role=\"var\">{asciidoctor-version}</phrase>."
     ]
   },
   {
@@ -2979,6 +3659,9 @@
     ],
     "main": [
       "first passthrough followed by <a href=\"http://example.com/__u_no_format_me__\" class=\"bare\">http://example.com/__u_no_format_me__</a> with passthrough"
+    ],
+    "docbook": [
+      "first passthrough followed by <link xl:href=\"http://example.com/__u_no_format_me__\">http://example.com/__u_no_format_me__</link> with passthrough"
     ]
   },
   {
@@ -2993,6 +3676,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"'role'\">+This</span>+</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"'role'\">+This</phrase>+</simpara>"
     ]
   },
   {
@@ -3007,6 +3693,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"'role'\">+</span>++This++</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><phrase role=\"'role'\">+</phrase>++This++</simpara>"
     ]
   },
   {
@@ -3021,6 +3710,9 @@
       "<div class=\"paragraph\">",
       "<p>use the <code>pass:c[]</code> macro</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>use the <literal>pass:c[]</literal> macro</simpara>"
     ]
   },
   {
@@ -3037,6 +3729,9 @@
     ],
     "main": [
       "Sometimes you feel <code>mono</code>. Sometimes you don't."
+    ],
+    "docbook": [
+      "Sometimes you feel <literal>mono</literal>. Sometimes you don't."
     ]
   },
   {
@@ -3051,6 +3746,9 @@
       "<div class=\"paragraph\">",
       "<p>pass:,[foobar]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>pass:,[foobar]</simpara>"
     ]
   },
   {
@@ -3065,6 +3763,9 @@
       "<div class=\"paragraph\">",
       "<p>pass:42[foobar]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>pass:42[foobar]</simpara>"
     ]
   },
   {
@@ -3079,6 +3780,9 @@
       "<div class=\"paragraph\">",
       "<p>pass:a,[foobar]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>pass:a,[foobar]</simpara>"
     ]
   },
   {
@@ -3095,6 +3799,9 @@
     ],
     "main": [
       "<code>pass:[]</code>"
+    ],
+    "docbook": [
+      "<literal>pass:[]</literal>"
     ]
   },
   {
@@ -3109,6 +3816,9 @@
       "<div class=\"paragraph\">",
       "<p>[x-]<code>foo bar baz</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[x-]<literal>foo bar baz</literal></simpara>"
     ]
   },
   {
@@ -3123,6 +3833,9 @@
       "<div class=\"paragraph\">",
       "<p>use the <code class=\"syntax\">pass:c[]</code> macro</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>use the <literal role=\"syntax\">pass:c[]</literal> macro</simpara>"
     ]
   },
   {
@@ -3137,6 +3850,9 @@
       "<div class=\"paragraph\">",
       "<p>a <code>foo +bar+ baz</code> kind of thing</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a <literal>foo +bar+ baz</literal> kind of thing</simpara>"
     ]
   },
   {
@@ -3155,6 +3871,11 @@
       "{code}",
       "&lt;/code&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;code&gt;",
+      "{code}",
+      "&lt;/code&gt;</simpara>"
     ]
   },
   {
@@ -3169,6 +3890,9 @@
       "<div class=\"paragraph\">",
       "<p><code>inline code</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><code>inline code</code></simpara>"
     ]
   },
   {
@@ -3183,6 +3907,9 @@
       "<div class=\"paragraph\">",
       "<p></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara></simpara>"
     ]
   },
   {
@@ -3197,6 +3924,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;{backend}&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;{backend}&gt;</simpara>"
     ]
   },
   {
@@ -3211,6 +3941,9 @@
       "<div class=\"paragraph\">",
       "<p><code class=\"role\">foo bar baz</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><literal role=\"role\">foo bar baz</literal></simpara>"
     ]
   },
   {
@@ -3227,6 +3960,9 @@
     ],
     "main": [
       ". ."
+    ],
+    "docbook": [
+      ". ."
     ]
   },
   {
@@ -3241,6 +3977,9 @@
       "<div class=\"paragraph\">",
       "<p>a <code>foo bar baz</code> kind of thing</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a <literal>foo bar baz</literal> kind of thing</simpara>"
     ]
   },
   {
@@ -3255,6 +3994,9 @@
       "<div class=\"paragraph\">",
       "<p>\\x-]<code><strong>foo</strong> bar baz</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\\x-]<literal><emphasis role=\"strong\">foo</emphasis> bar baz</literal></simpara>"
     ]
   },
   {
@@ -3272,6 +4014,9 @@
       "<div class=\"paragraph\">",
       "<p>use <code>+Dan+</code> to show an attribute reference</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>use <literal>+Dan+</literal> to show an attribute reference</simpara>"
     ]
   },
   {
@@ -3288,6 +4033,10 @@
       "<p>&lt;code&gt;['more",
       "code']&lt;/code&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;code&gt;['more",
+      "code']&lt;/code&gt;</simpara>"
     ]
   },
   {
@@ -3302,6 +4051,9 @@
       "<div class=\"paragraph\">",
       "<p>some 0 to study</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>some 0 to study</simpara>"
     ]
   },
   {
@@ -3316,6 +4068,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;code&gt;['code']&lt;/code&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;code&gt;['code']&lt;/code&gt;</simpara>"
     ]
   },
   {
@@ -3336,6 +4091,9 @@
     ],
     "main-log": [
       "WARNING: invalid substitution type for passthrough macro: bogus"
+    ],
+    "docbook": [
+      "<simpara>++</simpara>"
     ]
   },
   {
@@ -3350,6 +4108,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;code&gt;{code}&lt;/code&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;code&gt;{code}&lt;/code&gt;</simpara>"
     ]
   },
   {
@@ -3364,6 +4125,9 @@
       "<div class=\"paragraph\">",
       "<p>=[attrs]++text++</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>=[attrs]++text++</simpara>"
     ]
   },
   {
@@ -3378,6 +4142,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;code&gt;{code}&lt;/code&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;code&gt;{code}&lt;/code&gt;</simpara>"
     ]
   },
   {
@@ -3392,6 +4159,9 @@
       "<div class=\"paragraph\">",
       "<p>you need to replace <code>int a = n++;</code> with <code>int a = ++n;</code>!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>you need to replace <literal>int a = n++;</literal> with <literal>int a = ++n;</literal>!</simpara>"
     ]
   },
   {
@@ -3408,6 +4178,10 @@
       "<p><code>inline",
       "code</code></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><code>inline",
+      "code</code></simpara>"
     ]
   },
   {
@@ -3422,6 +4196,9 @@
       "<div class=\"paragraph\">",
       "<p><strong><html5></strong></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><emphasis role=\"strong\"><docbook5></emphasis></simpara>"
     ]
   },
   {
@@ -3436,6 +4213,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;{backend}&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;{backend}&gt;</simpara>"
     ]
   },
   {
@@ -3450,6 +4230,9 @@
       "<div class=\"paragraph\">",
       "<p>[(] &lt;'basic form'&gt; &lt;'logical operator'&gt; &lt;'basic form'&gt; [)]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[(] &lt;'basic form'&gt; &lt;'logical operator'&gt; &lt;'basic form'&gt; [)]</simpara>"
     ]
   },
   {
@@ -3464,6 +4247,9 @@
       "<div class=\"paragraph\">",
       "<p>[(] &lt;'basic form'&gt; &lt;'logical operator'&gt; &lt;'basic form'&gt; [)]</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[(] &lt;'basic form'&gt; &lt;'logical operator'&gt; &lt;'basic form'&gt; [)]</simpara>"
     ]
   },
   {
@@ -3478,6 +4264,9 @@
       "<div class=\"paragraph\">",
       "<p>some 0 to study in the 1 programming language</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>some 0 to study in the 1 programming language</simpara>"
     ]
   },
   {
@@ -3495,6 +4284,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">&#8942;</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">More Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Extensions</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>&#8942;</guimenu> <guisubmenu>More Tools</guisubmenu> <guimenuitem>Extensions</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3512,6 +4304,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save As&#8230;</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>File</guimenu> <guimenuitem>Save As&#8230;</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3533,6 +4328,31 @@
       "on",
       "Save</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>Preferences</guimenu> <guimenuitem>Compile",
+      "on",
+      "Save</guimenuitem></menuchoice></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_in_submenu_for_docbook_backend",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "experimental": ""
+      }
+    },
+    "source": [
+      "menu:Tools[Project &gt; Build]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>Tools</guimenu> <guisubmenu>Project</guisubmenu> <guimenuitem>Build</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3550,6 +4370,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">&#8942;</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">More Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Extensions</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>&#8942;</guimenu> <guisubmenu>More Tools</guisubmenu> <guimenuitem>Extensions</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3567,6 +4390,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save As&#8230;</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>File</guimenu> <guimenuitem>Save As&#8230;</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3584,6 +4410,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">视图</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">放大</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">重置</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>视图</guimenu> <guisubmenu>放大</guisubmenu> <guimenuitem>重置</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3602,6 +4431,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<i class=\"fa fa-angle-right caret\"></i> <b class=\"submenu\">More Tools</b>&#160;<i class=\"fa fa-angle-right caret\"></i> <b class=\"menuitem\">Extensions</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>Tools</guimenu> <guisubmenu>More Tools</guisubmenu> <guimenuitem>Extensions</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3619,6 +4451,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">视图</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">放大</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">重置</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>视图</guimenu> <guisubmenu>放大</guisubmenu> <guimenuitem>重置</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3636,6 +4471,9 @@
       "<div class=\"paragraph\">",
       "<p>menu:foo [bar] <span class=\"menuseq\"><b class=\"menu\">File</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Save</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>menu:foo [bar] <menuchoice><guimenu>File</guimenu> <guimenuitem>Save</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3653,6 +4491,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>Tools</guimenu> <guisubmenu>Project</guisubmenu> <guimenuitem>Build</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3670,6 +4511,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;span class=\"xmltag\"&gt;&lt;node&gt;&lt;/span&gt;&lt;span class=\"classname\"&gt;r&lt;/span&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;span class=\"xmltag\"&gt;&lt;node&gt;&lt;/span&gt;&lt;span class=\"classname\"&gt;r&lt;/span&gt;</simpara>"
     ]
   },
   {
@@ -3687,6 +4531,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">Preferences</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Compile [on] Save</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>Preferences</guimenu> <guimenuitem>Compile [on] Save</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3704,6 +4551,9 @@
       "<div class=\"paragraph\">",
       "<p><b class=\"menuref\">File</b> and <b class=\"menuref\">Edit</b></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><guimenu>File</guimenu> and <guimenu>Edit</guimenu></simpara>"
     ]
   },
   {
@@ -3721,23 +4571,9 @@
       "<div class=\"paragraph\">",
       "<p><b class=\"menuref\">File</b></p>",
       "</div>"
-    ]
-  },
-  {
-    "name": "Macros.MenuMacro.should_process_menu_with_menu_item_in_submenu_using_macro_syntax",
-    "options": {
-      "standalone": false,
-      "attributes": {
-        "experimental": ""
-      }
-    },
-    "source": [
-      "menu:Tools[Project &gt; Build]"
     ],
-    "main": [
-      "<div class=\"paragraph\">",
-      "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
-      "</div>"
+    "docbook": [
+      "<simpara><guimenu>File</guimenu></simpara>"
     ]
   },
   {
@@ -3755,6 +4591,9 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"menuseq\"><b class=\"menu\">Tools</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"submenu\">Project</b>&#160;<b class=\"caret\">&#8250;</b> <b class=\"menuitem\">Build</b></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><menuchoice><guimenu>Tools</guimenu> <guisubmenu>Project</guisubmenu> <guimenuitem>Build</guimenuitem></menuchoice></simpara>"
     ]
   },
   {
@@ -3769,6 +4608,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt; &quot; &there4; &#34; &#x22; &gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt; &quot; &there4; &#34; &#x22; &gt;</simpara>"
     ]
   },
   {
@@ -3783,6 +4625,9 @@
       "<div class=\"paragraph\">",
       "<p>&#8592; &#8594; &#8656; &#8658; &lt;- -&gt; &lt;= =&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&#8592; &#8594; &#8656; &#8658; &lt;- -&gt; &lt;= =&gt;</simpara>"
     ]
   },
   {
@@ -3797,6 +4642,9 @@
       "<div class=\"paragraph\">",
       "<p>John&#8217;s Hideout is the Whites&#8217; place&#8230;&#8203; foo'bar</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>John&#8217;s Hideout is the Whites&#8217; place&#8230;&#8203; foo'bar</simpara>"
     ]
   },
   {
@@ -3811,6 +4659,9 @@
       "<div class=\"paragraph\">",
       "<p>&#8217;Twas the night</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&#8217;Twas the night</simpara>"
     ]
   },
   {
@@ -3825,6 +4676,9 @@
       "<div class=\"paragraph\">",
       "<p>a &#8217;57 Chevy!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a &#8217;57 Chevy!</simpara>"
     ]
   },
   {
@@ -3839,6 +4693,9 @@
       "<div class=\"paragraph\">",
       "<p>the whites&#8217; place</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the whites&#8217; place</simpara>"
     ]
   },
   {
@@ -3853,6 +4710,9 @@
       "<div class=\"paragraph\">",
       "<p>the whites&#8217;.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the whites&#8217;.</simpara>"
     ]
   },
   {
@@ -3867,6 +4727,9 @@
       "<div class=\"paragraph\">",
       "<p>the whites&#8217;--where the wild things are</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the whites&#8217;--where the wild things are</simpara>"
     ]
   },
   {
@@ -3883,6 +4746,10 @@
       "<p>the whites&#8217;",
       "have</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the whites&#8217;",
+      "have</simpara>"
     ]
   },
   {
@@ -3897,6 +4764,9 @@
       "<div class=\"paragraph\">",
       "<p>It&#8217;s Mary&#8217;s little lamb.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>It&#8217;s Mary&#8217;s little lamb.</simpara>"
     ]
   },
   {
@@ -3911,6 +4781,9 @@
       "<div class=\"paragraph\">",
       "<p>consecutive single quotes '' are not modified</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>consecutive single quotes '' are not modified</simpara>"
     ]
   },
   {
@@ -3925,6 +4798,9 @@
       "<div class=\"paragraph\">",
       "<p>he is 6' tall</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>he is 6' tall</simpara>"
     ]
   },
   {
@@ -3939,6 +4815,9 @@
       "<div class=\"paragraph\">",
       "<p>`'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>`'</simpara>"
     ]
   },
   {
@@ -3954,6 +4833,9 @@
       "&amp; &#169; &#10004; &#128512; &#x2022; &#x1f600;"
     ],
     "main": [
+      "&amp; &#169; &#10004; &#128512; &#x2022; &#x1f600;"
+    ],
+    "docbook": [
       "&amp; &#169; &#10004; &#128512; &#x2022; &#x1f600;"
     ]
   },
@@ -3971,6 +4853,9 @@
     ],
     "main": [
       "&amp; &amp;a; &gt;"
+    ],
+    "docbook": [
+      "&amp; &amp;a; &gt;"
     ]
   },
   {
@@ -3985,6 +4870,9 @@
       "<div class=\"paragraph\">",
       "<p>富&#8212;&#8203;巴</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>富&#8212;&#8203;巴</simpara>"
     ]
   },
   {
@@ -4009,6 +4897,13 @@
       "foo&#8201;&#8212;&#8201;stuff in between",
       "foo&#8201;&#8212;&#8201;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&#8201;&#8212;&#8201;foo foo&#8212;&#8203;bar foo--bar foo&#8201;&#8212;&#8201;bar foo -- bar",
+      "stuff in between&#8201;&#8212;&#8201;foo",
+      "stuff in between",
+      "foo&#8201;&#8212;&#8201;stuff in between",
+      "foo&#8201;&#8212;&#8201;</simpara>"
     ]
   },
   {
@@ -4023,6 +4918,9 @@
       "<div class=\"paragraph\">",
       "<p>&#169; &#174; &#8482; (C) (R) (TM)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&#169; &#174; &#8482; (C) (R) (TM)</simpara>"
     ]
   },
   {
@@ -4040,6 +4938,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><img src=\"./images/icons/github.png\" alt=\"github\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>github</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4054,6 +4960,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</link></simpara>"
     ]
   },
   {
@@ -4068,6 +4977,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:author+website@4fs.no\">author+website@4fs.no</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:author+website@4fs.no\">author+website@4fs.no</link></simpara>"
     ]
   },
   {
@@ -4082,6 +4994,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:john@domain.uk.co\">john@domain.uk.co</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:john@domain.uk.co\">john@domain.uk.co</link></simpara>"
     ]
   },
   {
@@ -4096,6 +5011,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:name@somewhere.else.com\">name@somewhere.else.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:name@somewhere.else.com\">name@somewhere.else.com</link></simpara>"
     ]
   },
   {
@@ -4110,6 +5028,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:joe_bloggs@mail_server.com\">joe_bloggs@mail_server.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:joe_bloggs@mail_server.com\">joe_bloggs@mail_server.com</link></simpara>"
     ]
   },
   {
@@ -4124,6 +5045,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:joe-bloggs@mail-server.com\">joe-bloggs@mail-server.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:joe-bloggs@mail-server.com\">joe-bloggs@mail-server.com</link></simpara>"
     ]
   },
   {
@@ -4138,6 +5062,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:joe.bloggs@mail.server.com\">joe.bloggs@mail.server.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:joe.bloggs@mail.server.com\">joe.bloggs@mail.server.com</link></simpara>"
     ]
   },
   {
@@ -4152,6 +5079,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:FOO@BAR.COM\">FOO@BAR.COM</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:FOO@BAR.COM\">FOO@BAR.COM</link></simpara>"
     ]
   },
   {
@@ -4166,6 +5096,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:docs@writing.ninja\">docs@writing.ninja</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:docs@writing.ninja\">docs@writing.ninja</link></simpara>"
     ]
   },
   {
@@ -4182,6 +5115,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary><emphasis role=\"strong\">Tigers</emphasis></primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4198,6 +5137,36 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary><emphasis role=strong>Tigers</emphasis></primary>",
+      "</indexterm></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_parse_visible_shorthand_index_term_with_see_and_seealso",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "((Flash >> HTML 5)) has been supplanted by ((HTML 5 &> CSS 3 &> SVG))."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Flash has been supplanted by HTML 5.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><indexterm>",
+      "<primary>Flash</primary>",
+      "<see>HTML 5</see>",
+      "</indexterm>Flash has been supplanted by <indexterm>",
+      "<primary>HTML 5</primary>",
+      "<seealso>CSS 3</seealso>",
+      "<seealso>SVG</seealso>",
+      "</indexterm>HTML 5.</simpara>"
     ]
   },
   {
@@ -4280,6 +5249,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>You can download patches from the production page.<footnote><simpara>Only available with an <emphasis>active</emphasis> subscription.</simpara></footnote></simpara>",
+      "</article>"
     ]
   },
   {
@@ -4294,6 +5275,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -4339,6 +5328,16 @@
       "<a href=\"#_footnoteref_2\">2</a>. third footnote",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_1\">",
+      "<title>Section 1</title>",
+      "<simpara>para.<footnote><simpara>first footnote</simpara></footnote></simpara>",
+      "</section>",
+      "<section xml:id=\"_section_2second_footnote\">",
+      "<title>Section 2<footnote><simpara>second footnote</simpara></footnote></title>",
+      "<simpara>para.<footnote><simpara>third footnote</simpara></footnote></simpara>",
+      "</section>"
     ]
   },
   {
@@ -4356,6 +5355,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><i class=\"fa fa-github\"></i></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>github</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4370,6 +5377,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\">{google_homepage}</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">{google_homepage}</link></simpara>"
     ]
   },
   {
@@ -4384,6 +5394,47 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com?q=,\">{google_homepage}</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com?q=,\">{google_homepage}</link></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_honor_secondary_and_tertiary_index_terms_when_primary_index_term_is_quoted_and_contains_equals_sign",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Assigning variables.indexterm:[\"name=value\",variable,assignment]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Assigning variables.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>Assigning variables.<indexterm>",
+      "<primary>name=value</primary><secondary>variable</secondary><tertiary>assignment</tertiary>",
+      "</indexterm></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_honor_secondary_and_tertiary_index_terms_when_primary_index_term_is_quoted_and_contains_equals_sign-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Assigning variables.(((name=value,variable,assignment)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Assigning variables.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>Assigning variables.<indexterm>",
+      "<primary>name=value</primary><secondary>variable</secondary><tertiary>assignment</tertiary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4398,6 +5449,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"tiger-with-family_1.png\" alt=\"tiger with family 1\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger-with-family_1.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger with family 1</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4412,6 +5471,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"[Another] Tiger\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>[Another] Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4429,6 +5496,12 @@
       "<p>Tigers are big, scary cats.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Tigers are big, scary cats.",
+      "<indexterm>",
+      "<primary>Tigers</primary><secondary>[Big], scary cats</secondary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4446,6 +5519,60 @@
       "<p>Tigers are big, scary cats.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Tigers are big, scary cats.",
+      "<indexterm>",
+      "<primary>Tigers</primary><secondary>[Big], scary cats</secondary>",
+      "</indexterm></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_use_attrlist_as_primary_term_if_no_primary_term_is_specified",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Flashindexterm:[see-also=HTML 5]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Flash</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>Flash<indexterm>",
+      "<primary>see-also=HTML 5</primary>",
+      "</indexterm></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara>Flash<indexterm>",
+      "<primary>s</primary><secondary>e</secondary><tertiary>e</tertiary>",
+      "</indexterm></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_parse_visible_index_term_macro_with_see_and_seealso",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "indexterm2:[Flash,see=HTML 5] has been supplanted by indexterm2:[HTML 5,see-also=\"CSS 3, SVG\"]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Flash has been supplanted by HTML 5.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><indexterm>",
+      "<primary>Flash</primary>",
+      "<see>HTML 5</see>",
+      "</indexterm>Flash has been supplanted by <indexterm>",
+      "<primary>HTML 5</primary>",
+      "<seealso>CSS 3</seealso>",
+      "<seealso>SVG</seealso>",
+      "</indexterm>HTML 5.</simpara>"
     ]
   },
   {
@@ -4469,6 +5596,9 @@
     ],
     "main-log": [
       "WARNING: found deprecated footnoteref macro: footnoteref:[fn1,Commentary on this sentence.]; use footnote macro with target instead"
+    ],
+    "docbook": [
+      "<simpara>Sentence text.<footnote xml:id=\"fn1\"><simpara>Commentary on this sentence.</simpara></footnote></simpara>"
     ]
   },
   {
@@ -4491,6 +5621,10 @@
       "<a href=\"#_footnoteref_1\">1</a>. <a href=\"https://github.com/jline/jline2\" class=\"bare\">https://github.com/jline/jline2</a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the JLine <footnote><simpara><link xl:href=\"https://github.com/jline/jline2\">https://github.com/jline/jline2</link></simpara></footnote>;",
+      "library.</simpara>"
     ]
   },
   {
@@ -4505,6 +5639,9 @@
       "<div class=\"paragraph\">",
       "<p>Not an inline image macro image::tiger.png[].</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Not an inline image macro image::tiger.png[].</simpara>"
     ]
   },
   {
@@ -4524,6 +5661,22 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"ruby.png\" alt=\"Ruby logo\"></span> is the Ruby logo</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject xml:id=\"ruby-logo\">",
+      "<imageobject>",
+      "<imagedata fileref=\"ruby.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Ruby logo</phrase></textobject>",
+      "</inlinemediaobject> is the Ruby logo</simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"ruby.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Ruby logo</phrase></textobject>",
+      "</inlinemediaobject> is the Ruby logo</simpara>"
     ]
   },
   {
@@ -4541,6 +5694,52 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><i class=\"fa fa-github fa-4x\"></i></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>github</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.an_inline_image_macro_with_text_and_link_to_self_should_be_interpreted_as_a_self_referencing_image_in_docbook",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "imagesdir": "img"
+      }
+    },
+    "source": [
+      "image:tiger.png[Tiger,link=self]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"img/tiger.png\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"self\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a></span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"img/tiger.png\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"img/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><link xl:href=\"self\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"img/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -4555,6 +5754,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" target=\"_blank\" rel=\"noopener\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -4571,6 +5778,14 @@
     ],
     "main": [
       "<span class=\"image\"><img src=\"tiger-roar.png\" alt=\"A tiger&#8217;s &quot;roar&quot; is &lt; a bear&#8217;s &quot;growl&quot;\"></span>"
+    ],
+    "docbook": [
+      "<inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger-roar.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>A tiger&#8217;s \"roar\" is &lt; a bear&#8217;s \"growl\"</phrase></textobject>",
+      "</inlinemediaobject>"
     ]
   },
   {
@@ -4585,6 +5800,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org\">Doc Writer</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org\">Doc Writer</link></simpara>"
     ]
   },
   {
@@ -4599,6 +5817,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"tiger.svg\" alt=\"Tiger\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4613,6 +5839,11 @@
       "<div class=\"paragraph\">",
       "<p>The tiger (Panthera tigris) is the largest cat species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary>tiger</primary>",
+      "</indexterm>tiger (Panthera tigris) is the largest cat species.</simpara>"
     ]
   },
   {
@@ -4627,6 +5858,11 @@
       "<div class=\"paragraph\">",
       "<p>The tiger (Panthera tigris) is the largest cat species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary>tiger</primary>",
+      "</indexterm>tiger (Panthera tigris) is the largest cat species.</simpara>"
     ]
   },
   {
@@ -4660,6 +5896,11 @@
       "<a href=\"#_footnoteref_1\">1</a>. Option only available if you have an active subscription.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>You can download the software from the product page.<footnote xml:id=\"sub\"><simpara>Option only available if you have an active subscription.</simpara></footnote></simpara>",
+      "<simpara>You can also file a support request.<footnoteref linkend=\"sub\"/></simpara>",
+      "<simpara>If all else fails, you can give us a call.<footnoteref linkend=\"sub\"/></simpara>"
     ]
   },
   {
@@ -4674,6 +5915,14 @@
       "<div class=\"paragraph\">",
       "<p>Beware of the <span class=\"image\"><img src=\"big%20cats.png\" alt=\"big cats\"></span> around here.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Beware of the <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"big%20cats.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>big cats</phrase></textobject>",
+      "</inlinemediaobject> around here.</simpara>"
     ]
   },
   {
@@ -4693,6 +5942,10 @@
       "<div class=\"paragraph\">",
       "<p>The footnoteref:[] macro is now deprecated.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The footnote:[] macro can be used for defining and referencing footnotes.</simpara>",
+      "<simpara>The footnoteref:[] macro is now deprecated.</simpara>"
     ]
   },
   {
@@ -4707,6 +5960,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" target=\"name\" rel=\"noopener\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -4721,6 +5982,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\">{google_homepage}</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">{google_homepage}</link></simpara>"
     ]
   },
   {
@@ -4735,6 +5999,11 @@
       "<div class=\"paragraph\">",
       "<p>National Institute of Science and Technology (NIST)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>National Institute of Science and Technology (<indexterm>",
+      "<primary>NIST</primary>",
+      "</indexterm>NIST)</simpara>"
     ]
   },
   {
@@ -4752,6 +6021,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"images/tiger.svg\" alt=\"Tiger\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4769,6 +6046,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><i class=\"fa fa-shield fa-fw fa-rotate-90\"></i></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/shield.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>shield</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4789,6 +6074,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. a ] b",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><footnote><simpara>a ] b</simpara></footnote>.</simpara>"
     ]
   },
   {
@@ -4803,6 +6091,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image right\"><img src=\"http://example.com/images/tiger.png\" alt=\"tiger\"></span> Beware of the tigers!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://example.com/images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger</phrase></textobject>",
+      "</inlinemediaobject> Beware of the tigers!</simpara>"
     ]
   },
   {
@@ -4821,6 +6117,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><object type=\"image/svg+xml\" data=\"images/tiger.svg\"><span class=\"alt\">Tiger</span></object></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4845,6 +6149,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. An example footnote with wrapped text.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text <footnote xml:id=\"ex1\"><simpara>An example footnote with wrapped text.</simpara></footnote>.</simpara>"
     ]
   },
   {
@@ -4859,6 +6166,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:bert&amp;ernie@sesamestreet.com\">bert&amp;ernie@sesamestreet.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:bert&amp;ernie@sesamestreet.com\">bert&amp;ernie@sesamestreet.com</link></simpara>"
     ]
   },
   {
@@ -4881,6 +6191,22 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><a class=\"image\" href=\"self\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"img/tiger.png\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"img/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><link xl:href=\"self\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"img/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -4895,6 +6221,9 @@
       "<div class=\"paragraph\">",
       "<p>The ((tiger)) (Panthera tigris) is the largest ((cat)) species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The ((tiger)) (Panthera tigris) is the largest ((cat)) species.</simpara>"
     ]
   },
   {
@@ -4911,6 +6240,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary><tertiary>Panthera tigris</tertiary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4927,6 +6262,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary><tertiary>Panthera tigris</tertiary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4948,6 +6289,50 @@
       "<a href=\"#_footnoteref_1\">1</a>. An example footnote with wrapped text.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text <footnote><simpara>An example footnote with wrapped text.</simpara></footnote>.</simpara>"
+    ]
+  },
+  {
+    "name": "Macros.visible_shorthand_index_term_macro_should_not_consume_trailing_round_bracket",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "(text with ((index term)))"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>(text with index term)</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>(text with <indexterm>",
+      "<primary>index term</primary>",
+      "</indexterm>index term)</simpara>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_scaled_attribute_should_be_supported_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger,scale=200]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\"></span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\" scale=\"200\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -4964,6 +6349,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Tigers</primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4980,6 +6371,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Tigers</primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -4994,6 +6391,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"/home.html\" class=\"bare\">/home.html</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"/home.html\">/home.html</link></simpara>"
     ]
   },
   {
@@ -5008,6 +6408,13 @@
       "<div class=\"paragraph\">",
       "<p>The tiger (Panthera tigris) is the largest cat species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary>tiger</primary>",
+      "</indexterm>tiger (Panthera tigris) is the largest <indexterm>",
+      "<primary>cat</primary>",
+      "</indexterm>cat species.</simpara>"
     ]
   },
   {
@@ -5022,6 +6429,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><a class=\"image\" href=\"https://github.com\">[github&#93;</a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>github</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5039,6 +6454,14 @@
       "<div class=\"paragraph\">",
       "<p>Beware of the <span class=\"image\"><img src=\"/tiger.png\" alt=\"tiger\"></span>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Beware of the <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger</phrase></textobject>",
+      "</inlinemediaobject>.</simpara>"
     ]
   },
   {
@@ -5053,6 +6476,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"/home.html\">Home</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"/home.html\">Home</link></simpara>"
     ]
   },
   {
@@ -5071,6 +6497,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><object type=\"image/svg+xml\" data=\"images/tiger.svg\"><img src=\"images/tiger.png\" alt=\"Tiger\"></object></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5088,6 +6522,9 @@
     ],
     "main-log": [
       "WARNING: invalid footnote reference: ex1"
+    ],
+    "docbook": [
+      "<simpara>Sentence text.<footnoteref linkend=\"ex1\"/></simpara>"
     ]
   },
   {
@@ -5102,6 +6539,14 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://github.com\"><span class=\"icon\">[github&#93;</span> GitHub</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://github.com\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>github</phrase></textobject>",
+      "</inlinemediaobject> GitHub</link></simpara>"
     ]
   },
   {
@@ -5118,6 +6563,10 @@
       "<p><a href=\"http://google.com\">Google",
       "Homepage</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google",
+      "Homepage</link></simpara>"
     ]
   },
   {
@@ -5132,6 +6581,33 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.visible_shorthand_index_term_macro_should_not_consume_leading_round_bracket",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "(((index term)) for text)"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>(index term for text)</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>(<indexterm>",
+      "<primary>index term</primary>",
+      "</indexterm>index term for text)</simpara>"
     ]
   },
   {
@@ -5154,6 +6630,34 @@
       "<a href=\"#_footnoteref_1\">1</a>. <a href=\"https://github.com/jline/jline2\" class=\"bare\">https://github.com/jline/jline2</a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>the JLine <footnote><simpara><link xl:href=\"https://github.com/jline/jline2\">https://github.com/jline/jline2</link></simpara></footnote>",
+      "library.</simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_parse_concealed_shorthand_index_term_with_see_and_seealso",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Flash(((Flash >> HTML 5))) has been supplanted by HTML 5(((HTML 5 &> CSS 3 &> SVG)))."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Flash has been supplanted by HTML 5.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>Flash<indexterm>",
+      "<primary>Flash</primary>",
+      "<see>HTML 5</see>",
+      "</indexterm> has been supplanted by HTML 5<indexterm>",
+      "<primary>HTML 5</primary>",
+      "<seealso>CSS 3</seealso>",
+      "<seealso>SVG</seealso>",
+      "</indexterm>.</simpara>"
     ]
   },
   {
@@ -5168,6 +6672,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request&amp;body=Please%20accept%20my%20pull%20request\">doc.writer@asciidoc.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request&amp;body=Please%20accept%20my%20pull%20request\">doc.writer@asciidoc.org</link></simpara>"
     ]
   },
   {
@@ -5188,6 +6695,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. about this [text]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>notable text.<footnote xml:id=\"id\"><simpara>about this [text]</simpara></footnote>, <footnoteref linkend=\"id\"/>, <footnoteref linkend=\"id\"/></simpara>"
     ]
   },
   {
@@ -5202,6 +6712,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" class=\"bare\">http://google.com</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">http://google.com</link></simpara>"
     ]
   },
   {
@@ -5219,6 +6732,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\"><i class=\"fa fa-shield fa-fw fa-flip-horizontal\"></i></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/shield.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>shield</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5233,6 +6754,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"tiger\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5247,6 +6776,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -5261,6 +6793,9 @@
       "<div class=\"paragraph\">",
       "<p>http://google.com</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>http://google.com</simpara>"
     ]
   },
   {
@@ -5288,6 +6823,10 @@
       "<a href=\"#_footnoteref_1\">1</a>. about this text",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>notable text.<footnote xml:id=\"id\"><simpara>about this text</simpara></footnote></simpara>",
+      "<simpara>more notable text.<footnoteref linkend=\"id\"/></simpara>"
     ]
   },
   {
@@ -5312,6 +6851,24 @@
       "<p>Great job! <span class=\"image\"><img src=\"images/rainbow.png\" alt=\"rainbow\"></span>",
       "'''</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Great job! <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"stickers/rainbow.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>rainbow</phrase></textobject>",
+      "</inlinemediaobject>",
+      "'''</simpara>"
+    ],
+    "docbook-release": [
+      "<simpara>Great job! <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/rainbow.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>rainbow</phrase></textobject>",
+      "</inlinemediaobject>",
+      "'''</simpara>"
     ]
   },
   {
@@ -5328,6 +6885,10 @@
       "<p>Fear not. There are no image:big",
       "cats.png[] around here.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Fear not. There are no image:big",
+      "cats.png[] around here.</simpara>"
     ]
   },
   {
@@ -5342,6 +6903,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\">[GitHub&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>GitHub</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5357,6 +6926,11 @@
       "<div class=\"paragraph\">",
       "<p>The panthera tigris is the largest cat species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary>panthera tigris</primary>",
+      "</indexterm>panthera tigris is the largest cat species.</simpara>"
     ]
   },
   {
@@ -5372,6 +6946,11 @@
       "<div class=\"paragraph\">",
       "<p>The panthera tigris is the largest cat species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary>panthera tigris</primary>",
+      "</indexterm>panthera tigris is the largest cat species.</simpara>"
     ]
   },
   {
@@ -5392,6 +6971,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. Option only available if you have an active subscription.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>You can download the software from the product page.<footnote xml:id=\"1\"><simpara>Option only available if you have an active subscription.</simpara></footnote></simpara>"
     ]
   },
   {
@@ -5412,6 +6994,47 @@
       "<a href=\"#_footnoteref_1\">1</a>. <a href=\"https://github.com\">GitHub</a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Share your code. <footnote><simpara><link xl:href=\"https://github.com\">GitHub</link></simpara></footnote></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.a_single_line_image_macro_with_text_and_dimensions_should_be_interpreted_as_an_image_with_alt_text_and_dimensions_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger, 200, 100]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\" width=\"200\" height=\"100\"></span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\" contentwidth=\"200\" contentdepth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.subsequent_footnote_macros_with_escaped_URLs_should_be_restored_in_DocBook",
+    "options": {
+      "doctype": "inline",
+      "standalone": false
+    },
+    "source": [
+      "foofootnote:[+http://example.com+]barfootnote:[+http://acme.com+]baz"
+    ],
+    "main": [
+      "foo<sup class=\"footnote\">[<a id=\"_footnoteref_1\" class=\"footnote\" href=\"#_footnotedef_1\" title=\"View footnote.\">1</a>]</sup>bar<sup class=\"footnote\">[<a id=\"_footnoteref_2\" class=\"footnote\" href=\"#_footnotedef_2\" title=\"View footnote.\">2</a>]</sup>baz"
+    ],
+    "docbook": [
+      "foo<footnote><simpara>http://example.com</simpara></footnote>bar<footnote><simpara>http://acme.com</simpara></footnote>baz"
     ]
   },
   {
@@ -5426,6 +7049,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon\">[github&#93;</span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/github.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>github</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5440,6 +7071,9 @@
       "<div class=\"paragraph\">",
       "<p>Fear not. There are no image: big cats.png[] around here.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Fear not. There are no image: big cats.png[] around here.</simpara>"
     ]
   },
   {
@@ -5454,6 +7088,9 @@
       "<div class=\"paragraph\">",
       "<p>Fear not. There are no image:big cats.png [] around here.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Fear not. There are no image:big cats.png [] around here.</simpara>"
     ]
   },
   {
@@ -5477,6 +7114,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: _install"
+    ],
+    "docbook": [
+      "<simpara>text <footnote><simpara><link linkend=\"_install\">install</link></simpara></footnote></simpara>"
     ]
   },
   {
@@ -5491,6 +7131,9 @@
       "<div class=\"paragraph\">",
       "<p>National Institute of Science and Technology (((NIST)))</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>National Institute of Science and Technology (((NIST)))</simpara>"
     ]
   },
   {
@@ -5507,6 +7150,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Tiger (Panthera tigris)</primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -5521,6 +7170,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://foo.com\" class=\"bare\">http://foo.com</a>, <a href=\"http://bar.com\" class=\"bare\">http://bar.com</a>, <a href=\"http://example.org\" class=\"bare\">http://example.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://foo.com\">http://foo.com</link>, <link xl:href=\"http://bar.com\">http://bar.com</link>, <link xl:href=\"http://example.org\">http://example.org</link></simpara>"
     ]
   },
   {
@@ -5535,6 +7187,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;<a href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</a>&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;<link xl:href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</link>&gt;</simpara>"
     ]
   },
   {
@@ -5552,6 +7207,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Panthera tigris</primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -5569,6 +7230,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Panthera tigris</primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -5585,6 +7252,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Tiger [Panthera tigris]</primary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -5599,6 +7272,14 @@
       "<div class=\"paragraph\">",
       "<p>Beware of the <span class=\"image\"><img src=\"http://example.com/images/tiger.png\" alt=\"tiger\"></span>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Beware of the <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://example.com/images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger</phrase></textobject>",
+      "</inlinemediaobject>.</simpara>"
     ]
   },
   {
@@ -5629,6 +7310,11 @@
       "<a href=\"#_footnoteref_3\">3</a>. a ]] b",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><footnote><simpara>]</simpara></footnote>",
+      "<footnote><simpara>a ] b</simpara></footnote>",
+      "<footnote><simpara>a ]] b</simpara></footnote></simpara>"
     ]
   },
   {
@@ -5643,6 +7329,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</link></simpara>"
     ]
   },
   {
@@ -5666,6 +7355,9 @@
       "<a href=\"#_footnoteref_2\">2</a>. Another footnote.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text <footnote><simpara>An example footnote.</simpara></footnote>. Sentence text <footnote><simpara>Another footnote.</simpara></footnote>.</simpara>"
     ]
   },
   {
@@ -5683,6 +7375,14 @@
       "<div class=\"paragraph\">",
       "<p>Beware of the <span class=\"image\"><img src=\"http://example.com/images/tiger.png\" alt=\"tiger\"></span>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Beware of the <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://example.com/images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger</phrase></textobject>",
+      "</inlinemediaobject>.</simpara>"
     ]
   },
   {
@@ -5699,6 +7399,36 @@
       "<p>The panthera tigris is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary>panthera tigris</primary>",
+      "</indexterm>panthera tigris is the largest cat species.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary>",
+      "</indexterm></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_pass_through_role_on_image_macro_to_DocBook_output",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:tiger.png[Tiger,200,role=animal]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image animal\"><img src=\"tiger.png\" alt=\"Tiger\" width=\"200\"></span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject role=\"animal\">",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\" contentwidth=\"200\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5713,20 +7443,31 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org\" id=\"contact\" class=\"icon\">doc.writer@asciidoc.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org\">doc.writer@asciidoc.org</link></simpara>"
     ]
   },
   {
-    "name": "Macros.a_single_line_image_macro_with_text_and_dimensions_should_be_interpreted_as_an_image_with_alt_text_and_dimensions",
+    "name": "Macros.a_single_line_image_macro_with_scaledwidth_attribute_should_be_supported_in_docbook",
     "options": {
       "standalone": false
     },
     "source": [
-      "image:tiger.png[Tiger, 200, 100]"
+      "image:tiger.png[Tiger,scaledwidth=25%]"
     ],
     "main": [
       "<div class=\"paragraph\">",
-      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\" width=\"200\" height=\"100\"></span></p>",
+      "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Tiger\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\" width=\"25%\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5750,6 +7491,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text <footnote xml:id=\"ex1\"><simpara>An example footnote.</simpara></footnote>.</simpara>"
     ]
   },
   {
@@ -5764,6 +7508,9 @@
       "<div class=\"paragraph\">",
       "<p>doc.writer@asciidoc.org</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>doc.writer@asciidoc.org</simpara>"
     ]
   },
   {
@@ -5778,6 +7525,33 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request&amp;body=Please%20accept%20my%20pull%20request\">Doc Writer</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request&amp;body=Please%20accept%20my%20pull%20request\">Doc Writer</link></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.should_parse_concealed_index_term_macro_with_see_and_seealso",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "Flashindexterm:[Flash,see=HTML 5] has been supplanted by HTML 5indexterm:[HTML 5,see-also=\"CSS 3, SVG\"]."
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>Flash has been supplanted by HTML 5.</p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>Flash<indexterm>",
+      "<primary>Flash</primary>",
+      "<see>HTML 5</see>",
+      "</indexterm> has been supplanted by HTML 5<indexterm>",
+      "<primary>HTML 5</primary>",
+      "<seealso>CSS 3</seealso>",
+      "<seealso>SVG</seealso>",
+      "</indexterm>.</simpara>"
     ]
   },
   {
@@ -5795,6 +7569,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><img src=\"tiger.png\" alt=\"Another Awesome Tiger\" width=\"200\" height=\"100\"></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\" contentwidth=\"200\" contentdepth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Another Awesome Tiger</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5812,6 +7594,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"icon red\"><i class=\"fa fa-heart\" title=\"Heart me\"></i></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><inlinemediaobject role=\"red\">",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/icons/heart.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>heart</phrase></textobject>",
+      "</inlinemediaobject></simpara>"
     ]
   },
   {
@@ -5832,6 +7622,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text <footnote><simpara>An example footnote.</simpara></footnote>.</simpara>"
     ]
   },
   {
@@ -5852,6 +7645,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. a <a id=\"b\"></a> [[c]] d",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>text <footnote><simpara>a <anchor xml:id=\"b\" xreflabel=\"[b</simpara></footnote>\"/> [[c\\]\\] d]</simpara>"
     ]
   },
   {
@@ -5877,6 +7673,10 @@
       "<a href=\"#_footnoteref_1\">1</a>. un massif forestier",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>L&#8217;origine du mot forêt<footnote xml:id=\"forêt\"><simpara>un massif forestier</simpara></footnote> est complexe.</simpara>",
+      "<simpara>Qu&#8217;est-ce qu&#8217;une forêt ?<footnoteref linkend=\"forêt\"/></simpara>"
     ]
   },
   {
@@ -5891,6 +7691,14 @@
       "<div class=\"paragraph\">",
       "<p><span class=\"image\"><a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" rel=\"nofollow\"><img src=\"tiger.png\" alt=\"Tiger\"></a></span></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -5911,6 +7719,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text<footnote><simpara>An example footnote.</simpara></footnote>.</simpara>"
     ]
   },
   {
@@ -5925,6 +7736,31 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request\">Doc Writer</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"mailto:doc.writer@asciidoc.org?subject=Pull%20request\">Doc Writer</link></simpara>"
+    ]
+  },
+  {
+    "name": "Macros.an_inline_image_macro_with_link_should_be_interpreted_as_a_linked_image_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image:apache license 2_0.png[Apache License 2.0,link=http://www.apache.org/licenses/LICENSE-2.0]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><span class=\"image\"><a class=\"image\" href=\"http://www.apache.org/licenses/LICENSE-2.0\"><img src=\"apache%20license%202_0.png\" alt=\"Apache License 2.0\"></a></span></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://www.apache.org/licenses/LICENSE-2.0\"><inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"apache%20license%202_0.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Apache License 2.0</phrase></textobject>",
+      "</inlinemediaobject></link></simpara>"
     ]
   },
   {
@@ -5962,6 +7798,17 @@
       "<a href=\"#_footnoteref_1\">1</a>. See <a href=\"#gof\">[gof]</a> to find a collection of design patterns.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Choose a design pattern.<footnote><simpara>See <xref linkend=\"gof\"/> to find a collection of design patterns.</simpara></footnote></simpara>",
+      "<bibliography xml:id=\"_bibliography\">",
+      "<title>Bibliography</title>",
+      "<bibliodiv>",
+      "<bibliomixed>",
+      "<bibliomisc><anchor xml:id=\"gof\" xreflabel=\"[gof]\"/>[gof] Erich Gamma, et al. <emphasis>Design Patterns: Elements of Reusable Object-Oriented Software.</emphasis> Addison-Wesley. 1994.</bibliomisc>",
+      "</bibliomixed>",
+      "</bibliodiv>",
+      "</bibliography>"
     ]
   },
   {
@@ -5985,6 +7832,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: _install"
+    ],
+    "docbook": [
+      "<simpara>text <footnote><simpara><link linkend=\"_install\">install</link></simpara></footnote></simpara>"
     ]
   },
   {
@@ -6003,6 +7853,15 @@
       "",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Tigers</primary>",
+      "</indexterm>",
+      "<indexterm>",
+      "<primary>Animals</primary><secondary>Cats</secondary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -6023,6 +7882,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. Only available with an <em>active</em> subscription.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>You can download patches from the product page.<footnote><simpara>Only available with an <emphasis>active</emphasis> subscription.</simpara></footnote></simpara>"
     ]
   },
   {
@@ -6037,6 +7899,11 @@
       "<div class=\"paragraph\">",
       "<p>The <strong>tiger</strong> (Panthera tigris) is the largest cat species.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The <indexterm>",
+      "<primary><emphasis role=\"strong\">tiger</emphasis></primary>",
+      "</indexterm><emphasis role=\"strong\">tiger</emphasis> (Panthera tigris) is the largest cat species.</simpara>"
     ]
   },
   {
@@ -6060,6 +7927,9 @@
       "<a href=\"#_footnoteref_1\">1</a>. An example footnote.",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Sentence text <footnote xml:id=\"ex1\"><simpara>An example footnote.</simpara></footnote>. Sentence text <footnoteref linkend=\"ex1\"/>.</simpara>"
     ]
   },
   {
@@ -6077,6 +7947,14 @@
       "<div class=\"paragraph\">",
       "<p>Beware of the <span class=\"image\"><img src=\"./images/tiger.png\" alt=\"tiger\"></span>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Beware of the <inlinemediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"./images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>tiger</phrase></textobject>",
+      "</inlinemediaobject>.</simpara>"
     ]
   },
   {
@@ -6093,6 +7971,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary>",
+      "</indexterm></simpara>"
     ]
   },
   {
@@ -6109,6 +7993,12 @@
       "<p>The tiger (Panthera tigris) is the largest cat species.",
       "</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The tiger (Panthera tigris) is the largest cat species.",
+      "<indexterm>",
+      "<primary>Big cats</primary><secondary>Tigers</secondary>",
+      "</indexterm></simpara>"
     ]
   }
 ]

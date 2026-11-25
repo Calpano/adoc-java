@@ -34,6 +34,16 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 2: list item index: expected ii, got iii"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"lowerroman\">",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -71,6 +81,16 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 2: list item index: expected II, got III"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"upperroman\">",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -101,6 +121,19 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\" startingnumber=\"7\">",
+      "<listitem>",
+      "<simpara>item 7</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 8</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -128,6 +161,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist role=\"dry\" numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>Once</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Again</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Refactor!</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -218,6 +264,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>a</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>b </simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>c</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -245,6 +313,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist role=\"dry\" numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>Once</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Again</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Refactor!</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -279,6 +360,19 @@
     "release-log": [
       "WARNING: <stdin>: line 4: list item index: expected 1, got 7",
       "WARNING: <stdin>: line 5: list item index: expected 2, got 8"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\" startingnumber=\"7\">",
+      "<listitem>",
+      "<simpara>item 7</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 8</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -385,6 +479,30 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>List</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -419,6 +537,22 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\" startingnumber=\"0\">",
+      "<listitem>",
+      "<simpara>item 0</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 2</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -446,6 +580,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist role=\"dry\" numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Once</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Again</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Refactor!</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -473,6 +620,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist role=\"dry\" numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Once</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Again</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Refactor!</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -512,6 +672,23 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo",
+      "more text</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -610,6 +787,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>List</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -641,6 +840,22 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\" startingnumber=\"3\">",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>blast off!</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -731,6 +946,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -821,6 +1058,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>a</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>b b</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>c</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -858,6 +1117,18 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>first item</simpara>",
+      "<literallayout class=\"monospaced\">&lt;code&gt;text&lt;/code&gt;</literallayout>",
+      "<literallayout class=\"monospaced\">more &lt;code&gt;text&lt;/code&gt;</literallayout>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>second item</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -948,6 +1219,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -987,6 +1280,24 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -1037,6 +1348,32 @@
     "release-log": [
       "WARNING: <stdin>: line 3: list item index: expected I, got IV",
       "WARNING: <stdin>: line 4: list item index: expected II, got V"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"upperroman\" startingnumber=\"4\">",
+      "<listitem>",
+      "<simpara>item 4</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 5</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
+    ],
+    "docbook-release": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"upperroman\">",
+      "<listitem>",
+      "<simpara>item 4</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 5</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -1144,6 +1481,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>List</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "<orderedlist numeration=\"arabic\">",
+      "<title>Also</title>",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -1194,6 +1556,32 @@
     "release-log": [
       "WARNING: <stdin>: line 3: list item index: expected 1, got 7",
       "WARNING: <stdin>: line 4: list item index: expected 2, got 8"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\" startingnumber=\"7\">",
+      "<listitem>",
+      "<simpara>item 7</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 8</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
+    ],
+    "docbook-release": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>item 7</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>item 8</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -1247,6 +1635,32 @@
     "release-log": [
       "WARNING: <stdin>: line 3: list item index: expected a, got x",
       "WARNING: <stdin>: line 4: list item index: expected b, got z"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"loweralpha\" startingnumber=\"24\">",
+      "<listitem>",
+      "<simpara>x</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>z</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
+    ],
+    "docbook-release": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>x</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>z</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -1274,6 +1688,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -1315,6 +1742,19 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"lowerroman\">",
+      "<listitem>",
+      "<simpara>1</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>2</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>3</simpara>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -1349,6 +1789,23 @@
       "</li>",
       "</ol>",
       "</div>"
+    ],
+    "docbook": [
+      "<orderedlist numeration=\"lowerroman\">",
+      "<listitem>",
+      "<simpara>parent</simpara>",
+      "<orderedlist numeration=\"loweralpha\">",
+      "<listitem>",
+      "<simpara>child</simpara>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>grandchild</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>",
+      "</listitem>",
+      "</orderedlist>"
     ]
   },
   {
@@ -1383,6 +1840,22 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_list\">",
+      "<title>List</title>",
+      "<orderedlist numeration=\"arabic\" startingnumber=\"-10\">",
+      "<listitem>",
+      "<simpara>-10</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>-9</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>-8</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</section>"
     ]
   },
   {
@@ -1478,6 +1951,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>List</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>Foo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Boo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>Blech</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   }
 ]

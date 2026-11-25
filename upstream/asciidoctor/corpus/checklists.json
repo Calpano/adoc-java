@@ -26,6 +26,19 @@
       "</li>",
       "</ul>",
       "</div>"
+    ],
+    "docbook": [
+      "<itemizedlist mark=\"none\">",
+      "<listitem>",
+      "<simpara>&#10063; todo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10003; done</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>plain</simpara>",
+      "</listitem>",
+      "</itemizedlist>"
     ]
   },
   {
@@ -130,6 +143,34 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist mark=\"none\">",
+      "<listitem>",
+      "<simpara>&#10063; todo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10003; done</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10063; another todo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10003; another done</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>plain</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -206,6 +247,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>[ ]\ttodo</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -282,6 +339,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>[x]\ttodo</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -358,6 +431,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>[*]\ttodo</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -455,6 +544,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist mark=\"none\">",
+      "<listitem>",
+      "<simpara>&#10063;    todo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10003; \t done</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>[ ]\t  another todo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>[x]\t  another done</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -541,6 +655,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist mark=\"none\">",
+      "<listitem>",
+      "<simpara>&#10063; todo</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>&#10003; done</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   }
 ]

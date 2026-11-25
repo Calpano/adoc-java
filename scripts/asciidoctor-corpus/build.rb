@@ -14,7 +14,7 @@ def why_not rec, test_dir
   opts = rec['options']
   backend = (opts['backend'] || opts.dig('attributes', 'backend') || opts.dig('attributes', 'backend!') || 'html5').to_s
   text = rec['source'] + JSON.generate(opts)
-  return 'backend' unless %w(html5 html xhtml xhtml5).include?(backend) && rec['source'] !~ /^:backend: (?!x?html)/
+  return 'backend' unless %w(html5 html xhtml xhtml5 docbook docbook5).include?(backend) && rec['source'] !~ /^:backend: (?!x?html|docbook)/
   return 'man page' if text =~ /doctype"?:\s*"?manpage/
   return 'highlighter' if text =~ RUBY_HIGHLIGHTER
   return 'network' if text.include? 'allow-uri-read'
@@ -45,7 +45,9 @@ when 'prepare'
       dropped[why] += 1
       next
     end
-    opts = rec['options'].reject {|k, _| k == 'base_dir' }
+    # Every document is rendered as DocBook anyway, so those that were meant to be are not special.
+    opts = rec['options'].reject {|k, v| k == 'base_dir' || (k == 'backend' && v.start_with?('docbook')) }
+    opts['attributes'] = opts['attributes'].reject {|k, v| k == 'backend' && v.to_s.start_with?('docbook') } if opts['attributes']
     base = rec['options']['base_dir']
     dir = base ? 'test' + base.delete_prefix(test_dir) : '.'
     klass, test = rec['test'].split '/', 2
@@ -66,7 +68,7 @@ when 'merge'
   prepared, main, release, out, base = ARGV
   rendered = [main, release].map {|f| (File.foreach f).to_h {|l| r = JSON.parse l; [r['key'], r] } }
   base = File.realpath base
-  log_of = ->(r) { r['log'].map {|m| m.gsub base, '{base}' } }
+  log_of = ->(r, name = 'log') { r[name].map {|m| m.gsub base, '{base}' } }
   groups = Hash.new {|h, k| h[k] = [] }
   skipped = 0
   (File.foreach prepared).each do |line|
@@ -85,9 +87,18 @@ when 'merge'
     entry['main'] = m.split "\n", -1
     # Only where the versions differ; null where the release cannot convert it.
     entry['release'] = r && (r.split "\n", -1) unless r == m
-    main_log, release_log = both.map(&log_of)
+    main_log, release_log = both.map {|h| log_of[h] }
     entry['main-log'] = main_log unless main_log.empty?
     entry['release-log'] = release_log unless release_log == main_log
+    main_docbook, release_docbook = both.map {|h| h['docbook'] }
+    unless main_docbook.nil? || main_docbook.include?(base)
+      entry['docbook'] = main_docbook.split "\n", -1
+      entry['docbook-release'] = release_docbook && (release_docbook.split "\n", -1) unless release_docbook == main_docbook
+      # Only where it is not what is logged for HTML.
+      main_docbook_log, release_docbook_log = both.map {|h| log_of[h, 'docbook-log'] }
+      entry['docbook-main-log'] = main_docbook_log unless main_docbook_log == main_log
+      entry['docbook-release-log'] = release_docbook_log unless release_docbook_log == release_log
+    end
     groups[group] << entry
   end
   FileUtils.rm_rf out

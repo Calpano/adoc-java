@@ -40,6 +40,10 @@ public final class Table extends Block {
             }
         }
         attributes.put("tablepcwidth", width);
+        Object pageWidth = document.attributes.get("pagewidth");
+        if (pageWidth != null) {
+            attributes.put("tableabswidth", number(width / 100.0 * Str.toDouble(pageWidth)));
+        }
         if (given.get("rotate-option") != null) {
             attributes.put("orientation", "landscape");
         }
@@ -51,7 +55,9 @@ public final class Table extends Block {
     }
 
     private static Object number(double value) {
-        double truncated = BigDecimal.valueOf(value).setScale(4, RoundingMode.DOWN).doubleValue();
+        // As Ruby truncates to four digits, which forgives what is lost in binary.
+        double floor = Math.floor(value * 10000);
+        double truncated = (floor + 1) / 10000 > value ? floor / 10000 : (floor + 1) / 10000;
         return truncated == Math.rint(truncated) ? (Object) (int) truncated : (Object) truncated;
     }
 
@@ -95,21 +101,20 @@ public final class Table extends Block {
             }
             for (Column column : columns) {
                 width = number(Str.toDouble(column.attributes.get("width")) * 100.0 / base);
-                column.attributes.put("colpcwidth", width);
+                column.assignWidth(width);
                 total = total.add(new BigDecimal(width.toString()));
             }
         } else {
             width = number(100.0 / columns.size());
             for (Column column : columns) {
-                column.attributes.put("colpcwidth", width);
+                column.assignWidth(width);
                 total = total.add(new BigDecimal(width.toString()));
             }
         }
         if (total.compareTo(BigDecimal.valueOf(100)) != 0) {
             BigDecimal rest = BigDecimal.valueOf(100).subtract(total).add(new BigDecimal(width.toString()));
             double value = rest.setScale(4, RoundingMode.HALF_UP).doubleValue();
-            columns.getLast().attributes.put(
-                    "colpcwidth", value == Math.rint(value) ? (Object) (int) value : (Object) value);
+            columns.getLast().assignWidth(value == Math.rint(value) ? (Object) (int) value : (Object) value);
         }
     }
 
@@ -148,6 +153,15 @@ public final class Table extends Block {
                 given.put("valign", "top");
             }
             attributes.putAll(given);
+        }
+
+        void assignWidth(Object percent) {
+            Object tableWidth = parent.attributes.get("tableabswidth");
+            if (tableWidth != null) {
+                attributes.put("colabswidth", number(((Number) percent).doubleValue() / 100.0
+                        * ((Number) tableWidth).doubleValue()));
+            }
+            attributes.put("colpcwidth", percent);
         }
 
         @Override

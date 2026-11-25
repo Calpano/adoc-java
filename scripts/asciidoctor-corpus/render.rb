@@ -15,6 +15,9 @@ $LOAD_PATH.unshift lib
 require File.join(lib, 'asciidoctor.rb')
 LOG = Asciidoctor::LoggerManager.logger = Asciidoctor::MemoryLogger.new
 LOG.level = Logger::DEBUG
+# As without the gem that makes MathML of AsciiMath.
+Asciidoctor::Converter.for 'docbook5'
+Asciidoctor::Converter::DocBook5Converter.class_eval { def asciimath_available? = false }
 LABELS = { WARN: 'WARNING', FATAL: 'FAILED' }
 
 def options_for rec, base
@@ -30,14 +33,22 @@ def options_for rec, base
   opts
 end
 
-$stdin.each_line do |line|
-  rec = JSON.parse line
+def convert rec, base, backend = nil
   LOG.clear
+  opts = options_for rec, base
+  opts[:backend] = backend if backend
   html = begin
-    Timeout.timeout(20) { Asciidoctor.convert rec['source'], (options_for rec, base) }
+    Timeout.timeout(20) { Asciidoctor.convert rec['source'], opts }
   rescue StandardError, NotImplementedError, LoadError, Timeout::Error
     nil
   end
   log = LOG.messages.map {|m| %(#{LABELS[m[:severity]] || m[:severity]}: #{String === m[:message] ? m[:message] : m[:message].inspect}) }
-  $stdout.puts JSON.generate('key' => rec['key'], 'html' => (String === html ? html : nil), 'log' => log)
+  [(String === html ? html : nil), log]
+end
+
+$stdin.each_line do |line|
+  rec = JSON.parse line
+  html, log = convert rec, base
+  docbook, docbook_log = convert rec, base, 'docbook5'
+  $stdout.puts JSON.generate('key' => rec['key'], 'html' => html, 'log' => log, 'docbook' => docbook, 'docbook-log' => docbook_log)
 end

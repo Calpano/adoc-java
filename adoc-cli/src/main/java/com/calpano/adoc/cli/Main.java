@@ -41,6 +41,7 @@ import java.util.ServiceLoader;
  *   adoc adoc  FILE   re-emit the source            (byte for byte, unless --process)
  *   adoc json  FILE   project to the ASG as JSON
  *   adoc html  FILE   render to HTML
+ *   adoc docbook FILE convert to DocBook 5
  * </pre>
  *
  * <p>Reading from {@code -} is reading standard input, so it composes. Exit status is 0 when the
@@ -64,7 +65,7 @@ public final class Main {
             return args.length == 0 ? 2 : 0;
         }
         String command = args[0];
-        if (!List.of("adoc", "json", "html").contains(command)) {
+        if (!List.of("adoc", "json", "html", "docbook").contains(command)) {
             err.println("unknown command: " + command);
             usage(err);
             return 2;
@@ -82,7 +83,14 @@ public final class Main {
             return 2;
         }
 
-        boolean asciidoctor = "html".equals(command) && !options.eclipse;
+        if ("docbook".equals(command)) {
+            if (options.eclipse || options.sanitize) {
+                err.println("docbook does not go with --profile eclipse or --sanitize");
+                return 2;
+            }
+            options.backend = "docbook5";
+        }
+        boolean asciidoctor = "docbook".equals(command) || "html".equals(command) && !options.eclipse;
         String source;
         try {
             byte[] bytes = "-".equals(options.file)
@@ -216,6 +224,7 @@ public final class Main {
                 .withExtensions(options.required.isEmpty() ? null : extensions)
                 .withLog(message -> report(options, message.severity(), "asciidoctor: " + message, err))
                 .withStandalone(options.standalone)
+                .withBackend(options.backend)
                 .withSafe(options.noIncludes || options.sanitize
                         ? Asciidoctor.SafeMode.SECURE
                         : Asciidoctor.SafeMode.UNSAFE);
@@ -256,6 +265,7 @@ public final class Main {
                   adoc adoc FILE    re-emit the source, byte for byte
                   adoc json FILE    project to the ASG as JSON
                   adoc html FILE    render to HTML
+                  adoc docbook FILE convert to DocBook 5, as Asciidoctor does
 
                 FILE may be - to read standard input.
 
@@ -301,6 +311,7 @@ public final class Main {
         private boolean sanitize;
         private boolean eclipse;
         private Path output;
+        private String backend;
         private final List<String> required = new ArrayList<>();
         /** The least severe message to show, or {@code null} for none. */
         private Severity shown = Severity.WARN;

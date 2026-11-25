@@ -12,6 +12,11 @@
       "b",
       "c</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>a",
+      "b",
+      "c</simpara>"
     ]
   }
 ]

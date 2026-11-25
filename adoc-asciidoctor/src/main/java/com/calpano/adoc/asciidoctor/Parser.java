@@ -1467,8 +1467,11 @@ final class Parser {
             }
             next++;
             list.items.add(parseListItem(reader, list, m, "<1>", null, null).item());
-            if (!parent.document.catalog.callouts.contains(list.items.size())) {
+            String coids = parent.document.catalog.callouts.ids(list.items.size());
+            if (coids.isEmpty()) {
                 log.warn(reader.cursorAtMark(), "no callout found for <" + list.items.size() + ">");
+            } else {
+                list.items.getLast().attributes.put("coids", coids);
             }
             m = Rx.match(Rx.CALLOUT_LIST, reader.peekLine());
             if (m != null) {

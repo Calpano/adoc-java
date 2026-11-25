@@ -23,8 +23,8 @@ What works today:
 * splice-based editing: replacing one block rewrites only that block
 * an ASG projection validated against the *normative* `asg/schema.json`, and a TCK
   adapter jar that speaks the harness's wire protocol
-* *Asciidoctor's HTML, byte for byte*: a port of Asciidoctor in `adoc-asciidoctor`, which tracks its
-  `main` branch and can be its release 2.0.26 instead, and matches both on all 2,357 documents of a
+* *Asciidoctor's HTML and DocBook, byte for byte*: a port of Asciidoctor in `adoc-asciidoctor`, which tracks its
+  `main` branch and can be its release 2.0.26 instead, and matches both on all 2,486 documents of a
   corpus made mostly from its test suite, down to the messages it logs; see <<differences>> for where it does not
 * an HTML converter for what the Eclipse specification describes: nested sections with generated ids, admonitions in both spellings, a byline,
   links to other documents, tables, roles, and a standalone-page mode — held still by golden files
@@ -64,6 +64,7 @@ Asciidoctor rather than a document, `AsciidoctorDiffTest` runs the real Asciidoc
 ----
 $ mvn -q -pl adoc-cli -am package
 $ java -jar adoc-cli/target/adoc-all.jar html doc.adoc      # render
+$ java -jar adoc-cli/target/adoc-all.jar docbook doc.adoc   # DocBook 5
 $ java -jar adoc-cli/target/adoc-all.jar json doc.adoc      # the ASG
 $ java -jar adoc-cli/target/adoc-all.jar adoc doc.adoc      # re-emit, byte for byte
 $ cat doc.adoc | java -jar adoc-cli/target/adoc-all.jar html -
@@ -89,7 +90,7 @@ $ mvn -pl adoc-tck-tests -am test -Dtest=CorpusTest \
 [[differences]]
 == Differences from Asciidoctor
 
-For the same document, `adoc html` writes the same HTML and logs the same messages as Asciidoctor, apart from what this section lists.
+For the same document, `adoc html` and `adoc docbook` write the same output and log the same messages as Asciidoctor, apart from what this section lists.
 The reference is Asciidoctor's `main` branch at the commit in link:upstream/asciidoctor/pinned-commits.txt[], which reports itself as 2.1.0.alpha.0, or release 2.0.26 with `--profile asciidoctor-2.0`.
 Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --latest` moves the pin.
 
@@ -108,8 +109,8 @@ Later changes to `main` are not followed until `scripts/sync-asciidoctor.sh --la
 |Writes the code as if there were no highlighter. highlight.js, prettify and html-pipeline work.
 
 |Other backends
-|DocBook, and man pages in roff.
-|HTML only, as `html5` or `xhtml5`. Any other backend is ignored without a message. The `manpage` doctype works.
+|HTML, DocBook, and man pages in roff.
+|HTML and DocBook. For any other backend, it stops, as Asciidoctor does for one it does not know. The `manpage` doctype works. AsciiMath in DocBook is not made MathML of, as in Asciidoctor without the `asciimath` gem.
 
 |Extensions in Ruby, custom converters and templates
 |Loaded with `-r`, or given to the API.
@@ -143,7 +144,7 @@ Next to these, generated ids and the edges of bold, italic and other markup can 
 * It writes to standard output unless there is an `-o`. There is no `-D`, and no stylesheet is copied next to the page.
 * It writes a fragment unless there is a `--standalone`. Asciidoctor writes a page unless there is an `-e`.
 * It converts one file at a time.
-* `-b`, `-d` and `-S` do not exist. `-a backend=xhtml5` and `-a doctype=book` do the same as the first two.
+* `-b`, `-d` and `-S` do not exist. `adoc docbook`, `-a backend=xhtml5` and `-a doctype=book` are there instead.
 * The safe mode is `UNSAFE`, as in Asciidoctor, or `SECURE` with `--no-includes` or `--sanitize`. `SAFE` and `SERVER` are there from Java only.
 * `--sanitize` is ours. It takes the scripts out of the HTML, so that the result is no longer Asciidoctor's.
 
@@ -165,9 +166,9 @@ xref:spec/README.adoc[The spec directory] has the rules, and what Asciidoctor wa
 === How we know
 
 .What was compared with Asciidoctor itself, for both versions
-* The 2,357 documents of the corpus, most of them from Asciidoctor's own tests: HTML and messages identical. `mvn verify` checks this on every build. The corpus leaves out what is not implemented.
-* 3,330 real documents in five configurations: HTML identical but for 26 documents that use Rouge, CodeRay or Pygments, in the two configurations that let them. Messages identical in four configurations.
-* Random documents from `scripts/asciidoctor-fuzz/fuzz.sh`: none differed in the last run, over 15,000.
+* The 2,486 documents of the corpus, most of them from Asciidoctor's own tests: HTML, DocBook and messages identical. `mvn verify` checks this on every build. The corpus leaves out what is not implemented.
+* 3,330 real documents in five configurations: HTML identical but for 26 documents that use Rouge, CodeRay or Pygments, in the two configurations that let them. Messages identical in four configurations, DocBook in two.
+* Random documents from `scripts/asciidoctor-fuzz/fuzz.sh`: none differed in the last run, over 20,000.
 
 This is evidence and not proof: a difference that none of these documents show is possible, and would be a bug.
 

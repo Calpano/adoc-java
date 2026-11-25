@@ -1,6 +1,6 @@
 [
   {
-    "name": "AbstractAndPartIntro.should_accept_partintro_on_open_block_without_title",
+    "name": "AbstractAndPartIntro.should_accept_partintro_on_open_block_without_title_converted_to_DocBook",
     "options": {
       "standalone": true,
       "attributes": {
@@ -113,10 +113,114 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<part xml:id=\"_part_1\">",
+      "<title>Part 1</title>",
+      "<partintro>",
+      "<simpara>This is a part intro.</simpara>",
+      "<simpara>It can have multiple paragraphs.</simpara>",
+      "</partintro>",
+      "<chapter xml:id=\"_chapter_1\">",
+      "<title>Chapter 1</title>",
+      "<simpara>content</simpara>",
+      "</chapter>",
+      "</part>",
+      "</book>"
     ]
   },
   {
-    "name": "AbstractAndPartIntro.should_exclude_partintro_if_not_a_child_of_part",
+    "name": "AbstractAndPartIntro.should_not_allow_abstract_as_direct_child_of_document_if_doctype_is_book_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      ":doctype: book",
+      "",
+      "[abstract]",
+      "Abstract for book is invalid."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"book\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "main-log": [
+      "WARNING: abstract block cannot be used in a document without a doctitle when doctype is book. Excluding block content."
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "",
+      "</info>",
+      "</book>"
+    ]
+  },
+  {
+    "name": "AbstractAndPartIntro.should_exclude_partintro_if_not_a_child_of_part_converted_to_DocBook",
     "options": {
       "standalone": true,
       "attributes": {
@@ -194,6 +298,21 @@
     ],
     "main-log": [
       "ERROR: partintro block can only be used when doctype is book and must be a child of a book part. Excluding block content."
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<preface>",
+      "<title></title>",
+      "",
+      "</preface>",
+      "</book>"
     ]
   },
   {
@@ -313,6 +432,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Article</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<simpara>This article is about stuff.</simpara>",
+      "<simpara>And other stuff.</simpara>",
+      "</abstract>",
+      "</info>",
+      "<section xml:id=\"_section_one\">",
+      "<title>Section One</title>",
+      "<simpara>content</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -399,78 +537,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<simpara>Abstract for book with title is valid</simpara>",
+      "</abstract>",
+      "</info>",
+      "</book>"
     ]
   },
   {
-    "name": "AbstractAndPartIntro.should_not_allow_partintro_unless_doctype_is_book",
-    "options": {
-      "standalone": true,
-      "attributes": {
-        "linkcss": ""
-      }
-    },
-    "source": [
-      "[partintro]",
-      "part intro paragraph"
-    ],
-    "main": [
-      "<!DOCTYPE html>",
-      "<html lang=\"en\">",
-      "<head>",
-      "<meta charset=\"UTF-8\">",
-      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
-      "<title>Untitled</title>",
-      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
-      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
-      "</head>",
-      "<body class=\"article\">",
-      "<div id=\"header\">",
-      "</div>",
-      "<div id=\"content\">",
-      "",
-      "</div>",
-      "<div id=\"footer\">",
-      "<div id=\"footer-text\">",
-      "Last updated 1970-01-01 00:00:00 UTC",
-      "</div>",
-      "</div>",
-      "</body>",
-      "</html>"
-    ],
-    "release": [
-      "<!DOCTYPE html>",
-      "<html lang=\"en\">",
-      "<head>",
-      "<meta charset=\"UTF-8\">",
-      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
-      "<title>Untitled</title>",
-      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
-      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
-      "</head>",
-      "<body class=\"article\">",
-      "<div id=\"header\">",
-      "</div>",
-      "<div id=\"content\">",
-      "",
-      "</div>",
-      "<div id=\"footer\">",
-      "<div id=\"footer-text\">",
-      "Last updated 1970-01-01 00:00:00 UTC",
-      "</div>",
-      "</div>",
-      "</body>",
-      "</html>"
-    ],
-    "main-log": [
-      "ERROR: partintro block can only be used when doctype is book and must be a child of a book part. Excluding block content."
-    ]
-  },
-  {
-    "name": "AbstractAndPartIntro.should_accept_partintro_on_open_block_with_title",
+    "name": "AbstractAndPartIntro.should_accept_partintro_on_open_block_with_title_converted_to_DocBook",
     "options": {
       "standalone": true,
       "attributes": {
@@ -578,6 +662,209 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<part xml:id=\"_part_1\">",
+      "<title>Part 1</title>",
+      "<partintro>",
+      "<title>Intro title</title>",
+      "<simpara>This is a part intro with a title.</simpara>",
+      "</partintro>",
+      "<chapter xml:id=\"_chapter_1\">",
+      "<title>Chapter 1</title>",
+      "<simpara>content</simpara>",
+      "</chapter>",
+      "</part>",
+      "</book>"
+    ]
+  },
+  {
+    "name": "AbstractAndPartIntro.should_not_allow_partintro_unless_doctype_is_book",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[partintro]",
+      "part intro paragraph"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "main-log": [
+      "ERROR: partintro block can only be used when doctype is book and must be a child of a book part. Excluding block content."
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "",
+      "</article>"
+    ]
+  },
+  {
+    "name": "AbstractAndPartIntro.should_make_abstract_on_open_block_with_title_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Article",
+      "",
+      ".My abstract",
+      "[abstract]",
+      "--",
+      "This article is about stuff.",
+      "--"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Article</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Article</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock abstract\">",
+      "<div class=\"title\">My abstract</div>",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This article is about stuff.</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Article</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Article</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock abstract\">",
+      "<div class=\"title\">My abstract</div>",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This article is about stuff.</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Article</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<title>My abstract</title>",
+      "<simpara>This article is about stuff.</simpara>",
+      "</abstract>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -692,6 +979,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Article</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<title>My abstract</title>",
+      "<simpara>This article is about stuff.</simpara>",
+      "</abstract>",
+      "</info>",
+      "<section xml:id=\"_section_one\">",
+      "<title>Section One</title>",
+      "<simpara>content</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -762,6 +1068,124 @@
     ],
     "main-log": [
       "WARNING: abstract block cannot be used in a document without a doctitle when doctype is book. Excluding block content."
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "",
+      "</info>",
+      "</book>"
+    ]
+  },
+  {
+    "name": "AbstractAndPartIntro.should_make_abstract_on_open_block_without_title_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Article",
+      "",
+      "[abstract]",
+      "--",
+      "This article is about stuff.",
+      "",
+      "And other stuff.",
+      "--"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Article</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Article</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock abstract\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This article is about stuff.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>And other stuff.</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Article</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Article</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock abstract\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>This article is about stuff.</p>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>And other stuff.</p>",
+      "</div>",
+      "</blockquote>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Article</title>",
+      "<date>1970-01-01</date>",
+      "<abstract>",
+      "<simpara>This article is about stuff.</simpara>",
+      "<simpara>And other stuff.</simpara>",
+      "</abstract>",
+      "</info>",
+      "</article>"
     ]
   },
   {
@@ -855,6 +1279,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can use icons for admonitions by setting the 'icons' attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -942,6 +1380,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1030,6 +1482,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1117,6 +1583,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1204,6 +1684,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1297,6 +1791,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Override the icon of an admonition block using an attribute</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1389,6 +1897,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can use icons for admonitions by setting the 'icons' attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1479,6 +2001,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can use icons for admonitions by setting the 'icons' attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1569,6 +2105,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can use icons for admonitions by setting the 'icons' attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1660,6 +2210,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can use icons for admonitions by setting the 'icons' attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1782,6 +2346,21 @@
       "</script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can control the URI scheme used for assets with the asset-uri-scheme attribute</simpara>",
+      "</tip>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts \"AsciiDoc, FTW!\"</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -1870,6 +2449,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -1959,6 +2552,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -2047,6 +2654,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -2135,6 +2756,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Set the icontype using either the icontype attribute on the icons attribute.</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -2257,6 +2892,21 @@
       "</script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>You can control the URI scheme used for assets with the asset-uri-scheme attribute</simpara>",
+      "</tip>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts \"AsciiDoc, FTW!\"</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -2350,6 +3000,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<tip>",
+      "<simpara>Override the icon of an admonition block using an attribute</simpara>",
+      "</tip>",
+      "</article>"
     ]
   },
   {
@@ -2381,6 +3045,11 @@
       "<div class=\"paragraph\">",
       "<p>page 2</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>page 1</simpara>",
+      "<simpara><?asciidoc-pagebreak?></simpara>",
+      "<simpara>page 2</simpara>"
     ]
   },
   {
@@ -2403,6 +3072,11 @@
       "<div class=\"paragraph\">",
       "<p>Block below</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Block above</simpara>",
+      "<simpara><?asciidoc-hr?></simpara>",
+      "<simpara>Block below</simpara>"
     ]
   },
   {
@@ -2415,6 +3089,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2427,6 +3104,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2439,6 +3119,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2453,6 +3136,9 @@
       "<div class=\"paragraph\">",
       "<p>'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>'</simpara>"
     ]
   },
   {
@@ -2467,6 +3153,9 @@
       "<div class=\"paragraph\">",
       "<p>''</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>''</simpara>"
     ]
   },
   {
@@ -2483,6 +3172,9 @@
     ],
     "release": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2495,6 +3187,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2507,6 +3202,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2519,6 +3217,9 @@
     ],
     "main": [
       "<hr>"
+    ],
+    "docbook": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2533,6 +3234,9 @@
       "<div class=\"paragraph\">",
       "<p>''&lt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>''&lt;</simpara>"
     ]
   },
   {
@@ -2547,6 +3251,9 @@
       "<div class=\"paragraph\">",
       "<p>'''&lt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>'''&lt;</simpara>"
     ]
   },
   {
@@ -2561,6 +3268,9 @@
       "<div class=\"paragraph\">",
       "<p>' ' '</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>' ' '</simpara>"
     ]
   },
   {
@@ -2585,6 +3295,9 @@
     ],
     "main-log": [
       "DEBUG: <stdin>: line 2: unknown style for open block: foo"
+    ],
+    "docbook": [
+      "<simpara>bar</simpara>"
     ]
   },
   {
@@ -2632,7 +3345,23 @@
     "main-log": [
       "WARNING: <stdin>: line 7: unterminated open block"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<simpara><literal><literal>`ruby",
+      "puts \"Hello, World!\"",
+      "</literal>`</literal></simpara>",
+      "<simpara><subscript>~</subscript>~ javascript",
+      "alert(\"Hello, World!\")</simpara>",
+      ""
+    ],
+    "docbook-release": [
+      "<simpara><literal><literal>`ruby",
+      "puts \"Hello, World!\"",
+      "</literal>`</literal></simpara>",
+      "<simpara><subscript>~</subscript>~ javascript",
+      "alert(\"Hello, World!\")",
+      "<subscript>~</subscript>~</simpara>"
+    ]
   },
   {
     "name": "SourceCode.should_allow_source_style_to_be_specified_on_literal_block",
@@ -2651,6 +3380,9 @@
       "<pre class=\"highlight\"><code>console.log('Hello, World!')</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen linenumbering=\"unnumbered\">console.log('Hello, World!')</screen>"
     ]
   },
   {
@@ -2739,6 +3471,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts \"Hello, World!\"</programlisting>",
+      "<programlisting language=\"javascript\" linenumbering=\"unnumbered\">alert(\"Hello, World!\")</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -2766,6 +3511,10 @@
       "<pre class=\"highlight\"><code class=\"language-javascript\" data-lang=\"javascript\">alert(\"Hello, World!\")</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts \"Hello, World!\"</programlisting>",
+      "<programlisting language=\"javascript\" linenumbering=\"unnumbered\">alert(\"Hello, World!\")</programlisting>"
     ]
   },
   {
@@ -2785,6 +3534,9 @@
       "<pre class=\"highlight\"><code class=\"language-js\" data-lang=\"js\">console.log('Hello, World!')</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"js\" linenumbering=\"unnumbered\">console.log('Hello, World!')</programlisting>"
     ]
   },
   {
@@ -2803,6 +3555,9 @@
       "<pre class=\"highlight\"><code>puts \"Hello, World!\"</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen linenumbering=\"unnumbered\">puts \"Hello, World!\"</screen>"
     ]
   },
   {
@@ -2830,6 +3585,10 @@
       "<pre class=\"highlight\"><code class=\"language-javascript\" data-lang=\"javascript\">alert(\"Hello, World!\")</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"numbered\">puts \"Hello, World!\"</programlisting>",
+      "<programlisting language=\"javascript\" linenumbering=\"numbered\">alert(\"Hello, World!\")</programlisting>"
     ]
   },
   {
@@ -2862,6 +3621,19 @@
       "</div>",
       "</div>",
       "<hr>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"chapter-1/videos/promo.mp4\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "<simpara><?asciidoc-hr?></simpara>"
+    ],
+    "docbook-release": [
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -2889,7 +3661,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_add_time_range_anchor_with_start_time_if_start_attribute_is_set",
@@ -2907,7 +3689,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi#t=30\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_allow_hash_for_vimeo_video_to_be_specified_using_hash_attribute",
@@ -2923,7 +3715,8 @@
       "<iframe width=\"400\" height=\"300\" src=\"https://player.vimeo.com/video/67480300?h=123456789&amp;loop=1\" frameborder=\"0\" allowfullscreen></iframe>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.video_macro_should_output_custom_HTML_with_iframe_for_wistia_service_with_loop_behavior_set",
@@ -2948,7 +3741,8 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.video_macro_should_allow_hash_for_vimeo_video_to_be_specified_in_video_ID",
@@ -2964,7 +3758,8 @@
       "<iframe width=\"400\" height=\"300\" src=\"https://player.vimeo.com/video/67480300?h=123456789&amp;loop=1\" frameborder=\"0\" allowfullscreen></iframe>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.audio_macro_should_use_imagesdir_attribute_to_resolve_target",
@@ -2984,7 +3779,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.should_detect_and_convert_video_macro_with_positional_attributes_for_poster_and_dimensions",
@@ -3002,7 +3798,20 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi\" contentwidth=\"200\" contentdepth=\"300\"/>",
+      "</videoobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"cats-and-dogs.png\" contentwidth=\"200\" contentdepth=\"300\"/>",
+      "</imageobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_output_custom_HTML_with_iframe_for_vimeo_service",
@@ -3018,7 +3827,8 @@
       "<iframe width=\"400\" height=\"300\" src=\"https://player.vimeo.com/video/67480300?autoplay=1&amp;muted=1#at=60\" frameborder=\"0\" allowfullscreen></iframe>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.video_macro_should_not_use_imagesdir_attribute_to_resolve_target_if_target_is_a_URL",
@@ -3038,7 +3848,45 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"http://example.org/videos/cats-vs-dogs.avi\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
+  },
+  {
+    "name": "Media.should_append_time_anchor_to_fileref_of_videodata_in_DocBook_if_end_attribute_is_set",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "video::cats-vs-dogs.avi[end=20]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"cats-vs-dogs.avi#t=,20\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi#t=,20\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.audio_macro_should_support_start_and_end_time",
@@ -3056,7 +3904,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.video_macro_should_output_custom_HTML_with_iframe_for_wistia_service",
@@ -3081,7 +3930,36 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
+  },
+  {
+    "name": "Media.should_convert_video_macro_to_videoobject_in_DocBook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "video::cats-vs-dogs.avi[]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"cats-vs-dogs.avi\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_add_time_range_anchor_with_start_and_end_time_if_start_and_end_attributes_are_set",
@@ -3099,7 +3977,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi#t=30,60\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.should_set_text_alignment_CSS_class_on_video_block_if_align_attribute_is_set",
@@ -3117,7 +4005,56 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi\" align=\"center\"/>",
+      "</videoobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"cats-and-dogs.png\" align=\"center\"/>",
+      "</imageobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
+  },
+  {
+    "name": "Media.should_convert_video_macro_with_title_id_dimensions_align_and_imagesdir_to_videoobject_in_DocBook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ":imagesdir: assets",
+      "[#cats-vs-dogs]",
+      ".Cats vs Dogs",
+      "video::cats-vs-dogs.avi[poster=cats-vs-dogs.jpg,width=200,height=300,align=center]"
+    ],
+    "main": [
+      "<div id=\"cats-vs-dogs\" class=\"videoblock text-center\">",
+      "<div class=\"title\">Cats vs Dogs</div>",
+      "<div class=\"content\">",
+      "<video src=\"assets/cats-vs-dogs.avi\" width=\"200\" height=\"300\" poster=\"assets/cats-vs-dogs.jpg\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<figure xml:id=\"cats-vs-dogs\">",
+      "<title>Cats vs Dogs</title>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"assets/cats-vs-dogs.avi\" contentwidth=\"200\" contentdepth=\"300\" align=\"center\"/>",
+      "</videoobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"assets/cats-vs-dogs.jpg\" contentwidth=\"200\" contentdepth=\"300\" align=\"center\"/>",
+      "</imageobject>",
+      "</mediaobject>",
+      "</figure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_output_custom_HTML_with_iframe_for_youtube_service",
@@ -3140,7 +4077,8 @@
       "<iframe width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/U8GBXvdmHT4?rel=0&amp;start=60&amp;autoplay=1&amp;mute=1&amp;list=PLg7s6cbtAD15Das5LK9mXt_g59DLWxKUe&amp;modestbranding=1&amp;theme=light\" frameborder=\"0\" allowfullscreen></iframe>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.audio_macro_should_not_use_imagesdir_attribute_to_resolve_target_if_target_is_a_URL",
@@ -3160,7 +4098,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"http://example.org/podcast.mp3\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_add_time_range_anchor_with_end_time_if_end_attribute_is_set",
@@ -3178,7 +4126,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi#t=,30\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.audio_macro_should_honor_all_options",
@@ -3196,7 +4154,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.should_use_the_imagesdir_attribute_on_the_node_when_resolving_the_video_path",
@@ -3217,7 +4176,17 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"images/promo.mp4\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_use_imagesdir_attribute_to_resolve_target_and_poster",
@@ -3237,7 +4206,20 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"assets/cats-vs-dogs.avi\" contentwidth=\"200\" contentdepth=\"300\"/>",
+      "</videoobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"assets/cats-and-dogs.png\" contentwidth=\"200\" contentdepth=\"300\"/>",
+      "</imageobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "Media.video_macro_should_output_custom_HTML_with_iframe_for_youtube_service_with_dynamic_playlist",
@@ -3260,25 +4242,8 @@
       "<iframe width=\"640\" height=\"360\" src=\"https://www.youtube.com/embed/SCZF6I-Rc4I?rel=0&amp;start=60&amp;autoplay=1&amp;playlist=SCZF6I-Rc4I,AsKGOeonbIs,HwrPhOp6-aM\" frameborder=\"0\" allowfullscreen></iframe>",
       "</div>",
       "</div>"
-    ]
-  },
-  {
-    "name": "Media.should_detect_and_convert_video_macro",
-    "options": {
-      "standalone": false
-    },
-    "source": [
-      "video::cats-vs-dogs.avi[]"
     ],
-    "main": [
-      "<div class=\"videoblock\">",
-      "<div class=\"content\">",
-      "<video src=\"cats-vs-dogs.avi\" controls>",
-      "Your browser does not support the video tag.",
-      "</video>",
-      "</div>",
-      "</div>"
-    ]
+    "docbook": []
   },
   {
     "name": "Media.should_detect_and_convert_audio_macro",
@@ -3296,7 +4261,8 @@
       "</audio>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Media.should_set_direction_CSS_class_on_video_block_if_float_attribute_is_set",
@@ -3314,7 +4280,115 @@
       "</video>",
       "</div>",
       "</div>"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi\"/>",
+      "</videoobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"cats-and-dogs.png\"/>",
+      "</imageobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
+  },
+  {
+    "name": "Media.should_not_convert_video_hosted_by_a_third_party_service_in_DocBook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "video::abc123[youtube]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<iframe src=\"https://www.youtube.com/embed/abc123?rel=0\" referrerpolicy=\"strict-origin-when-cross-origin\" frameborder=\"0\" allowfullscreen></iframe>",
+      "</div>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<iframe src=\"https://www.youtube.com/embed/abc123?rel=0\" frameborder=\"0\" allowfullscreen></iframe>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": []
+  },
+  {
+    "name": "Media.should_not_convert_video_hosted_by_a_third_party_service_in_DocBook-2",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "video::abc123[vimeo]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<iframe src=\"https://player.vimeo.com/video/abc123\" frameborder=\"0\" allowfullscreen></iframe>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": []
+  },
+  {
+    "name": "Media.should_not_convert_video_hosted_by_a_third_party_service_in_DocBook-3",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "video::abc123[wistia]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<iframe src=\"https://fast.wistia.com/embed/iframe/abc123\" frameborder=\"0\" allowfullscreen class=\"wistia_embed\" name=\"wistia_embed\"></iframe>",
+      "</div>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"abc123\" poster=\"wistia\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": []
+  },
+  {
+    "name": "Media.should_append_time_anchor_to_fileref_of_videodata_in_DocBook_if_start_attribute_is_set",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "video::cats-vs-dogs.avi[start=10]"
+    ],
+    "main": [
+      "<div class=\"videoblock\">",
+      "<div class=\"content\">",
+      "<video src=\"cats-vs-dogs.avi#t=10\" controls>",
+      "Your browser does not support the video tag.",
+      "</video>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<videoobject>",
+      "<videodata fileref=\"cats-vs-dogs.avi#t=10\"/>",
+      "</videoobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-release": []
   },
   {
     "name": "OpenBlocks.open_block_can_contain_another_block",
@@ -3418,6 +4492,345 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is an open block.</simpara>",
+      "<simpara>It can span multiple lines.</simpara>",
+      "<blockquote>",
+      "<simpara>It can hold great quotes like this one.</simpara>",
+      "</blockquote>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "OpenBlocks.should_transfer_title_on_open_paragraph_to_DocBook_output",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      ".Behold the open",
+      "This is an open paragraph with a title."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<div class=\"title\">Behold the open</div>",
+      "<p>This is an open paragraph with a title.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<div class=\"title\">Behold the open</div>",
+      "<p>This is an open paragraph with a title.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara>",
+      "<title>Behold the open</title>",
+      "<para>This is an open paragraph with a title.</para>",
+      "</formalpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "OpenBlocks.should_transfer_role_on_open_block_to_DocBook_output",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[.container]",
+      "--",
+      "This is an open block.",
+      "It holds stuff.",
+      "--"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"openblock container\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an open block.",
+      "It holds stuff.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"openblock container\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an open block.",
+      "It holds stuff.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<para role=\"container\">",
+      "<simpara>This is an open block.",
+      "It holds stuff.</simpara>",
+      "</para>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "OpenBlocks.should_transfer_id_and_reftext_on_open_block_to_DocBook_output",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Check out that <<open>>!",
+      "",
+      "[[open,Open Block]]",
+      "--",
+      "This is an open block.",
+      "",
+      "TIP: An open block can have other blocks inside of it.",
+      "--",
+      "",
+      "Back to our regularly scheduled programming."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Check out that <a href=\"#open\">Open Block</a>!</p>",
+      "</div>",
+      "<div id=\"open\" class=\"openblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an open block.</p>",
+      "</div>",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "An open block can have other blocks inside of it.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Back to our regularly scheduled programming.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Check out that <a href=\"#open\">Open Block</a>!</p>",
+      "</div>",
+      "<div id=\"open\" class=\"openblock\">",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an open block.</p>",
+      "</div>",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "An open block can have other blocks inside of it.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div class=\"paragraph\">",
+      "<p>Back to our regularly scheduled programming.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Check out that <xref linkend=\"open\"/>!</simpara>",
+      "<para xml:id=\"open\" xreflabel=\"Open Block\">",
+      "<simpara>This is an open block.</simpara>",
+      "<tip>",
+      "<simpara>An open block can have other blocks inside of it.</simpara>",
+      "</tip>",
+      "</para>",
+      "<simpara>Back to our regularly scheduled programming.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3504,6 +4917,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is an open block.</simpara>",
+      "<simpara>It can span multiple lines.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3587,7 +5013,35 @@
     "main-log": [
       "DEBUG: <stdin>: line 2: unknown style for open block: sidebar"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>This is just an open block.</simpara>",
+      "</article>"
+    ],
+    "docbook-release": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<sidebar>",
+      "<simpara><subscript>~</subscript>~",
+      "This is just an open block.",
+      "<subscript>~</subscript>~</simpara>",
+      "</sidebar>",
+      "</article>"
+    ]
   },
   {
     "name": "OpenBlocks.can_nest_open_blocks_using_variant",
@@ -3692,6 +5146,312 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<para role=\"tabs\">",
+      "<para role=\"tab\">",
+      "<simpara>tab one</simpara>",
+      "</para>",
+      "<para role=\"tab\">",
+      "<simpara>tab two</simpara>",
+      "</para>",
+      "</para>",
+      "</article>"
+    ],
+    "docbook-release": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"tabs\"><subscript>~</subscript>~</simpara>",
+      "<simpara role=\"tab\"><subscript>~</subscript><subscript>~</subscript>",
+      "tab one",
+      "<subscript>~</subscript><subscript>~</subscript></simpara>",
+      "<simpara role=\"tab\"><subscript>~</subscript><subscript>~</subscript>",
+      "tab two",
+      "<subscript>~</subscript><subscript>~</subscript>",
+      "<subscript>~</subscript>~</simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "OpenBlocks.should_transfer_role_on_open_paragraph_to_DocBook_output",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[.container]",
+      "This is an open block.",
+      "It holds stuff."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph container\">",
+      "<p>This is an open block.",
+      "It holds stuff.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph container\">",
+      "<p>This is an open block.",
+      "It holds stuff.</p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara role=\"container\">This is an open block.",
+      "It holds stuff.</simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "OpenBlocks.should_transfer_title_on_open_block_to_DocBook_output",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      ".Behold the open",
+      "--",
+      "This is an open block with a title.",
+      "--"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"openblock\">",
+      "<div class=\"title\">Behold the open</div>",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an open block with a title.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"openblock\">",
+      "<div class=\"title\">Behold the open</div>",
+      "<div class=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>This is an open block with a title.</p>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara>",
+      "<title>Behold the open</title>",
+      "<para>",
+      "<simpara>This is an open block with a title.</simpara>",
+      "</para>",
+      "</formalpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "OpenBlocks.should_transfer_id_and_reftext_on_open_paragraph_to_DocBook_output",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[open#openpara,reftext=\"Open Paragraph\"]",
+      "This is an open paragraph."
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div id=\"openpara\" class=\"openblock\">",
+      "<div class=\"content\">",
+      "This is an open paragraph.",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div id=\"openpara\" class=\"openblock\">",
+      "<div class=\"content\">",
+      "This is an open paragraph.",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara xml:id=\"openpara\" xreflabel=\"Open Paragraph\">This is an open paragraph.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3712,6 +5472,11 @@
       "not this text",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalexample>",
+      "<simpara>not this text</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -3735,6 +5500,10 @@
       "<div class=\"paragraph\">",
       "<p>second paragraph</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first paragraph</simpara>",
+      "<simpara>second paragraph</simpara>"
     ]
   },
   {
@@ -3751,7 +5520,8 @@
       "--",
       ""
     ],
-    "main": []
+    "main": [],
+    "docbook": []
   },
   {
     "name": "Comments.can_convert_with_block_comment_at_end_of_document_with_trailing_newlines",
@@ -3771,6 +5541,9 @@
       "<div class=\"paragraph\">",
       "<p>paragraph</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>paragraph</simpara>"
     ]
   },
   {
@@ -3799,6 +5572,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalexample>",
+      "<simpara>paragraph</simpara>",
+      "<simpara>paragraph</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -3817,6 +5596,9 @@
       "<div class=\"paragraph\">",
       "<p>not this text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>not this text</simpara>"
     ]
   },
   {
@@ -3839,6 +5621,9 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 3: unterminated comment block"
+    ],
+    "docbook": [
+      "<simpara>before comment block</simpara>"
     ]
   },
   {
@@ -3868,6 +5653,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalexample>",
+      "<simpara>first paragraph</simpara>",
+      "<simpara>second paragraph</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -3885,6 +5676,10 @@
       "<p>first line",
       "second line</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first line",
+      "second line</simpara>"
     ]
   },
   {
@@ -3903,6 +5698,9 @@
       "<div class=\"paragraph\">",
       "<p>this line should be shown</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>this line should be shown</simpara>"
     ]
   },
   {
@@ -3924,6 +5722,10 @@
       "<div class=\"paragraph\">",
       "<p>second paragraph</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first paragraph</simpara>",
+      "<simpara>second paragraph</simpara>"
     ]
   },
   {
@@ -3998,6 +5800,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>paragraph</simpara>",
+      "</article>"
     ]
   },
   {
@@ -4030,6 +5844,13 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 4: unterminated comment block"
+    ],
+    "docbook": [
+      "<simpara>before sidebar block</simpara>",
+      "<sidebar>",
+      "",
+      "</sidebar>",
+      "<simpara>supposed to be after sidebar block, except it got swallowed by block comment</simpara>"
     ]
   },
   {
@@ -4044,6 +5865,9 @@
       "<div class=\"paragraph\">",
       "<p>/// not a line comment</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>/// not a line comment</simpara>"
     ]
   },
   {
@@ -4065,6 +5889,10 @@
       "<div class=\"paragraph\">",
       "<p>second paragraph</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>first paragraph</simpara>",
+      "<simpara>second paragraph</simpara>"
     ]
   },
   {
@@ -4084,6 +5912,12 @@
       "<div class=\"title\">sample title</div>",
       "<p>line should be shown</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>sample title</title>",
+      "<para>line should be shown</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -4107,6 +5941,10 @@
       "<div class=\"paragraph\">",
       "<p>line should be shown</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>dummy line</simpara>",
+      "<simpara>line should be shown</simpara>"
     ]
   },
   {
@@ -4128,6 +5966,9 @@
       "<div class=\"paragraph\">",
       "<p>not this text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>not this text</simpara>"
     ]
   },
   {
@@ -4154,6 +5995,15 @@
       "<cite>Jr.</cite>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote xml:id=\"justice-to-all\" role=\"solidarity\">",
+      "<attribution>",
+      "Martin Luther King",
+      "<citetitle>Jr.</citetitle>",
+      "</attribution>",
+      "<simpara>Injustice anywhere is a threat to justice everywhere.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -4238,6 +6088,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "Famous Person",
+      "<citetitle>Famous Source, Volume 1 (1999)</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.",
+      "Some more inspiring words.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4261,6 +6130,16 @@
       "<cite><a href=\"https://jeffersonpapers.princeton.edu/selected-documents/james-madison-1\">The Papers of Thomas Jefferson, Volume 11</a></cite>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<attribution>",
+      "Thomas Jefferson",
+      "<citetitle><link xl:href=\"https://jeffersonpapers.princeton.edu/selected-documents/james-madison-1\">The Papers of Thomas Jefferson, Volume 11</link></citetitle>",
+      "</attribution>",
+      "<simpara>I hold it that a little rebellion now and then is a good thing,",
+      "and as necessary in the political world as storms in the physical.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -4345,6 +6224,223 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>A famous quote.</simpara>",
+      "<simpara>Some more inspiring words.</simpara>",
+      "</blockquote>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "QuoteAndVerseBlocks.single_line_verse_block_with_attribution_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[verse, Famous Poet, Famous Poem]",
+      "____",
+      "A famous verse.",
+      "____"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">A famous verse.</pre>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Poet<br>",
+      "<cite>Famous Poem</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"verseblock\">",
+      "<pre class=\"content\">A famous verse.</pre>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Poet<br>",
+      "<cite>Famous Poem</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "Famous Poet",
+      "<citetitle>Famous Poem</citetitle>",
+      "</attribution>",
+      "<literallayout>A famous verse.</literallayout>",
+      "</blockquote>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "QuoteAndVerseBlocks.quote_block_with_attribution_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[quote, Famous Person, Famous Book (1999)]",
+      "____",
+      "A famous quote.",
+      "____"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>A famous quote.</p>",
+      "</div>",
+      "</blockquote>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Person<br>",
+      "<cite>Famous Book (1999)</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>A famous quote.</p>",
+      "</div>",
+      "</blockquote>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Person<br>",
+      "<cite>Famous Book (1999)</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "Famous Person",
+      "<citetitle>Famous Book (1999)</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4362,6 +6458,108 @@
       "<div class=\"verseblock\">",
       "<pre class=\"content\"><em>GET /groups/<a href=\"#group-id\">{group-id}</a></em></pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout><emphasis>GET /groups/<link xl:href=\"#group-id\">{group-id}</link></emphasis></literallayout>",
+      "</blockquote>"
+    ]
+  },
+  {
+    "name": "QuoteAndVerseBlocks.single_line_epigraph_verse_block_with_attribution_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[verse.epigraph, Famous Poet, Famous Poem]",
+      "____",
+      "A famous verse.",
+      "____"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"verseblock epigraph\">",
+      "<pre class=\"content\">A famous verse.</pre>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Poet<br>",
+      "<cite>Famous Poem</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"verseblock epigraph\">",
+      "<pre class=\"content\">A famous verse.</pre>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Poet<br>",
+      "<cite>Famous Poem</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<epigraph role=\"epigraph\">",
+      "<attribution>",
+      "Famous Poet",
+      "<citetitle>Famous Poem</citetitle>",
+      "</attribution>",
+      "<literallayout>A famous verse.</literallayout>",
+      "</epigraph>",
+      "</article>"
     ]
   },
   {
@@ -4440,6 +6638,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "Anonymous",
+      "</attribution>",
+      "",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4542,85 +6757,23 @@
       "</div>",
       "</body>",
       "</html>"
-    ]
-  },
-  {
-    "name": "QuoteAndVerseBlocks.single_line_verse_block_with_attribution",
-    "options": {
-      "standalone": true,
-      "attributes": {
-        "linkcss": ""
-      }
-    },
-    "source": [
-      "[verse, Famous Poet, Famous Poem]",
-      "____",
-      "A famous verse.",
-      "____"
     ],
-    "main": [
-      "<!DOCTYPE html>",
-      "<html lang=\"en\">",
-      "<head>",
-      "<meta charset=\"UTF-8\">",
-      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
       "<title>Untitled</title>",
-      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
-      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
-      "</head>",
-      "<body class=\"article\">",
-      "<div id=\"header\">",
-      "</div>",
-      "<div id=\"content\">",
-      "<div class=\"verseblock\">",
-      "<pre class=\"content\">A famous verse.</pre>",
-      "<div class=\"attribution\">",
-      "&#8212; Famous Poet<br>",
-      "<cite>Famous Poem</cite>",
-      "</div>",
-      "</div>",
-      "</div>",
-      "<div id=\"footer\">",
-      "<div id=\"footer-text\">",
-      "Last updated 1970-01-01 00:00:00 UTC",
-      "</div>",
-      "</div>",
-      "</body>",
-      "</html>"
-    ],
-    "release": [
-      "<!DOCTYPE html>",
-      "<html lang=\"en\">",
-      "<head>",
-      "<meta charset=\"UTF-8\">",
-      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
-      "<title>Untitled</title>",
-      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
-      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
-      "</head>",
-      "<body class=\"article\">",
-      "<div id=\"header\">",
-      "</div>",
-      "<div id=\"content\">",
-      "<div class=\"verseblock\">",
-      "<pre class=\"content\">A famous verse.</pre>",
-      "<div class=\"attribution\">",
-      "&#8212; Famous Poet<br>",
-      "<cite>Famous Poem</cite>",
-      "</div>",
-      "</div>",
-      "</div>",
-      "<div id=\"footer\">",
-      "<div id=\"footer-text\">",
-      "Last updated 1970-01-01 00:00:00 UTC",
-      "</div>",
-      "</div>",
-      "</body>",
-      "</html>"
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>A famous quote.</simpara>",
+      "<note>",
+      "<simpara>Some more inspiring words.</simpara>",
+      "</note>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4700,6 +6853,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>A famous quote.",
+      "Some more inspiring words.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4777,6 +6945,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<literallayout>A famous verse.",
+      "",
+      "Stanza two.</literallayout>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4848,6 +7032,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<literallayout>A famous verse.</literallayout>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4927,6 +7125,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>A famous quote.",
+      "Some more inspiring words.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -4952,6 +7165,121 @@
       "<cite><a href=\"https://jeffersonpapers.princeton.edu/selected-documents/james-madison-1\">The Papers of Thomas Jefferson, Volume 11</a></cite>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<attribution>",
+      "Thomas Jefferson",
+      "<citetitle><link xl:href=\"https://jeffersonpapers.princeton.edu/selected-documents/james-madison-1\">The Papers of Thomas Jefferson, Volume 11</link></citetitle>",
+      "</attribution>",
+      "<simpara>I hold it that a little rebellion now and then is a good thing,",
+      "and as necessary in the political world as storms in the physical.</simpara>",
+      "</blockquote>"
+    ]
+  },
+  {
+    "name": "QuoteAndVerseBlocks.epigraph_quote_block_with_attribution_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[.epigraph, Famous Person, Famous Book (1999)]",
+      "____",
+      "A famous quote.",
+      "____"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock epigraph\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>A famous quote.</p>",
+      "</div>",
+      "</blockquote>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Person<br>",
+      "<cite>Famous Book (1999)</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"quoteblock epigraph\">",
+      "<blockquote>",
+      "<div class=\"paragraph\">",
+      "<p>A famous quote.</p>",
+      "</div>",
+      "</blockquote>",
+      "<div class=\"attribution\">",
+      "&#8212; Famous Person<br>",
+      "<cite>Famous Book (1999)</cite>",
+      "</div>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<epigraph role=\"epigraph\">",
+      "<attribution>",
+      "Famous Person",
+      "<citetitle>Famous Book (1999)</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.</simpara>",
+      "</epigraph>",
+      "</article>"
     ]
   },
   {
@@ -4980,6 +7308,16 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 5: no callout found for <1>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout>La la la &lt;1&gt;</literallayout>",
+      "</blockquote>",
+      "<calloutlist>",
+      "<callout arearefs=\"\">",
+      "<para>Not pointing to a callout</para>",
+      "</callout>",
+      "</calloutlist>"
     ]
   },
   {
@@ -4997,6 +7335,11 @@
       "<div class=\"verseblock\">",
       "<pre class=\"content\">A famous verse</pre>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout>A famous verse</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -5080,93 +7423,24 @@
       "</div>",
       "</body>",
       "</html>"
-    ]
-  },
-  {
-    "name": "QuoteAndVerseBlocks.quote_block_with_attribution",
-    "options": {
-      "standalone": true,
-      "attributes": {
-        "linkcss": ""
-      }
-    },
-    "source": [
-      "[quote, Famous Person, Famous Book (1999)]",
-      "____",
-      "A famous quote.",
-      "____"
     ],
-    "main": [
-      "<!DOCTYPE html>",
-      "<html lang=\"en\">",
-      "<head>",
-      "<meta charset=\"UTF-8\">",
-      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
       "<title>Untitled</title>",
-      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
-      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
-      "</head>",
-      "<body class=\"article\">",
-      "<div id=\"header\">",
-      "</div>",
-      "<div id=\"content\">",
-      "<div class=\"quoteblock\">",
+      "<date>1970-01-01</date>",
+      "</info>",
       "<blockquote>",
-      "<div class=\"paragraph\">",
-      "<p>A famous quote.</p>",
-      "</div>",
+      "<literallayout>A famous verse.",
+      "",
+      "&#8230;&#8203;.",
+      "not a literal",
+      "&#8230;&#8203;.</literallayout>",
       "</blockquote>",
-      "<div class=\"attribution\">",
-      "&#8212; Famous Person<br>",
-      "<cite>Famous Book (1999)</cite>",
-      "</div>",
-      "</div>",
-      "</div>",
-      "<div id=\"footer\">",
-      "<div id=\"footer-text\">",
-      "Last updated 1970-01-01 00:00:00 UTC",
-      "</div>",
-      "</div>",
-      "</body>",
-      "</html>"
-    ],
-    "release": [
-      "<!DOCTYPE html>",
-      "<html lang=\"en\">",
-      "<head>",
-      "<meta charset=\"UTF-8\">",
-      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
-      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
-      "<title>Untitled</title>",
-      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
-      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
-      "</head>",
-      "<body class=\"article\">",
-      "<div id=\"header\">",
-      "</div>",
-      "<div id=\"content\">",
-      "<div class=\"quoteblock\">",
-      "<blockquote>",
-      "<div class=\"paragraph\">",
-      "<p>A famous quote.</p>",
-      "</div>",
-      "</blockquote>",
-      "<div class=\"attribution\">",
-      "&#8212; Famous Person<br>",
-      "<cite>Famous Book (1999)</cite>",
-      "</div>",
-      "</div>",
-      "</div>",
-      "<div id=\"footer\">",
-      "<div id=\"footer-text\">",
-      "Last updated 1970-01-01 00:00:00 UTC",
-      "</div>",
-      "</div>",
-      "</body>",
-      "</html>"
+      "</article>"
     ]
   },
   {
@@ -5192,6 +7466,15 @@
       "<cite>Jr.</cite>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote xml:id=\"justice-to-all\" role=\"solidarity\">",
+      "<attribution>",
+      "Martin Luther King",
+      "<citetitle>Jr.</citetitle>",
+      "</attribution>",
+      "<simpara>Injustice anywhere is a threat to justice everywhere.</simpara>",
+      "</blockquote>"
     ]
   },
   {
@@ -5270,6 +7553,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>A famous quote.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -5374,6 +7671,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<simpara>A famous quote.</simpara>",
+      "<note>",
+      "<simpara><emphasis>That</emphasis> was inspiring.</simpara>",
+      "</note>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -5462,6 +7776,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<attribution>",
+      "Famous Person",
+      "<citetitle>Famous Source, Volume 1 (1999)</citetitle>",
+      "</attribution>",
+      "<simpara>A famous quote.",
+      "Some more inspiring words.</simpara>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -5548,6 +7881,21 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalexample>",
+      "<simpara>This is an example of an example block.</simpara>",
+      "<simpara>How crazy is that?</simpara>",
+      "</informalexample>",
+      "</article>"
     ]
   },
   {
@@ -5597,6 +7945,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<example>",
+      "<title>Before</title>",
+      "<simpara>before</simpara>",
+      "</example>",
+      "<example>",
+      "<title>Show Me The Goods</title>",
+      "<simpara>This content is revealed when the user clicks the words \"Show Me The Goods\".</simpara>",
+      "</example>",
+      "<example>",
+      "<title>After</title>",
+      "<simpara>after</simpara>",
+      "</example>"
     ]
   },
   {
@@ -5716,6 +8078,27 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<example>",
+      "<title>Writing Docs with AsciiDoc</title>",
+      "<simpara>Here&#8217;s how you write AsciiDoc.</simpara>",
+      "<simpara>You just write.</simpara>",
+      "</example>",
+      "<example>",
+      "<title>Writing Docs with DocBook</title>",
+      "<simpara>Here&#8217;s how you write DocBook.</simpara>",
+      "<simpara>You futz with XML.</simpara>",
+      "</example>",
+      "</article>"
     ]
   },
   {
@@ -5769,6 +8152,20 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<example>",
+      "<title>first example</title>",
+      "<simpara>an example</simpara>",
+      "</example>",
+      "<example>",
+      "<title>second example</title>",
+      "<simpara>another example</simpara>",
+      "</example>",
+      "<example>",
+      "<title>third example</title>",
+      "<simpara>yet another example</simpara>",
+      "</example>"
     ]
   },
   {
@@ -5859,6 +8256,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<example>",
+      "<title>Writing Docs with AsciiDoc</title>",
+      "<simpara>Here&#8217;s how you write AsciiDoc.</simpara>",
+      "<simpara>You just write.</simpara>",
+      "</example>",
+      "</article>"
     ]
   },
   {
@@ -5881,6 +8294,11 @@
       "</div>",
       "</div>",
       "</details>"
+    ],
+    "docbook": [
+      "<informalexample>",
+      "<simpara>This content is revealed when the user clicks the words \"Details\".</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -5999,6 +8417,27 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<example>",
+      "<title>Writing Docs with AsciiDoc</title>",
+      "<simpara>Here&#8217;s how you write AsciiDoc.</simpara>",
+      "<simpara>You just write.</simpara>",
+      "</example>",
+      "<example>",
+      "<title>Writing Docs with DocBook</title>",
+      "<simpara>Here&#8217;s how you write DocBook.</simpara>",
+      "<simpara>You futz with XML.</simpara>",
+      "</example>",
+      "</article>"
     ]
   },
   {
@@ -6091,6 +8530,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<example>",
+      "<title>Writing Docs with AsciiDoc</title>",
+      "<simpara>Here&#8217;s how you write AsciiDoc.</simpara>",
+      "<simpara>You just write.</simpara>",
+      "</example>",
+      "</article>"
     ]
   },
   {
@@ -6211,6 +8666,27 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<example>",
+      "<title>Writing Docs with AsciiDoc</title>",
+      "<simpara>Here&#8217;s how you write AsciiDoc.</simpara>",
+      "<simpara>You just write.</simpara>",
+      "</example>",
+      "<example>",
+      "<title>Writing Docs with DocBook</title>",
+      "<simpara>Here&#8217;s how you write DocBook.</simpara>",
+      "<simpara>You futz with XML.</simpara>",
+      "</example>",
+      "</article>"
     ]
   },
   {
@@ -6248,6 +8724,14 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 3: unterminated example block"
+    ],
+    "docbook": [
+      "<simpara>outside</simpara>",
+      "<informalexample>",
+      "<simpara>inside</simpara>",
+      "<simpara>still inside</simpara>",
+      "<simpara>eof</simpara>",
+      "</informalexample>"
     ]
   },
   {
@@ -6271,6 +8755,12 @@
       "</div>",
       "</div>",
       "</details>"
+    ],
+    "docbook": [
+      "<example>",
+      "<title>Toggle Me</title>",
+      "<simpara>This content is revealed when the user clicks the words \"Toggle Me\".</simpara>",
+      "</example>"
     ]
   },
   {
@@ -6353,6 +8843,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara>",
+      "<title>No caption here</title>",
+      "<para>",
+      "<simpara>content</simpara>",
+      "</para>",
+      "</formalpara>",
+      "</article>"
     ]
   },
   {
@@ -6445,6 +8952,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<example>",
+      "<title>Writing Docs with AsciiDoc</title>",
+      "<simpara>Here&#8217;s how you write AsciiDoc.</simpara>",
+      "<simpara>You just write.</simpara>",
+      "</example>",
+      "</article>"
     ]
   },
   {
@@ -6468,6 +8991,12 @@
       "</div>",
       "</div>",
       "</details>"
+    ],
+    "docbook": [
+      "<example>",
+      "<title>Toggle Me</title>",
+      "<simpara>This content is revealed when the user clicks the words \"Toggle Me\".</simpara>",
+      "</example>"
     ]
   },
   {
@@ -6551,6 +9080,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Section</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_section\">",
+      "<title>Section</title>",
+      "<formalpara>",
+      "<title>Title</title>",
+      "<para>paragraph</para>",
+      "</formalpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -6639,6 +9186,27 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<part xml:id=\"_document_title\">",
+      "<title>Document Title</title>",
+      "<chapter xml:id=\"_first_section\">",
+      "<title>First Section</title>",
+      "<formalpara>",
+      "<title>Block title</title>",
+      "<para>paragraph</para>",
+      "</formalpara>",
+      "</chapter>",
+      "</part>",
+      "</book>"
     ]
   },
   {
@@ -6660,6 +9228,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Block content</simpara>"
     ]
   },
   {
@@ -6738,6 +9309,24 @@
     ],
     "main-log": [
       "ERROR: <stdin>: line 2: level 0 sections can only be used when doctype is book"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Section Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_section_title\">",
+      "<title>Section Title</title>",
+      "<formalpara>",
+      "<title>Block title</title>",
+      "<para>section paragraph</para>",
+      "</formalpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -6759,6 +9348,9 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Block content</simpara>"
     ]
   },
   {
@@ -6780,6 +9372,12 @@
       "<div class=\"title\"><a href=\"https://acme.com\">ACME</a>&#8482;</div>",
       "<p>The one and only!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title><link xl:href=\"https://acme.com\">ACME</link>&#8482;</title>",
+      "<para>The one and only!</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -6800,6 +9398,16 @@
       "<object type=\"image/svg+xml\" data=\"images/tiger.svg\" width=\"100\"><span class=\"alt\">Tiger</span></object>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.svg\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -6821,7 +9429,19 @@
     ],
     "main-log": [
       "WARNING: <stdin>: SVG does not exist or cannot be read: {base}/no-such-image.svg"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"no-such-image.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Alt Text</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-main-log": [],
+    "docbook-release-log": []
   },
   {
     "name": "Images.should_use_the_imagesdir_attribute_defined_on_image_macro_when_resolving_image_path",
@@ -6849,6 +9469,28 @@
       "</div>",
       "</div>",
       "<hr>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"chapter-1/images/rainbow.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>rainbow</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "<simpara><?asciidoc-hr?></simpara>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/rainbow.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>rainbow</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "<simpara><?asciidoc-hr?></simpara>"
     ]
   },
   {
@@ -6873,6 +9515,12 @@
     ],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: bogus"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_title\">",
+      "<title>Section Title</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -6890,6 +9538,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\" align=\"center\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -6914,6 +9572,16 @@
       "<img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgcj0iMSIvPjwvc3ZnPg==\" alt=\"Circle\" width=\"100\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgcj0iMSIvPjwvc3ZnPg==\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Circle</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -6934,6 +9602,16 @@
       "<object type=\"image/svg+xml\" data=\"http://example.org/tiger.svg?foo=bar\" width=\"100\"><span class=\"alt\">Tiger</span></object>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://example.org/tiger.svg?foo=bar\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -6949,7 +9627,8 @@
     "main": [],
     "main-log": [
       "INFO: dropping line containing reference to missing attribute: bogus"
-    ]
+    ],
+    "docbook": []
   },
   {
     "name": "Images.can_convert_block_image_with_caption",
@@ -7024,6 +9703,26 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<figure>",
+      "<title>The AsciiDoc Tiger</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</figure>",
+      "</article>"
     ]
   },
   {
@@ -7040,6 +9739,26 @@
       "<a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" target=\"name\" rel=\"noopener\"><img src=\"images/tiger.png\" alt=\"Tiger\"></a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7064,6 +9783,87 @@
       "<img src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0PkNhZsOpPC90ZXh0Pjwvc3ZnPg==\" alt=\"Circle\" width=\"100\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0ZXh0PkNhZsOpPC90ZXh0Pjwvc3ZnPg==\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Circle</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.can_convert_block_image_with_link_to_self_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ":imagesdir: img",
+      "",
+      "image::tiger.png[Tiger, link=self]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<a class=\"image\" href=\"img/tiger.png\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a>",
+      "</div>",
+      "</div>"
+    ],
+    "release": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<a class=\"image\" href=\"self\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"img/tiger.png\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"img/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"img/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.should_not_encode_double_quotes_in_alt_text_when_converting_to_DocBook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/open.png[Select \"File > Open\"]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"images/open.png\" alt=\"Select &quot;File &gt; Open&quot;\">",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/open.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Select \"File &gt; Open\"</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7080,6 +9880,16 @@
       "<img src=\"images/lions-and-tigers.png\" alt=\"lions and tigers\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/lions-and-tigers.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>lions and tigers</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7099,6 +9909,16 @@
       "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=\" alt=\"Dot\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Dot</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7116,6 +9936,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7132,6 +9962,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7149,6 +9989,16 @@
       "<img src=\"images/tiger.svg\" alt=\"Tiger\" width=\"100\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.svg\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7168,6 +10018,16 @@
       "<img src=\"http://127.0.0.1:9876/fixtures/dot.gif\" alt=\"Dot\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://127.0.0.1:9876/fixtures/dot.gif\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Dot</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7186,6 +10046,16 @@
       "<img src=\"\" alt=\"\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"\"/>",
+      "</imageobject>",
+      "<textobject><phrase></phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7204,6 +10074,68 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.adds_to_scaled_width_if_no_units_given_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/sunset.jpg[Sunset,scaledwidth=25]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"images/sunset.jpg\" alt=\"Sunset\">",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/sunset.jpg\" width=\"25%\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.scale_image_width_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/sunset.jpg[Sunset,500,332,scaledwidth=25%]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"images/sunset.jpg\" alt=\"Sunset\" width=\"500\" height=\"332\">",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/sunset.jpg\" width=\"25%\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7224,6 +10156,16 @@
       "<object type=\"image/svg+xml\" data=\"images/tiger.svg\" width=\"100\"><img src=\"images/tiger.png\" alt=\"Tiger\" width=\"100\"></object>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.svg\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7240,6 +10182,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7256,6 +10208,16 @@
       "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=\" alt=\"Dot\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Dot</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7272,6 +10234,26 @@
       "<a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" rel=\"nofollow\"><img src=\"images/tiger.png\" alt=\"Tiger\"></a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7345,6 +10327,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "</article>"
     ]
   },
   {
@@ -7363,6 +10364,16 @@
       "<img src=\"{bogus}\" alt=\"{bogus}\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"{bogus}\"/>",
+      "</imageobject>",
+      "<textobject><phrase>{bogus}</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7380,6 +10391,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7399,6 +10420,78 @@
       "<img src=\"images/rainbow.png\" alt=\"rainbow\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/rainbow.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>rainbow</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.can_convert_block_image_with_link_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/tiger.png[Tiger, link=\"http://en.wikipedia.org/wiki/Tiger\"]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\"><img src=\"images/tiger.png\" alt=\"Tiger\"></a>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.can_scale_image_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/sunset.jpg[Sunset,500,332,scale=200]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"images/sunset.jpg\" alt=\"Sunset\" width=\"500\" height=\"332\">",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/sunset.jpg\" scale=\"200\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7415,6 +10508,16 @@
       "<img src=\"images/tiger-roar.png\" alt=\"A tiger&#8217;s &quot;roar&quot; is &lt; a bear&#8217;s &quot;growl&quot;\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger-roar.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>A tiger&#8217;s \"roar\" is &lt; a bear&#8217;s \"growl\"</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7431,6 +10534,16 @@
       "<img src=\"http://example.org/svg?digraph=digraph%20G%20{%20a%20->%20b;%20}\" alt=\"diagram\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://example.org/svg?digraph=digraph%20G%20{%20a%20->%20b;%20}\"/>",
+      "</imageobject>",
+      "<textobject><phrase>diagram</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7448,6 +10561,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7467,6 +10590,16 @@
       "</dd>",
       "</dl>",
       "</div>"
+    ],
+    "docbook": [
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>image</term>",
+      "<listitem>",
+      "<simpara>tiger.png[Tiger]</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>"
     ]
   },
   {
@@ -7481,31 +10614,9 @@
       "<div class=\"paragraph\">",
       "<p>image::tiger.png [Tiger]</p>",
       "</div>"
-    ]
-  },
-  {
-    "name": "Images.can_convert_block_image_with_link_to_self",
-    "options": {
-      "standalone": false
-    },
-    "source": [
-      ":imagesdir: img",
-      "",
-      "image::tiger.png[Tiger, link=self]"
     ],
-    "main": [
-      "<div class=\"imageblock\">",
-      "<div class=\"content\">",
-      "<a class=\"image\" href=\"img/tiger.png\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a>",
-      "</div>",
-      "</div>"
-    ],
-    "release": [
-      "<div class=\"imageblock\">",
-      "<div class=\"content\">",
-      "<a class=\"image\" href=\"self\"><img src=\"img/tiger.png\" alt=\"Tiger\"></a>",
-      "</div>",
-      "</div>"
+    "docbook": [
+      "<simpara>image::tiger.png [Tiger]</simpara>"
     ]
   },
   {
@@ -7534,7 +10645,18 @@
     "main-log": [
       "WARNING: could not decode contents of SVG data URI: data:image/svg+xml;base64,invalid"
     ],
-    "release-log": []
+    "release-log": [],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/svg+xml;base64,invalid\"/>",
+      "</imageobject>",
+      "<textobject><phrase>svg</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-main-log": []
   },
   {
     "name": "Images.converts_to_alt_text_for_SVG_with_inline_option_set_if_SVG_cannot_be_read",
@@ -7561,7 +10683,19 @@
     ],
     "release-log": [
       "WARNING: <stdin>: SVG does not exist or cannot be read: {base}/no-such-image.svg"
-    ]
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"no-such-image.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Alt Text</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ],
+    "docbook-main-log": [],
+    "docbook-release-log": []
   },
   {
     "name": "Images.can_convert_block_image_with_explicit_caption",
@@ -7637,6 +10771,26 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<figure>",
+      "<title>The AsciiDoc Tiger</title>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</figure>",
+      "</article>"
     ]
   },
   {
@@ -7655,6 +10809,16 @@
       "<img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=\" alt=\"Dot\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Dot</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7728,6 +10892,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgcj0iMSIvPjwvc3ZnPg==\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Circle</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "</article>"
     ]
   },
   {
@@ -7745,6 +10928,16 @@
       "<img src=\"tiger.svg\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"tiger.svg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7761,6 +10954,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\" width=\"200\" height=\"300\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\" contentwidth=\"200\" contentdepth=\"300\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7779,6 +10982,16 @@
       "<img src=\"http://asciidoc.org/images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://asciidoc.org/images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7795,6 +11008,26 @@
       "<a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\" target=\"_blank\" rel=\"noopener\"><img src=\"images/tiger.png\" alt=\"Tiger\"></a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7867,6 +11100,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/big%20tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>A Big Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "</article>"
     ]
   },
   {
@@ -7885,6 +11137,42 @@
       "<img src=\"/photo.jpg\" alt=\"photo\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"/photo.jpg\"/>",
+      "</imageobject>",
+      "<textobject><phrase>photo</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
+    ]
+  },
+  {
+    "name": "Images.can_align_image_in_DocBook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/sunset.jpg[Sunset,align=right]"
+    ],
+    "main": [
+      "<div class=\"imageblock text-right\">",
+      "<div class=\"content\">",
+      "<img src=\"images/sunset.jpg\" alt=\"Sunset\">",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/sunset.jpg\" align=\"right\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7903,6 +11191,16 @@
       "<img src=\"images/tiger.png\" alt=\"Tiger\">",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7975,6 +11273,51 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>A [Bengal] Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "Images.should_set_content_width_and_depth_in_DocBook_backend_if_no_scaling",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "image::images/sunset.jpg[Sunset,500,332]"
+    ],
+    "main": [
+      "<div class=\"imageblock\">",
+      "<div class=\"content\">",
+      "<img src=\"images/sunset.jpg\" alt=\"Sunset\" width=\"500\" height=\"332\">",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/sunset.jpg\" contentwidth=\"500\" contentdepth=\"332\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Sunset</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -7991,6 +11334,26 @@
       "<a class=\"image\" href=\"http://en.wikipedia.org/wiki/Tiger\"><img src=\"images/tiger.png\" alt=\"Tiger\"></a>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<link xl:href=\"http://en.wikipedia.org/wiki/Tiger\"><mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject></link>",
+      "</informalfigure>"
+    ],
+    "docbook-release": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"images/tiger.png\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -8011,6 +11374,16 @@
       "<object type=\"image/svg+xml\" data=\"http://example.org/tiger-svg\" width=\"100\"><span class=\"alt\">Tiger</span></object>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalfigure>",
+      "<mediaobject>",
+      "<imageobject>",
+      "<imagedata fileref=\"http://example.org/tiger-svg\" contentwidth=\"100\"/>",
+      "</imageobject>",
+      "<textobject><phrase>Tiger</phrase></textobject>",
+      "</mediaobject>",
+      "</informalfigure>"
     ]
   },
   {
@@ -8090,6 +11463,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara xml:id=\"debian\" xreflabel=\"Debian Install\">",
+      "<title>Installation on Debian</title>",
+      "<para>",
+      "<screen>$ apt-get install asciidoctor</screen>",
+      "</para>",
+      "</formalpara>",
+      "</article>"
     ]
   },
   {
@@ -8114,6 +11504,10 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[[3-blind-mice]]</simpara>",
+      "<simpara>see how they run</simpara>"
     ]
   },
   {
@@ -8195,6 +11589,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<sidebar xml:id=\"tiger-evolution\" xreflabel=\"Evolution of the Tiger\">",
+      "<simpara>Information about the evolution of the tiger.</simpara>",
+      "</sidebar>",
+      "</article>"
     ]
   },
   {
@@ -8273,6 +11681,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara xml:id=\"debian\" xreflabel=\"Debian Install\">",
+      "<title>Installation on Debian</title>",
+      "<para>",
+      "<screen>$ apt-get install asciidoctor</screen>",
+      "</para>",
+      "</formalpara>",
+      "</article>"
     ]
   },
   {
@@ -8351,6 +11776,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara xml:id=\"debian\" xreflabel=\"[Debian] Install\">",
+      "<title>Installation on Debian</title>",
+      "<para>",
+      "<screen>$ apt-get install asciidoctor</screen>",
+      "</para>",
+      "</formalpara>",
+      "</article>"
     ]
   },
   {
@@ -8429,6 +11871,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<formalpara xml:id=\"debian\" xreflabel=\"Debian, Ubuntu\">",
+      "<title>Installation on Debian</title>",
+      "<para>",
+      "<screen>$ apt-get install asciidoctor</screen>",
+      "</para>",
+      "</formalpara>",
+      "</article>"
     ]
   },
   {
@@ -8450,6 +11909,11 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<para xml:id=\":idname\">",
+      "<simpara>content</simpara>",
+      "</para>"
     ]
   },
   {
@@ -8531,6 +11995,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>[[illegal$id,Reference Text]]</simpara>",
+      "<screen>content</screen>",
+      "</article>"
     ]
   },
   {
@@ -8623,6 +12100,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>intro paragraph. see <xref linkend=\"free-standing\"/>.</simpara>",
+      "<formalpara xml:id=\"formal-para\">",
+      "<title>foo is bar</title>",
+      "<para>paragraph with title</para>",
+      "</formalpara>",
+      "<bridgehead xml:id=\"free-standing\" renderas=\"sect1\">foo is still bar</bridgehead>",
+      "</article>"
     ]
   },
   {
@@ -8644,6 +12138,9 @@
       "<pre><a href=\"https://asciidoctor.org\">&gt;&gt;</a> &lt;1&gt;</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\"><link xl:href=\"https://asciidoctor.org\">&gt;&gt;</link> &lt;1&gt;</literallayout>"
     ]
   },
   {
@@ -8721,6 +12218,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">Asciidoctor</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -8790,6 +12299,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>content</simpara>",
+      "</article>"
     ]
   },
   {
@@ -8865,6 +12386,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">content</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -8942,6 +12475,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">Asciidoctor</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -8957,6 +12502,9 @@
       "<div class=\"paragraph\">",
       "<p>_hey now_ &lt;1&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>_hey now_ &lt;1&gt;</simpara>"
     ]
   },
   {
@@ -8983,6 +12531,12 @@
       "<pre class=\"highlight\"><code class=\"language-ruby\" data-lang=\"ruby\">nums = <span class=\"1\">4</span>]</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">nums = [1, 2, 3, <phrase role=\"added\">4</phrase>]</programlisting>"
+    ],
+    "docbook-release": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">nums = <phrase role=\"1\">4</phrase>]</programlisting>"
     ]
   },
   {
@@ -9005,6 +12559,11 @@
       "&lt;/parent&gt;</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>&lt;parent&gt; <co xml:id=\"CO1-1\"/>",
+      "  &lt;child/&gt; <co xml:id=\"CO1-2\"/>",
+      "&lt;/parent&gt;</screen>"
     ]
   },
   {
@@ -9082,6 +12641,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<screen>puts 'Hello, Ruby!'</screen>",
+      "</article>"
     ]
   },
   {
@@ -9108,6 +12679,33 @@
       "<div class=\"paragraph\">",
       "<p>paragraph 2</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>paragraph 1</simpara>",
+      "<screen>listing content</screen>",
+      "<simpara>paragraph 2</simpara>"
+    ]
+  },
+  {
+    "name": "PreformattedBlocks.source_block_with_no_title_or_language_should_generate_screen_element_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[source]",
+      "----",
+      "source block",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code>source block</code></pre>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<screen linenumbering=\"unnumbered\">source block</screen>"
     ]
   },
   {
@@ -9181,6 +12779,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<screen></screen>",
+      "</article>"
     ]
   },
   {
@@ -9254,6 +12864,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\"></literallayout>",
+      "</article>"
     ]
   },
   {
@@ -9274,6 +12896,10 @@
       "puts 'Goodbye, World ;(' # <b class=\"conum\">(2)</b></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>puts 'Hello, World!' <co xml:id=\"CO1-1\"/>",
+      "puts 'Goodbye, World ;(' <co xml:id=\"CO1-2\"/></screen>"
     ]
   },
   {
@@ -9301,6 +12927,13 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>def names",
+      "",
+      "  @names.split",
+      "",
+      "end</screen>"
     ]
   },
   {
@@ -9321,6 +12954,10 @@
       "source line 2</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>source line 1",
+      "source line 2</screen>"
     ]
   },
   {
@@ -9349,6 +12986,11 @@
       "last line</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">  first line",
+      "",
+      "last line</literallayout>"
     ]
   },
   {
@@ -9370,6 +13012,14 @@
       "<pre>listing block content</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>Behold!</title>",
+      "<para>",
+      "<screen>listing block content</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -9456,6 +13106,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<literallayout class=\"monospaced\">line one",
+      "",
+      "line two",
+      "",
+      "line three</literallayout>",
+      "</article>"
     ]
   },
   {
@@ -9482,6 +13148,41 @@
       "line three</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\">line one",
+      "",
+      "line two",
+      "",
+      "line three</literallayout>"
+    ]
+  },
+  {
+    "name": "PreformattedBlocks.listing_block_with_title_should_generate_screen_element_inside_formalpara_element_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      ".title",
+      "----",
+      "listing block",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"title\">title</div>",
+      "<div class=\"content\">",
+      "<pre>listing block</pre>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>title</title>",
+      "<para>",
+      "<screen>listing block</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -9557,6 +13258,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<screen>puts 'Hello, Ruby!'</screen>",
+      "</article>"
     ]
   },
   {
@@ -9643,6 +13356,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<screen>line one",
+      "",
+      "line two",
+      "",
+      "line three</screen>",
+      "</article>"
     ]
   },
   {
@@ -9669,6 +13398,13 @@
       "line three</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>line one",
+      "",
+      "line two",
+      "",
+      "line three</screen>"
     ]
   },
   {
@@ -9762,6 +13498,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<blockquote>",
+      "<literallayout>line one",
+      "",
+      "line two",
+      "",
+      "line three</literallayout>",
+      "</blockquote>",
+      "</article>"
     ]
   },
   {
@@ -9793,6 +13547,15 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<blockquote>",
+      "<literallayout>line one",
+      "",
+      "line two",
+      "",
+      "line three</literallayout>",
+      "</blockquote>"
     ]
   },
   {
@@ -9813,6 +13576,9 @@
       "<pre class=\"nowrap\">Do not wrap me if I get too long.</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>Do not wrap me if I get too long.</screen>"
     ]
   },
   {
@@ -9842,6 +13608,13 @@
       " end</code></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\"> def names",
+      "",
+      "   @names.split",
+      "",
+      " end</programlisting>"
     ]
   },
   {
@@ -9869,6 +13642,13 @@
       " end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen> def names",
+      "",
+      "   @names.split",
+      "",
+      " end</screen>"
     ]
   },
   {
@@ -9891,6 +13671,14 @@
       "<pre>listing block content</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>title</title>",
+      "<para>",
+      "<screen>listing block content</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -9967,6 +13755,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, Ruby!'</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -9984,6 +13784,9 @@
       "<pre></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen></screen>"
     ]
   },
   {
@@ -10001,6 +13804,59 @@
       "<pre></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<literallayout class=\"monospaced\"></literallayout>"
+    ]
+  },
+  {
+    "name": "PreformattedBlocks.listing_block_without_title_should_generate_screen_element_in_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "----",
+      "listing block",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"content\">",
+      "<pre>listing block</pre>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<screen>listing block</screen>"
+    ]
+  },
+  {
+    "name": "PreformattedBlocks.source_block_with_title_and_no_language_should_generate_screen_element_inside_formalpara_element_for_docbook",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[source]",
+      ".title",
+      "----",
+      "source block",
+      "----"
+    ],
+    "main": [
+      "<div class=\"listingblock\">",
+      "<div class=\"title\">title</div>",
+      "<div class=\"content\">",
+      "<pre class=\"highlight\"><code>source block</code></pre>",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>title</title>",
+      "<para>",
+      "<screen linenumbering=\"unnumbered\">source block</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -10028,6 +13884,13 @@
       "AssertionError</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>$ <emphasis role=\"strong\">python functional_tests.py</emphasis>",
+      "Traceback (most recent call last):",
+      "  File \"functional_tests.py\", line 4, in &lt;module&gt;",
+      "    assert 'Django' in browser.title",
+      "AssertionError</screen>"
     ]
   },
   {
@@ -10055,6 +13918,13 @@
       "AssertionError</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>$ <emphasis role=\"strong\">python functional_tests.py</emphasis>",
+      "Traceback (most recent call last):",
+      "  File \"functional_tests.py\", line 4, in &lt;module&gt;",
+      "    assert 'Django' in browser.title",
+      "AssertionError</screen>"
     ]
   },
   {
@@ -10082,6 +13952,13 @@
       "    end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>    def names",
+      "",
+      "      @names.split",
+      "",
+      "    end</screen>"
     ]
   },
   {
@@ -10106,6 +13983,16 @@
       "/Gemfile.lock</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>.gitignore</title>",
+      "<para>",
+      "<screen>/.bundle/",
+      "/build/",
+      "/Gemfile.lock</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -10126,6 +14013,14 @@
       "<pre>listing block content</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara>",
+      "<title>title</title>",
+      "<para>",
+      "<screen>listing block content</screen>",
+      "</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -10201,6 +14096,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<programlisting language=\"ruby\" linenumbering=\"unnumbered\">puts 'Hello, Ruby!'</programlisting>",
+      "</article>"
     ]
   },
   {
@@ -10220,6 +14127,9 @@
       "<pre>No callout here &lt;1&gt;</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>No callout here &lt;1&gt;</screen>"
     ]
   },
   {
@@ -10239,6 +14149,9 @@
       "<pre class=\"nowrap\">Do not wrap me if I get too long.</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>Do not wrap me if I get too long.</screen>"
     ]
   },
   {
@@ -10272,6 +14185,14 @@
     ],
     "main-log": [
       "WARNING: <stdin>: line 3: unterminated listing block"
+    ],
+    "docbook": [
+      "<simpara>outside</simpara>",
+      "<screen>inside",
+      "",
+      "still inside",
+      "",
+      "eof</screen>"
     ]
   },
   {
@@ -10291,6 +14212,9 @@
       "<pre>Map&lt;String, String&gt; <strong>attributes</strong>; //<b class=\"conum\">(1)</b></pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>Map&lt;String, String&gt; <emphasis role=\"strong\">attributes</emphasis>; <co xml:id=\"CO1-1\"/></screen>"
     ]
   },
   {
@@ -10320,6 +14244,110 @@
       "end</pre>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<screen>def names",
+      "",
+      "    @names.split",
+      "",
+      "end</screen>"
+    ]
+  },
+  {
+    "name": "AdmonitionBlocks.should_generate_appropriate_tag_based_on_admonition_type_in_DocBook_output",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "NOTE: Remember the oat milk.",
+      "",
+      "IMPORTANT: Don't forget the children!",
+      "",
+      "[caption=Pro Tip]",
+      "TIP: Look for the warp under the bridge.",
+      "",
+      "CAUTION: Slippery when wet.",
+      "",
+      "WARNING: The software you're about to use has *not* been tested."
+    ],
+    "main": [
+      "<div class=\"admonitionblock note\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Note</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "Remember the oat milk.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "<div class=\"admonitionblock important\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Important</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "Don&#8217;t forget the children!",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "<div class=\"admonitionblock tip\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Pro Tip</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "Look for the warp under the bridge.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "<div class=\"admonitionblock caution\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Caution</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "Slippery when wet.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>",
+      "<div class=\"admonitionblock warning\">",
+      "<table>",
+      "<tr>",
+      "<td class=\"icon\">",
+      "<div class=\"title\">Warning</div>",
+      "</td>",
+      "<td class=\"content\">",
+      "The software you&#8217;re about to use has <strong>not</strong> been tested.",
+      "</td>",
+      "</tr>",
+      "</table>",
+      "</div>"
+    ],
+    "docbook": [
+      "<note>",
+      "<simpara>Remember the oat milk.</simpara>",
+      "</note>",
+      "<important>",
+      "<simpara>Don&#8217;t forget the children!</simpara>",
+      "</important>",
+      "<tip>",
+      "<simpara>Look for the warp under the bridge.</simpara>",
+      "</tip>",
+      "<caution>",
+      "<simpara>Slippery when wet.</simpara>",
+      "</caution>",
+      "<warning>",
+      "<simpara>The software you&#8217;re about to use has <emphasis role=\"strong\">not</emphasis> been tested.</simpara>",
+      "</warning>"
     ]
   },
   {
@@ -10346,6 +14374,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip>",
+      "<simpara>Override the caption of an admonition block using an attribute entry</simpara>",
+      "</tip>"
     ]
   },
   {
@@ -10371,6 +14404,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip>",
+      "<simpara>Override the caption of an admonition block using an attribute entry</simpara>",
+      "</tip>"
     ]
   },
   {
@@ -10396,6 +14434,11 @@
       "</tr>",
       "</table>",
       "</div>"
+    ],
+    "docbook": [
+      "<tip>",
+      "<simpara>Override the caption of an admonition block using an attribute entry</simpara>",
+      "</tip>"
     ]
   },
   {
@@ -10522,6 +14565,21 @@
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML\"></script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalequation>",
+      "<alt><![CDATA[y = x^2]]></alt>",
+      "<mathphrase><![CDATA[y = x^2]]></mathphrase>",
+      "</informalequation>",
+      "</article>"
     ]
   },
   {
@@ -10543,6 +14601,12 @@
       "f: x |-&gt; x + 1\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[f: bbb\"N\" -> bbb\"N\"",
+      "f: x |-> x + 1]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -10565,6 +14629,12 @@
       "\\[\\sqrt{3x-1}+(1+x)^2 &lt; y\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<alt><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></alt>",
+      "<mathphrase><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -10587,6 +14657,12 @@
       "\\[\\sqrt{3x-1}+(1+x)^2 &lt; y\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<alt><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></alt>",
+      "<mathphrase><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -10609,6 +14685,12 @@
       "\\[\\sqrt{3x-1}+(1+x)^2 &lt; y\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<alt><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></alt>",
+      "<mathphrase><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -10630,6 +14712,12 @@
       "\\$f: x |-&gt; x + 1\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[f: bbb\"N\" -> bbb\"N\" \\",
+      "f: x |-> x + 1]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -10756,6 +14844,21 @@
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML\"></script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalequation>",
+      "<alt><![CDATA[y = x^2]]></alt>",
+      "<mathphrase><![CDATA[y = x^2]]></mathphrase>",
+      "</informalequation>",
+      "</article>"
     ]
   },
   {
@@ -10888,6 +14991,25 @@
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML\"></script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalequation>",
+      "<alt><![CDATA[\\begin{equation}",
+      "y = x^2",
+      "\\end{equation}]]></alt>",
+      "<mathphrase><![CDATA[\\begin{equation}",
+      "y = x^2",
+      "\\end{equation}]]></mathphrase>",
+      "</informalequation>",
+      "</article>"
     ]
   },
   {
@@ -11013,6 +15135,21 @@
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML\"></script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalequation>",
+      "<alt><![CDATA[y = x^2]]></alt>",
+      "<mathphrase><![CDATA[y = x^2]]></mathphrase>",
+      "</informalequation>",
+      "</article>"
     ]
   },
   {
@@ -11138,6 +15275,20 @@
       "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-MML-AM_CHTML\"></script>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(3x-1)+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>",
+      "</article>"
     ]
   },
   {
@@ -11157,6 +15308,12 @@
       "\\[\\sqrt{3x-1}+(1+x)^2 &lt; y\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<alt><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></alt>",
+      "<mathphrase><![CDATA[\\sqrt{3x-1}+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11176,6 +15333,11 @@
       "\\$sqrt(3x-1)+(1+x)^2 &lt; y\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[\\$sqrt(3x-1)+(1+x)^2 < y\\$]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11195,6 +15357,11 @@
       "\\$sqrt(3x-1)+(1+x)^2 &lt; y\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(3x-1)+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11217,6 +15384,11 @@
       "\\$sqrt(3x-1)+(1+x)^2 &lt; y\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(3x-1)+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11239,6 +15411,11 @@
       "\\$sqrt(3x-1)+(1+x)^2 &lt; y\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(3x-1)+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11261,6 +15438,11 @@
       "\\$sqrt(3x-1)+(1+x)^2 &lt; y\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(3x-1)+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11326,6 +15508,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "",
+      "</article>"
     ]
   },
   {
@@ -11400,6 +15594,20 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<informalequation>",
+      "<mathphrase><![CDATA[]]></mathphrase>",
+      "</informalequation>",
+      "</article>"
     ]
   },
   {
@@ -11419,6 +15627,11 @@
       "\\$sqrt(3x-1)+(1+x)^2 &lt; y\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[sqrt(3x-1)+(1+x)^2 < y]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11442,6 +15655,13 @@
       "\\$f: x |-&gt; x + 1\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[f: bbb\"N\" -> bbb\"N\" \\",
+      "\\",
+      "f: x |-> x + 1]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11467,6 +15687,14 @@
       "\\$f: x |-&gt; x + 1\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[f: bbb\"N\" -> bbb\"N\"",
+      "",
+      "",
+      "f: x |-> x + 1]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11485,6 +15713,11 @@
       "\\$\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11504,6 +15737,12 @@
       "\\[\\sqrt{3x-1}+(1+x)^2 &lt; y\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<alt><![CDATA[\\[\\sqrt{3x-1}+(1+x)^2 < y\\]]]></alt>",
+      "<mathphrase><![CDATA[\\[\\sqrt{3x-1}+(1+x)^2 < y\\]]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11533,6 +15772,21 @@
       "\\end{aligned}\\]",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<equation>",
+      "<title>The Lorenz Equations</title>",
+      "<alt><![CDATA[\\begin{aligned}",
+      "\\dot{x} & = \\sigma(y-x) \\\\",
+      "\\dot{y} & = \\rho x - y - xz \\\\",
+      "\\dot{z} & = -\\beta z + xy",
+      "\\end{aligned}]]></alt>",
+      "<mathphrase><![CDATA[\\begin{aligned}",
+      "\\dot{x} & = \\sigma(y-x) \\\\",
+      "\\dot{y} & = \\rho x - y - xz \\\\",
+      "\\dot{z} & = -\\beta z + xy",
+      "\\end{aligned}]]></mathphrase>",
+      "</equation>"
     ]
   },
   {
@@ -11554,6 +15808,48 @@
       "\\$a//b\\$",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<equation>",
+      "<title>Simple fraction</title>",
+      "<mathphrase><![CDATA[a//b]]></mathphrase>",
+      "</equation>"
+    ]
+  },
+  {
+    "name": "MathBlocks.should_convert_contents_of_asciimath_block_to_MathML_in_DocBook_output_if_asciimath_gem_is_available",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "[asciimath]",
+      "++++",
+      "x+b/(2a)<+-sqrt((b^2)/(4a^2)-c/a)",
+      "++++",
+      "",
+      "[asciimath]",
+      "++++",
+      "++++"
+    ],
+    "main": [
+      "<div class=\"stemblock\">",
+      "<div class=\"content\">",
+      "\\$x+b/(2a)&lt;+-sqrt((b^2)/(4a^2)-c/a)\\$",
+      "</div>",
+      "</div>",
+      "<div class=\"stemblock\">",
+      "<div class=\"content\">",
+      "\\$\\$",
+      "</div>",
+      "</div>"
+    ],
+    "docbook": [
+      "<informalequation>",
+      "<mathphrase><![CDATA[x+b/(2a)<+-sqrt((b^2)/(4a^2)-c/a)]]></mathphrase>",
+      "</informalequation>",
+      "<informalequation>",
+      "<mathphrase><![CDATA[]]></mathphrase>",
+      "</informalequation>"
     ]
   },
   {
@@ -11575,6 +15871,11 @@
       "This is a '{type}' block.",
       "http://asciidoc.org",
       "image:tiger.png[]"
+    ],
+    "docbook": [
+      "This is a '{type}' block.",
+      "http://asciidoc.org",
+      "image:tiger.png[]"
     ]
   },
   {
@@ -11592,6 +15893,11 @@
       "++++"
     ],
     "main": [
+      "This is a '{type}' block.",
+      "http://asciidoc.org",
+      "image:tiger.png[]"
+    ],
+    "docbook": [
       "This is a '{type}' block.",
       "http://asciidoc.org",
       "image:tiger.png[]"
@@ -11627,6 +15933,13 @@
       "",
       "last line",
       "line below"
+    ],
+    "docbook": [
+      "line above",
+      "  first line",
+      "",
+      "last line",
+      "line below"
     ]
   },
   {
@@ -11640,6 +15953,9 @@
       "++++"
     ],
     "main": [
+      "This is a passthrough block."
+    ],
+    "docbook": [
       "This is a passthrough block."
     ]
   },
@@ -11660,6 +15976,10 @@
     "main": [
       "This is a <em>passthrough</em> block.",
       "<a href=\"http://asciidoc.org\" class=\"bare\">http://asciidoc.org</a>"
+    ],
+    "docbook": [
+      "This is a <emphasis>passthrough</emphasis> block.",
+      "<link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>"
     ]
   },
   {
@@ -11753,6 +16073,24 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Section</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<section xml:id=\"_section\">",
+      "<title>Section</title>",
+      "<sidebar>",
+      "<title>Sidebar</title>",
+      "<simpara>Content goes here</simpara>",
+      "</sidebar>",
+      "</section>",
+      "</article>"
     ]
   }
 ]

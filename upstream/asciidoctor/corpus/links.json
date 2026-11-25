@@ -1,5 +1,24 @@
 [
   {
+    "name": "should_encode_double_quotes_in_reftext_of_anchor_macro_in_DocBook_output",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "anchor:uncola[the \"un\"-cola]"
+    ],
+    "main": [
+      "<a id=\"uncola\"></a>"
+    ],
+    "docbook": [
+      "<anchor xml:id=\"uncola\" xreflabel=\"the &quot;un&quot;-cola\"/>"
+    ]
+  },
+  {
     "name": "should_remove_trailing_space_on_reftext_of_inline_anchor_shorthand",
     "options": {
       "standalone": false
@@ -16,6 +35,10 @@
       "<div class=\"paragraph\">",
       "<p><a id=\"foo\"></a>foo</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>see <xref linkend=\"foo\"/></simpara>",
+      "<simpara><anchor xml:id=\"foo\" xreflabel=\"[FOO]\"/>foo</simpara>"
     ]
   },
   {
@@ -84,6 +107,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Asciidoctor GitHub organization: &lt;<emphasis role=\"strong\"><link xl:href=\"https://github.com/asciidoctor\">https://github.com/asciidoctor</link></emphasis>&gt;</simpara>",
+      "</article>"
     ]
   },
   {
@@ -98,6 +133,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>: where text gets parsed</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>: where text gets parsed</simpara>"
     ]
   },
   {
@@ -166,6 +204,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The AsciiDoc project is located at <link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -180,6 +230,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"using-.net-web-services\">Using .NET web services</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"using-.net-web-services\">Using .NET web services</link></simpara>"
     ]
   },
   {
@@ -194,6 +247,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"asciidoctor.1\">Asciidoctor Manual</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"asciidoctor.1\">Asciidoctor Manual</link></simpara>"
     ]
   },
   {
@@ -208,6 +264,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"document.html\">Document Title</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"document.xml\">Document Title</link></simpara>"
     ]
   },
   {
@@ -222,6 +281,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"path/to/document.html\">Document Title</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"path/to/document.xml\">Document Title</link></simpara>"
     ]
   },
   {
@@ -236,6 +298,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"include.d/document.html\">Document Title</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"include.d/document.xml\">Document Title</link></simpara>"
     ]
   },
   {
@@ -272,6 +337,16 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: foobaz"
+    ],
+    "docbook": [
+      "<section xml:id=\"foobar\">",
+      "<title>Foobar</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_section_b\">",
+      "<title>Section B</title>",
+      "<simpara>See <xref linkend=\"foobaz\"/>.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -286,6 +361,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" id=\"link-1\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -324,7 +402,23 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: forward"
-    ]
+    ],
+    "docbook": [
+      "<section xml:id=\"s1\">",
+      "<title><xref linkend=\"forward\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"\">",
+      "<title><xref linkend=\"s1\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"forward\">",
+      "<title>Forward</title>",
+      "",
+      "</section>"
+    ],
+    "docbook-main-log": [],
+    "docbook-release-log": []
   },
   {
     "name": "should_produce_an_internal_anchor_from_an_inter_document_xref_to_file_included_entirely_into_current_file_using_tags",
@@ -374,6 +468,21 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<chapter xml:id=\"ch1\">",
+      "<title>Chapter 1</title>",
+      "<simpara>So it begins.</simpara>",
+      "<simpara>Read <xref linkend=\"ch2\"/> to find out what happens next!</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch2\">",
+      "<title>Chapter 2</title>",
+      "<simpara>The plot thickens.</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch3\">",
+      "<title>Chapter 3</title>",
+      "<simpara>The plot runs its course, predictably.</simpara>",
+      "</chapter>"
     ]
   },
   {
@@ -442,6 +551,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>http://asciidoc.org[AsciiDoc] is the key to good docs.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -510,6 +631,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><anchor xml:id=\"tigers\" xreflabel=\"&quot;Tigers roam here&quot;\"/>Tigers roam here.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -549,6 +682,26 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: Forward",
+      "INFO: possible invalid reference: Forward"
+    ],
+    "docbook": [
+      "<section xml:id=\"s1\">",
+      "<title><xref linkend=\"forward\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"\">",
+      "<title><xref linkend=\"s1\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"forward\">",
+      "<title>Forward</title>",
+      "",
+      "</section>"
+    ],
+    "docbook-main-log": [
+      "INFO: possible invalid reference: Forward"
+    ],
+    "docbook-release-log": [
       "INFO: possible invalid reference: Forward"
     ]
   },
@@ -619,6 +772,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The AsciiDoc project is located at <link xl:href=\"http://asciidoc.org\">asciidoc.org</link>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -641,6 +806,13 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>see <xref linkend=\"_cub_tiger\"/></simpara>",
+      "<section xml:id=\"_cub_tiger\">",
+      "<title>Cub &#8658; Tiger</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -789,6 +961,34 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<chapter xml:id=\"ch1\">",
+      "<title>Chapter 1</title>",
+      "<simpara>So it begins.</simpara>",
+      "<simpara>Read <link linkend=\"ch2\">the next chapter</link> to find out what happens next!</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch2\">",
+      "<title>Chapter 2</title>",
+      "<simpara>The plot thickens.</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch3\">",
+      "<title>Chapter 3</title>",
+      "<simpara>The plot runs its course, predictably.</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"_chapter_2\">",
+      "<title>Chapter 2</title>",
+      "<simpara>The plot thickens.</simpara>",
+      "</chapter>",
+      "</book>"
     ]
   },
   {
@@ -875,6 +1075,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Want to learn <link linkend=\"tigers\">about",
+      "tigers</link>?</simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -889,6 +1106,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://search.example.com\">\"Google, Yahoo, Bing\"</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://search.example.com\">\"Google, Yahoo, Bing\"</link></simpara>"
     ]
   },
   {
@@ -906,6 +1126,9 @@
       "<div class=\"paragraph\">",
       "<p>See <a href=\"#\">[^top]</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>See <xref linkend=\"__article-root__\"/></simpara>"
     ]
   },
   {
@@ -920,6 +1143,9 @@
       "<div class=\"paragraph\">",
       "<p>Link to <a href=\"\">this page</a>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Link to <link xl:href=\"\">this page</link>.</simpara>"
     ]
   },
   {
@@ -934,6 +1160,9 @@
       "<div class=\"paragraph\">",
       "<p>(<a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>): where text gets parsed</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(<link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>): where text gets parsed</simpara>"
     ]
   },
   {
@@ -948,6 +1177,9 @@
       "<div class=\"paragraph\">",
       "<p>(Is the homepage for Asciidoctor <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>?)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(Is the homepage for Asciidoctor <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>?)</simpara>"
     ]
   },
   {
@@ -962,6 +1194,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"tigers.html\">tigers.html</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers.xml\">tigers.xml</link></simpara>"
     ]
   },
   {
@@ -976,6 +1211,9 @@
       "<div class=\"paragraph\">",
       "<p>(The homepage for Asciidoctor is <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>.)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(The homepage for Asciidoctor is <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>.)</simpara>"
     ]
   },
   {
@@ -1045,6 +1283,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Edit the configuration file <link xl:href=\"file:///etc/app.conf\">/etc/app.conf</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -1059,6 +1309,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -1127,6 +1380,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>I often need to refer to the chapter on link:http://asciidoc.org?q=attribute references[Attribute References].</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1141,6 +1406,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://fonts.googleapis.com/css?family=Roboto:400,400italic,\" class=\"bare\">https://fonts.googleapis.com/css?family=Roboto:400,400italic,</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://fonts.googleapis.com/css?family=Roboto:400,400italic,\">https://fonts.googleapis.com/css?family=Roboto:400,400italic,</link></simpara>"
     ]
   },
   {
@@ -1155,6 +1423,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"irc://irc.freenode.net\" class=\"bare\">irc://irc.freenode.net</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"irc://irc.freenode.net\">irc://irc.freenode.net</link></simpara>"
     ]
   },
   {
@@ -1238,6 +1509,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link linkend=\"tigers\">\"About Tigers\"</link></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -1255,6 +1542,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers.adoc"
+    ],
+    "docbook": [
+      "<simpara><xref linkend=\"tigers.adoc\"/></simpara>"
     ]
   },
   {
@@ -1269,6 +1559,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"tigers.html#about\">tigers.html</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers.xml#about\">tigers.xml</link></simpara>"
     ]
   },
   {
@@ -1352,6 +1645,60 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link linkend=\"tigers\">About Tigers</link></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "assigns_xreflabel_value_for_anchor_macro_without_reftext_in_DocBook_output",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "anchor:foo[]bar"
+    ],
+    "main": [
+      "<a id=\"foo\"></a>bar"
+    ],
+    "docbook": [
+      "<anchor xml:id=\"foo\" xreflabel=\"[foo]\"/>bar"
+    ]
+  },
+  {
+    "name": "assigns_xreflabel_value_for_anchor_macro_without_reftext_in_DocBook_output-2",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "[[foo]]bar"
+    ],
+    "main": [
+      "<a id=\"foo\"></a>bar"
+    ],
+    "docbook": [
+      "<anchor xml:id=\"foo\" xreflabel=\"[foo]\"/>bar"
     ]
   },
   {
@@ -1382,6 +1729,16 @@
     "main-log": [
       "INFO: possible invalid reference: DNE",
       "INFO: possible invalid reference: DNE"
+    ],
+    "docbook": [
+      "<section xml:id=\"s1\">",
+      "<title><xref linkend=\"DNE\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"\">",
+      "<title><xref linkend=\"s1\"/></title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -1396,6 +1753,9 @@
       "<div class=\"paragraph\">",
       "<p>'<a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>'</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>'<link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>'</simpara>"
     ]
   },
   {
@@ -1410,6 +1770,9 @@
       "<div class=\"paragraph\">",
       "<p>\"<a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>\"</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>\"<link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>\"</simpara>"
     ]
   },
   {
@@ -1443,6 +1806,16 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: foobaz"
+    ],
+    "docbook": [
+      "<section xml:id=\"foobar\">",
+      "<title>Foobar</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_section_b\">",
+      "<title>Section B</title>",
+      "<simpara>See <xref linkend=\"foobaz\"/>.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -1512,6 +1885,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"Tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -1581,6 +1966,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"Tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -1652,6 +2049,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The source code for Asciidoctor can be found at link:https://github.com/asciidoctor",
+      "[]which is a GitHub organization.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1666,6 +2076,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;<a href=\"https://asciidoc.org\" class=\"bare\">https://asciidoc.org</a>&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;<link xl:href=\"https://asciidoc.org\">https://asciidoc.org</link>&gt;</simpara>"
     ]
   },
   {
@@ -1734,6 +2147,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>(<link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>) is the project page for AsciiDoc.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1760,6 +2185,16 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<formalpara xml:id=\"p1\">",
+      "<title><xref linkend=\"conclusion\"/></title>",
+      "<para>paragraph text</para>",
+      "</formalpara>",
+      "<section xml:id=\"conclusion\">",
+      "<title>Conclusion</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -1792,6 +2227,17 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>This document has two sections, <xref linkend=\"sect-a\"/> and <xref linkend=\"sect-b\"/>.</simpara>",
+      "<section xml:id=\"sect-a\">",
+      "<title>Section A</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"sect-b\">",
+      "<title>Section B</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -1860,6 +2306,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>URLは<link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>。fin</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1928,6 +2386,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>]<link xl:href=\"http://asciidoc.org\">AsciiDoc</link> project page.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -1996,6 +2466,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>[[no-such-id,]]text</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2010,6 +2492,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://search.example.com\">Google, Yahoo, Bing</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://search.example.com\">Google, Yahoo, Bing</link></simpara>"
     ]
   },
   {
@@ -2081,6 +2566,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The source code for Asciidoctor can be found at <link xl:href=\"https://github.com/asciidoctor\">https://github.com/asciidoctor</link>",
+      "which is a GitHub organization.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2149,6 +2647,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>&lt;http://asciidoc.org&gt;</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2169,6 +2679,9 @@
       "<div class=\"paragraph\">",
       "<p>See <a href=\"#\">Links and Stuff</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>See <xref linkend=\"__article-root__\"/></simpara>"
     ]
   },
   {
@@ -2183,6 +2696,9 @@
       "<div class=\"paragraph\">",
       "<p>(from <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>); where text gets parsed</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(from <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>); where text gets parsed</simpara>"
     ]
   },
   {
@@ -2269,6 +2785,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Want to learn <link linkend=\"tigers\">about",
+      "tigers</link>?</simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -2337,6 +2870,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.[[tigers]]</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2405,6 +2950,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.anchor:tigers[]</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2432,6 +2989,16 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"a\">",
+      "<title>A <xref linkend=\"b\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"b\">",
+      "<title>B <xref linkend=\"a\"/></title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -2459,6 +3026,16 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"a\">",
+      "<title>See <xref linkend=\"b\"/></title>",
+      "",
+      "</section>",
+      "<section xml:id=\"b\">",
+      "<title>Consult <link xl:href=\"https://google.com\">Google</link></title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -2473,6 +3050,26 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://fonts.googleapis.com/css?family=Roboto:400,400italic,\" class=\"bare\">https://fonts.googleapis.com/css?family=Roboto:400,400italic,</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://fonts.googleapis.com/css?family=Roboto:400,400italic,\">https://fonts.googleapis.com/css?family=Roboto:400,400italic,</link></simpara>"
+    ]
+  },
+  {
+    "name": "xref_using_angled_bracket_syntax_with_path_sans_extension_using_docbook_backend",
+    "options": {
+      "standalone": false
+    },
+    "source": [
+      "<<tigers#>>"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p><a href=\"tigers.html\">tigers.html</a></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers.xml\">tigers.xml</link></simpara>"
     ]
   },
   {
@@ -2492,6 +3089,10 @@
       "<div class=\"paragraph\">",
       "<p>see <a href=\"#foo\">b[a]r</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\"foo\" xreflabel=\"b[a]r\"/>about</simpara>",
+      "<simpara>see <xref linkend=\"foo\"/></simpara>"
     ]
   },
   {
@@ -2560,6 +3161,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>We&#8217;re parsing <link xl:href=\"http://asciidoc.org\">AsciiDoc</link> markup</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2604,6 +3217,18 @@
       "</tr>",
       "</tbody>",
       "</table>"
+    ],
+    "docbook": [
+      "<informaltable frame=\"all\" rowsep=\"1\" colsep=\"1\">",
+      "<tgroup cols=\"1\">",
+      "<colspec colname=\"col_1\" colwidth=\"100*\"/>",
+      "<tbody>",
+      "<row>",
+      "<entry align=\"left\" valign=\"top\"><simpara>See <xref linkend=\"__article-root__\"/></simpara></entry>",
+      "</row>",
+      "</tbody>",
+      "</tgroup>",
+      "</informaltable>"
     ]
   },
   {
@@ -2618,20 +3243,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"irc://irc.freenode.net\">Freenode IRC</a></p>",
       "</div>"
-    ]
-  },
-  {
-    "name": "xref_using_angled_bracket_syntax_with_path_sans_extension",
-    "options": {
-      "standalone": false
-    },
-    "source": [
-      "<<tigers#>>"
     ],
-    "main": [
-      "<div class=\"paragraph\">",
-      "<p><a href=\"tigers.html\">tigers.html</a></p>",
-      "</div>"
+    "docbook": [
+      "<simpara><link xl:href=\"irc://irc.freenode.net\">Freenode IRC</link></simpara>"
     ]
   },
   {
@@ -2648,6 +3262,10 @@
       "<p><a href=\"https://example.com\">What You Need",
       "= What You Get</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.com\">What You Need",
+      "= What You Get</link></simpara>"
     ]
   },
   {
@@ -2665,6 +3283,9 @@
     ],
     "main": [
       "<a href=\"https://\" class=\"bare\">https://</a>"
+    ],
+    "docbook": [
+      "<link xl:href=\"https://\">https://</link>"
     ]
   },
   {
@@ -2682,6 +3303,9 @@
     ],
     "main": [
       "<a href=\"ssh://\" class=\"bare\">ssh://</a>"
+    ],
+    "docbook": [
+      "<link xl:href=\"ssh://\">ssh://</link>"
     ]
   },
   {
@@ -2750,6 +3374,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>&lt;http://asciidoc.org&gt;</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2765,6 +3401,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://example.com\" class=\"foobar\">Foo Bar</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.com\">Foo Bar</link></simpara>"
     ]
   },
   {
@@ -2833,6 +3472,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>I often need to refer to the chapter on <link xl:href=\"http://asciidoc.org?q=attribute%20references\">Attribute References</link>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2847,6 +3498,9 @@
       "<div class=\"paragraph\">",
       "<p>Information about the <a href=\"https://symbols.example.org/.\">.</a> character.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Information about the <link xl:href=\"https://symbols.example.org/.\">.</link> character.</simpara>"
     ]
   },
   {
@@ -2861,6 +3515,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://search.example.com\">Google, Yahoo, Bing = Search Engines</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://search.example.com\">Google, Yahoo, Bing = Search Engines</link></simpara>"
     ]
   },
   {
@@ -2878,6 +3535,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: https://example.com"
+    ],
+    "docbook": [
+      "<simpara><link linkend=\"https://example.com\">Example</link></simpara>"
     ]
   },
   {
@@ -2946,6 +3606,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>xref:tigers</simpara>",
+      "</article>"
     ]
   },
   {
@@ -2960,6 +3632,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"refcard.pdf\">Refcard</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"refcard.pdf\">Refcard</link></simpara>"
     ]
   },
   {
@@ -2974,6 +3649,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"asciidoctor.1\">Asciidoctor Manual</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"asciidoctor.1\">Asciidoctor Manual</link></simpara>"
     ]
   },
   {
@@ -2991,6 +3669,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: sections.d/first"
+    ],
+    "docbook": [
+      "<simpara><link linkend=\"sections.d/first\">First Section</link></simpara>"
     ]
   },
   {
@@ -3014,6 +3695,13 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link linkend=\"tigers\">[tigers]</link></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3037,6 +3725,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: "
+    ],
+    "docbook": [
+      "<simpara>See <xref linkend=\"__article-root__\"/></simpara>"
     ]
   },
   {
@@ -3051,6 +3742,9 @@
       "<div class=\"paragraph\">",
       "<p><a id=\":idname\"></a> text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><anchor xml:id=\":idname\" xreflabel=\"[:idname]\"/> text</simpara>"
     ]
   },
   {
@@ -3070,6 +3764,10 @@
       "<div class=\"paragraph\">",
       "<p><a id=\"foo\"></a>tex</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>see <xref linkend=\"foo\"/></simpara>",
+      "<simpara><anchor xml:id=\"foo\" xreflabel=\"b[a]r\"/>tex</simpara>"
     ]
   },
   {
@@ -3138,6 +3836,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><anchor xml:id=\"tigers\" xreflabel=\"Tigers, scary tigers, roam here\"/>Tigers roam here.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3152,6 +3862,9 @@
       "<div class=\"paragraph\">",
       "<p>(Check out <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>!)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(Check out <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>!)</simpara>"
     ]
   },
   {
@@ -3235,6 +3948,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Want to learn <link linkend=\"tigers\">about tigers</link>?</simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -3249,6 +3978,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://github.com/&lt;org&gt;/\" class=\"bare\">https://github.com/&lt;org&gt;/</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://github.com/&lt;org&gt;/\">https://github.com/&lt;org&gt;/</link></simpara>"
     ]
   },
   {
@@ -3263,6 +3995,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" target=\"_blank\" rel=\"noopener\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -3277,6 +4012,9 @@
       "<div class=\"paragraph\">",
       "<p>http://;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>http://;</simpara>"
     ]
   },
   {
@@ -3291,6 +4029,9 @@
       "<div class=\"paragraph\">",
       "<p>file://:</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>file://:</simpara>"
     ]
   },
   {
@@ -3305,6 +4046,9 @@
       "<div class=\"paragraph\">",
       "<p>irc://,</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>irc://,</simpara>"
     ]
   },
   {
@@ -3325,6 +4069,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers.adoc"
+    ],
+    "docbook": [
+      "<simpara><xref linkend=\"tigers.adoc\"/></simpara>"
     ]
   },
   {
@@ -3339,6 +4086,9 @@
       "<div class=\"paragraph\">",
       "<p>(from <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>): where text gets parsed</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(from <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>): where text gets parsed</simpara>"
     ]
   },
   {
@@ -3352,6 +4102,9 @@
     ],
     "main": [
       "<a href=\"http://example.com\">[bracket1]</a>"
+    ],
+    "docbook": [
+      "<link xl:href=\"http://example.com\">[bracket1]</link>"
     ]
   },
   {
@@ -3420,6 +4173,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link> is the project page for AsciiDoc.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3434,6 +4199,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"tigers.html#id\">tigers.html</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers.xml#id\">tigers.xml</link></simpara>"
     ]
   },
   {
@@ -3448,6 +4216,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"doc__with_double__underscore.html\">text</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"doc__with_double__underscore.xml\">text</link></simpara>"
     ]
   },
   {
@@ -3516,6 +4287,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link xl:href=\"http://jruby.org/apidocs/org/jruby/Ruby.html#addModule(org.jruby.RubyModule)\">addModule() adds a Ruby module</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -3584,6 +4367,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>I advise you to <link xl:href=\"https://google.com\">Google for \\</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -3598,6 +4393,9 @@
       "<div class=\"paragraph\">",
       "<p>Is the homepage for Asciidoctor <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>?</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Is the homepage for Asciidoctor <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>?</simpara>"
     ]
   },
   {
@@ -3615,6 +4413,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"tigers/#about\">About Tigers</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers/#about\">About Tigers</link></simpara>"
     ]
   },
   {
@@ -3745,6 +4546,30 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<chapter xml:id=\"ch1\">",
+      "<title>Chapter 1</title>",
+      "<simpara>So it begins.</simpara>",
+      "<simpara>Read <xref linkend=\"ch2\"/> to find out what happens next!</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch2\">",
+      "<title>Chapter 2</title>",
+      "<simpara>The plot thickens.</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch3\">",
+      "<title>Chapter 3</title>",
+      "<simpara>The plot runs its course, predictably.</simpara>",
+      "</chapter>",
+      "</book>"
     ]
   },
   {
@@ -3777,6 +4602,17 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>see <xref linkend=\"s1\"/></simpara>",
+      "<section xml:id=\"s1\">",
+      "<title>Section Title</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"s2\">",
+      "<title>Section Title</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -3797,6 +4633,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: "
+    ],
+    "docbook": [
+      "<simpara>See <xref linkend=\"__article-root__\"/></simpara>"
     ]
   },
   {
@@ -3830,6 +4669,16 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"foobar\">",
+      "<title>Foobar</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_section_b\">",
+      "<title>Section B</title>",
+      "<simpara>See <xref linkend=\"foobar\"/>.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -3898,6 +4747,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>http://asciidoc.org is the project page for AsciiDoc.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -3914,6 +4775,10 @@
       "<p><a href=\"https://example.com\"><span class=\"role\">Foo",
       "Bar</span></a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://example.com\"><phrase role=\"role\">Foo",
+      "Bar</phrase></link></simpara>"
     ]
   },
   {
@@ -3932,6 +4797,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"../tigers/#about\">About Tigers</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"../tigers/#about\">About Tigers</link></simpara>"
     ]
   },
   {
@@ -4000,6 +4868,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>URLは<link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>。URLは<link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>。</simpara>",
+      "</article>"
     ]
   },
   {
@@ -4014,6 +4894,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" target=\"name\" rel=\"noopener\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -4097,6 +4980,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Want to learn <link linkend=\"tigers\">about tigers</link>?</simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4121,6 +5020,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"lesson-1-listing\">",
+      "<title><link xl:href=\"lessons/lesson-1.xml\">Lesson 1</link></title>",
+      "<simpara>A summary of the first lesson.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -4145,6 +5050,12 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"lesson-1-listing\">",
+      "<title><link xl:href=\"lessons/lesson-1.xml\">Lesson 1</link></title>",
+      "<simpara>A summary of the first lesson.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -4159,6 +5070,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://fonts.googleapis.com/css?family=Roboto:400\" id=\"roboto-regular\" class=\"bare font\">https://fonts.googleapis.com/css?family=Roboto:400</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://fonts.googleapis.com/css?family=Roboto:400\">https://fonts.googleapis.com/css?family=Roboto:400</link></simpara>"
     ]
   },
   {
@@ -4179,6 +5093,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers#"
+    ],
+    "docbook": [
+      "<simpara><xref linkend=\"tigers#\"/></simpara>"
     ]
   },
   {
@@ -4247,6 +5164,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"Tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -4315,6 +5244,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"Tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -4429,6 +5370,26 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<book xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Book Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<chapter xml:id=\"ch1\">",
+      "<title>Chapter 1</title>",
+      "<simpara>So it begins.</simpara>",
+      "<simpara>Read <link xl:href=\"other-chapters.xml#ch2\">the next chapter</link> to find out what happens next!</simpara>",
+      "</chapter>",
+      "<chapter xml:id=\"ch2\">",
+      "<title>Chapter 2</title>",
+      "<simpara>The plot thickens.</simpara>",
+      "</chapter>",
+      "</book>"
     ]
   },
   {
@@ -4497,6 +5458,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>The AsciiDoc project is located at <link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link>.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -4565,6 +5538,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>http://asciidoc.org[asciidoc.org] is the project page for AsciiDoc.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -4579,6 +5564,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"tigers.html#about\">About Tigers</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers.xml#about\">About Tigers</link></simpara>"
     ]
   },
   {
@@ -4593,6 +5581,9 @@
       "<div class=\"paragraph\">",
       "<p>The link::http://example.org[example domain] is reserved for tests and documentation.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The link::http://example.org[example domain] is reserved for tests and documentation.</simpara>"
     ]
   },
   {
@@ -4612,6 +5603,9 @@
       "<div class=\"paragraph\">",
       "<p>See <a href=\"#\">Links &amp; Stuff at https://example.org</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>See <xref linkend=\"__article-root__\"/></simpara>"
     ]
   },
   {
@@ -4695,6 +5689,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link linkend=\"tigers\">About Tigers</link></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4709,6 +5719,94 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"part1/tigers.html#about\">About Tigers</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"part1/tigers.xml#about\">About Tigers</link></simpara>"
+    ]
+  },
+  {
+    "name": "should_auto_generate_document_id_to_use_as_linkend_for_self_xref_in_DocBook_backend",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "docname": "test",
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "= Document Title",
+      "",
+      "See xref:test.adoc[]"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Document Title</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Document Title</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>See <a href=\"#\">Document Title</a></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Document Title</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "<h1>Document Title</h1>",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>See <a href=\"#\">Document Title</a></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\" xml:id=\"__article-root__\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>See <xref linkend=\"__article-root__\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -4723,6 +5821,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"doc__with_double__underscore.html\">text</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"doc__with_double__underscore.xml\">text</link></simpara>"
     ]
   },
   {
@@ -4823,6 +5924,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Document Title</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>See <xref linkend=\"section-a\"/>.</simpara>",
+      "<section xml:id=\"section-a\">",
+      "<title>Section A</title>",
+      "<simpara>contents</simpara>",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -4894,6 +6011,18 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><xref linkend=\"tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -4908,6 +6037,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"tigers.html\">tigers.html</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"tigers.xml\">tigers.xml</link></simpara>"
     ]
   },
   {
@@ -4976,6 +6108,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>We&#8217;re parsing <link xl:href=\"http://asciidoc.org\">[Ascii]Doc</link> markup</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5044,6 +6188,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link xl:href=\"http://xircles.codehaus.org/lists/dev@geb.codehaus.org\">http://xircles.codehaus.org/lists/dev@geb.codehaus.org</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -5058,6 +6214,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" target=\"name\" rel=\"nofollow noopener\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -5072,6 +6231,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"file:///home/user/bookmarks.html\">My Bookmarks</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"file:///home/user/bookmarks.html\">My Bookmarks</link></simpara>"
     ]
   },
   {
@@ -5095,6 +6257,13 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>See the <link linkend=\"tigers\"><literal>[tigers]</literal></link> section for details about tigers.</simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -5109,6 +6278,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" class=\"external\" target=\"_blank\" rel=\"noopener\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -5177,6 +6349,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><anchor xml:id=\"id-only\" xreflabel=\"[id-only]\"/>text\\n\\nsee <xref linkend=\"id-only\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -5191,6 +6375,9 @@
       "<div class=\"paragraph\">",
       "<p>(<a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>); where text gets parsed</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(<link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>); where text gets parsed</simpara>"
     ]
   },
   {
@@ -5205,6 +6392,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"using-.net-web-services.html\">Using .NET web services</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"using-.net-web-services.xml\">Using .NET web services</link></simpara>"
     ]
   },
   {
@@ -5219,6 +6409,9 @@
       "<div class=\"paragraph\">",
       "<p>Asciidoctor is a Ruby-based AsciiDoc processor (see <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Asciidoctor is a Ruby-based AsciiDoc processor (see <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>)</simpara>"
     ]
   },
   {
@@ -5287,6 +6480,178 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>)<link xl:href=\"http://asciidoc.org\">AsciiDoc</link> project page.</simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "inline_ref_with_reftext_converted_to_DocBook",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Here you can read about tigers.[[tigers,<Tigers>]]"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Here you can read about tigers.<a id=\"tigers\"></a></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Here you can read about tigers.<a id=\"tigers\"></a></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"&lt;Tigers&gt;\"/></simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "inline_ref_with_reftext_converted_to_DocBook-2",
+    "options": {
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "Here you can read about tigers.anchor:tigers[<Tigers>]"
+    ],
+    "main": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.1.0.alpha.0\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CNoto+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Here you can read about tigers.<a id=\"tigers\"></a></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "release": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "<meta charset=\"UTF-8\">",
+      "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "<meta name=\"generator\" content=\"Asciidoctor 2.0.26\">",
+      "<title>Untitled</title>",
+      "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,600,600italic%7CNoto+Serif:400,400italic,700,700italic%7CDroid+Sans+Mono:400,700\">",
+      "<link rel=\"stylesheet\" href=\"./asciidoctor.css\">",
+      "</head>",
+      "<body class=\"article\">",
+      "<div id=\"header\">",
+      "</div>",
+      "<div id=\"content\">",
+      "<div class=\"paragraph\">",
+      "<p>Here you can read about tigers.<a id=\"tigers\"></a></p>",
+      "</div>",
+      "</div>",
+      "<div id=\"footer\">",
+      "<div id=\"footer-text\">",
+      "Last updated 1970-01-01 00:00:00 UTC",
+      "</div>",
+      "</div>",
+      "</body>",
+      "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"&lt;Tigers&gt;\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -5355,6 +6720,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><anchor xml:id=\"tigers\" xreflabel=\"Tigers\"/>Tigers roam here.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5369,6 +6746,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"../tigers.html\">tigers</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"../tigers.xml\">tigers</link></simpara>"
     ]
   },
   {
@@ -5437,6 +6817,37 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara> <link xl:href=\"http://asciidoc.org\">AsciiDoc</link> project page.</simpara>",
+      "</article>"
+    ]
+  },
+  {
+    "name": "unescapes_square_bracket_in_reftext_of_anchor_macro_in_DocBook_output",
+    "options": {
+      "doctype": "inline",
+      "standalone": true,
+      "attributes": {
+        "linkcss": ""
+      }
+    },
+    "source": [
+      "anchor:foo[b[a\\]r]"
+    ],
+    "main": [
+      "<a id=\"foo\"></a>"
+    ],
+    "docbook": [
+      "<anchor xml:id=\"foo\" xreflabel=\"b[a]r\"/>"
     ]
   },
   {
@@ -5508,6 +6919,18 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><xref linkend=\"tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -5522,6 +6945,32 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://fonts.googleapis.com/css?family=Roboto:400,400italic,\">Roboto,400</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://fonts.googleapis.com/css?family=Roboto:400,400italic,\">Roboto,400</link></simpara>"
+    ]
+  },
+  {
+    "name": "should_use_document_id_as_linkend_for_self_xref_in_DocBook_backend",
+    "options": {
+      "standalone": false,
+      "attributes": {
+        "docname": "test"
+      }
+    },
+    "source": [
+      "[#docid]",
+      "= Document Title",
+      "",
+      "See xref:test.adoc[]"
+    ],
+    "main": [
+      "<div class=\"paragraph\">",
+      "<p>See <a href=\"#\">Document Title</a></p>",
+      "</div>"
+    ],
+    "docbook": [
+      "<simpara>See <xref linkend=\"docid\"/></simpara>"
     ]
   },
   {
@@ -5590,6 +7039,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Use [<anchor xml:id=\"label\" xreflabel=\"[label]\"/>] to assign a label to a bibliography entry, but not in a paragraph.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5658,6 +7119,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>link:http://asciidoc.org is the project page for AsciiDoc.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5691,6 +7164,16 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: foobaz"
+    ],
+    "docbook": [
+      "<section xml:id=\"foobar\">",
+      "<title>Foobar</title>",
+      "",
+      "</section>",
+      "<section xml:id=\"_section_b\">",
+      "<title>Section B</title>",
+      "<simpara>See <xref linkend=\"foobaz\"/>.</simpara>",
+      "</section>"
     ]
   },
   {
@@ -5759,6 +7242,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><anchor xml:id=\"tigers\" xreflabel=\"[tigers]\"/>Tigers roam here.</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5773,6 +7268,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;<a href=\"https://asciidoc.org\" class=\"bare\">https://asciidoc.org</a>&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;<link xl:href=\"https://asciidoc.org\">https://asciidoc.org</link>&gt;</simpara>"
     ]
   },
   {
@@ -5787,6 +7285,9 @@
       "<div class=\"paragraph\">",
       "<p>[[1-install]] text</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>[[1-install]] text</simpara>"
     ]
   },
   {
@@ -5858,6 +7359,19 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>We&#8217;re parsing <link xl:href=\"http://asciidoc.org\">AsciiDoc",
+      "markup</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -5926,6 +7440,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>We&#8217;re parsing <link xl:href=\"http://asciidoc.org\">AsciiDoc</link> markup</simpara>",
+      "</article>"
     ]
   },
   {
@@ -5940,6 +7466,9 @@
       "<div class=\"paragraph\">",
       "<p>(https://)</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>(https://)</simpara>"
     ]
   },
   {
@@ -5954,6 +7483,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;ftp://&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;ftp://&gt;</simpara>"
     ]
   },
   {
@@ -5977,6 +7509,13 @@
       "",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link linkend=\"tigers\">[tigers] are cats</link></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>"
     ]
   },
   {
@@ -6010,6 +7549,16 @@
       "</div>",
       "</div>",
       "</div>"
+    ],
+    "docbook": [
+      "<section xml:id=\"_section_a\">",
+      "<title>Section A</title>",
+      "<simpara><xref linkend=\"_section_b\"/></simpara>",
+      "</section>",
+      "<section xml:id=\"_section_b\">",
+      "<title>Section B</title>",
+      "<simpara><xref linkend=\"_section_a\"/></simpara>",
+      "</section>"
     ]
   },
   {
@@ -6026,6 +7575,9 @@
     ],
     "main": [
       "<a id=\"one\"></a> <a id=\"two\"></a> <a id=\"three\"></a>"
+    ],
+    "docbook": [
+      "<anchor xml:id=\"one\" xreflabel=\"[one]\"/> <anchor xml:id=\"two\" xreflabel=\"[two]\"/> <anchor xml:id=\"three\" xreflabel=\"[three]\"/>"
     ]
   },
   {
@@ -6047,6 +7599,12 @@
     "main-log": [
       "INFO: possible invalid reference: DNE",
       "INFO: possible invalid reference: DNE"
+    ],
+    "docbook": [
+      "<formalpara xml:id=\"p1\">",
+      "<title><xref linkend=\"DNE\"/></title>",
+      "<para>paragraph text</para>",
+      "</formalpara>"
     ]
   },
   {
@@ -6115,6 +7673,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>We&#8217;re parsing <link xl:href=\"http://asciidoc.org\">http://asciidoc.org</link> markup</simpara>",
+      "</article>"
     ]
   },
   {
@@ -6129,6 +7699,9 @@
       "<div class=\"paragraph\">",
       "<p>l&#8217;<a href=\"http://www.irit.fr\">IRIT</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>l&#8217;<link xl:href=\"http://www.irit.fr\">IRIT</link></simpara>"
     ]
   },
   {
@@ -6200,6 +7773,18 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><xref linkend=\"tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -6283,6 +7868,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><xref linkend=\"tigers\"/></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -6354,6 +7955,18 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: tigers"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><xref linkend=\"tigers\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -6371,6 +7984,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: C&#43;&#43;"
+    ],
+    "docbook": [
+      "<simpara>see <link linkend=\"C&#43;&#43;\">C&#43;&#43;</link>.</simpara>"
     ]
   },
   {
@@ -6439,6 +8055,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"[tigers]\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -6507,6 +8135,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara>Here you can read about tigers.<anchor xml:id=\"tigers\" xreflabel=\"[tigers]\"/></simpara>",
+      "</article>"
     ]
   },
   {
@@ -6521,6 +8161,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"using-.net-web-services.html\">Using .NET web services</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"using-.net-web-services.xml\">Using .NET web services</link></simpara>"
     ]
   },
   {
@@ -6535,6 +8178,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"asciidoctor.1.html\">Asciidoctor Manual</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"asciidoctor.1.xml\">Asciidoctor Manual</link></simpara>"
     ]
   },
   {
@@ -6549,6 +8195,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"path/to/document.html\">Document Title</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"path/to/document.xml\">Document Title</link></simpara>"
     ]
   },
   {
@@ -6563,6 +8212,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"using-.net-web-services\">Using .NET web services</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"using-.net-web-services\">Using .NET web services</link></simpara>"
     ]
   },
   {
@@ -6580,6 +8232,9 @@
     ],
     "main-log": [
       "INFO: possible invalid reference: using-.net-web-services"
+    ],
+    "docbook": [
+      "<simpara><link linkend=\"using-.net-web-services\">Using .NET web services</link></simpara>"
     ]
   },
   {
@@ -6594,6 +8249,9 @@
       "<div class=\"paragraph\">",
       "<p>Check out <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>!</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>Check out <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>!</simpara>"
     ]
   },
   {
@@ -6608,6 +8266,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"http://google.com\" title=\"title-1\">Google</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"http://google.com\">Google</link></simpara>"
     ]
   },
   {
@@ -6622,6 +8283,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"/path/to/tigers.html\">tigers</a></p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"/path/to/tigers.xml\">tigers</link></simpara>"
     ]
   },
   {
@@ -6636,6 +8300,9 @@
       "<div class=\"paragraph\">",
       "<p><a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>; where text gets parsed</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara><link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>; where text gets parsed</simpara>"
     ]
   },
   {
@@ -6704,6 +8371,18 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><link xl:href=\"http://xircles.codehaus.org/lists/dev@geb.codehaus.org\">subscribe</link></simpara>",
+      "</article>"
     ]
   },
   {
@@ -6718,6 +8397,9 @@
       "<div class=\"paragraph\">",
       "<p>&lt;&lt;<a href=\"https://example.com\" class=\"bare\">https://example.com</a>, Example&gt;&gt;</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>&lt;&lt;<link xl:href=\"https://example.com\">https://example.com</link>, Example&gt;&gt;</simpara>"
     ]
   },
   {
@@ -6732,6 +8414,9 @@
       "<div class=\"paragraph\">",
       "<p>The homepage for Asciidoctor is <a href=\"https://asciidoctor.org\" class=\"bare\">https://asciidoctor.org</a>.</p>",
       "</div>"
+    ],
+    "docbook": [
+      "<simpara>The homepage for Asciidoctor is <link xl:href=\"https://asciidoctor.org\">https://asciidoctor.org</link>.</simpara>"
     ]
   },
   {
@@ -6815,6 +8500,22 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Tigers</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<simpara><xref linkend=\"tigers\"/></simpara>",
+      "<section xml:id=\"tigers\">",
+      "<title>Tigers</title>",
+      "",
+      "</section>",
+      "</article>"
     ]
   },
   {
@@ -6831,6 +8532,9 @@
     ],
     "main": [
       "<a id=\"one\"></a><a id=\"two\"></a><a id=\"three\"></a><a id=\"four\"></a><a id=\"five\"></a>"
+    ],
+    "docbook": [
+      "<anchor xml:id=\"one\" xreflabel=\"[one]\"/><anchor xml:id=\"two\" xreflabel=\"[two]\"/><anchor xml:id=\"three\" xreflabel=\"[three]\"/><anchor xml:id=\"four\" xreflabel=\"[four]\"/><anchor xml:id=\"five\" xreflabel=\"[five]\"/>"
     ]
   }
 ]

@@ -87,6 +87,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -177,6 +199,23 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>list item 1</simpara>",
+      "<screen>listing block in list item 1</screen>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -255,6 +294,25 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<variablelist>",
+      "<varlistentry>",
+      "<term>label</term>",
+      "<listitem>",
+      "<simpara>desc</simpara>",
+      "</listitem>",
+      "</varlistentry>",
+      "</variablelist>",
+      "</article>"
     ]
   },
   {
@@ -359,6 +417,29 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "<screen>listing block in list item 1</screen>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -449,6 +530,28 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<orderedlist numeration=\"arabic\">",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</orderedlist>",
+      "</article>"
     ]
   },
   {
@@ -546,6 +649,31 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara><emphasis role=\"strong\">one</emphasis></simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara><emphasis>two</emphasis></simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara><literal>three</literal></simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara><emphasis role=\"marked\">four</emphasis></simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -659,6 +787,35 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>bullet 1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>bullet 1.1</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>bullet 1.1.1</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>bullet 2</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   },
   {
@@ -771,6 +928,36 @@
       "</div>",
       "</body>",
       "</html>"
+    ],
+    "docbook": [
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "<?asciidoc-toc?>",
+      "<?asciidoc-numbered?>",
+      "<article xmlns=\"http://docbook.org/ns/docbook\" xmlns:xl=\"http://www.w3.org/1999/xlink\" version=\"5.0\" xml:lang=\"en\">",
+      "<info>",
+      "<title>Untitled</title>",
+      "<date>1970-01-01</date>",
+      "</info>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>one</simpara>",
+      "<itemizedlist>",
+      "<listitem>",
+      "<simpara>more about one</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>and more</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>two</simpara>",
+      "</listitem>",
+      "<listitem>",
+      "<simpara>three</simpara>",
+      "</listitem>",
+      "</itemizedlist>",
+      "</article>"
     ]
   }
 ]

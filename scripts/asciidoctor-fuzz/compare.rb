@@ -12,6 +12,8 @@ $LOAD_PATH.unshift lib
 require File.join lib, 'asciidoctor.rb'
 LOG = Asciidoctor::LoggerManager.logger = Asciidoctor::MemoryLogger.new
 LOG.level = Logger::DEBUG
+Asciidoctor::Converter.for 'docbook5'
+Asciidoctor::Converter::DocBook5Converter.class_eval { def asciimath_available? = false }
 LABELS = { WARN: 'WARNING', FATAL: 'FAILED' }
 documents = JSON.parse File.read documents
 ours = (JSON.parse File.read ours)[version]
@@ -23,6 +25,7 @@ different = []
 documents.each_with_index do |doc, i|
   LOG.clear
   opts = { safe: doc['safe'], standalone: doc['standalone'], base_dir: base, attributes: { 'linkcss' => '' } }
+  opts[:backend] = doc['backend']
   opts[:doctype] = doc['doctype'] if doc['doctype']
   html = begin
     Timeout.timeout(20) { Asciidoctor.convert doc['source'].dup, opts }

@@ -32,6 +32,7 @@ public class Convert {
                                     .withStandalone(doc.get("standalone").asBoolean())
                                     .withBaseDir(base)
                                     .withDoctype(doctype)
+                                    .withBackend(doc.get("backend").asText())
                                     .withNow(Instant.EPOCH)
                                     .withVersion(version)
                                     .withLog(m -> log.add(m.toString()))));
