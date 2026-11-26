@@ -36,7 +36,7 @@
               <arguments>
                 <argument>${project.basedir}/../adoc-js/Sources.java</argument>
                 <argument>${project.basedir}/../adoc-asciidoctor/src/main,${project.basedir}/../adoc-diagram/src/main,${project.basedir}/../adoc-highlight/src/main,${project.basedir}/../portable-text-java/src/main,${project.basedir}/../adoc-portable-text/src/main</argument>
-                <argument>${project.basedir}/../adoc-js/overlay,${project.basedir}/overlay</argument>
+                <argument>${project.basedir}/../adoc-js/overlay</argument>
                 <argument>${project.basedir}/../adoc-js/src/main/java,${project.basedir}/src/main/java</argument>
                 <argument>${project.build.directory}/sources</argument>
               </arguments>
