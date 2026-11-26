@@ -308,6 +308,9 @@ xref:adoc-js/README.adoc#compare[The module's README] has more numbers, how they
 |===
 |Page |What it covers
 
+|xref:docs/adoc-features.adoc[AsciiDoc features]
+|Each feature with an example, and whether adoc-java, Asciidoctor, Asciidoctor.js, the Eclipse specification, CommonMark, GFM, Pandoc and Portable Text have it; also as ddot.it triples
+
 |xref:docs/eclipse-projects.adoc[Eclipse projects]
 |Working group, top-level project, `asciidoc-lang`, `asciidoc-tck`, governance, licensing
 

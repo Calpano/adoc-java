@@ -1,0 +1,2372 @@
+= AsciiDoc features, and who has them
+:toc:
+:toclevels: 2
+
+// The triples in this document are in ddot.it; only the blocks marked for it are read.
+// https://ddot.it/off
+
+This is a list of what AsciiDoc can express, with a short example of each feature.
+For every feature it says how far it is in adoc-java, in Asciidoctor in Ruby and in JavaScript, in the Eclipse specification, in three dialects of Markdown, and in Portable Text.
+
+Each feature also states this as triples in https://ddot.it[ddot.it], in a block below its example.
+A ddot.it reader takes only those blocks from this document, and nothing else.
+`node scripts/check-adoc-features.mjs` reads them with ddot.it-js, the JavaScript library of ddot.it, from a folder next to this repository, and checks that the <<overview>> says what they say.
+
+[[sources]]
+== What is compared
+
+[cols="1,3",options="header"]
+|===
+|Column |What it means
+
+|adoc-java
+|This repository, with the default profile, which follows Asciidoctor.
+`adoc.js` and `adoc-portable-text` are built from it, and have the same features.
+
+|Asciidoctor
+|Asciidoctor in Ruby, branch `main` at the commit in link:../upstream/asciidoctor/pinned-commits.txt[], which reports itself as 2.1.0.alpha.0.
+Release 2.0.26 has the same features.
+
+|Asciidoctor.js
+|`@asciidoctor/core` 4.3.0, which is a port of Asciidoctor to JavaScript, of core version 2.1.0-alpha.0.
+
+|Eclipse spec
+|The AsciiDoc Language specification of the Eclipse Foundation, at the commit in link:../upstream/pinned-commits.txt[].
+*TCK* means its compatibility kit tests the feature, *ASG* that its schema of the abstract semantic graph has a node for it, and *outline* that the outline of the specification names it, and nothing more yet.
+
+|CommonMark
+|CommonMark 0.31.2, the specification of Markdown without extensions.
+
+|GFM
+|GitHub Flavored Markdown: its specification, and what GitHub shows beyond it, which the notes say.
+
+|Pandoc
+|Pandoc's Markdown with its default extensions, and the ones the notes name.
+
+|Portable Text
+|What `adoc-portable-text` makes of the feature.
+*core* is what Portable Text itself has, *schema* a type or field of xref:../adoc-portable-text/README.adoc[its AsciiDoc schema], *resolved* that the value takes the place of the feature, and *dropped* that it is not kept.
+|===
+
+In the table, ✓ is yes, ◐ partly, and – no.
+The notes are in the triples of each feature.
+
+[[overview]]
+== Overview
+
+[cols="3,1,1,1,1,1,1,1,1",options="header"]
+|===
+|Feature
+|adoc-java
+|Asciidoctor
+|Asciidoctor.js
+|Eclipse spec
+|CommonMark
+|GFM
+|Pandoc
+|Portable Text
+
+9+h|Document and header
+|<<document-title,Document title>> |✓ |✓ |✓ |TCK |– |– |✓ |core
+|<<author-revision,Author and revision lines>> |✓ |✓ |✓ |ASG |– |– |✓ |schema
+|<<attribute-entries,Attribute entries>> |✓ |✓ |✓ |TCK |– |– |◐ |schema
+|<<attribute-references,Attribute references>> |✓ |✓ |✓ |outline |– |– |– |resolved
+|<<comments,Comments>> |✓ |✓ |✓ |outline |◐ |◐ |◐ |dropped
+|<<doctype,Document types>> |✓ |✓ |✓ |outline |– |– |◐ |schema
+
+9+h|Preprocessor
+|<<includes,Includes>> |✓ |✓ |✓ |outline |– |– |– |resolved
+|<<conditionals,Conditionals>> |✓ |✓ |✓ |outline |– |– |– |resolved
+
+9+h|Sections
+|<<section-headings,Sections>> |✓ |✓ |✓ |TCK |◐ |◐ |◐ |core
+|<<ids-roles-options,Ids, roles and options>> |✓ |✓ |✓ |ASG |– |◐ |✓ |schema
+|<<section-numbers,Section numbers>> |✓ |✓ |✓ |outline |– |– |✓ |schema
+|<<special-sections,Special sections>> |✓ |✓ |✓ |outline |– |– |– |schema
+|<<discrete-headings,Discrete headings>> |✓ |✓ |✓ |ASG |✓ |✓ |✓ |core
+|<<toc,Table of contents>> |✓ |✓ |✓ |ASG |– |– |✓ |schema
+
+9+h|Blocks
+|<<paragraphs,Paragraphs>> |✓ |✓ |✓ |TCK |✓ |✓ |✓ |core
+|<<hard-line-breaks,Hard line breaks>> |✓ |✓ |✓ |outline |✓ |✓ |✓ |core
+|<<literal-paragraphs,Literal paragraphs>> |✓ |✓ |✓ |ASG |✓ |✓ |✓ |schema
+|<<listing-blocks,Listing and source blocks>> |✓ |✓ |✓ |TCK |✓ |✓ |✓ |schema
+|<<source-highlighting,Source highlighting>> |◐ |✓ |◐ |– |– |✓ |✓ |
+|<<callouts,Callouts>> |✓ |✓ |✓ |ASG |– |– |– |schema
+|<<literal-blocks,Literal blocks>> |✓ |✓ |✓ |ASG |✓ |✓ |✓ |schema
+|<<admonitions,Admonitions>> |✓ |✓ |✓ |ASG |– |◐ |◐ |schema
+|<<example-blocks,Example blocks>> |✓ |✓ |✓ |ASG |– |– |◐ |schema
+|<<sidebars,Sidebars>> |✓ |✓ |✓ |TCK |– |– |◐ |schema
+|<<quotes,Quotes>> |✓ |✓ |✓ |ASG |◐ |◐ |◐ |core
+|<<verses,Verses>> |✓ |✓ |✓ |ASG |– |– |✓ |schema
+|<<open-blocks,Open blocks>> |✓ |✓ |✓ |ASG |– |– |◐ |schema
+|<<passthrough-blocks,Passthrough blocks>> |✓ |✓ |✓ |ASG |✓ |◐ |✓ |schema
+|<<stem,Formulas (STEM)>> |✓ |✓ |✓ |ASG |– |◐ |✓ |schema
+|<<thematic-breaks,Thematic breaks>> |✓ |✓ |✓ |ASG |✓ |✓ |✓ |schema
+|<<page-breaks,Page breaks>> |✓ |✓ |✓ |ASG |– |– |– |schema
+|<<block-images,Block images>> |✓ |✓ |✓ |ASG |◐ |◐ |✓ |schema
+|<<video-audio,Video and audio>> |✓ |✓ |✓ |ASG |– |– |– |schema
+|<<block-titles,Block titles>> |✓ |✓ |✓ |ASG |– |– |◐ |schema
+|<<collapsible,Collapsible blocks>> |✓ |✓ |✓ |outline |◐ |◐ |◐ |schema
+
+9+h|Lists
+|<<unordered-lists,Unordered lists>> |✓ |✓ |✓ |TCK |✓ |✓ |✓ |core
+|<<ordered-lists,Ordered lists>> |✓ |✓ |✓ |ASG |◐ |◐ |✓ |core
+|<<checklists,Checklists>> |✓ |✓ |✓ |outline |– |✓ |✓ |schema
+|<<description-lists,Description lists>> |✓ |✓ |✓ |ASG |– |– |✓ |schema
+|<<horizontal-qanda-lists,Horizontal and question-and-answer lists>> |✓ |✓ |✓ |outline |– |– |– |schema
+|<<list-continuation,List continuation>> |✓ |✓ |✓ |outline |✓ |✓ |✓ |schema
+
+9+h|Tables
+|<<table-blocks,Tables>> |✓ |✓ |✓ |outline |– |✓ |✓ |schema
+|<<table-header-footer,Header and footer rows>> |✓ |✓ |✓ |outline |– |◐ |◐ |schema
+|<<table-columns,Column widths and alignment>> |✓ |✓ |✓ |outline |– |◐ |◐ |schema
+|<<table-spans,Spans and duplicated cells>> |✓ |✓ |✓ |outline |– |– |◐ |schema
+|<<table-cell-styles,Cell styles>> |✓ |✓ |✓ |outline |– |– |◐ |schema
+|<<table-data-formats,CSV and DSV data>> |✓ |✓ |✓ |outline |– |– |– |schema
+|<<nested-tables,Nested tables>> |✓ |✓ |✓ |outline |– |– |◐ |schema
+
+9+h|Inline
+|<<strong-emphasis-code,Bold, italic and monospace>> |✓ |✓ |✓ |TCK |✓ |✓ |✓ |core
+|<<highlight,Highlight>> |✓ |✓ |✓ |ASG |– |– |✓ |schema
+|<<sub-superscript,Subscript and superscript>> |✓ |✓ |✓ |outline |– |◐ |✓ |schema
+|<<underline-strike,Underline and strike-through>> |✓ |✓ |✓ |outline |– |◐ |✓ |core
+|<<phrase-roles,Roles and ids on phrases>> |✓ |✓ |✓ |outline |– |– |✓ |schema
+|<<smart-quotes,Curved quotes>> |✓ |✓ |✓ |outline |– |– |✓ |core
+|<<replacements,Typographic replacements>> |✓ |✓ |✓ |outline |– |– |◐ |core
+|<<character-references,Character references>> |✓ |✓ |✓ |ASG |✓ |✓ |✓ |resolved
+|<<links,Links>> |✓ |✓ |✓ |ASG |✓ |✓ |✓ |core
+|<<autolinks,Bare URLs and email addresses>> |✓ |✓ |✓ |outline |◐ |✓ |◐ |core
+|<<cross-references,Cross references>> |✓ |✓ |✓ |ASG |◐ |◐ |◐ |core
+|<<inline-anchors,Inline anchors>> |✓ |✓ |✓ |outline |◐ |◐ |✓ |schema
+|<<footnotes,Footnotes>> |✓ |✓ |✓ |outline |– |✓ |✓ |schema
+|<<inline-images,Inline images>> |✓ |✓ |✓ |outline |✓ |✓ |✓ |schema
+|<<icons,Icons>> |✓ |✓ |✓ |outline |– |– |– |schema
+|<<ui-macros,Keys, buttons and menus>> |✓ |✓ |✓ |outline |◐ |◐ |◐ |schema
+|<<inline-passthrough,Inline passthroughs>> |✓ |✓ |✓ |ASG |◐ |◐ |✓ |schema
+|<<index-terms,Index terms>> |✓ |✓ |✓ |outline |– |– |– |schema
+|<<bibliography,Bibliography>> |✓ |✓ |✓ |outline |– |– |◐ |schema
+|<<counters,Counters>> |✓ |✓ |✓ |outline |– |– |◐ |resolved
+
+9+h|Output and processing
+|<<html,HTML>> |✓ |✓ |✓ |– |✓ |✓ |✓ |
+|<<semantic-html,Semantic HTML>> |– |– |✓ |– | | | |
+|<<docbook,DocBook>> |✓ |✓ |✓ |– |– |– |✓ |
+|<<man-pages,Man pages>> |✓ |✓ |✓ |– |– |– |✓ |
+|<<other-backends,PDF, EPUB and other formats>> |– |◐ |◐ |– |– |– |✓ |
+|<<diagrams,Diagrams>> |◐ |✓ |◐ |– |– |◐ |◐ |schema
+|<<extensions,Extensions>> |✓ |✓ |✓ |outline |– |– |✓ |
+|===
+
+[[vocabulary]]
+== The relations
+Each feature is a thing of type `AsciiDoc feature`, named `adoc:` and the id of its section here.
+The values are those of the table, and a note is the `text` of the triple, after `,,`.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc ..prefix.. https://github.com/Calpano/adoc-java/blob/main/docs/adoc-features.adoc#
+AsciiDoc feature ..has type.. type
+AsciiDoc feature group ..has type.. type
+in adoc-java ..has type.. property
+in Asciidoctor ..has type.. property
+in Asciidoctor.js ..has type.. property
+in Eclipse spec ..has type.. property
+in CommonMark ..has type.. property
+in GFM ..has type.. property
+in Pandoc ..has type.. property
+in Portable Text ..has type.. property
+----
+// https://ddot.it/off
+
+[[document]]
+== Document and header
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:document ..has type.. AsciiDoc feature group
+..label.. Document and header
+----
+// https://ddot.it/off
+
+[[document-title]]
+=== Document title
+
+A level-0 heading on the first line is the title of the whole document.
+
+[source,asciidoc]
+------
+= The Title
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:document-title ..has type.. AsciiDoc feature
+..label.. Document title
+..is part of.. adoc:document
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. no ,, ..text.. a heading of level 1 is only a heading
+..in GFM.. no ,, ..text.. a heading of level 1 is only a heading
+..in Pandoc.. yes ,, ..text.. a title block or the title in YAML metadata
+..in Portable Text.. core ,, ..text.. a block with style h1
+----
+// https://ddot.it/off
+
+[[author-revision]]
+=== Author and revision lines
+
+The lines below the title name the authors, with email addresses, and the version, date and remark.
+
+[source,asciidoc]
+------
+= The Title
+Ada Lovelace <ada@example.org>
+v1.2, 2026-11-26: Draft
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:author-revision ..has type.. AsciiDoc feature
+..label.. Author and revision lines
+..is part of.. adoc:document
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. author and date in a title block or in YAML metadata
+..in Portable Text.. schema ,, ..text.. author and revision in the object document-attributes
+----
+// https://ddot.it/off
+
+[[attribute-entries]]
+=== Attribute entries
+
+A line `+:name: value+` sets a document attribute, which configures processing or holds a value for later use.
+In the header it applies to the whole document; in the body, from there on.
+
+[source,asciidoc]
+------
+:toc: left
+:product: adoc-java
+:sectnums!:
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:attribute-entries ..has type.. AsciiDoc feature
+..label.. Attribute entries
+..is part of.. adoc:document
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. YAML metadata, which only templates read
+..in Portable Text.. schema ,, ..text.. entries in the object document-attributes, also between blocks
+----
+// https://ddot.it/off
+
+[[attribute-references]]
+=== Attribute references
+
+`+{name}+` stands for the value of an attribute.
+
+[source,asciidoc]
+------
+Welcome to {product}.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:attribute-references ..has type.. AsciiDoc feature
+..label.. Attribute references
+..is part of.. adoc:document
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no ,, ..text.. only templates read metadata
+..in Portable Text.. resolved ,, ..text.. the value takes its place
+----
+// https://ddot.it/off
+
+[[comments]]
+=== Comments
+
+Line comments start with `+//+`, block comments are between `+////+` lines.
+Neither is shown.
+
+[source,asciidoc]
+------
+// a line comment
+////
+a block comment
+////
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:comments ..has type.. AsciiDoc feature
+..label.. Comments
+..is part of.. adoc:document
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. partly ,, ..text.. HTML comments
+..in GFM.. partly ,, ..text.. HTML comments
+..in Pandoc.. partly ,, ..text.. HTML comments
+..in Portable Text.. dropped
+----
+// https://ddot.it/off
+
+[[doctype]]
+=== Document types
+
+`+:doctype:+` makes a document an article, a book with parts, a man page, or inline content.
+
+[source,asciidoc]
+------
+:doctype: book
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:doctype ..has type.. AsciiDoc feature
+..label.. Document types
+..is part of.. adoc:document
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. top-level-division chooses parts or chapters
+..in Portable Text.. schema ,, ..text.. the attribute entry in document-attributes
+----
+// https://ddot.it/off
+
+[[preprocessor]]
+== Preprocessor
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:preprocessor ..has type.. AsciiDoc feature group
+..label.. Preprocessor
+----
+// https://ddot.it/off
+
+[[includes]]
+=== Includes
+
+`+include::+` puts the lines of another file in place, or some of them, by lines or tags, with their indentation changed.
+
+[source,asciidoc]
+------
+\include::chapter.adoc[leveloffset=+1]
+\include::Main.java[tags=setup,indent=0]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:includes ..has type.. AsciiDoc feature
+..label.. Includes
+..is part of.. adoc:preprocessor
+..in adoc-java.. yes ,, ..text.. files, and http and https with allow-uri-read
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no ,, ..text.. only through filters
+..in Portable Text.. resolved ,, ..text.. the included lines take its place
+----
+// https://ddot.it/off
+
+[[conditionals]]
+=== Conditionals
+
+`+ifdef+`, `+ifndef+` and `+ifeval+` keep or drop lines, depending on attributes.
+
+[source,asciidoc]
+------
+\ifdef::backend-html5[]
+Only in HTML.
+\endif::[]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:conditionals ..has type.. AsciiDoc feature
+..label.. Conditionals
+..is part of.. adoc:preprocessor
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no ,, ..text.. only through filters
+..in Portable Text.. resolved ,, ..text.. what is kept takes its place
+----
+// https://ddot.it/off
+
+[[sections]]
+== Sections
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:sections ..has type.. AsciiDoc feature group
+..label.. Sections
+----
+// https://ddot.it/off
+
+[[section-headings]]
+=== Sections
+
+A heading of `+==+` to `+======+` opens a section, which nests by level and ends at the next heading of its level or above.
+
+[source,asciidoc]
+------
+== Level 1
+
+=== Level 2
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:section-headings ..has type.. AsciiDoc feature
+..label.. Sections
+..is part of.. adoc:sections
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. partly ,, ..text.. headings, which do not nest
+..in GFM.. partly ,, ..text.. headings, which do not nest
+..in Pandoc.. partly ,, ..text.. headings; section-divs nests them
+..in Portable Text.. core ,, ..text.. blocks with style h2 to h6; the section is implied
+----
+// https://ddot.it/off
+
+[[ids-roles-options]]
+=== Ids, roles and options
+
+The line of attributes above a block or heading gives an id with `+#+`, roles with `+.+` and options with `+%+`.
+Headings get an id of their own when none is given.
+
+[source,asciidoc]
+------
+[#intro.lead%unbreakable]
+== Introduction
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:ids-roles-options ..has type.. AsciiDoc feature
+..label.. Ids, roles and options
+..is part of.. adoc:sections
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. GitHub gives headings ids, which cannot be chosen
+..in Pandoc.. yes ,, ..text.. attributes such as {#id .class key=value} on headings, code, divs, spans, links and images
+..in Portable Text.. schema ,, ..text.. anchor and attributes
+----
+// https://ddot.it/off
+
+[[section-numbers]]
+=== Section numbers
+
+`+:sectnums:+` numbers the sections, and `+:sectnumlevels:+` says how deep.
+
+[source,asciidoc]
+------
+:sectnums:
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:section-numbers ..has type.. AsciiDoc feature
+..label.. Section numbers
+..is part of.. adoc:sections
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. the option number-sections
+..in Portable Text.. schema ,, ..text.. the attribute entry in document-attributes
+----
+// https://ddot.it/off
+
+[[special-sections]]
+=== Special sections
+
+A style on a section makes it a preface, abstract, appendix, glossary, bibliography, index, colophon or dedication.
+
+[source,asciidoc]
+------
+[appendix]
+== Licenses
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:special-sections ..has type.. AsciiDoc feature
+..label.. Special sections
+..is part of.. adoc:sections
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no
+..in Portable Text.. schema ,, ..text.. the style in the attributes of the heading
+----
+// https://ddot.it/off
+
+[[discrete-headings]]
+=== Discrete headings
+
+A heading with the style `+discrete+` opens no section.
+
+[source,asciidoc]
+------
+[discrete]
+== Not a section
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:discrete-headings ..has type.. AsciiDoc feature
+..label.. Discrete headings
+..is part of.. adoc:sections
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes ,, ..text.. every heading is one
+..in GFM.. yes ,, ..text.. every heading is one
+..in Pandoc.. yes ,, ..text.. every heading is one without section-divs
+..in Portable Text.. core ,, ..text.. a block with style h1 to h6, and style discrete in attributes
+----
+// https://ddot.it/off
+
+[[toc]]
+=== Table of contents
+
+`+:toc:+` adds a table of contents, at the top, on a side, or where the `+toc::[]+` macro is.
+
+[source,asciidoc]
+------
+:toc: macro
+
+toc::[]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:toc ..has type.. AsciiDoc feature
+..label.. Table of contents
+..is part of.. adoc:sections
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no ,, ..text.. GitHub shows one beside the file
+..in Pandoc.. yes ,, ..text.. the option toc
+..in Portable Text.. schema ,, ..text.. the object toc
+----
+// https://ddot.it/off
+
+[[blocks]]
+== Blocks
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:blocks ..has type.. AsciiDoc feature group
+..label.. Blocks
+----
+// https://ddot.it/off
+
+[[paragraphs]]
+=== Paragraphs
+
+Adjacent lines of text are a paragraph; an empty line ends it.
+
+[source,asciidoc]
+------
+First line,
+same paragraph.
+
+Next paragraph.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:paragraphs ..has type.. AsciiDoc feature
+..label.. Paragraphs
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. core ,, ..text.. a block with style normal
+----
+// https://ddot.it/off
+
+[[hard-line-breaks]]
+=== Hard line breaks
+
+A space and a `pass:c[+]` at the end of a line break it; the option `+hardbreaks+` breaks every line.
+
+[source,asciidoc]
+------
+Roses are red, +
+violets are blue.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:hard-line-breaks ..has type.. AsciiDoc feature
+..label.. Hard line breaks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. yes ,, ..text.. two spaces or a backslash at the end of a line
+..in GFM.. yes ,, ..text.. two spaces or a backslash at the end of a line
+..in Pandoc.. yes ,, ..text.. two spaces or a backslash at the end of a line
+..in Portable Text.. core ,, ..text.. a line break in the text of a span
+----
+// https://ddot.it/off
+
+[[literal-paragraphs]]
+=== Literal paragraphs
+
+A paragraph whose lines are indented is shown as it is written, in a monospaced font.
+
+[source,asciidoc]
+------
+ $ adoc html doc.adoc
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:literal-paragraphs ..has type.. AsciiDoc feature
+..label.. Literal paragraphs
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes ,, ..text.. an indented code block
+..in GFM.. yes ,, ..text.. an indented code block
+..in Pandoc.. yes ,, ..text.. an indented code block
+..in Portable Text.. schema ,, ..text.. the object code, as a literal
+----
+// https://ddot.it/off
+
+[[listing-blocks]]
+=== Listing and source blocks
+
+Lines between `+----+` are shown as they are; the style `+source+` adds a language.
+
+[source,asciidoc]
+------
+[source,java]
+----
+int answer = 42;
+----
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:listing-blocks ..has type.. AsciiDoc feature
+..label.. Listing and source blocks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. yes ,, ..text.. fenced code with an info string
+..in GFM.. yes ,, ..text.. fenced code with an info string
+..in Pandoc.. yes ,, ..text.. fenced code with attributes
+..in Portable Text.. schema ,, ..text.. the object code with code and language
+----
+// https://ddot.it/off
+
+[[source-highlighting]]
+=== Source highlighting
+
+`+:source-highlighter:+` colours the code of source blocks, while converting or in the browser.
+
+[source,asciidoc]
+------
+:source-highlighter: rouge
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:source-highlighting ..has type.. AsciiDoc feature
+..label.. Source highlighting
+..is part of.. adoc:blocks
+..in adoc-java.. partly ,, ..text.. Rouge through TextMate grammars, highlight.js, prettify and html-pipeline; no CodeRay and Pygments
+..in Asciidoctor.. yes ,, ..text.. Rouge, CodeRay, Pygments, highlight.js, prettify and html-pipeline
+..in Asciidoctor.js.. partly ,, ..text.. highlight.js and html-pipeline; with Rouge, CodeRay or Pygments the code stays plain
+..in Eclipse spec.. no ,, ..text.. conversion is outside the first version
+..in CommonMark.. no ,, ..text.. left to the renderer
+..in GFM.. yes ,, ..text.. GitHub colours code
+..in Pandoc.. yes ,, ..text.. built in
+..in Portable Text.. n/a ,, ..text.. the language is kept, colours are for the renderer
+----
+// https://ddot.it/off
+
+[[callouts]]
+=== Callouts
+
+Numbers such as `+<1>+` in code refer to the items of a callout list below it.
+
+[source,asciidoc]
+------
+----
+int answer = 42; // <1>
+----
+<1> The answer.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:callouts ..has type.. AsciiDoc feature
+..label.. Callouts
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no
+..in Portable Text.. schema ,, ..text.. list items of kind callout
+----
+// https://ddot.it/off
+
+[[literal-blocks]]
+=== Literal blocks
+
+Lines between `+....+` are shown as they are, without a language.
+
+[source,asciidoc]
+------
+....
+literal
+....
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:literal-blocks ..has type.. AsciiDoc feature
+..label.. Literal blocks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes ,, ..text.. fenced code without an info string
+..in GFM.. yes ,, ..text.. fenced code without an info string
+..in Pandoc.. yes ,, ..text.. fenced code without attributes
+..in Portable Text.. schema ,, ..text.. the object code, as a literal
+----
+// https://ddot.it/off
+
+[[admonitions]]
+=== Admonitions
+
+NOTE, TIP, IMPORTANT, CAUTION and WARNING mark a paragraph or a block as a remark of that kind.
+
+[source,asciidoc]
+------
+NOTE: A paragraph.
+
+[WARNING]
+====
+A block.
+====
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:admonitions ..has type.. AsciiDoc feature
+..label.. Admonitions
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. alerts such as > [!NOTE] on GitHub, not in the GFM spec
+..in Pandoc.. partly ,, ..text.. fenced divs with a class, which some writers show as admonitions
+..in Portable Text.. schema ,, ..text.. the object callout with tone and content
+----
+// https://ddot.it/off
+
+[[example-blocks]]
+=== Example blocks
+
+Blocks between `+====+` are an example, with a numbered caption when it has a title.
+
+[source,asciidoc]
+------
+.Sample
+====
+An example.
+====
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:example-blocks ..has type.. AsciiDoc feature
+..label.. Example blocks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. fenced divs
+..in Portable Text.. schema ,, ..text.. the object example with content
+----
+// https://ddot.it/off
+
+[[sidebars]]
+=== Sidebars
+
+Blocks between `+****+` are aside from the flow of the text.
+
+[source,asciidoc]
+------
+****
+An aside.
+****
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:sidebars ..has type.. AsciiDoc feature
+..label.. Sidebars
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. fenced divs
+..in Portable Text.. schema ,, ..text.. the object sidebar with content
+----
+// https://ddot.it/off
+
+[[quotes]]
+=== Quotes
+
+Blocks between `+____+`, or a paragraph with the style `+quote+`, are a quotation, with attribution and source.
+
+[source,asciidoc]
+------
+[quote,Ada Lovelace,Notes]
+____
+The engine weaves patterns.
+____
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:quotes ..has type.. AsciiDoc feature
+..label.. Quotes
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. partly ,, ..text.. block quotes, without attribution
+..in GFM.. partly ,, ..text.. block quotes, without attribution
+..in Pandoc.. partly ,, ..text.. block quotes, without attribution
+..in Portable Text.. core ,, ..text.. a block with style blockquote; with attribution, the object quote
+----
+// https://ddot.it/off
+
+[[verses]]
+=== Verses
+
+A verse keeps its lines and spaces, and is set in the font of the text.
+
+[source,asciidoc]
+------
+[verse,Carl Sandburg]
+____
+The fog comes
+on little cat feet.
+____
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:verses ..has type.. AsciiDoc feature
+..label.. Verses
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. line blocks
+..in Portable Text.. schema ,, ..text.. the object verse
+----
+// https://ddot.it/off
+
+[[open-blocks]]
+=== Open blocks
+
+Blocks between `+--+` group other blocks, and can take the style of most blocks.
+
+[source,asciidoc]
+------
+--
+A paragraph.
+
+Another.
+--
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:open-blocks ..has type.. AsciiDoc feature
+..label.. Open blocks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. fenced divs
+..in Portable Text.. schema ,, ..text.. the object open with content
+----
+// https://ddot.it/off
+
+[[passthrough-blocks]]
+=== Passthrough blocks
+
+Lines between `pass:c[++++]` go into the output as they are.
+
+[source,asciidoc]
+------
+++++
+<video src="clip.mp4" controls></video>
+++++
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:passthrough-blocks ..has type.. AsciiDoc feature
+..label.. Passthrough blocks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes ,, ..text.. HTML blocks
+..in GFM.. partly ,, ..text.. HTML blocks, of which GitHub removes some tags
+..in Pandoc.. yes ,, ..text.. HTML, and raw blocks for any format
+..in Portable Text.. schema ,, ..text.. the object html
+----
+// https://ddot.it/off
+
+[[stem]]
+=== Formulas (STEM)
+
+`+stem+` blocks and the `+stem:[]+` macro hold formulas in AsciiMath or LaTeX, which MathJax sets.
+
+[source,asciidoc]
+------
+[stem]
+++++
+sqrt(4) = 2
+++++
+
+The area is latexmath:[\pi r^2].
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:stem ..has type.. AsciiDoc feature
+..label.. Formulas (STEM)
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG ,, ..text.. the block; the macro is in the outline
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. LaTeX between $ on GitHub, not in the GFM spec
+..in Pandoc.. yes ,, ..text.. LaTeX between $
+..in Portable Text.. schema ,, ..text.. the object math with notation and formula, as a block or inline
+----
+// https://ddot.it/off
+
+[[thematic-breaks]]
+=== Thematic breaks
+
+`+'''+` is a horizontal line between blocks.
+
+[source,asciidoc]
+------
+'''
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:thematic-breaks ..has type.. AsciiDoc feature
+..label.. Thematic breaks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. schema ,, ..text.. the object horizontal-rule
+----
+// https://ddot.it/off
+
+[[page-breaks]]
+=== Page breaks
+
+`+<<<+` starts a new page in print and PDF.
+
+[source,asciidoc]
+------
+<<<
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:page-breaks ..has type.. AsciiDoc feature
+..label.. Page breaks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no ,, ..text.. only as raw output
+..in Portable Text.. schema ,, ..text.. the object page-break
+----
+// https://ddot.it/off
+
+[[block-images]]
+=== Block images
+
+`+image::+` puts an image on a line of its own, with alternative text, size, link and a numbered caption.
+
+[source,asciidoc]
+------
+.The logo
+image::logo.png[Logo,200,link=https://example.org]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:block-images ..has type.. AsciiDoc feature
+..label.. Block images
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. partly ,, ..text.. an image alone in a paragraph
+..in GFM.. partly ,, ..text.. an image alone in a paragraph
+..in Pandoc.. yes ,, ..text.. an image alone in a paragraph is a figure with caption
+..in Portable Text.. schema ,, ..text.. the object image with src, alt, title, width, height and link
+----
+// https://ddot.it/off
+
+[[video-audio]]
+=== Video and audio
+
+`+video::+` and `+audio::+` embed media from files, YouTube or Vimeo.
+
+[source,asciidoc]
+------
+video::intro.mp4[width=640]
+audio::theme.mp3[]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:video-audio ..has type.. AsciiDoc feature
+..label.. Video and audio
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no ,, ..text.. GitHub shows uploaded videos, not ones written in Markdown
+..in Pandoc.. no
+..in Portable Text.. schema ,, ..text.. the objects video and audio
+----
+// https://ddot.it/off
+
+[[block-titles]]
+=== Block titles
+
+A line `+.Title+` above a block gives it a title, which tables, images, examples and listings number.
+
+[source,asciidoc]
+------
+.Setup
+----
+npm install
+----
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:block-titles ..has type.. AsciiDoc feature
+..label.. Block titles
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. captions of tables, figures and code blocks
+..in Portable Text.. schema ,, ..text.. title, and titleContent when it is formatted
+----
+// https://ddot.it/off
+
+[[collapsible]]
+=== Collapsible blocks
+
+An example block with the option `+collapsible+` can be opened and closed by the reader.
+
+[source,asciidoc]
+------
+[%collapsible]
+.Details
+====
+Hidden at first.
+====
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:collapsible ..has type.. AsciiDoc feature
+..label.. Collapsible blocks
+..is part of.. adoc:blocks
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. partly ,, ..text.. the HTML details element
+..in GFM.. partly ,, ..text.. the HTML details element
+..in Pandoc.. partly ,, ..text.. the HTML details element
+..in Portable Text.. schema ,, ..text.. the object example, with the option in attributes
+----
+// https://ddot.it/off
+
+[[lists]]
+== Lists
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:lists ..has type.. AsciiDoc feature group
+..label.. Lists
+----
+// https://ddot.it/off
+
+[[unordered-lists]]
+=== Unordered lists
+
+Items start with `+*+` or `+-+`; more stars nest deeper.
+
+[source,asciidoc]
+------
+* one
+** nested
+* two
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:unordered-lists ..has type.. AsciiDoc feature
+..label.. Unordered lists
+..is part of.. adoc:lists
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. core ,, ..text.. list items bullet with level
+----
+// https://ddot.it/off
+
+[[ordered-lists]]
+=== Ordered lists
+
+Items start with `+.+` or a number; styles give letters or roman numerals, and `+start+` the first number.
+
+[source,asciidoc]
+------
+[loweralpha,start=3]
+. third
+. fourth
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:ordered-lists ..has type.. AsciiDoc feature
+..label.. Ordered lists
+..is part of.. adoc:lists
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. partly ,, ..text.. numbers, and the first number
+..in GFM.. partly ,, ..text.. numbers, and the first number
+..in Pandoc.. yes ,, ..text.. letters and roman numerals, and the first number
+..in Portable Text.. core ,, ..text.. list items number; style and start in list
+----
+// https://ddot.it/off
+
+[[checklists]]
+=== Checklists
+
+Items of an unordered list that start with `+[ ]+` or `+[x]+` are tasks, open or done.
+
+[source,asciidoc]
+------
+* [x] written
+* [ ] reviewed
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:checklists ..has type.. AsciiDoc feature
+..label.. Checklists
+..is part of.. adoc:lists
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. schema ,, ..text.. list items task with checked
+----
+// https://ddot.it/off
+
+[[description-lists]]
+=== Description lists
+
+Terms end with `+::+` and are followed by their description.
+
+[source,asciidoc]
+------
+CPU:: The brain.
+RAM:: The memory.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:description-lists ..has type.. AsciiDoc feature
+..label.. Description lists
+..is part of.. adoc:lists
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes
+..in Portable Text.. schema ,, ..text.. the object definition-list with terms and content
+----
+// https://ddot.it/off
+
+[[horizontal-qanda-lists]]
+=== Horizontal and question-and-answer lists
+
+The styles `+horizontal+` and `+qanda+` set a description list in columns, or as numbered questions and answers.
+
+[source,asciidoc]
+------
+[qanda]
+What is AsciiDoc?:: A markup language.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:horizontal-qanda-lists ..has type.. AsciiDoc feature
+..label.. Horizontal and question-and-answer lists
+..is part of.. adoc:lists
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no
+..in Portable Text.. schema ,, ..text.. the object definition-list, with the style in attributes
+----
+// https://ddot.it/off
+
+[[list-continuation]]
+=== List continuation
+
+A `pass:c[+]` on a line of its own attaches the next block to the list item above it; an open block attaches several.
+
+[source,asciidoc]
+------
+* An item.
++
+Another paragraph of the item.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:list-continuation ..has type.. AsciiDoc feature
+..label.. List continuation
+..is part of.. adoc:lists
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. yes ,, ..text.. by indentation
+..in GFM.. yes ,, ..text.. by indentation
+..in Pandoc.. yes ,, ..text.. by indentation
+..in Portable Text.. schema ,, ..text.. content of the item
+----
+// https://ddot.it/off
+
+[[tables]]
+== Tables
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:tables ..has type.. AsciiDoc feature group
+..label.. Tables
+----
+// https://ddot.it/off
+
+[[table-blocks]]
+=== Tables
+
+Rows of cells between `+|===+`, each cell starting with `+|+`.
+
+[source,asciidoc]
+------
+|===
+|Name |Value
+
+|a |1
+|===
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:table-blocks ..has type.. AsciiDoc feature
+..label.. Tables
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. yes ,, ..text.. pipe tables
+..in Pandoc.. yes ,, ..text.. pipe, simple, multiline and grid tables
+..in Portable Text.. schema ,, ..text.. the object table with rows of cells
+----
+// https://ddot.it/off
+
+[[table-header-footer]]
+=== Header and footer rows
+
+The options `+header+` and `+footer+` make the first and last row special; an empty line after the first row makes it the header.
+
+[source,asciidoc]
+------
+[%header%footer]
+|===
+|Item |Price
+|Tea |2
+|Sum |2
+|===
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:table-header-footer ..has type.. AsciiDoc feature
+..label.. Header and footer rows
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. a header row, which is required
+..in Pandoc.. partly ,, ..text.. a header row
+..in Portable Text.. schema ,, ..text.. headerRows and footerRows
+----
+// https://ddot.it/off
+
+[[table-columns]]
+=== Column widths and alignment
+
+`+cols+` gives each column its width, its horizontal and vertical alignment, and its style.
+
+[source,asciidoc]
+------
+[cols="1,3>,^.^2m"]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:table-columns ..has type.. AsciiDoc feature
+..label.. Column widths and alignment
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. horizontal alignment
+..in Pandoc.. partly ,, ..text.. horizontal alignment, and widths in some kinds of table
+..in Portable Text.. schema ,, ..text.. widths, alignment and verticalAlignment
+----
+// https://ddot.it/off
+
+[[table-spans]]
+=== Spans and duplicated cells
+
+`pass:c[2+|]` spans two columns, `pass:c[.2+|]` two rows, and `+3*|+` repeats a cell.
+
+[source,asciidoc]
+------
+|===
+2+|Both columns
+|a |b
+|===
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:table-spans ..has type.. AsciiDoc feature
+..label.. Spans and duplicated cells
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. in grid tables
+..in Portable Text.. schema ,, ..text.. colSpan and rowSpan of a cell
+----
+// https://ddot.it/off
+
+[[table-cell-styles]]
+=== Cell styles
+
+A cell can hold AsciiDoc blocks (`+a+`), literal text (`+l+`), or be monospaced, emphasised, strong or a header.
+
+[source,asciidoc]
+------
+|===
+a|* a list
+  in a cell
+l|literal
+|===
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:table-cell-styles ..has type.. AsciiDoc feature
+..label.. Cell styles
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. cells of grid tables hold blocks
+..in Portable Text.. schema ,, ..text.. style, align, verticalAlign and background of a cell; cells hold blocks
+----
+// https://ddot.it/off
+
+[[table-data-formats]]
+=== CSV and DSV data
+
+The data of a table can be comma-separated or delimiter-separated values.
+
+[source,asciidoc]
+------
+,===
+Name,Value
+a,1
+,===
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:table-data-formats ..has type.. AsciiDoc feature
+..label.. CSV and DSV data
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no ,, ..text.. CSV is a format of its own to read
+..in Portable Text.. schema ,, ..text.. the cells, with the format in attributes
+----
+// https://ddot.it/off
+
+[[nested-tables]]
+=== Nested tables
+
+A cell with the style `+a+` can hold a table between `+!===+`.
+
+[source,asciidoc]
+------
+|===
+a|
+!===
+!inner
+!===
+|===
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:nested-tables ..has type.. AsciiDoc feature
+..label.. Nested tables
+..is part of.. adoc:tables
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. in grid tables
+..in Portable Text.. schema ,, ..text.. a table in a cell
+----
+// https://ddot.it/off
+
+[[inline]]
+== Inline
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:inline ..has type.. AsciiDoc feature group
+..label.. Inline
+----
+// https://ddot.it/off
+
+[[strong-emphasis-code]]
+=== Bold, italic and monospace
+
+`+*bold*+`, `+_italic_+` and a backtick pair for monospace, constrained to whole words, or doubled to work within words.
+
+[source,asciidoc]
+------
+*bold*, _italic_, `code`, **b**old within a word
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:strong-emphasis-code ..has type.. AsciiDoc feature
+..label.. Bold, italic and monospace
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. TCK ,, ..text.. bold; italic and monospace are in the ASG
+..in CommonMark.. yes ,, ..text.. with * or _ and backticks
+..in GFM.. yes ,, ..text.. with * or _ and backticks
+..in Pandoc.. yes ,, ..text.. with * or _ and backticks
+..in Portable Text.. core ,, ..text.. the decorators strong, em and code
+----
+// https://ddot.it/off
+
+[[highlight]]
+=== Highlight
+
+`+#text#+` marks text as highlighted.
+
+[source,asciidoc]
+------
+This is #important#.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:highlight ..has type.. AsciiDoc feature
+..label.. Highlight
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. [text]{.mark}, or ==text== with the mark extension
+..in Portable Text.. schema ,, ..text.. the decorator highlight
+----
+// https://ddot.it/off
+
+[[sub-superscript]]
+=== Subscript and superscript
+
+`+~sub~+` and `+^super^+`.
+
+[source,asciidoc]
+------
+H~2~O and E=mc^2^
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:sub-superscript ..has type.. AsciiDoc feature
+..label.. Subscript and superscript
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. HTML sub and sup
+..in Pandoc.. yes ,, ..text.. ~sub~ and ^super^
+..in Portable Text.. schema ,, ..text.. the decorators subscript and superscript
+----
+// https://ddot.it/off
+
+[[underline-strike]]
+=== Underline and strike-through
+
+The roles `+underline+` and `+line-through+` on a phrase.
+
+[source,asciidoc]
+------
+[.underline]#under# and [.line-through]#gone#
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:underline-strike ..has type.. AsciiDoc feature
+..label.. Underline and strike-through
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. ~~strike-through~~; no underline
+..in Pandoc.. yes ,, ..text.. ~~strike-through~~ and [text]{.underline}
+..in Portable Text.. core ,, ..text.. the decorators underline and strike-through
+----
+// https://ddot.it/off
+
+[[phrase-roles]]
+=== Roles and ids on phrases
+
+`+[.role]#text#+` and `+[#id]#text#+` give a phrase a role or an id, for styling or for links to it.
+
+[source,asciidoc]
+------
+[.small]#fine print# and [#here]#this place#
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:phrase-roles ..has type.. AsciiDoc feature
+..label.. Roles and ids on phrases
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. bracketed spans with attributes
+..in Portable Text.. schema ,, ..text.. a decorator of that name, or the annotation phrase with role and anchor
+----
+// https://ddot.it/off
+
+[[smart-quotes]]
+=== Curved quotes
+
+A backtick inside quotes gives curved quotes; an apostrophe between letters is curved too.
+
+[source,asciidoc]
+------
+"`double`" and '`single`', it's
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:smart-quotes ..has type.. AsciiDoc feature
+..label.. Curved quotes
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. the extension smart curves straight quotes
+..in Portable Text.. core ,, ..text.. the curved characters in the text
+----
+// https://ddot.it/off
+
+[[replacements]]
+=== Typographic replacements
+
+`+(C)+`, `+(R)+`, `+(TM)+`, `+--+`, `+...+` and arrows become their characters.
+
+[source,asciidoc]
+------
+(C) 2026 -- adoc-java... -> done
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:replacements ..has type.. AsciiDoc feature
+..label.. Typographic replacements
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. the extension smart replaces dashes and ellipses
+..in Portable Text.. core ,, ..text.. the text as it is written; the annotation literal where AsciiDoc is told not to replace
+----
+// https://ddot.it/off
+
+[[character-references]]
+=== Character references
+
+Named, decimal and hexadecimal references of HTML and XML stand for a character.
+
+[source,asciidoc]
+------
+&copy; &#169; &#x2192;
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:character-references ..has type.. AsciiDoc feature
+..label.. Character references
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. resolved ,, ..text.. the character, written back as its replacement where there is one
+----
+// https://ddot.it/off
+
+[[links]]
+=== Links
+
+A URL followed by `+[text]+`, or the macro `+link:+`, links to a target, with attributes such as `+window+`.
+
+[source,asciidoc]
+------
+https://asciidoc.org[AsciiDoc] and link:guide.html[the guide,window=_blank]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:links ..has type.. AsciiDoc feature
+..label.. Links
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. core ,, ..text.. the annotation link
+----
+// https://ddot.it/off
+
+[[autolinks]]
+=== Bare URLs and email addresses
+
+URLs and email addresses in the text become links by themselves.
+
+[source,asciidoc]
+------
+See https://asciidoc.org or write to ada@example.org.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:autolinks ..has type.. AsciiDoc feature
+..label.. Bare URLs and email addresses
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. partly ,, ..text.. only between < and >
+..in GFM.. yes ,, ..text.. the extension autolinks
+..in Pandoc.. partly ,, ..text.. between < and >; bare ones with the extension autolink_bare_uris
+..in Portable Text.. core ,, ..text.. the annotation link, with bare
+----
+// https://ddot.it/off
+
+[[cross-references]]
+=== Cross references
+
+`+<<id>>+` and `+xref:+` link to an id in this or another document, with its title as text when none is given.
+
+[source,asciidoc]
+------
+See <<setup>> and xref:other.adoc#intro[the intro].
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:cross-references ..has type.. AsciiDoc feature
+..label.. Cross references
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. partly ,, ..text.. links to #id
+..in GFM.. partly ,, ..text.. links to the ids that GitHub gives headings
+..in Pandoc.. partly ,, ..text.. links to #id, and to headings by their text
+..in Portable Text.. core ,, ..text.. the annotation link
+----
+// https://ddot.it/off
+
+[[inline-anchors]]
+=== Inline anchors
+
+`+[[place]]+` or `+anchor:spot[]+` marks a place in the text that cross references can go to.
+
+[source,asciidoc]
+------
+The [[term]]term is defined here.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:inline-anchors ..has type.. AsciiDoc feature
+..label.. Inline anchors
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. partly ,, ..text.. as HTML
+..in GFM.. partly ,, ..text.. as HTML, which GitHub prefixes
+..in Pandoc.. yes ,, ..text.. []{#id}
+..in Portable Text.. schema ,, ..text.. the inline object anchor
+----
+// https://ddot.it/off
+
+[[footnotes]]
+=== Footnotes
+
+`+footnote:[text]+` adds a numbered note; with an id it can be referred to again.
+
+[source,asciidoc]
+------
+Most of it.footnote:[Not all.]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:footnotes ..has type.. AsciiDoc feature
+..label.. Footnotes
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. yes ,, ..text.. [^1] on GitHub, not in the GFM spec
+..in Pandoc.. yes
+..in Portable Text.. schema ,, ..text.. the inline object footnote with content
+----
+// https://ddot.it/off
+
+[[inline-images]]
+=== Inline images
+
+`+image:+` puts an image in the line of text.
+
+[source,asciidoc]
+------
+Press image:play.svg[Play,16] to start.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:inline-images ..has type.. AsciiDoc feature
+..label.. Inline images
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. schema ,, ..text.. the object image, inline
+----
+// https://ddot.it/off
+
+[[icons]]
+=== Icons
+
+`+icon:name[]+` shows an icon of Font Awesome, or an image, with `+:icons: font+` or `+:icons:+`.
+
+[source,asciidoc]
+------
+icon:heart[2x,role=red]
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:icons ..has type.. AsciiDoc feature
+..label.. Icons
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no ,, ..text.. emoji such as :heart: are something else
+..in Pandoc.. no
+..in Portable Text.. schema ,, ..text.. the inline object icon
+----
+// https://ddot.it/off
+
+[[ui-macros]]
+=== Keys, buttons and menus
+
+With `+:experimental:+`, `+kbd:[]+`, `+btn:[]+` and `+menu:[]+` show keys, buttons and paths through menus.
+
+[source,asciidoc]
+------
+Press kbd:[Ctrl+S] or btn:[Save], or use menu:File[Save].
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:ui-macros ..has type.. AsciiDoc feature
+..label.. Keys, buttons and menus
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. partly ,, ..text.. the HTML kbd element
+..in GFM.. partly ,, ..text.. the HTML kbd element
+..in Pandoc.. partly ,, ..text.. raw HTML
+..in Portable Text.. schema ,, ..text.. the inline objects key, button and menu
+----
+// https://ddot.it/off
+
+[[inline-passthrough]]
+=== Inline passthroughs
+
+`pass:c[+text+]` keeps text from being formatted; `pass:c[++text++]` and `+pass:[]+` also let HTML through.
+
+[source,asciidoc]
+------
+Not +*bold*+, and pass:[<u>raw</u>] HTML.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:inline-passthrough ..has type.. AsciiDoc feature
+..label.. Inline passthroughs
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. ASG
+..in CommonMark.. partly ,, ..text.. backslash escapes and HTML
+..in GFM.. partly ,, ..text.. backslash escapes and HTML
+..in Pandoc.. yes ,, ..text.. backslash escapes, HTML and raw inline for any format
+..in Portable Text.. schema ,, ..text.. the annotation literal, and the inline object html for each tag
+----
+// https://ddot.it/off
+
+[[index-terms]]
+=== Index terms
+
+`+((term))+` is shown and indexed, `+(((term)))+` only indexed.
+
+[source,asciidoc]
+------
+The ((engine)) runs. (((parser, PEG)))
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:index-terms ..has type.. AsciiDoc feature
+..label.. Index terms
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. no
+..in Portable Text.. schema ,, ..text.. the inline object index-term, or the annotation index-entry
+----
+// https://ddot.it/off
+
+[[bibliography]]
+=== Bibliography
+
+In a bibliography section, `+[[[id]]]+` starts an entry that `+<<id>>+` refers to.
+
+[source,asciidoc]
+------
+[bibliography]
+== References
+
+* [[[taoup]]] Eric Raymond. The Art of Unix Programming.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:bibliography ..has type.. AsciiDoc feature
+..label.. Bibliography
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. citations of a bibliography file, through citeproc
+..in Portable Text.. schema ,, ..text.. the inline object bibliography-anchor
+----
+// https://ddot.it/off
+
+[[counters]]
+=== Counters
+
+`+{counter:name}+` counts up each time it is used.
+
+[source,asciidoc]
+------
+Step {counter:step}, step {counter:step}.
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:counters ..has type.. AsciiDoc feature
+..label.. Counters
+..is part of.. adoc:inline
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. outline
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. partly ,, ..text.. numbered example lists
+..in Portable Text.. resolved ,, ..text.. the number takes its place
+----
+// https://ddot.it/off
+
+[[output]]
+== Output and processing
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:output ..has type.. AsciiDoc feature group
+..label.. Output and processing
+----
+// https://ddot.it/off
+
+[[html]]
+=== HTML
+
+Converts to HTML 5, as a page with a stylesheet or as a fragment.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:html ..has type.. AsciiDoc feature
+..label.. HTML
+..is part of.. adoc:output
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. no ,, ..text.. conversion is outside the first version
+..in CommonMark.. yes
+..in GFM.. yes
+..in Pandoc.. yes
+..in Portable Text.. n/a
+----
+// https://ddot.it/off
+
+[[semantic-html]]
+=== Semantic HTML
+
+A converter that uses elements such as section, aside and figure instead of nested div elements.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:semantic-html ..has type.. AsciiDoc feature
+..label.. Semantic HTML
+..is part of.. adoc:output
+..in adoc-java.. no
+..in Asciidoctor.. no ,, ..text.. on the branch html-converter-next
+..in Asciidoctor.js.. yes ,, ..text.. the backend semantic-html5
+..in Eclipse spec.. no ,, ..text.. conversion is outside the first version
+..in CommonMark.. n/a
+..in GFM.. n/a
+..in Pandoc.. n/a
+..in Portable Text.. n/a
+----
+// https://ddot.it/off
+
+[[docbook]]
+=== DocBook
+
+Converts to DocBook 5.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:docbook ..has type.. AsciiDoc feature
+..label.. DocBook
+..is part of.. adoc:output
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. no ,, ..text.. conversion is outside the first version
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes
+..in Portable Text.. n/a
+----
+// https://ddot.it/off
+
+[[man-pages]]
+=== Man pages
+
+Converts a document of type manpage to troff.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:man-pages ..has type.. AsciiDoc feature
+..label.. Man pages
+..is part of.. adoc:output
+..in adoc-java.. yes
+..in Asciidoctor.. yes
+..in Asciidoctor.js.. yes
+..in Eclipse spec.. no ,, ..text.. conversion is outside the first version
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes
+..in Portable Text.. n/a
+----
+// https://ddot.it/off
+
+[[other-backends]]
+=== PDF, EPUB and other formats
+
+Formats beyond those built in.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:other-backends ..has type.. AsciiDoc feature
+..label.. PDF, EPUB and other formats
+..is part of.. adoc:output
+..in adoc-java.. no
+..in Asciidoctor.. partly ,, ..text.. separate gems such as asciidoctor-pdf and asciidoctor-epub3
+..in Asciidoctor.js.. partly ,, ..text.. separate packages
+..in Eclipse spec.. no ,, ..text.. conversion is outside the first version
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. many writers
+..in Portable Text.. n/a
+----
+// https://ddot.it/off
+
+[[diagrams]]
+=== Diagrams
+
+Blocks such as `+plantuml+` or `+mermaid+` become images, with asciidoctor-diagram or Kroki.
+
+[source,asciidoc]
+------
+[plantuml]
+----
+Alice -> Bob
+----
+------
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:diagrams ..has type.. AsciiDoc feature
+..label.. Diagrams
+..is part of.. adoc:output
+..in adoc-java.. partly ,, ..text.. PlantUML, Salt, Graphviz and Mermaid, and any kind through Kroki
+..in Asciidoctor.. yes ,, ..text.. the gem asciidoctor-diagram
+..in Asciidoctor.js.. partly ,, ..text.. through extensions such as asciidoctor-kroki
+..in Eclipse spec.. no
+..in CommonMark.. no
+..in GFM.. partly ,, ..text.. Mermaid, GeoJSON, TopoJSON and STL in fenced code on GitHub
+..in Pandoc.. partly ,, ..text.. through filters
+..in Portable Text.. schema ,, ..text.. the block, with its style in attributes
+----
+// https://ddot.it/off
+
+[[extensions]]
+=== Extensions
+
+Code that adds or changes syntax, processing or output: preprocessors, tree processors, block and inline macros, converters.
+
+// https://ddot.it/on
+[source,ddot.it]
+----
+adoc:extensions ..has type.. AsciiDoc feature
+..label.. Extensions
+..is part of.. adoc:output
+..in adoc-java.. yes ,, ..text.. in Java; no templates
+..in Asciidoctor.. yes ,, ..text.. in Ruby, and templates
+..in Asciidoctor.js.. yes ,, ..text.. in JavaScript, and templates
+..in Eclipse spec.. outline ,, ..text.. designated extension points
+..in CommonMark.. no
+..in GFM.. no
+..in Pandoc.. yes ,, ..text.. filters in Lua or any language
+..in Portable Text.. n/a
+----
+// https://ddot.it/off

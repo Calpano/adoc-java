@@ -22,6 +22,7 @@ xref:open-questions.adoc[Open questions].
 
 == Pages
 
+* xref:adoc-features.adoc[AsciiDoc features, and who has them]
 * xref:eclipse-projects.adoc[Eclipse projects and governance]
 * xref:spec-status.adoc[Specification status and roadmap]
 * xref:asg.adoc[The Abstract Semantic Graph]
