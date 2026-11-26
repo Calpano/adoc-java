@@ -22,3 +22,6 @@ adoc-tck-tests/official-tck/repository/
 
 # What the JavaScript benchmark compares with.
 node_modules/
+
+# Extensions that the IntelliJ AsciiDoc plugin loads from .asciidoctor/lib, put there by the IDE's tools.
+.asciidoctor/
