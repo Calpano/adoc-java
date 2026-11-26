@@ -298,6 +298,7 @@ xref:adoc-js/README.adoc#compare[The module's README] has more numbers, how they
 |`adoc-portable-text-js` |`adoc-js` with `adoc-portable-text`. Built with `-Pjs`.
 |`adoc-js` |`adoc-asciidoctor` as JavaScript, by J2CL, and how it compares with Asciidoctor.js. Built with `-Pjs`.
 |`adoc-browser` |A Chrome extension that shows AsciiDoc files, with `adoc-js`. Built with Node.js.
+|`adoc-features` |A tool, apart from the engine, that measures which xref:docs/adoc-features.adoc[AsciiDoc features] files use.
 |`adoc-tck-adapter` |The CLI the TCK harness spawns.
 |`adoc-tck-tests` |Round-trip properties, ASG tests, TCK fixture replay.
 |===

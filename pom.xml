@@ -24,6 +24,7 @@
     <module>portable-text-java</module>
     <module>adoc-portable-text</module>
     <module>adoc-cli</module>
+    <module>adoc-features</module>
     <module>adoc-tck-adapter</module>
     <module>adoc-tck-tests</module>
   </modules>

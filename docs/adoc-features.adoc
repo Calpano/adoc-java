@@ -11,6 +11,7 @@ For every feature it says how far it is in adoc-java, in Asciidoctor in Ruby and
 Each feature also states this as triples in https://ddot.it[ddot.it], in a block below its example.
 A ddot.it reader takes only those blocks from this document, and nothing else.
 `node scripts/check-adoc-features.mjs` reads them with ddot.it-js, the JavaScript library of ddot.it, from a folder next to this repository, and checks that the <<overview>> says what they say.
+xref:../adoc-features/README.adoc[adoc-features] measures which of these features files use.
 
 [[sources]]
 == What is compared
@@ -1502,6 +1503,9 @@ adoc:table-header-footer ..has type.. AsciiDoc feature
 [source,asciidoc]
 ------
 [cols="1,3>,^.^2m"]
+|===
+|a |b |c
+|===
 ------
 
 // https://ddot.it/on
@@ -2067,6 +2071,8 @@ With `+:experimental:+`, `+kbd:[]+`, `+btn:[]+` and `+menu:[]+` show keys, butto
 
 [source,asciidoc]
 ------
+:experimental:
+
 Press kbd:[Ctrl+S] or btn:[Save], or use menu:File[Save].
 ------
 

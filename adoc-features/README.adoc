@@ -1,0 +1,30 @@
+= adoc-features
+:toc:
+
+A tool that measures which of the xref:../docs/adoc-features.adoc[AsciiDoc features] files use, and how often.
+It is not part of the engine, and nothing else depends on it.
+
+[[use]]
+== Use
+
+[source,shell]
+----
+$ mvn -q -pl adoc-features -am install
+$ CP=$(mvn -q -pl adoc-features dependency:build-classpath -Dmdep.outputFile=/dev/stdout)
+$ java -cp "adoc-features/target/classes:$CP" com.calpano.adoc.features.FeatureMain docs/      # each file
+$ java -cp "adoc-features/target/classes:$CP" com.calpano.adoc.features.FeatureMain --json docs/   # the sums
+----
+
+A directory stands for all `.adoc` files below it, and `--from LIST` reads paths from a file, one per line.
+With `--json`, each feature has `count`, how often it occurs, and `files`, in how many files.
+
+[[how]]
+== How it measures
+
+The engine converts each file in `SAFE` mode with a converter that writes nothing, and counts the blocks and inline nodes it is given.
+What the engine does not keep is looked for in the lines of the file, outside verbatim blocks: comments, attribute entries and references, includes, conditionals, counters, character references, typographic replacements and inline passthroughs.
+Those lines are the file's own, and not those of the files it includes.
+
+The features of processors, such as HTML, DocBook and extensions, are not measured; a man page is, as its document type.
+
+`FeatureScanTest` checks that the example of each feature in the list is measured as that feature, and that what is in a listing is not.
