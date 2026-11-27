@@ -133,6 +133,7 @@ final class InlineWriting {
                 List<String> roles = new ArrayList<>();
                 List<String> marks = new ArrayList<>();
                 String of = null;
+                int at = -1;
                 for (String mark : given) {
                     ObjectNode definition = block.markDef(mark);
                     of = isPhrase(definition) && definition.string("of") != null ? definition.string("of") : of;
@@ -146,11 +147,13 @@ final class InlineWriting {
                             && (mark.equals("highlight") || !SIGNS.containsKey(mark) && ROLE.matcher(mark).matches());
                     boolean inside = block.markDef(mark) == null && !writing.renderers().marks().containsKey(mark)
                             && (mark.equals("superscript") || mark.equals("subscript"));
+                    at = role && at < 0 ? marks.size() : at;
                     (role ? roles : marks).add(inside ? mark + OWN + children.size() : mark);
                 }
                 if (!roles.isEmpty()) {
                     roles.sort(null);
-                    marks.add(roles.equals(List.of("highlight")) ? "highlight" : "." + String.join(".", roles.stream()
+                    // Where the first of them is, so that they nest as given.
+                    marks.add(at, roles.equals(List.of("highlight")) ? "highlight" : "." + String.join(".", roles.stream()
                             .map(role -> ROLES.getOrDefault(role, role)).toList()));
                 }
                 children.add(child instanceof Span span ? span.withMarks(marks) : ((ObjectNode) child).with("marks", marks));

@@ -12,6 +12,7 @@ import com.calpano.portabletext.Span;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -532,7 +533,51 @@ final class InlineReading {
             }
             kept.add(child);
         }
-        return new Text(kept, definitions.stream().filter(it -> used.contains(it.key())).toList(), null);
+        return new Text(nested(kept), definitions.stream().filter(it -> used.contains(it.key())).toList(), null);
+    }
+
+    /**
+     * The marks of each child in the order in which they nest when written, as {@code MarksTree} nests them: those
+     * that are open from the child before first, and then those that the most siblings after it share. Where
+     * formatting overlaps, as in {@code `_a` b `c_`}, the source nests them otherwise, and the same text would have
+     * marks in another order when it is read again.
+     */
+    private static List<Node> nested(List<Node> children) {
+        List<Node> result = new ArrayList<>(children.size());
+        List<String> open = new ArrayList<>();
+        for (int i = 0; i < children.size(); i++) {
+            Node child = children.get(i);
+            List<String> marks = marks(child);
+            Map<String, Integer> shared = new HashMap<>();
+            for (String mark : marks) {
+                int count = 1;
+                for (int j = i + 1; !ownEach(mark) && j < children.size() && marks(children.get(j)).contains(mark); j++) {
+                    count++;
+                }
+                shared.put(mark, count);
+            }
+            List<String> needed = new ArrayList<>(new LinkedHashSet<>(marks));
+            needed.sort(Comparator.comparingInt(mark -> -shared.get(mark)));
+            int depth = 0;
+            while (depth < open.size() && !ownEach(open.get(depth)) && needed.remove(open.get(depth))) {
+                depth++;
+            }
+            open.subList(depth, open.size()).clear();
+            open.addAll(needed);
+            List<String> sorted = List.copyOf(open);
+            result.add(sorted.equals(marks) ? child
+                    : child instanceof Span span ? span.withMarks(sorted) : ((ObjectNode) child).with("marks", sorted));
+        }
+        return result;
+    }
+
+    /** Superscript and subscript hold no space, and are written anew in each span. */
+    private static boolean ownEach(String mark) {
+        return mark.equals("superscript") || mark.equals("subscript");
+    }
+
+    private static List<String> marks(Node child) {
+        return child instanceof Span span ? span.marksOrNone() : child instanceof ObjectNode object ? object.marks() : List.of();
     }
 
     /** Takes a converted string apart. */

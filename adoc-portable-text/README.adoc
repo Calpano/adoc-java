@@ -124,6 +124,11 @@ In no real document was there something that had to be JSON, and in 18 there was
 
 The other way, 60,000 documents made up at random, with odd styles, marks, fields, levels and attributes, came back as they were.
 
+`RoundTripTest` reads AsciiDoc as Portable Text, writes AsciiDoc for that, and reads it again.
+The two are the same JSON, byte for byte, once keys are named in the order in which they appear, since reading makes new ones.
+It does so for Asciidoctor's own tests, the examples of xref:../docs/adoc-features.adoc[the list of features], and 800 documents made up at random, and with `-Droundtrip.real=DIR` for the `.adoc` files below a folder.
+Of 2,227 real documents, none differ.
+
 [[schema]]
 == Schema, matchers and renderers
 
