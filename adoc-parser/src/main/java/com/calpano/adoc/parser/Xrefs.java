@@ -144,12 +144,7 @@ final class Xrefs {
             switch (inline) {
                 case Inline.Ref ref -> out.add(ref(ref));
                 case Inline.Span span ->
-                        out.add(
-                                new Inline.Span(
-                                        span.variant(),
-                                        span.form(),
-                                        inlines(span.inlines()),
-                                        span.span()));
+                        out.add(span.withInlines(inlines(span.inlines())));
                 default -> out.add(inline);
             }
         }

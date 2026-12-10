@@ -25,12 +25,20 @@ final class Syntax {
             Pattern.compile("^([a-zA-Z0-9_]+)::([^\\[\\]]*)\\[(.*)\\][ \\t]*$");
     static final Pattern ANCHOR_LINE = Pattern.compile("^\\[\\[([^\\]]+)\\]\\][ \\t]*$");
     static final Pattern ATTR_LINE = Pattern.compile("^\\[(.*)\\][ \\t]*$");
+    /**
+     * An attribute line as it ends a paragraph, Asciidoctor's {@code BlockAttributeLineRx}:
+     * stricter than {@link #ATTR_LINE}, so that {@code [[id]]} or {@code [ ]} text goes on.
+     */
+    static final Pattern BLOCK_ATTRIBUTE_LINE =
+            Pattern.compile("^\\[(?:|[\\p{L}\\p{N}_.#%{,\"'].*)\\]$", Pattern.UNICODE_CHARACTER_CLASS);
     static final Pattern TITLE_LINE = Pattern.compile("^\\.([^.\\s].*)$");
     static final Pattern DELIMITER = Pattern.compile("^([-.=*_+/])\\1+[ \\t]*$");
     static final Pattern TABLE_DELIMITER = Pattern.compile("^[|!,:]={3,}[ \\t]*$");
     static final Pattern UNORDERED_ITEM = Pattern.compile("^([ \\t]*)(\\*+|-)([ \\t]+)(.*)$");
     static final Pattern ORDERED_ITEM =
-            Pattern.compile("^([ \\t]*)(\\.+|[0-9]+\\.|[a-zA-Z]\\.)([ \\t]+)(.*)$");
+            Pattern.compile("^([ \\t]*)(\\.+|[0-9]+\\.|[a-zA-Z]\\.|[IVXivx]+\\))([ \\t]+)(.*)$");
+    /** Asciidoctor's {@code CalloutListRx}: {@code <1> text} or {@code <.> text}, not indented. */
+    static final Pattern CALLOUT_ITEM = Pattern.compile("^()(<(?:\\d+|\\.)>)([ \\t]+)(.*)$");
     static final Pattern DLIST_ITEM =
             Pattern.compile("^([ \\t]*)(\\S.*?)(:{2,4}|;;)([ \\t].*|[ \\t]*)$");
 
@@ -68,6 +76,11 @@ final class Syntax {
             return new ListMarker(
                     ListKind.ORDERED, ordered.group(1), ordered.group(2), ordered.group(3));
         }
+        Matcher callout = CALLOUT_ITEM.matcher(line.text());
+        if (callout.matches()) {
+            return new ListMarker(
+                    ListKind.CALLOUT, callout.group(1), callout.group(2), callout.group(3));
+        }
         return null;
     }
 
@@ -82,12 +95,18 @@ final class Syntax {
      * {@code 1.} and {@code 2.} are one list rather than two.
      */
     static String markerKey(String marker) {
-        return marker.matches("[0-9]+\\.") ? "#." : marker.matches("[a-zA-Z]\\.") ? "a." : marker;
+        return marker.matches("[0-9]+\\.")
+                ? "#."
+                : marker.matches("[a-zA-Z]\\.")
+                        ? "a."
+                        : marker.matches("[ivx]+\\)")
+                                ? "i)"
+                                : marker.matches("[IVX]+\\)") ? "I)" : marker.startsWith("<") ? "<#>" : marker;
     }
 
     /** Nesting depth implied by a marker: {@code **} is deeper than {@code *}. */
     static int markerDepth(String marker) {
-        if (marker.matches("[0-9]+\\.|[a-zA-Z]\\.|-")) {
+        if (marker.matches("[0-9]+\\.|[a-zA-Z]\\.|[IVXivx]+\\)|<(?:\\d+|\\.)>|-")) {
             return 1;
         }
         return marker.length();

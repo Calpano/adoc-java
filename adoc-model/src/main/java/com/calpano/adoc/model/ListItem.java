@@ -51,6 +51,30 @@ public record ListItem(
         return out.toString();
     }
 
+    /**
+     * The checkbox that makes this item a checklist item, {@code [ ]}, {@code [x]} or {@code [*]},
+     * with the blanks after it, as written; or {@code null}. Only an unordered item has one. It is
+     * syntax, and the item's text starts after it.
+     */
+    public String checkbox() {
+        if (lines.isEmpty() || !(marker.startsWith("*") || marker.equals("-"))) {
+            return null;
+        }
+        String principal = principal();
+        if (principal.length() < 4
+                || principal.charAt(0) != '['
+                || " xX*".indexOf(principal.charAt(1)) < 0
+                || principal.charAt(2) != ']'
+                || principal.charAt(3) != ' ' && principal.charAt(3) != '\t') {
+            return null;
+        }
+        int end = 3;
+        while (end < principal.length() && (principal.charAt(end) == ' ' || principal.charAt(end) == '\t')) {
+            end++;
+        }
+        return end < principal.length() && principal.charAt(end) != '\n' ? principal.substring(0, end) : null;
+    }
+
     /** The absolute offset {@link #principal()} starts at, or {@code -1} without source. */
     public int principalStart() {
         return span == null ? -1 : span.start() + indent.length() + marker.length() + spaceAfterMarker.length();
@@ -67,7 +91,10 @@ public record ListItem(
 
     /** The nesting depth implied by the marker, 1-based. */
     public int level() {
+        // A numbered or a Roman marker says nothing about depth; dots and stars do.
         return marker.endsWith(".") && marker.length() > 1 && Character.isDigit(marker.charAt(0))
+                        || marker.endsWith(")")
+                        || marker.endsWith(">")
                 ? 1
                 : marker.length();
     }

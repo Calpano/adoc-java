@@ -1,6 +1,9 @@
 package com.calpano.adoc.model;
 
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * A block-level node.
@@ -59,6 +62,43 @@ public sealed interface Block extends Node
 
         public Paragraph withMeta(BlockMeta replacement) {
             return new Paragraph(replacement, lines, inlines, span);
+        }
+
+        /** The five admonitions, by the name their label and their style use. */
+        public static final List<String> ADMONITIONS = List.of("NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION");
+
+        private static final Pattern ADMONITION_LABEL =
+                Pattern.compile("^(" + String.join("|", ADMONITIONS) + "):[ \\t]+(?=\\S)");
+
+        /** Paragraph styles that say what the paragraph is, so that a label in it is only text. */
+        private static final Set<String> PARAGRAPH_STYLES = Set.of(
+                "comment", "example", "literal", "listing", "open", "pass", "quote", "sidebar", "source", "verse",
+                "abstract", "partintro", "stem", "latexmath", "asciimath");
+
+        /**
+         * The label that makes this paragraph an admonition, {@code NOTE: text}: the label with its colon and the
+         * blanks after it, as written, or {@code null}. It is syntax, and the paragraph's text starts after it.
+         *
+         * <p>Asked of the source line, so an attribute's value cannot make an admonition. A style that says what
+         * the paragraph is makes the label only text, and so does a first inline that does not start with it: in
+         * {@code NOTE: +} the blank belongs to a line break. A style that is itself an admonition wins over the
+         * label, which is then text too.
+         */
+        public String admonitionLabel() {
+            if (lines.isEmpty()) {
+                return null;
+            }
+            String style = meta.style();
+            if (style != null && (PARAGRAPH_STYLES.contains(style) || ADMONITIONS.contains(style))) {
+                return null;
+            }
+            Matcher matcher = ADMONITION_LABEL.matcher(lines.get(0));
+            if (!matcher.find()) {
+                return null;
+            }
+            boolean text = inlines.isEmpty()
+                    || inlines.get(0) instanceof Inline.Text first && first.value().startsWith(matcher.group());
+            return text ? matcher.group() : null;
         }
     }
 
@@ -175,6 +215,11 @@ public sealed interface Block extends Node
      * @param contentSpan the span of what is between the delimiters, which is not derivable from
      *     {@code span} once metadata lines and delimiter length vary. The ASG reports it as the
      *     location of a verbatim block's text.
+     * @param directives the preprocessor directives among the raw lines of a verbatim block:
+     *     {@code include::}, {@code ifdef::}, {@code ifndef::}, {@code ifeval::} and
+     *     {@code endif::}. AsciiDoc runs them before it reads blocks, so they act inside a listing
+     *     too; they stay in {@code rawLines}, which is what the generator emits, and are listed
+     *     here, located, for what wants to know they are there. Empty for every other kind.
      */
     record Delimited(
             BlockMeta meta,
@@ -186,12 +231,59 @@ public sealed interface Block extends Node
             String innerTrailingGap,
             SourceSpan contentSpan,
             SourceSpan span,
-            TableStructure table)
+            TableStructure table,
+            List<Macro> directives)
             implements Block {
 
         public Delimited {
             rawLines = List.copyOf(rawLines);
             blocks = List.copyOf(blocks);
+            directives = List.copyOf(directives);
+        }
+
+        /**
+         * The callouts at the ends of the lines of a listing or literal block, {@code // <1>}, as
+         * Asciidoctor's {@code CalloutScanRx} finds them: each mark, {@code <1>} or {@code <!--1-->},
+         * located in the source. The comment in front is the code's; an escaped mark is text.
+         * Empty without source and for every other kind.
+         */
+        public List<SourceSpan> callouts() {
+            if (contentSpan == null || !(kind == DelimiterKind.LISTING || kind == DelimiterKind.LITERAL)) {
+                return List.of();
+            }
+            List<SourceSpan> out = new java.util.ArrayList<>();
+            int offset = contentSpan.start();
+            for (String line : rawLines) {
+                java.util.regex.Matcher m = CALLOUT.matcher(line);
+                while (m.find()) {
+                    if (m.start() > 0 && line.charAt(m.start() - 1) == '\\') {
+                        continue;
+                    }
+                    out.add(new SourceSpan(offset + m.start(), offset + m.end(), contentSpan.included()));
+                }
+                offset += line.length() + 1;
+            }
+            return out;
+        }
+
+        /** One callout mark, followed by nothing but more of them to the end of the line. */
+        private static final java.util.regex.Pattern CALLOUT = java.util.regex.Pattern.compile(
+                "<!?(--|)(\\d+|\\.)\\1!?>(?=(?: ?\\\\?<!?(?:--|)(?:\\d+|\\.)(?:--|)!?>)*[ \\t]*$)");
+
+        /** A delimited block with no directives among its lines. */
+        public Delimited(
+                BlockMeta meta,
+                DelimiterKind kind,
+                String openDelimiter,
+                String closeDelimiter,
+                List<String> rawLines,
+                List<Block> blocks,
+                String innerTrailingGap,
+                SourceSpan contentSpan,
+                SourceSpan span,
+                TableStructure table) {
+            this(meta, kind, openDelimiter, closeDelimiter, rawLines, blocks, innerTrailingGap, contentSpan, span,
+                    table, List.of());
         }
 
         /**
@@ -208,7 +300,7 @@ public sealed interface Block extends Node
         public Delimited withTable(TableStructure replacement) {
             return new Delimited(
                     meta, kind, openDelimiter, closeDelimiter, rawLines, blocks, innerTrailingGap,
-                    contentSpan, span, replacement);
+                    contentSpan, span, replacement, directives);
         }
 
         public boolean isTerminated() {
@@ -218,13 +310,13 @@ public sealed interface Block extends Node
         public Delimited withBlocks(List<Block> replacement) {
             return new Delimited(
                     meta, kind, openDelimiter, closeDelimiter, rawLines, replacement,
-                    innerTrailingGap, contentSpan, span, table);
+                    innerTrailingGap, contentSpan, span, table, directives);
         }
 
         public Delimited withMeta(BlockMeta replacement) {
             return new Delimited(
                     replacement, kind, openDelimiter, closeDelimiter, rawLines, blocks,
-                    innerTrailingGap, contentSpan, span, table);
+                    innerTrailingGap, contentSpan, span, table, directives);
         }
     }
 

@@ -87,6 +87,101 @@ public record AttrList(
         return new AttrList(raw, positional, named, id, roles, options);
     }
 
+    /** What a {@link Part} of the raw list is. */
+    public enum PartKind {
+        /** A positional attribute; the first is the style. */
+        POSITIONAL,
+        /** The id of the shorthand, {@code #id}. */
+        ID,
+        /** A role of the shorthand, {@code .role}. */
+        ROLE,
+        /** An option of the shorthand, {@code %option}. */
+        OPTION,
+        /** The name of a named attribute. */
+        KEY,
+        /** The value of a named attribute, without its quotes. */
+        VALUE
+    }
+
+    /**
+     * Where one part of {@link #raw()} lies, as {@link #parse(String)} reads it.
+     *
+     * @param key the name of the attribute a {@code KEY} or {@code VALUE} belongs to, else {@code null}
+     * @param index the position of a {@code POSITIONAL}, counted as {@link #positional()} counts, else -1
+     * @param start the offset in {@link #raw()} where the part starts
+     * @param end the offset in {@link #raw()} where it ends, exclusive
+     */
+    public record Part(PartKind kind, String key, int index, int start, int end) {}
+
+    /** The parts of {@link #raw()}, located, in the order they are written. */
+    public List<Part> parts() {
+        List<Part> parts = new ArrayList<>();
+        int positional = 0;
+        for (int[] range : entries(raw)) {
+            int s = range[0];
+            int e = range[1];
+            while (s < e && Character.isWhitespace(raw.charAt(s))) {
+                s++;
+            }
+            while (e > s && Character.isWhitespace(raw.charAt(e - 1))) {
+                e--;
+            }
+            String entry = raw.substring(s, e);
+            if (entry.isEmpty()) {
+                positional++;
+                continue;
+            }
+            int eq = indexOfUnquoted(entry, '=');
+            if (eq > 0) {
+                int keyEnd = s + eq;
+                while (keyEnd > s && Character.isWhitespace(raw.charAt(keyEnd - 1))) {
+                    keyEnd--;
+                }
+                String key = raw.substring(s, keyEnd);
+                parts.add(new Part(PartKind.KEY, key, -1, s, keyEnd));
+                int valueStart = s + eq + 1;
+                while (valueStart < e && Character.isWhitespace(raw.charAt(valueStart))) {
+                    valueStart++;
+                }
+                int[] value = unquoted(valueStart, e);
+                parts.add(new Part(PartKind.VALUE, key, -1, value[0], value[1]));
+            } else if (positional == 0 && hasShorthand(entry)) {
+                int i = s;
+                while (i < e && "#.%".indexOf(raw.charAt(i)) < 0) {
+                    i++;
+                }
+                if (i > s) {
+                    parts.add(new Part(PartKind.POSITIONAL, null, positional++, s, i));
+                }
+                while (i < e) {
+                    char marker = raw.charAt(i++);
+                    int from = i;
+                    while (i < e && "#.%".indexOf(raw.charAt(i)) < 0) {
+                        i++;
+                    }
+                    if (i > from) {
+                        PartKind kind = marker == '#' ? PartKind.ID : marker == '.' ? PartKind.ROLE : PartKind.OPTION;
+                        parts.add(new Part(kind, null, -1, from, i));
+                    }
+                }
+            } else {
+                int[] value = unquoted(s, e);
+                parts.add(new Part(PartKind.POSITIONAL, null, positional++, value[0], value[1]));
+            }
+        }
+        return parts;
+    }
+
+    /** The range between {@code start} and {@code end} without enclosing quotes, as {@link #unquote} drops them. */
+    private int[] unquoted(int start, int end) {
+        if (end - start >= 2
+                && (raw.charAt(start) == '"' || raw.charAt(start) == '\'')
+                && raw.charAt(end - 1) == raw.charAt(start)) {
+            return new int[] {start + 1, end - 1};
+        }
+        return new int[] {start, end};
+    }
+
     private record Shorthand(String style, String id, List<String> roles, List<String> options) {}
 
     private static boolean hasShorthand(String e) {
@@ -125,30 +220,35 @@ public record AttrList(
     /** Splits on commas that are not inside quotes. */
     private static List<String> splitTopLevel(String raw) {
         List<String> parts = new ArrayList<>();
-        if (raw.isEmpty()) {
-            return parts;
+        for (int[] range : entries(raw)) {
+            parts.add(raw.substring(range[0], range[1]));
         }
-        StringBuilder current = new StringBuilder();
+        return parts;
+    }
+
+    /** The ranges between the commas that are not inside quotes; none for an empty list. */
+    private static List<int[]> entries(String raw) {
+        List<int[]> ranges = new ArrayList<>();
+        if (raw.isEmpty()) {
+            return ranges;
+        }
+        int start = 0;
         char quote = 0;
         for (int i = 0; i < raw.length(); i++) {
             char c = raw.charAt(i);
             if (quote != 0) {
-                current.append(c);
                 if (c == quote && (i == 0 || raw.charAt(i - 1) != '\\')) {
                     quote = 0;
                 }
             } else if (c == '"' || c == '\'') {
                 quote = c;
-                current.append(c);
             } else if (c == ',') {
-                parts.add(current.toString());
-                current.setLength(0);
-            } else {
-                current.append(c);
+                ranges.add(new int[] {start, i});
+                start = i + 1;
             }
         }
-        parts.add(current.toString());
-        return parts;
+        ranges.add(new int[] {start, raw.length()});
+        return ranges;
     }
 
     private static int indexOfUnquoted(String s, char target) {

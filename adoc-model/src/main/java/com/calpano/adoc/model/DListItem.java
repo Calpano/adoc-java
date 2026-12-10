@@ -56,8 +56,29 @@ public record DListItem(
      * at least one term.
      */
     private String termOf(String line) {
-        int at = line.indexOf(marker);
+        int at = markerAt(line);
         return at < 0 ? null : line.substring(0, at).trim();
+    }
+
+    /**
+     * Where this item's marker stands on a line, or -1: as Asciidoctor's {@code DescriptionListRx}
+     * reads it, after a term and before a blank or the end of the line. In
+     * {@code `div p::first` is a path} the colons are text, and the line is not a term.
+     */
+    private int markerAt(String line) {
+        int from = 0;
+        while (true) {
+            int at = line.indexOf(marker, from);
+            if (at < 0) {
+                return -1;
+            }
+            int after = at + marker.length();
+            boolean ends = after == line.length() || line.charAt(after) == ' ' || line.charAt(after) == '\t';
+            if (ends && !line.substring(0, at).isBlank()) {
+                return at;
+            }
+            from = at + 1;
+        }
     }
 
     /** The absolute offset of each term in {@link #terms()}, or an empty list without source. */
@@ -88,7 +109,7 @@ public record DListItem(
         boolean started = false;
         for (String line : lines) {
             if (!started) {
-                int at = line.indexOf(marker);
+                int at = markerAt(line);
                 if (at >= 0) {
                     started = true;
                     String rest = line.substring(at + marker.length());
@@ -120,7 +141,7 @@ public record DListItem(
         boolean started = false;
         for (String line : lines) {
             if (!started) {
-                int at = line.indexOf(marker);
+                int at = markerAt(line);
                 if (at >= 0) {
                     String rest = line.substring(at + marker.length());
                     started = true;

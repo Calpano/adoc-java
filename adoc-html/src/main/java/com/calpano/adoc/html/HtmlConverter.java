@@ -44,18 +44,7 @@ import java.util.regex.Pattern;
 public final class HtmlConverter {
 
     /** Styles that make a block an admonition rather than what its delimiter says. */
-    private static final List<String> ADMONITIONS =
-            List.of("NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION");
-
-    /** The label that makes a paragraph an admonition: {@code NOTE: text}. */
-    private static final Pattern ADMONITION_LABEL =
-            Pattern.compile("^(" + String.join("|", ADMONITIONS) + "):[ \\t]+(?=\\S)");
-
-    /** Paragraph styles that say what the paragraph is, so that a label in it is only text. */
-    private static final Set<String> PARAGRAPH_STYLES =
-            Set.of(
-                    "comment", "example", "literal", "listing", "open", "pass", "quote", "sidebar",
-                    "source", "verse", "abstract", "partintro", "stem", "latexmath", "asciimath");
+    private static final List<String> ADMONITIONS = Block.Paragraph.ADMONITIONS;
 
     /**
      * @param passthrough what to do with HTML the document brings along
@@ -387,26 +376,9 @@ public final class HtmlConverter {
         return true;
     }
 
-    /** The label a paragraph starts with, up to the text it labels, or {@code null}. */
+    /** The label a paragraph starts with, up to the text it labels, or {@code null}; the model knows it. */
     private static String label(Block block) {
-        if (!(block instanceof Block.Paragraph paragraph) || paragraph.lines().isEmpty()) {
-            return null;
-        }
-        String style = block.meta().style();
-        if (style != null && PARAGRAPH_STYLES.contains(style)) {
-            return null;
-        }
-        // Asked of the source line, so an attribute's value cannot make an admonition.
-        Matcher matcher = ADMONITION_LABEL.matcher(paragraph.lines().get(0));
-        if (!matcher.find()) {
-            return null;
-        }
-        // The label has to be text as well: in `NOTE: +` the space belongs to a line break.
-        List<Inline> inlines = paragraph.inlines();
-        boolean text = inlines.isEmpty()
-                || inlines.get(0) instanceof Inline.Text first
-                        && first.value().startsWith(matcher.group());
-        return text ? matcher.group() : null;
+        return block instanceof Block.Paragraph paragraph ? paragraph.admonitionLabel() : null;
     }
 
     private String admonitionText(Block.Paragraph paragraph, String label) {
@@ -598,7 +570,7 @@ public final class HtmlConverter {
     }
 
     private void list(Block.ListBlock list) {
-        String tag = list.kind() == ListKind.ORDERED ? "ol" : "ul";
+        String tag = list.kind() == ListKind.UNORDERED ? "ul" : "ol";
         titled(list.meta().title());
         out.append('<').append(tag).append(">\n");
         for (ListItem item : list.items()) {
@@ -709,8 +681,19 @@ public final class HtmlConverter {
             case Inline.AttributeRef ref -> out.append(escape(ref.raw()));
             case Inline.LineBreak ignored -> out.append("<br/>");
             case Inline.Span span -> {
-                String tag = tagOf(span.variant());
-                out.append('<').append(tag).append('>');
+                // With an attribute list, # is a plain span that carries it, as in Asciidoctor.
+                AttrList attrs = span.attrs();
+                String tag = attrs != null && span.variant() == com.calpano.adoc.model.SpanVariant.MARK
+                        ? "span"
+                        : tagOf(span.variant());
+                out.append('<').append(tag);
+                if (attrs != null && attrs.id() != null) {
+                    out.append(" id=\"").append(escapeAttribute(attrs.id())).append('"');
+                }
+                if (attrs != null && !attrs.roles().isEmpty()) {
+                    out.append(" class=\"").append(escapeAttribute(String.join(" ", attrs.roles()))).append('"');
+                }
+                out.append('>');
                 span.inlines().forEach(child -> inline(out, child));
                 out.append("</").append(tag).append('>');
             }

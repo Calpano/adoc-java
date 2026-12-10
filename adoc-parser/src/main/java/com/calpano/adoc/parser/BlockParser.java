@@ -78,7 +78,7 @@ public final class BlockParser {
             if (reader.atEnd() || (stop != null && stop.test(reader.peek()))) {
                 return new Blocks(blocks, gap);
             }
-            blocks.add(parseBlock(consumeMeta(gap)));
+            blocks.add(parseBlock(consumeMeta(gap, stop)));
         }
     }
 
@@ -106,7 +106,7 @@ public final class BlockParser {
                 header = Header.OVER; // a blank line ends the header
             }
             Block line = headerLine(header, gap);
-            Block block = line == null ? parseBlock(consumeMeta(gap)) : line;
+            Block block = line == null ? parseBlock(consumeMeta(gap, null)) : line;
             header = after(header, block);
             blocks.add(block);
         }
@@ -164,27 +164,39 @@ public final class BlockParser {
     }
 
     /**
-     * Consumes the contiguous metadata lines that belong to the next block.
+     * Consumes the metadata lines that belong to the next block, and the blank lines among and
+     * after them: AsciiDoc reads over those to the block.
      *
-     * <p>If the run is followed by a blank line or end of input it was not metadata after all, so
-     * the reader is rewound and the lines are parsed as ordinary content.
+     * <p>If no block follows -- the input ends, or {@code stop} closes the enclosing block -- the
+     * lines were not metadata after all, so the reader is rewound and they are parsed as ordinary
+     * content.
      */
-    private BlockMeta consumeMeta(String gapBefore) {
+    private BlockMeta consumeMeta(String gapBefore, Predicate<Line> stop) {
         int mark = reader.mark();
         List<MetaLine> lines = new ArrayList<>();
+        boolean any = false;
         while (!reader.atEnd()) {
             Line line = reader.peek();
+            if (line.isBlank()) {
+                if (!any) {
+                    break;
+                }
+                lines.add(new MetaLine.BlankLine(line.text(), new SourceSpan(line.start(), line.end())));
+                reader.next();
+                continue;
+            }
             MetaLine parsed = metaLine(line);
             if (parsed == null) {
                 break;
             }
+            any = true;
             lines.add(parsed);
             reader.next();
         }
         if (lines.isEmpty()) {
             return BlockMeta.gap(gapBefore);
         }
-        if (reader.atEnd() || reader.peek().isBlank()) {
+        if (reader.atEnd() || (stop != null && stop.test(reader.peek()))) {
             reader.reset(mark);
             return BlockMeta.gap(gapBefore);
         }
@@ -346,6 +358,10 @@ public final class BlockParser {
             if (!lines.isEmpty() && interruptsParagraph(line)) {
                 break;
             }
+            // A paragraph that a list item holds ends where the next block is attached.
+            if (!lines.isEmpty() && inListItem && Syntax.isContinuation(line)) {
+                break;
+            }
             lines.add(reader.next().text());
         }
         return new Block.Paragraph(meta, lines, new SourceSpan(start, reader.offset()));
@@ -353,6 +369,7 @@ public final class BlockParser {
 
     private boolean interruptsParagraph(Line line) {
         return Syntax.delimiterKind(line) != null
+                || Syntax.BLOCK_ATTRIBUTE_LINE.matcher(line.text()).matches()
                 || Syntax.HEADING.matcher(line.text()).matches()
                 || Syntax.THEMATIC_BREAK.matcher(line.text()).matches()
                 || Syntax.PAGE_BREAK.matcher(line.text()).matches()
@@ -363,26 +380,58 @@ public final class BlockParser {
                 || Syntax.dlistMarker(line) != null;
     }
 
+    /** Whether the block being parsed is one a list item holds, attached with {@code +}. */
+    private boolean inListItem;
+
+    /** The closing delimiters of the compound blocks the parser is inside, innermost first. */
+    private final java.util.Deque<Predicate<Line>> enclosing = new java.util.ArrayDeque<>();
+
+    private boolean closesEnclosing(Line line) {
+        for (Predicate<Line> closes : enclosing) {
+            if (closes.test(line)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private Block parseDelimited(BlockMeta meta, DelimiterKind kind) {
         Line open = reader.next();
         String token = open.text().strip();
         Predicate<Line> closes = line -> line.text().strip().equals(token);
 
         List<String> rawLines = new ArrayList<>();
+        List<Block.Macro> directives = new ArrayList<>();
         List<Block> blocks = List.of();
         String innerTrailingGap = "";
 
         // Where the content starts: after the open delimiter's line ending, which is where the
         // reader stands right now. Recorded at the point of decision, not reconstructed later.
         int contentStart = reader.offset();
+        // A block ends at its own closing delimiter, or at that of a block around it, as if not
+        // closed: AsciiDoc finds the lines of the outer block first.
+        Predicate<Line> ends = line -> closes.test(line) || closesEnclosing(line);
         if (kind.isVerbatim()) {
-            while (!reader.atEnd() && !closes.test(reader.peek())) {
-                rawLines.add(reader.next().text());
+            while (!reader.atEnd() && !ends.test(reader.peek())) {
+                Line line = reader.next();
+                rawLines.add(line.text());
+                Block.Macro directive = directive(line);
+                if (directive != null) {
+                    directives.add(directive);
+                }
             }
         } else {
-            Blocks inner = parseBlocks(closes);
-            blocks = inner.blocks();
-            innerTrailingGap = inner.trailingGap();
+            enclosing.push(closes);
+            boolean outer = inListItem;
+            inListItem = false; // inside a delimited block, a + line is text again
+            try {
+                Blocks inner = parseBlocks(ends);
+                blocks = inner.blocks();
+                innerTrailingGap = inner.trailingGap();
+            } finally {
+                enclosing.pop();
+                inListItem = outer;
+            }
         }
         // The blank lines before the close delimiter were consumed as the inner trailing gap; they
         // are not content, so they are not in the content span.
@@ -402,10 +451,29 @@ public final class BlockParser {
                 innerTrailingGap,
                 new SourceSpan(contentStart, Math.max(contentStart, contentEnd)),
                 new SourceSpan(open.start(), reader.offset()),
-                null);
+                null,
+                directives);
         // A table is kept verbatim like any other verbatim block; what its lines mean is read
         // separately, so the raw lines stay the thing the generator emits.
         return kind == DelimiterKind.TABLE ? delimited.withTable(TableParser.parse(delimited)) : delimited;
+    }
+
+    /** The preprocessor directives AsciiDoc runs on any line, a verbatim one too. */
+    private static final java.util.Set<String> DIRECTIVES = java.util.Set.of("include", "ifdef", "ifndef", "ifeval", "endif");
+
+    /** A line of a verbatim block as the directive it is, or {@code null}. */
+    private static Block.Macro directive(Line line) {
+        Matcher macro = Syntax.BLOCK_MACRO.matcher(line.text());
+        if (!macro.matches() || !DIRECTIVES.contains(macro.group(1))) {
+            return null;
+        }
+        return new Block.Macro(
+                BlockMeta.NONE,
+                line.text(),
+                macro.group(1),
+                macro.group(2),
+                AttrList.parse(macro.group(3)),
+                new SourceSpan(line.start(), line.end()));
     }
 
     private Block parseList(BlockMeta meta, Syntax.ListMarker first) {
@@ -480,8 +548,14 @@ public final class BlockParser {
             if (Syntax.isContinuation(line)) {
                 String continuation = reader.next().text();
                 String innerGap = reader.consumeBlankLines();
-                attachments.add(
-                        new Attachment(gap, continuation, parseBlock(consumeMeta(innerGap))));
+                boolean outer = inListItem;
+                inListItem = true;
+                try {
+                    attachments.add(
+                            new Attachment(gap, continuation, parseBlock(consumeMeta(innerGap, null))));
+                } finally {
+                    inListItem = outer;
+                }
                 continue;
             }
             Syntax.ListMarker nested = Syntax.listMarker(line);

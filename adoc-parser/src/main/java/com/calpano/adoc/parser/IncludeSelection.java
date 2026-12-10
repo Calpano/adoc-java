@@ -33,8 +33,6 @@ import java.util.regex.Pattern;
  */
 final class IncludeSelection {
 
-    private static final Pattern TAG_DIRECTIVE =
-            Pattern.compile("\\b(tag|end)::([^\\[]*)\\[\\]\\s*$");
 
     private IncludeSelection() {}
 
@@ -117,10 +115,10 @@ final class IncludeSelection {
         List<String> out = new ArrayList<>();
         boolean matchedAny = false;
         for (String line : text.split("\n", -1)) {
-            Matcher marker = TAG_DIRECTIVE.matcher(line);
-            if (marker.find()) {
-                String name = marker.group(2);
-                if ("tag".equals(marker.group(1))) {
+            TagMarkers.Marker marker = TagMarkers.find(line);
+            if (marker != null) {
+                String name = marker.name();
+                if (!marker.end()) {
                     open.add(name);
                     if (wanted.contains(name) || all) {
                         matchedAny = true;

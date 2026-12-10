@@ -622,9 +622,7 @@ public final class Processor {
                         out.add(value == null ? ref : new Inline.Text(value, ref.span()));
                     }
                     case Inline.Span span ->
-                            out.add(
-                                    new Inline.Span(
-                                            span.variant(), span.form(), inlines(span.inlines()), span.span()));
+                            out.add(span.withInlines(inlines(span.inlines())));
                     case Inline.Ref ref ->
                             out.add(
                                     new Inline.Ref(

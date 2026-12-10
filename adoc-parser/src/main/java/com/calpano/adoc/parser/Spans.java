@@ -8,7 +8,9 @@ import com.calpano.adoc.model.Inline;
 import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.MetaLine;
 import com.calpano.adoc.model.SourceSpan;
+import com.calpano.adoc.model.TableStructure;
 import java.util.List;
+import java.util.function.UnaryOperator;
 
 /**
  * Re-bases the spans of a subtree onto the file it was parsed from.
@@ -39,19 +41,37 @@ final class Spans {
         return span.included() != null ? span : span.in(origin);
     }
 
+    /** The block with every span in it given to {@code map}. */
+    static Block map(Block block, UnaryOperator<SourceSpan> map) {
+        return rebase(block, map);
+    }
+
+    /** The inlines with every span in them given to {@code map}. */
+    static List<Inline> mapInlines(List<Inline> inlines, UnaryOperator<SourceSpan> map) {
+        return inlines(inlines, map);
+    }
+
     static Block rebase(Block block, SourceSpan.Included origin) {
+        return rebase(block, (UnaryOperator<SourceSpan>) span -> span(span, origin));
+    }
+
+    static List<Inline> inlines(List<Inline> inlines, SourceSpan.Included origin) {
+        return inlines(inlines, (UnaryOperator<SourceSpan>) span -> span(span, origin));
+    }
+
+    private static Block rebase(Block block, UnaryOperator<SourceSpan> origin) {
         return switch (block) {
             case Block.Paragraph paragraph ->
                     new Block.Paragraph(
                             meta(paragraph.meta(), origin),
                             paragraph.lines(),
                             inlines(paragraph.inlines(), origin),
-                            span(paragraph.span(), origin));
+                            origin.apply(paragraph.span()));
             case Block.Literal literal ->
                     new Block.Literal(
                             meta(literal.meta(), origin),
                             literal.lines(),
-                            span(literal.span(), origin));
+                            origin.apply(literal.span()));
             case Block.Heading heading ->
                     new Block.Heading(
                             meta(heading.meta(), origin),
@@ -60,7 +80,7 @@ final class Spans {
                             heading.spaceAfterMarker(),
                             heading.titleRaw(),
                             inlines(heading.title(), origin),
-                            span(heading.span(), origin));
+                            origin.apply(heading.span()));
             case Block.Delimited delimited ->
                     new Block.Delimited(
                             meta(delimited.meta(), origin),
@@ -70,20 +90,23 @@ final class Spans {
                             delimited.rawLines(),
                             delimited.blocks().stream().map(b -> rebase(b, origin)).toList(),
                             delimited.innerTrailingGap(),
-                            span(delimited.contentSpan(), origin),
-                            span(delimited.span(), origin),
-                            delimited.table());
+                            origin.apply(delimited.contentSpan()),
+                            origin.apply(delimited.span()),
+                            table(delimited.table(), origin),
+                            delimited.directives().stream()
+                                    .map(d -> (Block.Macro) rebase(d, origin))
+                                    .toList());
             case Block.ListBlock list ->
                     new Block.ListBlock(
                             meta(list.meta(), origin),
                             list.kind(),
                             list.items().stream().map(i -> item(i, origin)).toList(),
-                            span(list.span(), origin));
+                            origin.apply(list.span()));
             case Block.DList list ->
                     new Block.DList(
                             meta(list.meta(), origin),
                             list.items().stream().map(i -> item(i, origin)).toList(),
-                            span(list.span(), origin));
+                            origin.apply(list.span()));
             case Block.AttributeEntry entry ->
                     new Block.AttributeEntry(
                             meta(entry.meta(), origin),
@@ -91,13 +114,13 @@ final class Spans {
                             entry.name(),
                             entry.value(),
                             entry.unset(),
-                            span(entry.span(), origin));
+                            origin.apply(entry.span()));
             case Block.AuthorLine line ->
                     new Block.AuthorLine(
                             meta(line.meta(), origin),
                             line.raw(),
                             line.authors(),
-                            span(line.span(), origin));
+                            origin.apply(line.span()));
             case Block.RevisionLine line ->
                     new Block.RevisionLine(
                             meta(line.meta(), origin),
@@ -105,16 +128,16 @@ final class Spans {
                             line.number(),
                             line.date(),
                             line.remark(),
-                            span(line.span(), origin));
+                            origin.apply(line.span()));
             case Block.LineComment comment ->
                     new Block.LineComment(
-                            meta(comment.meta(), origin), comment.raw(), span(comment.span(), origin));
+                            meta(comment.meta(), origin), comment.raw(), origin.apply(comment.span()));
             case Block.Break aBreak ->
                     new Block.Break(
                             meta(aBreak.meta(), origin),
                             aBreak.kind(),
                             aBreak.raw(),
-                            span(aBreak.span(), origin));
+                            origin.apply(aBreak.span()));
             case Block.Macro macro ->
                     new Block.Macro(
                             meta(macro.meta(), origin),
@@ -122,11 +145,38 @@ final class Spans {
                             macro.name(),
                             macro.target(),
                             macro.attrs(),
-                            span(macro.span(), origin));
+                            origin.apply(macro.span()));
         };
     }
 
-    private static ListItem item(ListItem item, SourceSpan.Included origin) {
+    private static TableStructure table(TableStructure table, UnaryOperator<SourceSpan> origin) {
+        if (table == null) {
+            return null;
+        }
+        return new TableStructure(
+                table.format(),
+                table.separator(),
+                table.columns(),
+                table.rows().stream()
+                        .map(row -> new TableStructure.TableRow(
+                                row.variant(),
+                                row.cells().stream()
+                                        .map(cell -> new TableStructure.TableCell(
+                                                cell.colspan(),
+                                                cell.rowspan(),
+                                                cell.halign(),
+                                                cell.valign(),
+                                                cell.style(),
+                                                cell.text(),
+                                                inlines(cell.inlines(), origin),
+                                                cell.blocks().stream().map(b -> rebase(b, origin)).toList(),
+                                                origin.apply(cell.span())))
+                                        .toList(),
+                                origin.apply(row.span())))
+                        .toList());
+    }
+
+    private static ListItem item(ListItem item, UnaryOperator<SourceSpan> origin) {
         return new ListItem(
                 item.gapBefore(),
                 item.indent(),
@@ -135,10 +185,10 @@ final class Spans {
                 item.lines(),
                 inlines(item.principalInlines(), origin),
                 attachments(item.attachments(), origin),
-                span(item.span(), origin));
+                origin.apply(item.span()));
     }
 
-    private static DListItem item(DListItem item, SourceSpan.Included origin) {
+    private static DListItem item(DListItem item, UnaryOperator<SourceSpan> origin) {
         return new DListItem(
                 item.gapBefore(),
                 item.indent(),
@@ -147,52 +197,49 @@ final class Spans {
                 item.termInlines().stream().map(t -> inlines(t, origin)).toList(),
                 inlines(item.principalInlines(), origin),
                 attachments(item.attachments(), origin),
-                span(item.span(), origin));
+                origin.apply(item.span()));
     }
 
     private static List<Attachment> attachments(
-            List<Attachment> attachments, SourceSpan.Included origin) {
+            List<Attachment> attachments, UnaryOperator<SourceSpan> origin) {
         return attachments.stream().map(a -> a.withBlock(rebase(a.block(), origin))).toList();
     }
 
-    private static BlockMeta meta(BlockMeta meta, SourceSpan.Included origin) {
+    private static BlockMeta meta(BlockMeta meta, UnaryOperator<SourceSpan> origin) {
         return new BlockMeta(meta.gapBefore(), meta.lines().stream().map(l -> metaLine(l, origin)).toList());
     }
 
-    private static MetaLine metaLine(MetaLine line, SourceSpan.Included origin) {
+    private static MetaLine metaLine(MetaLine line, UnaryOperator<SourceSpan> origin) {
         return switch (line) {
-            case MetaLine.AttrLine attrs -> new MetaLine.AttrLine(attrs.raw(), attrs.attrs(), span(attrs.span(), origin));
+            case MetaLine.AttrLine attrs -> new MetaLine.AttrLine(attrs.raw(), attrs.attrs(), origin.apply(attrs.span()));
             case MetaLine.TitleLine title ->
                     new MetaLine.TitleLine(
                             title.raw(),
                             title.title(),
                             inlines(title.inlines(), origin),
-                            span(title.span(), origin));
+                            origin.apply(title.span()));
+            case MetaLine.BlankLine blank -> new MetaLine.BlankLine(blank.raw(), origin.apply(blank.span()));
             case MetaLine.AnchorLine anchor ->
                     new MetaLine.AnchorLine(
-                            anchor.raw(), anchor.id(), anchor.reftext(), span(anchor.span(), origin));
+                            anchor.raw(), anchor.id(), anchor.reftext(), origin.apply(anchor.span()));
         };
     }
 
-    static List<Inline> inlines(List<Inline> inlines, SourceSpan.Included origin) {
+    private static List<Inline> inlines(List<Inline> inlines, UnaryOperator<SourceSpan> origin) {
         return inlines.stream().map(i -> inline(i, origin)).toList();
     }
 
-    private static Inline inline(Inline inline, SourceSpan.Included origin) {
+    private static Inline inline(Inline inline, UnaryOperator<SourceSpan> origin) {
         return switch (inline) {
-            case Inline.Text text -> new Inline.Text(text.value(), span(text.span(), origin));
+            case Inline.Text text -> new Inline.Text(text.value(), origin.apply(text.span()));
             case Inline.Span span ->
-                    new Inline.Span(
-                            span.variant(),
-                            span.form(),
-                            inlines(span.inlines(), origin),
-                            span(span.span(), origin));
+                    span.withInlines(inlines(span.inlines(), origin)).withSpan(origin.apply(span.span()));
             case Inline.Ref ref ->
                     new Inline.Ref(
                             ref.target(),
                             ref.form(),
                             inlines(ref.inlines(), origin),
-                            span(ref.span(), origin));
+                            origin.apply(ref.span()));
             case Inline.Macro macro ->
                     new Inline.Macro(
                             macro.name(),
@@ -200,12 +247,12 @@ final class Spans {
                             macro.attrs(),
                             macro.form(),
                             macro.raw(),
-                            span(macro.span(), origin));
+                            origin.apply(macro.span()));
             case Inline.Passthrough pass ->
-                    new Inline.Passthrough(pass.value(), pass.form(), span(pass.span(), origin));
-            case Inline.AttributeRef ref -> new Inline.AttributeRef(ref.name(), ref.raw(), span(ref.span(), origin));
-            case Inline.Escaped escaped -> new Inline.Escaped(escaped.value(), escaped.raw(), span(escaped.span(), origin));
-            case Inline.LineBreak lineBreak -> new Inline.LineBreak(lineBreak.raw(), span(lineBreak.span(), origin));
+                    new Inline.Passthrough(pass.value(), pass.form(), origin.apply(pass.span()));
+            case Inline.AttributeRef ref -> new Inline.AttributeRef(ref.name(), ref.raw(), origin.apply(ref.span()));
+            case Inline.Escaped escaped -> new Inline.Escaped(escaped.value(), escaped.raw(), origin.apply(escaped.span()));
+            case Inline.LineBreak lineBreak -> new Inline.LineBreak(lineBreak.raw(), origin.apply(lineBreak.span()));
         };
     }
 }

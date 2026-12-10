@@ -39,16 +39,19 @@ public final class InlineParser {
     private static final String ESCAPABLE = "*_`#~^+<{\\";
 
     /** {@code name:target[} — the head of an inline macro. The {@code (?!:)} rejects {@code ::}. */
+    private static final Pattern XREF_HEAD = Pattern.compile("(xref):(:[^\\s\\[\\]]*)\\[");
+
     private static final Pattern MACRO_HEAD =
             Pattern.compile("([a-zA-Z][a-zA-Z0-9_+-]*):(?!:)([^\\s\\[\\]]*)\\[");
 
-    private static final Pattern URL = Pattern.compile("(?:https?|ftp|irc)://[^\\s\\[\\]<>]+");
+    private static final Pattern URL = Pattern.compile("(?:https?|file|ftp|irc)://[^\\s\\[\\]<>]+");
 
     private static final Pattern ATTRIBUTE_REF =
-            Pattern.compile("\\{([A-Za-z0-9_][A-Za-z0-9_-]*)\\}");
+            Pattern.compile(
+                    "\\{((?:counter2?|set):[A-Za-z0-9_][A-Za-z0-9_-]*(?::[^}\\n]*)?|[A-Za-z0-9_][A-Za-z0-9_-]*)\\}");
 
     /** Schemes that may be written bare, without a {@code link:} prefix. */
-    private static final List<String> URL_SCHEMES = List.of("http", "https", "ftp", "irc", "mailto");
+    private static final List<String> URL_SCHEMES = List.of("http", "https", "file", "ftp", "irc", "mailto");
 
     /** Trailing characters an autolink gives back to the surrounding sentence. */
     private static final String URL_TAIL = ",.;:!?\")]'";
@@ -118,6 +121,8 @@ public final class InlineParser {
                 return refShorthand(i, to);
             case '{':
                 return attributeRef(i, to);
+            case '[':
+                return attributedSpan(i, to);
             case ' ':
                 return lineBreak(i, to);
             default:
@@ -218,6 +223,11 @@ public final class InlineParser {
                 j++;
                 continue;
             }
+            int passed = passthroughEnd(j, to);
+            if (passed > j) {
+                j = passed - 1;
+                continue;
+            }
             if (c != mark || isSpace(text.charAt(j - 1)) || !constrainedRight(j, mark, to)) {
                 continue;
             }
@@ -226,6 +236,44 @@ public final class InlineParser {
                     j + 1);
         }
         return null;
+    }
+
+    /**
+     * A span with an attribute list in front, {@code [.role]#text#}: the list may not hold a
+     * bracket or a line break, and the span must follow it at once. A constrained span asks its
+     * left boundary in front of the list. {@code [[} opens an anchor, not this.
+     */
+    private Match attributedSpan(int i, int to) {
+        if (i + 1 >= to || text.charAt(i + 1) == '[') {
+            return null;
+        }
+        int close = i + 1;
+        while (close < to && "[]\n".indexOf(text.charAt(close)) < 0) {
+            close++;
+        }
+        if (close >= to || text.charAt(close) != ']' || close == i + 1 || close + 1 >= to) {
+            return null;
+        }
+        SpanVariant variant = SpanVariant.ofMark(text.charAt(close + 1));
+        if (variant == null) {
+            return null;
+        }
+        boolean doubled = close + 2 < to && text.charAt(close + 2) == variant.mark();
+        if (variant.hasConstrainedForm() && !doubled && !constrainedLeft(i, variant.mark())) {
+            return null;
+        }
+        Match span = span(variant, close + 1, to);
+        if (span == null || !(span.node() instanceof Inline.Span inner)) {
+            return null;
+        }
+        return new Match(
+                new Inline.Span(
+                        inner.variant(),
+                        inner.form(),
+                        inner.inlines(),
+                        span(i, span.end()),
+                        AttrList.parse(text.substring(i + 1, close))),
+                span.end());
     }
 
     /** {@code <<id>>} and {@code <<id,text>>}. */
@@ -239,6 +287,11 @@ public final class InlineParser {
         }
         String body = text.substring(i + 2, close);
         if (body.indexOf('\n') >= 0 || body.indexOf('<') >= 0) {
+            return null;
+        }
+        // The target starts at once, with a word character or one of #/.:{ -- `<< x >>` is text.
+        char first = body.charAt(0);
+        if (!(Character.isLetterOrDigit(first) || first == '_' || "#/.:{".indexOf(first) >= 0)) {
             return null;
         }
         int comma = body.indexOf(',');
@@ -272,7 +325,12 @@ public final class InlineParser {
         Matcher head = MACRO_HEAD.matcher(text);
         head.region(i, to);
         if (!head.lookingAt()) {
-            return autolink(i, to);
+            // Only a cross reference's target may start with a colon: xref::page.adoc[].
+            head = XREF_HEAD.matcher(text);
+            head.region(i, to);
+            if (!head.lookingAt()) {
+                return autolink(i, to);
+            }
         }
         String name = head.group(1);
         String target = head.group(2);
@@ -348,8 +406,26 @@ public final class InlineParser {
         return i == 0 || !isWord(text.charAt(i - 1));
     }
 
+    /**
+     * The end of the passthrough that starts at {@code j}, or -1. AsciiDoc takes passthroughs out
+     * before it looks for formatting, so a span cannot close inside one: in {@code `pass:[`']`}
+     * the second backtick is passed through.
+     */
+    private int passthroughEnd(int j, int to) {
+        char c = text.charAt(j);
+        Match match = c == '+' ? passthrough(j, to)
+                : c == 'p' && startsWith(j, "pass:", to) && boundaryBefore(j) ? macro(j, to)
+                : null;
+        return match != null && match.node() instanceof Inline.Passthrough ? match.end() : -1;
+    }
+
     private int closeDoubled(char mark, int from, int to) {
         for (int j = from; j + 1 < to; j++) {
+            int passed = passthroughEnd(j, to);
+            if (passed > j) {
+                j = passed - 1;
+                continue;
+            }
             if (text.charAt(j) == mark && text.charAt(j + 1) == mark) {
                 return j > from ? j : -1;
             }
@@ -370,7 +446,7 @@ public final class InlineParser {
         return -1;
     }
 
-    /** The closing bracket of an attribute list, honouring {@code \]}. */
+    /** Where the brackets of a macro close. The text in them may span lines, as in Asciidoctor. */
     private int attrListEnd(int from, int to) {
         for (int j = from; j < to; j++) {
             char c = text.charAt(j);
@@ -378,8 +454,6 @@ public final class InlineParser {
                 j++;
             } else if (c == ']') {
                 return j;
-            } else if (c == '\n') {
-                return -1;
             }
         }
         return -1;

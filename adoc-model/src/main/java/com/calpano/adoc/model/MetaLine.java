@@ -3,7 +3,8 @@ package com.calpano.adoc.model;
 import java.util.List;
 
 /**
- * A metadata line above a block: an attribute list, a block title, or an anchor.
+ * A metadata line above a block: an attribute list, a block title, an anchor, or a blank line
+ * between them and the block.
  *
  * <p>{@code raw} is the whole line without its terminator, so the generator can re-emit the exact
  * spelling ({@code [#id]} versus {@code [id="id"]}, spacing, quoting).
@@ -41,4 +42,11 @@ public sealed interface MetaLine {
 
     /** {@code [[id]]} or {@code [[id,reftext]]} */
     record AnchorLine(String raw, String id, String reftext, SourceSpan span) implements MetaLine {}
+
+    /**
+     * A blank line after a metadata line. AsciiDoc reads over blank lines from metadata to the
+     * block it belongs to: {@code [NOTE]}, a blank line, and a paragraph make an admonition.
+     * {@code raw} is the line as written, blanks and all.
+     */
+    record BlankLine(String raw, SourceSpan span) implements MetaLine {}
 }

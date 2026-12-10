@@ -49,7 +49,7 @@ final class TableParser {
 
     /** One entry of a {@code cols} attribute: {@code 3*}, {@code 2}, {@code ^.>2m}. */
     private static final Pattern COL_SPEC =
-            Pattern.compile("^(?:(\\d+)\\*)?([<^>])?(?:\\.([<^>]))?(\\d+)?([a-z])?$");
+            Pattern.compile("^(?:(\\d+)\\*)?([<^>])?(?:\\.([<^>]))?(\\d+%?|~)?([a-z])?$");
 
     private final Block.Delimited block;
     private final AttrList attrs;
@@ -118,10 +118,14 @@ final class TableParser {
                 // One line, one row: these formats have no leading separator and no specifiers,
                 // so a line cannot continue the cell above it.
                 int before = cells.size();
-                for (String field : fields(line)) {
-                    Cell cell = new Cell(Spec.plain(), offset);
-                    cell.append(field);
-                    cell.endsAt(offset + line.length());
+                for (Field field : fields(line)) {
+                    Cell cell = new Cell(Spec.plain(), offset + field.start());
+                    List<Integer> at = new ArrayList<>();
+                    for (int k : field.at()) {
+                        at.add(offset + k);
+                    }
+                    cell.append(field.text(), at);
+                    cell.endsAt(offset + field.end());
                     cells.add(cell);
                 }
                 if (firstRowWidth == 0 && cells.size() > before) {
@@ -147,16 +151,22 @@ final class TableParser {
      */
     private Cell cut(String line, int lineStart, List<Cell> cells, Cell open) {
         StringBuilder pending = new StringBuilder();
+        // Where each character of pending is in the source: an escape drops a character.
+        List<Integer> pendingAt = new ArrayList<>();
         int i = 0;
         boolean cutAnything = false;
         while (i < line.length()) {
             if (line.charAt(i) == '\\' && line.startsWith(separator, i + 1)) {
                 pending.append(separator); // escaped: the backslash goes, the separator stays
+                for (int k = 0; k < separator.length(); k++) {
+                    pendingAt.add(lineStart + i + 1 + k);
+                }
                 i += 1 + separator.length();
                 continue;
             }
             if (!line.startsWith(separator, i)) {
                 pending.append(line.charAt(i));
+                pendingAt.add(lineStart + i);
                 i++;
                 continue;
             }
@@ -166,7 +176,7 @@ final class TableParser {
             int specAt = specStart(text);
             Spec spec = Spec.of(text.substring(specAt));
             if (open != null) {
-                open.append(text.substring(0, specAt));
+                open.append(text.substring(0, specAt), pendingAt.subList(0, specAt));
                 // The cell ends where its text does: at this separator, minus any specifier that
                 // belongs to the next cell. Without this a cell closed by a separator kept the
                 // zero-length span it was created with.
@@ -176,11 +186,20 @@ final class TableParser {
             cells.add(open);
             cutAnything = true;
             pending.setLength(0);
+            pendingAt.clear();
             i += separator.length();
         }
         if (open != null) {
             // The tail of the line, and for a continuation line the whole of it.
-            open.append(cutAnything ? pending.toString() : line);
+            if (cutAnything) {
+                open.append(pending.toString(), pendingAt);
+            } else {
+                List<Integer> lineAt = new ArrayList<>();
+                for (int k = 0; k < line.length(); k++) {
+                    lineAt.add(lineStart + k);
+                }
+                open.append(line, lineAt);
+            }
             open.endsAt(lineStart + line.length());
         }
         return open;
@@ -192,9 +211,17 @@ final class TableParser {
      * <p>Only csv has quoting: a field wrapped in double quotes may contain the separator, and a
      * doubled quote inside one is a literal quote.
      */
-    private List<String> fields(String line) {
-        List<String> out = new ArrayList<>();
+    /**
+     * One field of a line: its text, where on the line it starts and ends, and where on the line
+     * each character of its text is, since quoting drops characters.
+     */
+    private record Field(String text, int start, int end, int[] at) {}
+
+    private List<Field> fields(String line) {
+        List<Field> out = new ArrayList<>();
         StringBuilder current = new StringBuilder();
+        List<Integer> at = new ArrayList<>();
+        int start = 0;
         boolean quoted = false;
         int i = 0;
         while (i < line.length()) {
@@ -202,6 +229,7 @@ final class TableParser {
             if (format == TableFormat.CSV && c == '"') {
                 if (quoted && i + 1 < line.length() && line.charAt(i + 1) == '"') {
                     current.append('"');
+                    at.add(i + 1);
                     i += 2;
                     continue;
                 }
@@ -210,15 +238,18 @@ final class TableParser {
                 continue;
             }
             if (!quoted && line.startsWith(separator, i)) {
-                out.add(current.toString());
+                out.add(new Field(current.toString(), start, i, at.stream().mapToInt(Integer::intValue).toArray()));
                 current.setLength(0);
+                at.clear();
                 i += separator.length();
+                start = i;
                 continue;
             }
             current.append(c);
+            at.add(i);
             i++;
         }
-        out.add(current.toString());
+        out.add(new Field(current.toString(), start, line.length(), at.stream().mapToInt(Integer::intValue).toArray()));
         return out;
     }
 
@@ -251,16 +282,20 @@ final class TableParser {
             // and friends are widths, because there a width is the only thing a number can be.
             return impliedColumns(Integer.parseInt(cols.strip()));
         }
-        for (String entry : cols.split(",", -1)) {
+        // Commas separate the entries; without a comma, semicolons do, as in Asciidoctor.
+        for (String entry : cols.split(cols.contains(",") ? "," : ";", -1)) {
             Matcher m = COL_SPEC.matcher(entry.strip());
             if (!m.matches() || entry.isBlank()) {
                 continue;
             }
             int repeat = m.group(1) == null ? 1 : Integer.parseInt(m.group(1));
+            // A width may carry a percent sign, which changes nothing, or be ~, an automatic one.
+            String spelled = m.group(4) == null || m.group(4).equals("~") ? null : m.group(4).replace("%", "");
+            double width = spelled == null ? 1 : Double.parseDouble(spelled);
             for (int i = 0; i < repeat; i++) {
-                widths.add(m.group(4) == null ? 1 : Double.parseDouble(m.group(4)));
+                widths.add(width);
                 declared.add(new TableColumn(
-                        m.group(4) == null ? 1 : Double.parseDouble(m.group(4)),
+                        width,
                         0,
                         halign(m.group(2), HAlign.LEFT),
                         valign(m.group(3), VAlign.TOP),
@@ -467,6 +502,10 @@ final class TableParser {
         private final Spec spec;
         private final int start;
         private final StringBuilder text = new StringBuilder();
+        /** Where each character of {@code text} is in the source, or -1 where that is not known. */
+        private final List<Integer> at = new ArrayList<>();
+        /** Whether {@code at} was kept for all of the text; a csv field's quoting is not. */
+        private boolean located = true;
         private int end;
 
         Cell(Spec spec, int start) {
@@ -476,12 +515,59 @@ final class TableParser {
         }
 
         void append(String more) {
+            // A blank line adds no text whose place could be lost; anything else does.
+            located &= more.isEmpty();
+            append(more, List.of());
+        }
+
+        void append(String more, List<Integer> offsets) {
             if (!text.isEmpty() || !more.isEmpty()) {
                 if (!text.isEmpty()) {
                     text.append('\n');
+                    // The line break before the line this text is on.
+                    at.add(!offsets.isEmpty() ? offsets.get(0) - 1 : at.isEmpty() ? -1 : at.get(at.size() - 1) + 1);
                 }
                 text.append(more);
+                if (offsets.size() == more.length()) {
+                    at.addAll(offsets);
+                } else {
+                    located = false;
+                    for (int k = 0; k < more.length(); k++) {
+                        at.add(-1);
+                    }
+                }
             }
+        }
+
+        /**
+         * Maps a span in the cell's content, which starts {@code skip} characters into its text,
+         * to where that text is in the source; {@code null} when it is not known.
+         */
+        private SourceSpan locate(SourceSpan span, int skip) {
+            if (span == null || span.included() != null) {
+                return span;
+            }
+            int from = skip + span.start();
+            int to = skip + span.end();
+            if (from < 0 || to < from || at.isEmpty()) {
+                return null;
+            }
+            int start = position(from);
+            int end = to > from ? position(to - 1) + 1 : start;
+            if (start < 0 || end < start) {
+                return null;
+            }
+            // What was parsed may end in a line break added after the text; the cell ends first.
+            int limit = Math.max(this.end, at.get(at.size() - 1) + 1);
+            return new SourceSpan(Math.min(start, limit), Math.min(end, limit));
+        }
+
+        /** Where the character at {@code p} of the text is in the source; past the text, after its end. */
+        private int position(int p) {
+            if (p < at.size()) {
+                return at.get(p);
+            }
+            return at.get(at.size() - 1) + 1 + (p - at.size());
         }
 
         void endsAt(int offset) {
@@ -494,6 +580,7 @@ final class TableParser {
             String raw = text.toString();
             // Leading whitespace is content in a literal cell and noise everywhere else.
             String content = style == CellStyle.LITERAL ? raw.stripTrailing() : raw.strip();
+            int skip = style == CellStyle.LITERAL ? 0 : raw.length() - raw.stripLeading().length();
             // An empty cell has nothing to point at. A trailing one -- the cell after the last
             // separator on a line -- would otherwise start at the newline, which belongs to the
             // next line, and its end-inclusive boundary would land on the line before its start.
@@ -511,14 +598,33 @@ final class TableParser {
                     spec.valign() != null ? spec.valign() : owner == null ? VAlign.TOP : owner.valign(),
                     style,
                     content,
-                    style == CellStyle.ASCIIDOC ? List.<Inline>of() : InlineParser.parse(content, start),
-                    style == CellStyle.ASCIIDOC ? nested(content) : List.<Block>of(),
+                    style == CellStyle.ASCIIDOC ? List.<Inline>of() : inlines(content, skip),
+                    style == CellStyle.ASCIIDOC ? nested(content, skip) : List.<Block>of(),
                     span);
         }
 
-        /** An {@code a|} cell holds a whole document, which may contain another table. */
-        private static List<Block> nested(String content) {
-            return content.isEmpty() ? List.of() : BlockParser.parseBody(content + "\n", "<memory>").blocks();
+        /**
+         * The content parsed as inline text. Its spans say where in the source each node is, past
+         * leading blanks and dropped escapes; where that is not known, the content's start is
+         * taken for the text's, as before.
+         */
+        private List<Inline> inlines(String content, int skip) {
+            if (!located) {
+                return InlineParser.parse(content, start + skip);
+            }
+            return Spans.mapInlines(InlineParser.parse(content, 0), s -> locate(s, skip));
+        }
+
+        /**
+         * An {@code a|} cell holds a whole document, which may contain another table. Its spans
+         * are mapped to the source as well, so they are not relative to the cell.
+         */
+        private List<Block> nested(String content, int skip) {
+            if (content.isEmpty()) {
+                return List.of();
+            }
+            List<Block> blocks = BlockParser.parseBody(content + "\n", "<memory>").blocks();
+            return located ? blocks.stream().map(b -> Spans.map(b, s -> locate(s, skip))).toList() : blocks;
         }
     }
 }
