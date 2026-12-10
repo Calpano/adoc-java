@@ -13,5 +13,7 @@
   <description>A tool that measures which features of docs/adoc-features.adoc AsciiDoc files use. Not part of the engine.</description>
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
+    <!-- The anonymizer works on the parsed, lossless model. -->
+    <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-parser</artifactId></dependency>
   </dependencies>
 </project>
