@@ -1,0 +1,9 @@
+// Asciidoctor splices included lines into the paragraph around the include, up to a line that
+// ends a paragraph: the blank line in the included file ends it, and the rest are blocks.
+First line
+include::include-inside-paragraph.txt[]
+last line of the second paragraph
+
+Another paragraph
+include::include-inside-paragraph.txt[lines=1]
+* not a list item, still text

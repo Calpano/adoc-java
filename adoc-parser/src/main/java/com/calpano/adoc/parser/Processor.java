@@ -1,5 +1,7 @@
 package com.calpano.adoc.parser;
 
+import com.calpano.adoc.model.AttrList;
+
 import com.calpano.adoc.model.Attachment;
 import com.calpano.adoc.model.Author;
 import com.calpano.adoc.model.Block;
@@ -131,6 +133,7 @@ public final class Processor {
 
     public static Result run(Document document, Options options) {
         Run run = new Run(options);
+        run.text = document.source() == null ? null : document.source().text();
         List<Block> resolved = run.blocks(run.headerAware(document), document.source() == null
                 ? null
                 : document.source().origin());
@@ -185,12 +188,51 @@ public final class Processor {
             return document.blocks();
         }
 
+        /**
+         * Whether the last block out is a paragraph whose last line is directly followed, without
+         * a blank line, by what comes next. Asciidoctor runs directives on lines before it reads
+         * blocks, so a directive never ends a paragraph: what comes out of it, and the lines after
+         * it, are lines of that paragraph until one that ends a paragraph.
+         */
+        private boolean joinable;
+
+        /** The text the blocks being processed were parsed from: the document, or an included file. */
+        private String text;
+
         List<Block> blocks(List<Block> blocks, String origin) {
-            List<Block> out = new ArrayList<>(blocks.size());
+            boolean outer = joinable;
+            joinable = false;
+            try {
+                List<Block> out = new ArrayList<>(blocks.size());
+                append(blocks, origin, out, false);
+                return out;
+            } finally {
+                joinable = outer;
+            }
+        }
+
+        /**
+         * Processes {@code blocks} onto {@code out}. With {@code continuing}, they come right after
+         * a directive, so the first may continue the paragraph before it.
+         */
+        private void append(List<Block> blocks, String origin, List<Block> out, boolean continuing) {
+            int regionEnd = blocks.isEmpty() || blocks.getLast().span() == null ? -1 : blocks.getLast().span().end();
+            boolean afterDirective = continuing;
             int i = 0;
             while (i < blocks.size()) {
                 Block block = blocks.get(i);
                 String directive = directiveName(block);
+                boolean adjacent = block.meta().gapBefore().isEmpty();
+                if (joinable && adjacent && (directive != null || afterDirective)
+                        && startOf(block) >= 0 && regionEnd >= 0 && text != null
+                        && out.getLast() instanceof Block.Paragraph) {
+                    continueParagraph(out, startOf(block), regionEnd, origin);
+                    return;
+                }
+                if (directive != null && !adjacent) {
+                    joinable = false;
+                }
+                afterDirective = directive != null;
                 if (directive != null && CONDITIONALS.contains(directive)) {
                     i = conditional(blocks, i, out, origin);
                     continue;
@@ -207,12 +249,202 @@ public final class Processor {
                     continue;
                 }
                 Block resolved = block(block, origin);
-                if (resolved != null) {
+                if (resolved == null) {
+                    joinable = false;
+                } else {
                     out.add(resolved);
+                    joinable = resolved instanceof Block.Paragraph;
                 }
                 i++;
             }
-            return out;
+        }
+
+        /** Where a block's lines start, its attribute and title lines included; -1 without source. */
+        private static int startOf(Block block) {
+            List<MetaLine> meta = block.meta().lines();
+            SourceSpan span = meta.isEmpty() ? block.span() : meta.getFirst().span();
+            return span == null || span.included() != null ? -1 : span.start();
+        }
+
+        /**
+         * Reads the lines of {@link #text} from {@code start} on, as Asciidoctor's preprocessor
+         * gives them, into the paragraph that is last in {@code out}, up to a line that ends a
+         * paragraph. What follows that line, in the included files still open and then in this
+         * text up to {@code end}, is parsed again from there and processed as usual.
+         */
+        private void continueParagraph(List<Block> out, int start, int end, String origin) {
+            Block.Paragraph first = (Block.Paragraph) out.removeLast();
+            List<String> lines = new ArrayList<>(first.lines());
+            Stream stream = new Stream(text, start, end, origin);
+            String line;
+            while ((line = stream.next()) != null) {
+                if (BlockParser.endsParagraph(line)) {
+                    stream.pushBack();
+                    break;
+                }
+                lines.add(line);
+            }
+            Block.Paragraph joined = new Block.Paragraph(first.meta(), lines, List.of(), null);
+            List<String> kept = List.of(joined.text().split("\n", -1));
+            out.add(new Block.Paragraph(
+                    first.meta(),
+                    kept,
+                    inlines(InlineParser.parseText(joined.rawText(), InlineParser.NO_SOURCE)),
+                    null));
+            joinable = line == null;
+            // What is left of each open file, innermost first, then of this text.
+            while (!stream.frames.isEmpty()) {
+                Frame frame = stream.frames.pop();
+                if (frame.inclusion == null) {
+                    remainder(frame, origin, out);
+                } else {
+                    String outerText = text;
+                    text = frame.text;
+                    int from = out.size();
+                    try {
+                        remainder(frame, frame.inclusion.origin(), out);
+                    } finally {
+                        text = outerText;
+                        exit(frame.inclusion);
+                    }
+                    List<Block> added = out.subList(from, out.size());
+                    List<Block> rebased = foreign(new ArrayList<>(added), frame.inclusion.from());
+                    added.clear();
+                    added.addAll(rebased);
+                }
+            }
+        }
+
+        /** Parses what is left of a frame from where the stream stopped, and processes it onto out. */
+        private void remainder(Frame frame, String origin, List<Block> out) {
+            if (frame.pos >= frame.end) {
+                return;
+            }
+            int offset = frame.pos;
+            Document rest = BlockParser.parseBody(frame.text.substring(offset, frame.end), origin);
+            List<Block> shifted = new ArrayList<>();
+            for (Block block : rest.blocks()) {
+                shifted.add(Spans.map(block, span -> span == null || span.included() != null
+                        ? span
+                        : new SourceSpan(span.start() + offset, span.end() + offset)));
+            }
+            append(shifted, origin, out, true);
+            if (!rest.trailingGap().isEmpty()) {
+                joinable = false;
+            }
+        }
+
+        /** A text the stream reads lines from: the one being processed, or an included file. */
+        private static final class Frame {
+            final Inclusion inclusion;
+            final String text;
+            final int end;
+            int pos;
+
+            Frame(Inclusion inclusion, String text, int pos, int end) {
+                this.inclusion = inclusion;
+                this.text = text;
+                this.pos = pos;
+                this.end = end;
+            }
+        }
+
+        /**
+         * Lines as Asciidoctor's preprocessor gives them: conditionals kept or dropped, includes
+         * replaced by their lines, so that no directive line comes out.
+         */
+        private final class Stream {
+            final Deque<Frame> frames = new ArrayDeque<>();
+            private int depth;
+            private final String origin;
+            private Frame lastFrame;
+            private int lastStart;
+
+            Stream(String text, int start, int end, String origin) {
+                this.origin = origin;
+                frames.push(new Frame(null, text, start, end));
+            }
+
+            /** The line {@link #next} gave goes back: it is read as a block of its own. */
+            void pushBack() {
+                lastFrame.pos = lastStart;
+            }
+
+            String next() {
+                while (true) {
+                    Frame frame = frames.peek();
+                    if (frame.pos >= frame.end) {
+                        if (frame.inclusion == null) {
+                            return null;
+                        }
+                        frames.pop();
+                        exit(frame.inclusion);
+                        continue;
+                    }
+                    int start = frame.pos;
+                    String line = line(frame);
+                    Matcher macro = Syntax.BLOCK_MACRO.matcher(line);
+                    String name = macro.matches() ? macro.group(1) : null;
+                    if (name != null && CONDITIONALS.contains(name)) {
+                        Block.Macro directive = new Block.Macro(
+                                BlockMeta.NONE, line, name, macro.group(2), AttrList.parse(macro.group(3)), null);
+                        boolean keep = evaluate(directive);
+                        String body = singleLineContent(directive);
+                        if (body != null) {
+                            if (keep) {
+                                lastFrame = frame;
+                                lastStart = start;
+                                return substitute(body);
+                            }
+                        } else if (keep) {
+                            depth++;
+                        } else {
+                            skip(frame);
+                        }
+                        continue;
+                    }
+                    if ("endif".equals(name)) {
+                        depth = Math.max(0, depth - 1);
+                        continue;
+                    }
+                    if ("include".equals(name)) {
+                        Block.Macro directive = new Block.Macro(
+                                BlockMeta.NONE, line, name, macro.group(2), AttrList.parse(macro.group(3)), null);
+                        Inclusion inclusion = enter(directive, frame.inclusion == null ? origin : frame.inclusion.origin());
+                        if (inclusion != null) {
+                            frames.push(new Frame(inclusion, inclusion.selected(), 0, inclusion.selected().length()));
+                        }
+                        continue;
+                    }
+                    lastFrame = frame;
+                    lastStart = start;
+                    return line;
+                }
+            }
+
+            private static String line(Frame frame) {
+                int newline = frame.text.indexOf('\n', frame.pos);
+                int lineEnd = newline < 0 || newline >= frame.end ? frame.end : newline;
+                String line = frame.text.substring(frame.pos, lineEnd);
+                frame.pos = Math.min(lineEnd + 1, frame.end);
+                return line;
+            }
+
+            /** Skips the lines of a dropped conditional, up to and with its endif. */
+            private static void skip(Frame frame) {
+                int nesting = 0;
+                while (frame.pos < frame.end) {
+                    Matcher macro = Syntax.BLOCK_MACRO.matcher(line(frame));
+                    if (!macro.matches()) {
+                        continue;
+                    }
+                    if (CONDITIONALS.contains(macro.group(1)) && macro.group(3).isEmpty()) {
+                        nesting++;
+                    } else if ("endif".equals(macro.group(1)) && nesting-- == 0) {
+                        return;
+                    }
+                }
+            }
         }
 
         /**
@@ -231,8 +463,8 @@ public final class Processor {
                 // it straight to the output would leave an attribute entry in the graph that the
                 // processing phase is supposed to have applied and removed.
                 if (keep) {
-                    out.addAll(blocks(foreign(
-                            BlockParser.parseBody(substitute(body) + "\n", "<memory>").blocks()), origin));
+                    // A line of text in the brackets is a line of the paragraph around it, too.
+                    append(foreign(BlockParser.parseBody(substitute(body) + "\n", "<memory>").blocks()), origin, out, false);
                 }
                 return start + 1;
             }
@@ -242,7 +474,10 @@ public final class Processor {
             // A dropped region contributes nothing at all -- not even its attribute entries.
             // "The lines are skipped" is what the specification says, and it means the lines.
             if (keep) {
-                out.addAll(blocks(enclosed, origin));
+                append(enclosed, origin, out, false);
+                if (end < blocks.size() && !blocks.get(end).meta().gapBefore().isEmpty()) {
+                    joinable = false; // a blank line before the endif ends the paragraph
+                }
             }
             return Math.min(end + 1, blocks.size());
         }
@@ -369,16 +604,50 @@ public final class Processor {
             }
         }
 
+        /** An include that is open: what it selected, and what to restore when it closes. */
+        private record Inclusion(
+                String selected, String origin, SourceSpan.Included from, int outerOffset, String outerDir) {}
+
         private void include(Block.Macro directive, List<Block> out, String origin) {
+            Inclusion inclusion = enter(directive, origin);
+            if (inclusion == null) {
+                return;
+            }
+            String outerText = text;
+            text = inclusion.selected();
+            try {
+                // Only a file that starts the document can bring the document's header.
+                Document included = headerOpen
+                        ? BlockParser.parse(inclusion.selected(), inclusion.origin())
+                        : BlockParser.parseBody(inclusion.selected(), inclusion.origin());
+                // The offsets stay as parsed, because they are exact in the file they were parsed from.
+                List<Block> processed = blocks(included.blocks(), inclusion.origin());
+                out.addAll(foreign(processed, inclusion.from()));
+                // A paragraph the file ends in goes on with the lines after the include.
+                joinable = !processed.isEmpty()
+                        && processed.getLast() instanceof Block.Paragraph
+                        && included.trailingGap().isEmpty();
+            } finally {
+                text = outerText;
+                exit(inclusion);
+            }
+        }
+
+        /**
+         * Opens an include: resolves it, selects its lines and sets the state it runs in, its
+         * level offset, directory and place on the include stack. {@code null} when it cannot be
+         * opened, with a warning.
+         */
+        private Inclusion enter(Block.Macro directive, String origin) {
             String target = substitute(directive.target());
             if (includeStack.contains(target) || includeStack.size() >= MAX_INCLUDE_DEPTH) {
                 warnings.add("include cycle or nesting limit reached at: " + target);
-                return;
+                return null;
             }
             Optional<IncludeResolver.Included> resolved = options.includes().resolve(target, origin);
             if (resolved.isEmpty()) {
                 warnings.add("unresolved include: " + directive.raw());
-                return;
+                return null;
             }
             // tag=, tags= and lines= choose part of the file. Ignoring them did not fail -- it
             // included the whole file instead, which is the wrong content with no complaint.
@@ -413,24 +682,23 @@ public final class Processor {
                 }
             }
             includeStack.push(target);
-            try {
-                // Only a file that starts the document can bring the document's header.
-                Document included = headerOpen
-                        ? BlockParser.parse(selected, resolved.get().origin())
-                        : BlockParser.parseBody(selected, resolved.get().origin());
-                // The stack is the file property of every location in here: outermost include
-                // first, this one last. The offsets stay as parsed, because they are exact in the
-                // file they were parsed from.
-                List<String> stack = new ArrayList<>(includeStack);
-                java.util.Collections.reverse(stack);
-                SourceSpan.Included from =
-                        new SourceSpan.Included(stack, LineIndex.of(selected));
-                out.addAll(foreign(blocks(included.blocks(), resolved.get().origin()), from));
-            } finally {
-                includeStack.pop();
-                levelOffset = outerOffset; // an include's offset does not outlive the include
-                includeDir = outerDir;
-            }
+            // The stack is the file property of every location in here: outermost include first,
+            // this one last.
+            List<String> stack = new ArrayList<>(includeStack);
+            java.util.Collections.reverse(stack);
+            return new Inclusion(
+                    selected,
+                    resolved.get().origin(),
+                    new SourceSpan.Included(stack, LineIndex.of(selected)),
+                    outerOffset,
+                    outerDir);
+        }
+
+        /** Closes an include that {@link #enter} opened. */
+        private void exit(Inclusion inclusion) {
+            includeStack.pop();
+            levelOffset = inclusion.outerOffset(); // an include's offset does not outlive the include
+            includeDir = inclusion.outerDir();
         }
 
         /** An include target seen from the outermost document, or {@code null} if it is no path. */

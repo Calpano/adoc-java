@@ -63,7 +63,7 @@ final class InlinePass {
 
     private static ListItem listItem(ListItem item) {
         return item.withPrincipalInlines(
-                        InlineParser.parseText(item.principal(), item.principalStart()))
+                        InlineParser.parseText(item.rawPrincipal(), item.principalStart()))
                 .withAttachments(attachments(item.attachments()));
     }
 
@@ -76,7 +76,7 @@ final class InlinePass {
             parsed.add(InlineParser.parse(terms.get(i), start));
         }
         return item.withInlines(
-                        parsed, InlineParser.parseText(item.principal(), item.principalStart()))
+                        parsed, InlineParser.parseText(item.rawPrincipal(), item.principalStart()))
                 .withAttachments(attachments(item.attachments()));
     }
 

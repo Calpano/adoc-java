@@ -1,0 +1,11 @@
+// Inside a paragraph, the content of a single-line conditional is a line of text, even when it
+// looks like an attribute entry: x is never set, so {x} stays as written.
+First line
+ifndef::x[:x: 1]
+last line
+
+The attribute: {x}
+
+ifndef::y[:y: 2]
+
+At the start of a block it is an attribute entry: {y}

@@ -213,6 +213,16 @@ class AsciidoctorParityTest {
     }
 
     @Test
+    void aCommentLineIsLeftOutOfAListItemsText() {
+        Block.ListBlock list = (Block.ListBlock) first("* one\n// not shown\ntwo\n");
+        assertThat(list.items().get(0).principal()).isEqualTo("one\ntwo");
+        assertThat(list.items().get(0).rawPrincipal()).isEqualTo("one\n// not shown\ntwo");
+        Block.DList dlist = (Block.DList) first("term:: one\n// not shown\ntwo\n");
+        assertThat(dlist.items().get(0).principal()).isEqualTo("one\ntwo");
+        assertThat(dlist.items().get(0).rawPrincipal()).isEqualTo("one\n// not shown\ntwo");
+    }
+
+    @Test
     void theTextOfAListItemRunsOnThroughAHeading() {
         Block.ListBlock list = (Block.ListBlock) first("* one\n== h\n* two\n");
         assertThat(list.items()).hasSize(2);

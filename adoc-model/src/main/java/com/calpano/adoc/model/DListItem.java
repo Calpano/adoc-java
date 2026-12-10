@@ -98,8 +98,8 @@ public record DListItem(
     }
 
     /**
-     * The absolute offset {@link #principal()} starts at, or {@code -1} when there is no source or
-     * no description. Mirrors {@link #principal()} line for line, so the two cannot drift apart.
+     * The absolute offset {@link #rawPrincipal()} starts at, or {@code -1} when there is no source or
+     * no description. Mirrors {@link #rawPrincipal()} line for line, so the two cannot drift apart.
      */
     public int principalStart() {
         if (span == null) {
@@ -135,8 +135,20 @@ public record DListItem(
         return new DListItem(gapBefore, indent, marker, lines, terms, principal, attachments, span);
     }
 
-    /** The description text: whatever follows the marker on the last term line, plus wrapped lines. */
+    /**
+     * The description text: whatever follows the marker on the last term line, plus wrapped lines,
+     * without the comment lines among them, which Asciidoctor leaves out of the text.
+     */
     public String principal() {
+        return principal(true);
+    }
+
+    /** The description text as written, comment lines and all, as it lies from {@link #principalStart()} on. */
+    public String rawPrincipal() {
+        return principal(false);
+    }
+
+    private String principal(boolean withoutComments) {
         StringBuilder out = new StringBuilder();
         boolean started = false;
         for (String line : lines) {
@@ -149,6 +161,9 @@ public record DListItem(
                         out.append(rest.stripLeading());
                     }
                 }
+                continue;
+            }
+            if (withoutComments && Block.LineComment.isComment(line)) {
                 continue;
             }
             if (out.length() > 0) {

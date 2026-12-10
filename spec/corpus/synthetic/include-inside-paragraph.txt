@@ -1,0 +1,4 @@
+included line one
+== not a heading: still text
+
+included second paragraph

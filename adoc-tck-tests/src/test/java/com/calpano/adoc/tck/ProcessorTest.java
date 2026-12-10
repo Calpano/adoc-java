@@ -31,6 +31,63 @@ class ProcessorTest {
     }
 
     @Test
+    @DisplayName("a conditional inside a paragraph does not end it, as Asciidoctor runs it on lines first")
+    void aConditionalDoesNotEndAParagraph() {
+        assertThat(paragraphs(":x:\n\na\nifdef::x[]\nb\nendif::[]\nc\n")).containsExactly("a\nb\nc");
+        assertThat(paragraphs("a\nifdef::no[]\nhidden\n\nmore\nendif::[]\nc\n"))
+                .as("what is dropped is lines, blank ones too")
+                .containsExactly("a\nc");
+        assertThat(paragraphs(":x:\n\na\nifdef::x[b]\nc\n")).containsExactly("a\nb\nc");
+        assertThat(paragraphs(":x:\n\na\nifdef::x[]\n\nb\nendif::[]\nc\n"))
+                .as("a blank line still ends it")
+                .containsExactly("a", "b\nc");
+        String joined = AdocWriter.render(
+                Processor.run(Asciidoc.parse(":x:\n\na\nifdef::x[]\nb\nendif::[]\n"), Processor.Options.defaults())
+                        .document());
+        assertThat(joined).as("written from its lines, not spliced with the directives").doesNotContain("ifdef");
+    }
+
+    @Test
+    @DisplayName("an include inside a paragraph splices its lines into it, as Asciidoctor's preprocessor does")
+    void anIncludeDoesNotEndAParagraph() {
+        Map<String, String> files = Map.of(
+                "lines.adoc", "one\n== still text\n\nsecond\n",
+                "outer.adoc", "outer\ninclude::lines.adoc[]\nlast\n");
+        assertThat(paragraphs(run("p\ninclude::lines.adoc[]\nq\n", files)))
+                .as("a blank line in the file ends the paragraph, and the file's last paragraph goes on")
+                .containsExactly("p\none\n== still text", "second\nq");
+        assertThat(paragraphs(run("p\ninclude::outer.adoc[]\nq\n", files)))
+                .as("includes inside includes")
+                .containsExactly("p\nouter\none\n== still text", "second\nlast\nq");
+        assertThat(paragraphs(run("include::outer.adoc[]\nafter\n", files)))
+                .as("a paragraph a file ends in goes on after the include")
+                .containsExactly("outer\none\n== still text", "second\nlast\nafter");
+    }
+
+    @Test
+    @DisplayName("inside a paragraph, a conditional's content is text, even if it looks like an attribute entry")
+    void aConditionalsContentInsideAParagraphIsText() {
+        Processor.Result result = Processor.run(
+                Asciidoc.parse("a\nifndef::x[:x: 1]\nc\n\nifndef::y[:y: 2]\n\nd\n"), Processor.Options.defaults());
+        assertThat(paragraphs(result)).containsExactly("a\n:x: 1\nc", "d");
+        assertThat(result.attributes()).doesNotContainKey("x").containsEntry("y", "2");
+    }
+
+    private static java.util.List<String> paragraphs(Processor.Result result) {
+        return result.document().blocks().stream()
+                .filter(b -> b instanceof com.calpano.adoc.model.Block.Paragraph)
+                .map(b -> ((com.calpano.adoc.model.Block.Paragraph) b).text())
+                .toList();
+    }
+
+    private static java.util.List<String> paragraphs(String source) {
+        return Processor.run(Asciidoc.parse(source), Processor.Options.defaults()).document().blocks().stream()
+                .filter(b -> b instanceof com.calpano.adoc.model.Block.Paragraph)
+                .map(b -> ((com.calpano.adoc.model.Block.Paragraph) b).text())
+                .toList();
+    }
+
+    @Test
     @DisplayName("an attribute reference is substituted with the value in force at that point")
     void substitutes() {
         assertThat(text(process(":name: World\n\nHello {name}!\n"))).contains("Hello World!");

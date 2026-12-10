@@ -386,6 +386,17 @@ public final class BlockParser {
         return endsText(line) || startsListItem(line);
     }
 
+    /**
+     * Whether a line ends a paragraph as Asciidoctor reads lines after its preprocessor: a blank
+     * line, a delimiter line or a block attribute line.
+     */
+    static boolean endsParagraph(String text) {
+        Line line = new Line(text, 0, text.length(), true);
+        return line.isBlank()
+                || Syntax.delimiterKind(line) != null
+                || Syntax.BLOCK_ATTRIBUTE_LINE.matcher(text).matches();
+    }
+
     private boolean endsText(Line line) {
         return Syntax.delimiterKind(line) != null
                 || Syntax.BLOCK_ATTRIBUTE_LINE.matcher(line.text()).matches()

@@ -8,7 +8,6 @@ Each file shows one place where the adoc-java parser once read AsciiDoc differen
 Asciidoctor, found by running real documents through both. What the file should parse to is what
 Asciidoctor 2.0.26 makes of it: check with `ruby scripts/asciidoctor-dump.rb FILE`.
 Like every `.adoc` in the repository, each one is also a round-trip test case.
-One file still differs, and says so in a leading `// OPEN:` comment.
 
 [cols="2,5"]
 |===
@@ -21,13 +20,15 @@ One file still differs, and says so in a leading `// OPEN:` comment.
 |`checklist.adoc` |`[x]`, `[*]` and `[ ]` at the start of an item are checkboxes, elsewhere text.
 |`cols-semicolons-percent.adoc` |`cols` split on `;` when there is no comma; widths may be `%` or `~`.
 |`comment-line-in-paragraph.adoc` |A `//` line inside a paragraph or a list item is left out, but does not end it.
-|`conditional-inside-paragraph.adoc` |OPEN: Asciidoctor resolves directives first, so the paragraph is one.
+|`conditional-inside-paragraph.adoc` |A conditional does not end a paragraph: directives run on lines first. The parsed model keeps the directive as a block of its own; the processed document has one paragraph.
+|`conditional-attribute-in-paragraph.adoc` |Inside a paragraph, what a conditional gives is a line of text, even `:x: 1`; at the start of a block it is an attribute entry.
 |`continuation-after-attached-paragraph.adoc` |A `+` after an attached paragraph attaches the next block too.
 |`counter-functions.adoc` |`{counter:}`, `{counter2:}` and `{set:}` are attribute references.
 |`directives-in-listing.adoc` |Directives inside a listing are run, not shown.
 |`dlist-colons-in-description.adoc` |`::` is a term marker only after a term and before a blank or the end of the line.
 |`dlist-inside-list-item.adoc` |A description list nests in a list item; the item's own marker closes it again.
 |`file-autolink.adoc` |`file://` URLs are links.
+|`include-inside-paragraph.adoc` |An include does not end a paragraph: its lines, from `include-inside-paragraph.txt`, go into it up to a line that ends a paragraph, and the file's last paragraph goes on after the include.
 |`list-nesting-by-order.adoc` |Nesting goes by the order markers appear in, not by their length or kind.
 |`list-text-continues.adoc` |The text of a list item runs on through headings and attribute entries.
 |`metadata-over-blank-lines.adoc` |A style, a title or an attribute line reaches over blank lines to its block.

@@ -42,6 +42,11 @@ public final class AnonymizeCorpus {
             int same = 0;
             for (int i = 0; i < paths.size(); i++) {
                 Path file = Path.of(paths.get(i));
+                if (!Files.isRegularFile(file)) {
+                    // A list names files elsewhere on disk, which may have moved since.
+                    System.out.println("MISSING\t" + name + "/" + String.format("%04d.adoc", i + 1) + "\t" + file);
+                    continue;
+                }
                 String source = Files.readString(file, StandardCharsets.UTF_8);
                 Anonymizer.Result result = Anonymizer.run(source);
                 String anonymized = result.text();

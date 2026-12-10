@@ -524,7 +524,7 @@ public final class Anonymizer {
         if (item.principalInlines().isEmpty()) {
             if (item.span() != null && !item.lines().isEmpty()) {
                 int start = base + item.principalStart();
-                mark(start + skip, start + item.principal().length(), Kind.TEXT);
+                mark(start + skip, start + item.rawPrincipal().length(), Kind.TEXT);
             }
         } else if (checkbox != null && item.principalInlines().get(0) instanceof Inline.Text first
                 && first.value().startsWith(checkbox) && first.span() != null) {
