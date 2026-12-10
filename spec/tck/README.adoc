@@ -1,0 +1,26 @@
+= Table fixtures of adoc-java
+
+*These fixtures belong to this repository.*
+They were written here, for adoc-java, and are not copied from the Eclipse AsciiDoc TCK, from
+Asciidoctor or from any other project. They are under this repository's licence, the
+link:../../LICENSE[Eclipse Public License 2.0].
+
+They only look like the official TCK: `NAME-input.adoc` beside `NAME-output.json` is the TCK's
+layout, chosen so the same machinery can replay them. The official TCK has no table tests; its
+copy is in `upstream/asciidoc-tck/`, which is somebody else's work.
+
+What the six cases expect follows Asciidoctor's behaviour, because the Eclipse specification is
+silent on tables; see xref:../table.adoc[table.adoc]. The inputs themselves were written here,
+each to show one rule:
+
+[cols="1,3"]
+|===
+|Case |Rule
+
+|`asciidoc-cell` |An `a` cell holds AsciiDoc blocks.
+|`body-only` |A table without a header.
+|`csv-format` |The `,===` delimiter reads cells as CSV.
+|`header-and-footer` |`%header` and `%footer` mark the first and last row.
+|`implicit-header` |A blank line after the first row makes it the header.
+|`spans` |`2.2+` spans two columns and two rows.
+|===

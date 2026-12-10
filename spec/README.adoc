@@ -120,6 +120,9 @@ where upstream has none.
 `NAME-output.json` -- so they can be replayed by the same machinery, and so they can be handed
 upstream as a contribution if any of this is ever wanted there.
 
+They were written here and belong to this repository, not to the Eclipse TCK or to Asciidoctor;
+see xref:tck/README.adoc[tck/README.adoc].
+
 Every expected graph in there is validated against the merged schema on each build, which is
 what stops this directory from drifting into a wish list: the spec and its examples have to agree
 before anybody implements them.
