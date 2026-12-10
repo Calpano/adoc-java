@@ -349,6 +349,12 @@ so the thing is usable from a shell; `location[].file`, so included content
 carries a position again; `tag=` and `lines=` on includes; and the normalising
 formatter that `adoc-generator` was built to host.
 
+== Related work
+
+link:https://github.com/yupiik/tools-maven-plugin/tree/master/asciidoc-java[Yupiik asciidoc-java]
+is another pure-Java AsciiDoc implementation, a module of Yupiik's Maven plugin, under the Apache License 2.0.
+Other implementations, on the JVM and elsewhere, are compared in xref:docs/prior-art.adoc[Prior art].
+
 == License
 
 adoc-java is licensed under the link:LICENSE[Eclipse Public License 2.0] (`EPL-2.0`),
