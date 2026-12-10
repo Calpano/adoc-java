@@ -1,0 +1,10 @@
+= Document Title
+// Asciidoctor reads include with leveloffset= as ":leveloffset: +1", a blank line, the file, a blank
+// line and a line restoring the offset. Inside a paragraph the first line is text and shifts
+// nothing, so the included section stays at level 1; at the start of a block it is an entry.
+
+A paragraph
+include::include-leveloffset-section.txt[leveloffset=+1]
+after the include, a paragraph of its own.
+
+include::include-leveloffset-section.txt[leveloffset=+1]

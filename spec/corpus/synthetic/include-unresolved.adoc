@@ -1,0 +1,11 @@
+// An include that cannot be opened leaves a line of text in its place, which is read like any
+// other: here it continues the paragraph, and the line after it continues it too.
+A paragraph
+include::no-such-file.adoc[lines=1]
+goes on.
+
+include::no-such-file.adoc[opts=optional]
+Only opts=optional drops it without a trace.
+
+include::no-such-file.adoc[%optional]
+The shorthand does not count.

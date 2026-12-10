@@ -73,6 +73,37 @@ class ProcessorTest {
         assertThat(result.attributes()).doesNotContainKey("x").containsEntry("y", "2");
     }
 
+    @Test
+    @DisplayName("leveloffset= is an attribute line before the file, which inside a paragraph is text")
+    void levelOffsetInsideAParagraphIsText() {
+        Map<String, String> files = Map.of("sec.adoc", "x\n\n== Section\n");
+        Processor.Result inside = run("= Doc\n\np\ninclude::sec.adoc[leveloffset=+1]\nq\n", files);
+        assertThat(paragraphs(inside)).containsExactly("p\n:leveloffset: +1", "x", "q");
+        assertThat(sectionLevels(inside)).containsExactly(0, 1);
+        Processor.Result alone = run("= Doc\n\ninclude::sec.adoc[leveloffset=+1]\nq\n", files);
+        assertThat(paragraphs(alone)).as("a blank line follows the file").containsExactly("x", "q");
+        assertThat(sectionLevels(alone)).containsExactly(0, 2);
+        assertThat(alone.attributes()).doesNotContainKey("leveloffset");
+    }
+
+    @Test
+    @DisplayName("an include that cannot be opened leaves Asciidoctor's line of text in its place")
+    void anUnresolvedIncludeLeavesALine() {
+        Processor.Result result = run(
+                "p\ninclude::nope.adoc[lines=1]\nq\n\ninclude::nope.adoc[opts=optional]\n\ninclude::nope.adoc[%optional]\n",
+                Map.of());
+        assertThat(paragraphs(result)).containsExactly(
+                "p\nUnresolved directive in <stdin> - include::nope.adoc[lines=1]\nq",
+                "Unresolved directive in <stdin> - include::nope.adoc[%optional]");
+    }
+
+    private static java.util.List<Integer> sectionLevels(Processor.Result result) {
+        return result.document().blocks().stream()
+                .filter(b -> b instanceof com.calpano.adoc.model.Block.Heading)
+                .map(b -> ((com.calpano.adoc.model.Block.Heading) b).level())
+                .toList();
+    }
+
     private static java.util.List<String> paragraphs(Processor.Result result) {
         return result.document().blocks().stream()
                 .filter(b -> b instanceof com.calpano.adoc.model.Block.Paragraph)

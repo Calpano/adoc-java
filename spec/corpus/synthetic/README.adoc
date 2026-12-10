@@ -28,6 +28,8 @@ Like every `.adoc` in the repository, each one is also a round-trip test case.
 |`dlist-colons-in-description.adoc` |`::` is a term marker only after a term and before a blank or the end of the line.
 |`dlist-inside-list-item.adoc` |A description list nests in a list item; the item's own marker closes it again.
 |`file-autolink.adoc` |`file://` URLs are links.
+|`include-leveloffset-in-paragraph.adoc` |`leveloffset=` becomes a `:leveloffset:` line before the file, a blank line, and a line that restores it after: inside a paragraph that first line is text and shifts nothing.
+|`include-unresolved.adoc` |An include that cannot be opened leaves `Unresolved directive in PATH - include::TARGET[ATTRS]`, a line of text; only `opts=optional` drops it.
 |`include-inside-paragraph.adoc` |An include does not end a paragraph: its lines, from `include-inside-paragraph.txt`, go into it up to a line that ends a paragraph, and the file's last paragraph goes on after the include.
 |`list-nesting-by-order.adoc` |Nesting goes by the order markers appear in, not by their length or kind.
 |`list-text-continues.adoc` |The text of a list item runs on through headings and attribute entries.

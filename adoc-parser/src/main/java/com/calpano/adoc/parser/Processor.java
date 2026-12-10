@@ -131,9 +131,19 @@ public final class Processor {
         return run(document, Options.defaults()).document();
     }
 
+    /** A document's path as Asciidoctor names it in messages: its file name, or {@code <stdin>}. */
+    private static String displayPath(String origin) {
+        if (origin == null || origin.isBlank() || origin.startsWith("<")) {
+            return "<stdin>";
+        }
+        String name = origin.replace('\\', '/');
+        return name.substring(name.lastIndexOf('/') + 1);
+    }
+
     public static Result run(Document document, Options options) {
         Run run = new Run(options);
         run.text = document.source() == null ? null : document.source().text();
+        run.path = displayPath(document.source() == null ? null : document.source().origin());
         List<Block> resolved = run.blocks(run.headerAware(document), document.source() == null
                 ? null
                 : document.source().origin());
@@ -198,6 +208,12 @@ public final class Processor {
 
         /** The text the blocks being processed were parsed from: the document, or an included file. */
         private String text;
+
+        /** The path of that text as Asciidoctor names it: relative to the document, which is its file name. */
+        private String path;
+
+        /** What an include that could not be opened leaves in its place, or {@code null}: set by {@link #enter}. */
+        private String replacement;
 
         List<Block> blocks(List<Block> blocks, String origin) {
             boolean outer = joinable;
@@ -311,6 +327,9 @@ public final class Processor {
                     List<Block> rebased = foreign(new ArrayList<>(added), frame.inclusion.from());
                     added.clear();
                     added.addAll(rebased);
+                    if (frame.inclusion.wrapped()) {
+                        joinable = false; // the blank line and the :leveloffset: line after the file
+                    }
                 }
             }
         }
@@ -340,6 +359,8 @@ public final class Processor {
             final String text;
             final int end;
             int pos;
+            /** The blank line Asciidoctor puts after {@code :leveloffset:}, still to come. */
+            boolean pendingBlank;
 
             Frame(Inclusion inclusion, String text, int pos, int end) {
                 this.inclusion = inclusion;
@@ -373,6 +394,12 @@ public final class Processor {
             String next() {
                 while (true) {
                     Frame frame = frames.peek();
+                    if (frame.pendingBlank) {
+                        frame.pendingBlank = false;
+                        lastFrame = frame;
+                        lastStart = frame.pos;
+                        return "";
+                    }
                     if (frame.pos >= frame.end) {
                         if (frame.inclusion == null) {
                             return null;
@@ -410,9 +437,23 @@ public final class Processor {
                     if ("include".equals(name)) {
                         Block.Macro directive = new Block.Macro(
                                 BlockMeta.NONE, line, name, macro.group(2), AttrList.parse(macro.group(3)), null);
-                        Inclusion inclusion = enter(directive, frame.inclusion == null ? origin : frame.inclusion.origin());
-                        if (inclusion != null) {
-                            frames.push(new Frame(inclusion, inclusion.selected(), 0, inclusion.selected().length()));
+                        Inclusion inclusion =
+                                enter(directive, frame.inclusion == null ? origin : frame.inclusion.origin(), true);
+                        if (inclusion == null) {
+                            if (replacement == null) {
+                                continue;
+                            }
+                            lastFrame = frame;
+                            lastStart = start;
+                            return replacement;
+                        }
+                        Frame opened = new Frame(inclusion, inclusion.selected(), 0, inclusion.selected().length());
+                        frames.push(opened);
+                        if (inclusion.wrapped()) {
+                            opened.pendingBlank = true;
+                            lastFrame = frame;
+                            lastStart = start;
+                            return inclusion.levelOffsetLine();
                         }
                         continue;
                     }
@@ -606,11 +647,36 @@ public final class Processor {
 
         /** An include that is open: what it selected, and what to restore when it closes. */
         private record Inclusion(
-                String selected, String origin, SourceSpan.Included from, int outerOffset, String outerDir) {}
+                String selected,
+                String origin,
+                SourceSpan.Included from,
+                String outerDir,
+                String outerPath,
+                String levelOffsetLine,
+                String outerLevelOffset) {
+
+            /**
+             * Whether the include has {@code leveloffset=}: Asciidoctor then reads it as the line
+             * {@code :leveloffset: value}, a blank line, its lines, a blank line, and a line that
+             * restores the attribute.
+             */
+            boolean wrapped() {
+                return levelOffsetLine != null;
+            }
+        }
 
         private void include(Block.Macro directive, List<Block> out, String origin) {
-            Inclusion inclusion = enter(directive, origin);
+            Inclusion inclusion = enter(directive, origin, false);
             if (inclusion == null) {
+                if (replacement != null) {
+                    // Asciidoctor puts a line of text where the include was, and it is read as one.
+                    out.add(new Block.Paragraph(
+                            meta(directive.meta()),
+                            List.of(replacement),
+                            inlines(InlineParser.parseText(replacement, InlineParser.NO_SOURCE)),
+                            null));
+                    joinable = true;
+                }
                 return;
             }
             String outerText = text;
@@ -624,7 +690,8 @@ public final class Processor {
                 List<Block> processed = blocks(included.blocks(), inclusion.origin());
                 out.addAll(foreign(processed, inclusion.from()));
                 // A paragraph the file ends in goes on with the lines after the include.
-                joinable = !processed.isEmpty()
+                joinable = !inclusion.wrapped()
+                        && !processed.isEmpty()
                         && processed.getLast() instanceof Block.Paragraph
                         && included.trailingGap().isEmpty();
             } finally {
@@ -638,7 +705,8 @@ public final class Processor {
          * level offset, directory and place on the include stack. {@code null} when it cannot be
          * opened, with a warning.
          */
-        private Inclusion enter(Block.Macro directive, String origin) {
+        private Inclusion enter(Block.Macro directive, String origin, boolean asText) {
+            replacement = null;
             String target = substitute(directive.target());
             if (includeStack.contains(target) || includeStack.size() >= MAX_INCLUDE_DEPTH) {
                 warnings.add("include cycle or nesting limit reached at: " + target);
@@ -647,6 +715,18 @@ public final class Processor {
             Optional<IncludeResolver.Included> resolved = options.includes().resolve(target, origin);
             if (resolved.isEmpty()) {
                 warnings.add("unresolved include: " + directive.raw());
+                var attrs = directive.attrs();
+                // Only opts=optional, as Asciidoctor reads it here: the %optional shorthand is not.
+                boolean optional = attrs != null && attrs.parts().stream()
+                        .anyMatch(part -> part.kind() == AttrList.PartKind.VALUE
+                                && ("opts".equals(part.key()) || "options".equals(part.key()))
+                                && List.of(substitute(attrs.raw().substring(part.start(), part.end()))
+                                                .replace("\"", "").split("[,\\s]+"))
+                                        .contains("optional"));
+                if (!optional) {
+                    replacement = "Unresolved directive in " + path + " - include::" + target + "["
+                            + (attrs == null ? "" : attrs.raw()) + "]";
+                }
                 return null;
             }
             // tag=, tags= and lines= choose part of the file. Ignoring them did not fail -- it
@@ -665,12 +745,19 @@ public final class Processor {
                 selected = IncludeSelection.reindent(selected, indent, warnings::add);
             }
 
-            int outerOffset = levelOffset;
-            String declared = attrs == null ? null : substitute(attrs.named().get("leveloffset"));
-            if (declared != null && !declared.isBlank()) {
-                levelOffset = offset(declared, outerOffset);
+            // leveloffset= is, in Asciidoctor, an attribute entry line before the file's lines and
+            // one after them. Inside a paragraph the first is a line of text and shifts nothing.
+            String outerLevelOffset = attributes.get("leveloffset");
+            String levelOffsetLine = null;
+            if (attrs != null && attrs.named().containsKey("leveloffset") && !selected.isEmpty()) {
+                String declared = substitute(attrs.named().get("leveloffset"));
+                levelOffsetLine = ":leveloffset: " + declared;
+                if (!asText) {
+                    setLevelOffset(declared);
+                }
             }
             String outerDir = includeDir;
+            String outerPath = path;
             String path = relativePath(outerDir, target);
             boolean whole = attrs == null
                     || attrs.named().keySet().stream()
@@ -681,6 +768,7 @@ public final class Processor {
                     included.add(XrefTarget.withoutExtension(path));
                 }
             }
+            this.path = path != null ? path : target;
             includeStack.push(target);
             // The stack is the file property of every location in here: outermost include first,
             // this one last.
@@ -690,15 +778,35 @@ public final class Processor {
                     selected,
                     resolved.get().origin(),
                     new SourceSpan.Included(stack, LineIndex.of(selected)),
-                    outerOffset,
-                    outerDir);
+                    outerDir,
+                    outerPath,
+                    levelOffsetLine,
+                    outerLevelOffset);
         }
 
-        /** Closes an include that {@link #enter} opened. */
+        /**
+         * Closes an include that {@link #enter} opened. Only {@code leveloffset=} is undone, by the
+         * line Asciidoctor adds after the file: a {@code :leveloffset:} entry in the file itself
+         * stays in force after it, as it does in Asciidoctor.
+         */
         private void exit(Inclusion inclusion) {
             includeStack.pop();
-            levelOffset = inclusion.outerOffset(); // an include's offset does not outlive the include
             includeDir = inclusion.outerDir();
+            path = inclusion.outerPath();
+            if (inclusion.wrapped()) {
+                if (inclusion.outerLevelOffset() == null) {
+                    attributes.remove("leveloffset");
+                    levelOffset = 0;
+                } else {
+                    setLevelOffset(inclusion.outerLevelOffset());
+                }
+            }
+        }
+
+        /** Sets {@code leveloffset} as Asciidoctor does: relative values are stored resolved. */
+        private void setLevelOffset(String value) {
+            levelOffset = offset(value, levelOffset);
+            attributes.put("leveloffset", String.valueOf(levelOffset));
         }
 
         /** An include target seen from the outermost document, or {@code null} if it is no path. */
@@ -851,10 +959,11 @@ public final class Processor {
                 return;
             }
             String value = substitute(entry.value());
-            attributes.put(entry.name(), value);
             if ("leveloffset".equals(entry.name())) {
-                levelOffset = offset(value, levelOffset);
+                setLevelOffset(value);
+                return;
             }
+            attributes.put(entry.name(), value);
         }
 
         /**
