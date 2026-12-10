@@ -484,8 +484,14 @@ public final class Processor {
                 default -> headerOpen = false;
             }
             return switch (block) {
-                case Block.Paragraph paragraph ->
-                        paragraph.withInlines(inlines(paragraph.inlines())).withMeta(meta(paragraph.meta()));
+                case Block.Paragraph paragraph -> {
+                    // Comment lines go, as LineComment blocks do; Asciidoctor never shows them.
+                    List<String> lines = List.of(paragraph.text().split("\n", -1));
+                    Block.Paragraph kept = lines.size() == paragraph.lines().size()
+                            ? paragraph
+                            : new Block.Paragraph(paragraph.meta(), lines, paragraph.inlines(), paragraph.span());
+                    yield kept.withInlines(inlines(paragraph.inlines())).withMeta(meta(paragraph.meta()));
+                }
                 case Block.Heading heading -> {
                     Block.Heading resolved =
                             heading.withTitle(inlines(heading.title())).withMeta(meta(heading.meta()));

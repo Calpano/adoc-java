@@ -1,0 +1,7 @@
+A paragraph
+// with a comment line in it
+that goes on.
+
+* A list item
+// with a comment
+that goes on too.

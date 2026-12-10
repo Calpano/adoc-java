@@ -34,6 +34,9 @@ public final class BlockParser {
     private final LineReader reader;
     private final Source source;
 
+    /** The block macros this parse knows; any other name::target[] line is text. */
+    private final BlockMacros macros = BlockMacros.current();
+
     private BlockParser(Source source) {
         this.source = source;
         this.reader = new LineReader(source.text());
@@ -160,7 +163,7 @@ public final class BlockParser {
     }
 
     private boolean startsParagraph(Line line) {
-        return !interruptsParagraph(line) && !startsIndented(line) && metaLine(line) == null;
+        return !startsOtherBlock(line) && !startsIndented(line) && metaLine(line) == null;
     }
 
     /**
@@ -294,7 +297,7 @@ public final class BlockParser {
             return new Block.LineComment(meta, line.text(), new SourceSpan(line.start(), line.end()));
         }
         Matcher macro = Syntax.BLOCK_MACRO.matcher(line.text());
-        if (macro.matches()) {
+        if (macro.matches() && macros.knows(macro.group(1))) {
             reader.next();
             return new Block.Macro(
                     meta,
@@ -367,7 +370,39 @@ public final class BlockParser {
         return new Block.Paragraph(meta, lines, new SourceSpan(start, reader.offset()));
     }
 
+    /**
+     * Whether a line ends a paragraph, as Asciidoctor's {@code read_paragraph_lines} decides: a
+     * delimiter line, a block attribute line, or a preprocessor directive, which this model keeps
+     * as a block of its own. A paragraph that a list item holds also ends at a list marker. A
+     * heading, a block macro, an attribute entry or a break goes on as text; so does a comment
+     * line, which the paragraph's inline text leaves out.
+     */
     private boolean interruptsParagraph(Line line) {
+        return endsText(line) || inListItem && startsListItem(line);
+    }
+
+    /** Whether a line ends the text of a list item, which runs on through headings and the like. */
+    private boolean endsListText(Line line) {
+        return endsText(line) || startsListItem(line);
+    }
+
+    private boolean endsText(Line line) {
+        return Syntax.delimiterKind(line) != null
+                || Syntax.BLOCK_ATTRIBUTE_LINE.matcher(line.text()).matches()
+                || isDirective(line);
+    }
+
+    private static boolean startsListItem(Line line) {
+        return Syntax.listMarker(line) != null || Syntax.dlistMarker(line) != null;
+    }
+
+    private static boolean isDirective(Line line) {
+        Matcher macro = Syntax.BLOCK_MACRO.matcher(line.text());
+        return macro.matches() && BlockMacros.DIRECTIVES.contains(macro.group(1));
+    }
+
+    /** Whether a line starts a block other than a paragraph; the header asks it of a would-be author line. */
+    private boolean startsOtherBlock(Line line) {
         return Syntax.delimiterKind(line) != null
                 || Syntax.BLOCK_ATTRIBUTE_LINE.matcher(line.text()).matches()
                 || Syntax.HEADING.matcher(line.text()).matches()
@@ -424,6 +459,8 @@ public final class BlockParser {
             enclosing.push(closes);
             boolean outer = inListItem;
             inListItem = false; // inside a delimited block, a + line is text again
+            java.util.Deque<String> outerLists = openLists;
+            openLists = new java.util.ArrayDeque<>(); // and a list marker starts a list of its own
             try {
                 Blocks inner = parseBlocks(ends);
                 blocks = inner.blocks();
@@ -431,6 +468,7 @@ public final class BlockParser {
             } finally {
                 enclosing.pop();
                 inListItem = outer;
+                openLists = outerLists;
             }
         }
         // The blank lines before the close delimiter were consumed as the inner trailing gap; they
@@ -476,17 +514,27 @@ public final class BlockParser {
                 new SourceSpan(line.start(), line.end()));
     }
 
+    /**
+     * The marker styles of the lists that are open, innermost first. As in Asciidoctor, nesting
+     * goes by the order markers appear in, not by their length: a marker of an open list's style
+     * returns to that list, and any other marker in a list item starts a list nested in it.
+     */
+    private java.util.Deque<String> openLists = new java.util.ArrayDeque<>();
+
     private Block parseList(BlockMeta meta, Syntax.ListMarker first) {
-        return parseListAt(
-                meta,
-                first.kind(),
-                Syntax.markerKey(first.marker()),
-                Syntax.markerDepth(first.marker()),
-                "");
+        return parseListAt(meta, first.kind(), Syntax.markerKey(first.marker()), "");
     }
 
-    private Block.ListBlock parseListAt(
-            BlockMeta meta, ListKind kind, String key, int depth, String firstGap) {
+    private Block.ListBlock parseListAt(BlockMeta meta, ListKind kind, String key, String firstGap) {
+        openLists.push(key);
+        try {
+            return listAt(meta, kind, key, firstGap);
+        } finally {
+            openLists.pop();
+        }
+    }
+
+    private Block.ListBlock listAt(BlockMeta meta, ListKind kind, String key, String firstGap) {
         int start = reader.peek().start();
         List<ListItem> items = new ArrayList<>();
         String gap = firstGap;
@@ -495,7 +543,7 @@ public final class BlockParser {
             if (marker == null || !Syntax.markerKey(marker.marker()).equals(key)) {
                 break;
             }
-            items.add(parseListItem(gap, marker, depth));
+            items.add(parseListItem(gap, marker));
             int mark = reader.mark();
             String next = reader.consumeBlankLines();
             Syntax.ListMarker following = reader.atEnd() ? null : Syntax.listMarker(reader.peek());
@@ -509,18 +557,18 @@ public final class BlockParser {
         return new Block.ListBlock(meta, kind, items, new SourceSpan(start, reader.offset()));
     }
 
-    private ListItem parseListItem(String gapBefore, Syntax.ListMarker marker, int depth) {
+    private ListItem parseListItem(String gapBefore, Syntax.ListMarker marker) {
         int start = reader.peek().start();
         List<String> lines = new ArrayList<>();
         lines.add(reader.next().text());
         while (!reader.atEnd()) {
             Line line = reader.peek();
-            if (line.isBlank() || Syntax.isContinuation(line) || interruptsParagraph(line)) {
+            if (line.isBlank() || Syntax.isContinuation(line) || endsListText(line)) {
                 break;
             }
             lines.add(reader.next().text());
         }
-        List<Attachment> attachments = parseAttachments(depth);
+        List<Attachment> attachments = parseAttachments();
         return new ListItem(
                 gapBefore,
                 marker.indent(),
@@ -533,9 +581,9 @@ public final class BlockParser {
 
     /**
      * Blocks attached to a list item: those introduced by a {@code +} continuation line, and
-     * nested lists whose marker is deeper than {@code depth}.
+     * nested lists: a list or description list whose marker style no open list has.
      */
-    private List<Attachment> parseAttachments(int depth) {
+    private List<Attachment> parseAttachments() {
         List<Attachment> attachments = new ArrayList<>();
         while (true) {
             int mark = reader.mark();
@@ -559,16 +607,16 @@ public final class BlockParser {
                 continue;
             }
             Syntax.ListMarker nested = Syntax.listMarker(line);
-            if (nested != null && Syntax.markerDepth(nested.marker()) > depth) {
+            if (nested != null && !openLists.contains(Syntax.markerKey(nested.marker()))) {
                 attachments.add(
                         Attachment.nested(
                                 gap,
-                                parseListAt(
-                                        BlockMeta.NONE,
-                                        nested.kind(),
-                                        Syntax.markerKey(nested.marker()),
-                                        Syntax.markerDepth(nested.marker()),
-                                        "")));
+                                parseListAt(BlockMeta.NONE, nested.kind(), Syntax.markerKey(nested.marker()), "")));
+                continue;
+            }
+            String term = Syntax.dlistMarker(line);
+            if (term != null && !openLists.contains(term)) {
+                attachments.add(Attachment.nested(gap, parseDList(BlockMeta.NONE)));
                 continue;
             }
             reader.reset(mark);
@@ -577,8 +625,17 @@ public final class BlockParser {
     }
 
     private Block parseDList(BlockMeta meta) {
-        int start = reader.peek().start();
         String key = Syntax.dlistMarker(reader.peek());
+        openLists.push(key);
+        try {
+            return dlist(meta, key);
+        } finally {
+            openLists.pop();
+        }
+    }
+
+    private Block dlist(BlockMeta meta, String key) {
+        int start = reader.peek().start();
         List<DListItem> items = new ArrayList<>();
         String gap = "";
         while (!reader.atEnd()) {
@@ -608,12 +665,12 @@ public final class BlockParser {
         lines.add(reader.next().text());
         while (!reader.atEnd()) {
             Line line = reader.peek();
-            if (line.isBlank() || Syntax.isContinuation(line) || interruptsParagraph(line)) {
+            if (line.isBlank() || Syntax.isContinuation(line) || endsListText(line)) {
                 break;
             }
             lines.add(reader.next().text());
         }
-        List<Attachment> attachments = parseAttachments(0);
+        List<Attachment> attachments = parseAttachments();
         return new DListItem(
                 gapBefore, indent, marker, lines, attachments, new SourceSpan(start, reader.offset()));
     }

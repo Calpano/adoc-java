@@ -1,0 +1,4 @@
+.Part {counter:part}
+|===
+|Item {counter:item:A} |Next {counter2:item} |Set {set:flag:on}
+|===

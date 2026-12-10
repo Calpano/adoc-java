@@ -16,6 +16,7 @@ import com.calpano.adoc.model.SourceSpan;
 import com.calpano.adoc.model.TableStructure;
 import com.calpano.adoc.model.XrefTarget;
 import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.BlockMacros;
 import com.calpano.adoc.parser.TagMarkers;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -44,6 +45,8 @@ import java.util.Set;
 public final class Anonymizer {
 
     private static final char[] LETTERS = {'m', 'a', 'x'};
+
+    private static final BlockMacros REGISTERED = BlockMacros.ASCIIDOCTOR.with(BlockMacros.DIAGRAMS);
 
     /** Attribute names that AsciiDoc or Asciidoctor define. They keep their name. */
     static final Set<String> BUILTIN_ATTRIBUTES = set(
@@ -238,7 +241,8 @@ public final class Anonymizer {
     public record Result(String text, int misplaced, int overlapping) {}
 
     public static Result run(String text) {
-        Document document = Asciidoc.parse(text);
+        // Parsed as FeatureScan reads it: with the diagram block macros registered.
+        Document document = REGISTERED.in(() -> Asciidoc.parse(text));
         String normalised = document.source().text();
         Anonymizer anonymizer = new Anonymizer(normalised);
         anonymizer.blocks(document.blocks(), 0);
@@ -340,6 +344,9 @@ public final class Anonymizer {
         meta(block.meta(), base);
         switch (block) {
             case Block.Paragraph p -> {
+                if (p.span() != null) {
+                    comments(p.lines(), base + p.span().start());
+                }
                 String label = p.admonitionLabel();
                 if (p.inlines().isEmpty()) {
                     if (p.span() != null) {
@@ -442,6 +449,27 @@ public final class Anonymizer {
     }
 
     /**
+     * The comment lines among the lines of a paragraph or a list item, which start at {@code start}: AsciiDoc
+     * leaves them out of the text, so no inline node covers them, but they are the author's all the same.
+     */
+    private void comments(List<String> lines, int start) {
+        int offset = start;
+        for (int i = 0; i < lines.size(); i++) {
+            String line = lines.get(i);
+            if (i > 0 && Block.LineComment.isComment(line)) {
+                int[] marker = tagMarker(line, offset);
+                if (marker == null) {
+                    mark(offset + 2, offset + line.length(), Kind.TEXT);
+                } else {
+                    mark(offset + 2, marker[0], Kind.TEXT);
+                    mark(marker[1], offset + line.length(), Kind.TEXT);
+                }
+            }
+            offset += line.length() + 1;
+        }
+    }
+
+    /**
      * The marker of a tagged region on a line that starts at {@code offset}, {@code tag::name[]}: its name is
      * marked as a name, and the whole marker returned as not content. {@code null} for a line without one.
      */
@@ -483,6 +511,9 @@ public final class Anonymizer {
     }
 
     private void item(ListItem item, int base) {
+        if (item.span() != null) {
+            comments(item.lines(), base + item.span().start());
+        }
         if (item.span() != null && item.marker().matches("[a-zA-Z]\\.")) {
             // The letter of a lettered list may be an initial; replaced, it is still a letter.
             int marker = base + item.span().start() + item.indent().length();
@@ -507,6 +538,9 @@ public final class Anonymizer {
     }
 
     private void item(DListItem item, int base) {
+        if (item.span() != null) {
+            comments(item.lines(), base + item.span().start());
+        }
         for (List<Inline> term : item.termInlines()) {
             inlines(term, base);
         }
@@ -574,7 +608,7 @@ public final class Anonymizer {
             int from = start + open + 1;
             int to = start + raw.lastIndexOf(']');
             if (to > from) {
-                blocks(Asciidoc.parse(source.substring(from, to)).blocks(), from);
+                blocks(REGISTERED.in(() -> Asciidoc.parse(source.substring(from, to))).blocks(), from);
             }
         } else {
             attributes(macro.attrs(), start + open + 1, Context.MACRO);

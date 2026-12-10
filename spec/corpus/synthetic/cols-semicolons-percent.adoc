@@ -1,0 +1,10 @@
+[cols="25%a;75%a"]
+|===
+|* a list
+|Some *text*
+|===
+
+[cols="~,2*"]
+|===
+|auto |two |three
+|===

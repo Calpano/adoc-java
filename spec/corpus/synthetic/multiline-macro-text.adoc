@@ -1,0 +1,3 @@
+See xref:other.adoc#section[the section
+over two lines] and a footnote:[A footnote
+that wraps.] in the same paragraph.

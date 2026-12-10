@@ -78,6 +78,58 @@ public final class InlineParser {
         return new InlineParser(text, base).parse(0, text.length());
     }
 
+    /**
+     * Parses the text of a paragraph or a list item, leaving out its comment lines as Asciidoctor
+     * does: {@code //} lines inside the text are neither text nor an end to it. What is between
+     * them is parsed from where it lies, so every span still points into the source.
+     */
+    public static List<Inline> parseText(String text, int base) {
+        if (text == null || text.isEmpty()) {
+            return List.of();
+        }
+        String[] lines = text.split("\n", -1);
+        boolean comments = false;
+        for (int i = 1; i < lines.length; i++) {
+            comments |= isComment(lines[i]);
+        }
+        if (!comments) {
+            return parse(text, base);
+        }
+        List<Inline> out = new ArrayList<>();
+        int offset = 0;
+        int runStart = 0;
+        StringBuilder run = new StringBuilder();
+        for (int i = 0; i < lines.length; i++) {
+            if (i > 0 && isComment(lines[i])) {
+                if (!run.isEmpty()) {
+                    out.addAll(parse(run.toString(), base == NO_SOURCE ? NO_SOURCE : base + runStart));
+                    run.setLength(0);
+                }
+                offset += lines[i].length() + 1;
+                runStart = offset;
+                continue;
+            }
+            run.append(lines[i]);
+            // A line's break is text if a line of text follows it, however many comments come first.
+            boolean more = false;
+            for (int j = i + 1; j < lines.length && !more; j++) {
+                more = !isComment(lines[j]);
+            }
+            if (more) {
+                run.append('\n');
+            }
+            offset += lines[i].length() + 1;
+        }
+        if (!run.isEmpty()) {
+            out.addAll(parse(run.toString(), base == NO_SOURCE ? NO_SOURCE : base + runStart));
+        }
+        return out;
+    }
+
+    private static boolean isComment(String line) {
+        return com.calpano.adoc.model.Block.LineComment.isComment(line);
+    }
+
     /** Parses text that did not come from a buffer; the nodes carry no spans. */
     public static List<Inline> parse(String text) {
         return parse(text, NO_SOURCE);

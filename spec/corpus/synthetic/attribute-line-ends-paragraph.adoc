@@ -1,0 +1,5 @@
+The formula follows:
+[stem]
+++++
+x = y + 1
+++++

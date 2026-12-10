@@ -1,0 +1,9 @@
+----
+// tag::setup[]
+run setup
+// end::setup[]
+----
+
+// tag::outside[]
+A paragraph between markers.
+// end::outside[]

@@ -11,6 +11,7 @@ import com.calpano.adoc.model.MacroForm;
 import com.calpano.adoc.model.SpanVariant;
 import com.calpano.adoc.model.TableStructure.CellStyle;
 import com.calpano.adoc.parser.Asciidoc;
+import com.calpano.adoc.parser.BlockMacros;
 import com.calpano.adoc.parser.TagMarkers;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -175,6 +176,65 @@ class AsciidoctorParityTest {
         assertThat(listing.callouts()).singleElement()
                 .satisfies(s -> assertThat(document.source().text().substring(s.start(), s.end())).isEqualTo("<1>"));
         assertThat(((Block.ListBlock) document.blocks().get(1)).kind()).isEqualTo(ListKind.CALLOUT);
+    }
+
+    @Test
+    void onlyAKnownNameMakesABlockMacro() {
+        assertThat(first("image::a.png[]\n")).isInstanceOf(Block.Macro.class);
+        assertThat(first("toc::[]\n")).isInstanceOf(Block.Macro.class);
+        assertThat(first("plantuml::a.puml[]\n")).isInstanceOf(Block.Paragraph.class);
+        Document registered = BlockMacros.ASCIIDOCTOR.with(BlockMacros.DIAGRAMS)
+                .in(() -> Asciidoc.parse("plantuml::a.puml[]\n"));
+        assertThat(registered.blocks().get(0)).isInstanceOf(Block.Macro.class);
+    }
+
+    @Test
+    void aParagraphRunsOnThroughWhatWouldStartABlockOnItsOwn() {
+        for (String line : List.of("== Not a heading", "image::a.png[]", ":name: value", "'''", "<<<",
+                "* not an item", ". not an item", "term:: not a term", ".Not a title")) {
+            Block paragraph = first("Text\n" + line + "\nmore\n");
+            assertThat(((Block.Paragraph) paragraph).lines()).as(line).hasSize(3);
+        }
+    }
+
+    @Test
+    void anAnchorOrAnAttributeLineEndsAParagraph() {
+        assertThat(parse("Text\n[[here]]\nmore\n").blocks()).hasSize(2);
+        assertThat(parse("Text\n[#here]\nmore\n").blocks()).hasSize(2);
+        assertThat(parse("Text\n[ ]\nmore\n").blocks()).hasSize(1);
+    }
+
+    @Test
+    void aCommentLineIsLeftOutOfAParagraphWithoutEndingIt() {
+        Block.Paragraph paragraph = (Block.Paragraph) first("One\n// not shown\ntwo\n");
+        assertThat(paragraph.lines()).hasSize(3);
+        assertThat(paragraph.text()).isEqualTo("One\ntwo");
+        assertThat(paragraph.inlines()).extracting(i -> ((Inline.Text) i).value()).containsExactly("One\n", "two");
+    }
+
+    @Test
+    void theTextOfAListItemRunsOnThroughAHeading() {
+        Block.ListBlock list = (Block.ListBlock) first("* one\n== h\n* two\n");
+        assertThat(list.items()).hasSize(2);
+        assertThat(list.items().get(0).principal()).isEqualTo("one\n== h");
+    }
+
+    @Test
+    void anotherNumberingStyleStartsANestedList() {
+        for (String second : List.of("a. b", "A. b", "i) b", "IV) b")) {
+            Block.ListBlock list = (Block.ListBlock) first("1. a\n\n" + second + "\n");
+            assertThat(list.items()).as(second).hasSize(1);
+            assertThat(list.items().get(0).attachments()).as(second).hasSize(1);
+        }
+    }
+
+    @Test
+    void aMarkerOfAnOpenListReturnsToIt() {
+        Block.ListBlock list = (Block.ListBlock) first("* one\nterm:: description\n* two\n");
+        assertThat(list.items()).hasSize(2);
+        assertThat(list.items().get(0).attachments().get(0).block()).isInstanceOf(Block.DList.class);
+        Block.ListBlock deep = (Block.ListBlock) first("** one\n* two\n** three\n");
+        assertThat(deep.items()).as("nesting goes by order, not by marker length").hasSize(2);
     }
 
     @Test

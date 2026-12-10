@@ -1,0 +1,46 @@
+= Synthetic divergence corpus
+
+*These files belong to this repository.*
+They were written here, for adoc-java, under this repository's licence, the
+link:../../../LICENSE[Eclipse Public License 2.0].
+
+Each file shows one place where the adoc-java parser once read AsciiDoc differently from
+Asciidoctor, found by running real documents through both. What the file should parse to is what
+Asciidoctor 2.0.26 makes of it: check with `ruby scripts/asciidoctor-dump.rb FILE`.
+Like every `.adoc` in the repository, each one is also a round-trip test case.
+One file still differs, and says so in a leading `// OPEN:` comment.
+
+[cols="2,5"]
+|===
+|File |What Asciidoctor does
+
+|`admonition-label.adoc` |`NOTE:` and the like make a paragraph an admonition, unless the paragraph has another style.
+|`anchor-ends-paragraph.adoc` |An anchor `[[id]]` or an attribute line `[#id]` ends a paragraph; `[ ]` does not.
+|`attribute-line-ends-paragraph.adoc` |A block attribute line ends the paragraph above it.
+|`callouts.adoc` |`<1>` markers in a listing, and the callout list after it.
+|`checklist.adoc` |`[x]`, `[*]` and `[ ]` at the start of an item are checkboxes, elsewhere text.
+|`cols-semicolons-percent.adoc` |`cols` split on `;` when there is no comma; widths may be `%` or `~`.
+|`comment-line-in-paragraph.adoc` |A `//` line inside a paragraph or a list item is left out, but does not end it.
+|`conditional-inside-paragraph.adoc` |OPEN: Asciidoctor resolves directives first, so the paragraph is one.
+|`continuation-after-attached-paragraph.adoc` |A `+` after an attached paragraph attaches the next block too.
+|`counter-functions.adoc` |`{counter:}`, `{counter2:}` and `{set:}` are attribute references.
+|`directives-in-listing.adoc` |Directives inside a listing are run, not shown.
+|`dlist-colons-in-description.adoc` |`::` is a term marker only after a term and before a blank or the end of the line.
+|`dlist-inside-list-item.adoc` |A description list nests in a list item; the item's own marker closes it again.
+|`file-autolink.adoc` |`file://` URLs are links.
+|`list-nesting-by-order.adoc` |Nesting goes by the order markers appear in, not by their length or kind.
+|`list-text-continues.adoc` |The text of a list item runs on through headings and attribute entries.
+|`metadata-over-blank-lines.adoc` |A style, a title or an attribute line reaches over blank lines to its block.
+|`multiline-macro-text.adoc` |Macro text in brackets may run over a line break.
+|`paragraph-continues.adoc` |A paragraph runs on through headings, block macros, attribute entries, breaks and list markers.
+|`replacements.adoc` |Typographic replacements and character references.
+|`roman-list-markers.adoc` |`i)` and `IV)` are list markers; another numbering style nests.
+|`shorthand-xref-needs-target.adoc` |`<<` needs a target right after it to make a cross reference.
+|`span-around-passthrough.adoc` |A monospace span does not close inside a passthrough.
+|`span-attributes.adoc` |`[.role]` and `[#id]` before a span belong to it.
+|`table-escaped-separator.adoc` |`\|` in a cell is text; CSV fields may be quoted.
+|`tag-markers.adoc` |`tag::` and `end::` comments mark regions, in and outside listings.
+|`unclosed-block-in-sidebar.adoc` |A block left open ends where the block around it closes.
+|`unknown-block-macro.adoc` |Only a registered name makes a block macro; `plantuml::` without the diagram extension is a paragraph.
+|`xref-target-with-colon.adoc` |`xref::` in running text is an inline cross reference.
+|===

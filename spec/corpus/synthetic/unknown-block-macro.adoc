@@ -1,0 +1,7 @@
+plantuml::diagram.puml[]
+
+chart::data.csv[line]
+
+image::photo.png[A photo]
+
+toc::[]

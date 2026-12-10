@@ -1,0 +1,6 @@
+NOTE: A label makes this paragraph an admonition.
+
+[verse]
+NOTE: Under a verse style the label is only text.
+
+WARNING: The label needs text after it, on the same line.

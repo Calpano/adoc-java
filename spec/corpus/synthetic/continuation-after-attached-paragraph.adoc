@@ -1,0 +1,9 @@
+. First step
++
+An attached paragraph.
++
+--
+An open block, attached too.
+--
++
+NOTE: And an admonition, the third attachment.

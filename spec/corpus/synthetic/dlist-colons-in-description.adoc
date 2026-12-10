@@ -1,0 +1,4 @@
+CSS::
+E.g. `div .bar p::first` is a path.
+
+XPath:: `//p[1]`

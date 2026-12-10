@@ -247,8 +247,10 @@ class InlineParserTest {
             StringBuilder out = new StringBuilder();
             int at = paragraph.textStart();
             for (Inline inline : paragraph.inlines()) {
-                // Non-overlapping and contiguous: each node starts where the previous one ended.
-                assertThat(inline.span().start()).isEqualTo(at);
+                // Non-overlapping and contiguous: each node starts where the previous one ended,
+                // or where the comment lines it skips end.
+                assertThat(source.substring(at, inline.span().start()).lines())
+                        .allMatch(com.calpano.adoc.model.Block.LineComment::isComment);
                 out.append(source, inline.span().start(), inline.span().end());
                 at = inline.span().end();
             }

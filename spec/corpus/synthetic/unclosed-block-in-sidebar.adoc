@@ -1,0 +1,8 @@
+****
+A sidebar with a table that is never closed:
+
+|===
+|a |b
+****
+
+This paragraph is outside the sidebar.

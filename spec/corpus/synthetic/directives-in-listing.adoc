@@ -1,0 +1,8 @@
+:part: setup
+
+----
+ifdef::part[]
+include::missing-file.adoc[]
+endif::[]
+The directives above run before the listing is read.
+----

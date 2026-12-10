@@ -1,0 +1,4 @@
+* [x] Done
+* [ ] Open
+* [*] Also done
+* Not a checkbox: [x] here

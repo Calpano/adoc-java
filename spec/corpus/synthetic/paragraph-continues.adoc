@@ -1,0 +1,11 @@
+A paragraph runs on through lines that would start a block on their own:
+== Not a heading
+image::not-an-image.png[]
+:not-an-attribute: value
+'''
+<<<
+* not an item
+. not an item
+term:: not a term
+.Not a title
+<1> not a callout

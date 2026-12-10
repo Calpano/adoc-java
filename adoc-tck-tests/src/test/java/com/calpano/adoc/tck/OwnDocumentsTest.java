@@ -24,6 +24,8 @@ class OwnDocumentsTest {
         try (Stream<Path> files = Files.walk(ROOT)) {
             documents = files.filter(file -> file.toString().endsWith(".adoc"))
                     .filter(file -> !ROOT.relativize(file).toString().matches("(.*/)?(upstream|target|repository|\\..*?)/.*"))
+                    // Test corpora are written to provoke a parser, warnings and all.
+                    .filter(file -> !ROOT.relativize(file).toString().startsWith("spec/corpus/"))
                     .sorted()
                     .toList();
         }

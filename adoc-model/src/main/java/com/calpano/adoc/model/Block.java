@@ -47,7 +47,22 @@ public sealed interface Block extends Node
             this(meta, lines, List.of(), span);
         }
 
+        /**
+         * What the paragraph says: its lines without the comment lines among them, which
+         * Asciidoctor leaves out of a paragraph without ending it.
+         */
         public String text() {
+            List<String> kept = new java.util.ArrayList<>();
+            for (int i = 0; i < lines.size(); i++) {
+                if (i == 0 || !LineComment.isComment(lines.get(i))) {
+                    kept.add(lines.get(i));
+                }
+            }
+            return String.join("\n", kept);
+        }
+
+        /** The lines as written, comment lines and all, as they lie from {@link #textStart()} on. */
+        public String rawText() {
             return String.join("\n", lines);
         }
 
@@ -390,7 +405,13 @@ public sealed interface Block extends Node
             implements Block {}
 
     /** A {@code //} line comment. Invisible to the ASG, mandatory for round-tripping. */
-    record LineComment(BlockMeta meta, String raw, SourceSpan span) implements Block {}
+    record LineComment(BlockMeta meta, String raw, SourceSpan span) implements Block {
+
+        /** Whether a line is a comment line: {@code //}, but not the {@code ////} of a comment block. */
+        public static boolean isComment(String line) {
+            return line.startsWith("//") && !line.startsWith("////");
+        }
+    }
 
     /** A thematic ({@code '''}) or page ({@code <<<}) break. */
     record Break(BlockMeta meta, BreakKind kind, String raw, SourceSpan span) implements Block {}

@@ -1,0 +1,3 @@
+Some [.underline]#underlined# and [.line-through]#struck# text.
+
+A [#marker.big]##strong mark## and [.role]*a bold role*.

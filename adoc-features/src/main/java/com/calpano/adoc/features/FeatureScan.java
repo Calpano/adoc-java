@@ -49,11 +49,8 @@ public final class FeatureScan {
 
     private static final Set<String> SPECIAL_SECTIONS = Set.of("preface", "abstract", "appendix", "glossary",
             "bibliography", "index", "colophon", "dedication", "acknowledgments", "partintro");
-    static final Set<String> DIAGRAMS = Set.of("plantuml", "salt", "graphviz", "dot", "mermaid", "ditaa",
-            "d2", "blockdiag", "seqdiag", "actdiag", "nwdiag", "packetdiag", "rackdiag", "c4plantuml", "bpmn",
-            "bytefield", "erd", "gnuplot", "nomnoml", "pikchr", "structurizr", "svgbob", "symbolator", "tikz",
-            "umlet", "vega", "vegalite", "wavedrom", "dbml", "excalidraw", "pintora", "a2s", "barcode", "lilypond",
-            "meme", "msc", "shaape", "smcat", "syntrax");
+    /** The diagram types, as Asciidoctor Diagram registers them; the parser keeps the list. */
+    static final Set<String> DIAGRAMS = com.calpano.adoc.parser.BlockMacros.DIAGRAMS;
     /** Options that the engine sets by itself, and that say nothing about what is written. */
     private static final Set<String> IMPLIED_OPTIONS = Set.of("header-option", "checklist-option");
 

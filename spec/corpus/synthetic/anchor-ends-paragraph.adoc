@@ -1,0 +1,7 @@
+First paragraph.
+[[second]]
+Second paragraph, with an anchor.
+[#third]
+Third paragraph.
+[ ]
+But this bracket line is text.

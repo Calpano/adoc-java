@@ -326,7 +326,7 @@ public final class AsgProjection {
         node.set(
                 "inlines",
                 paragraph.inlines().isEmpty()
-                        ? inlineText(paragraph.text(), textSpan(paragraph.span(), paragraph.text()))
+                        ? inlineText(paragraph.text(), textSpan(paragraph.span(), paragraph.rawText()))
                         : inlineNodes(paragraph.inlines()));
         metadata(node, paragraph.meta());
         location(node, paragraph.span());

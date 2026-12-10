@@ -1,0 +1,7 @@
+** Nesting goes by the order markers appear in
+* so this item is nested
+** and this one is back in the first list
+
+1. Arabic
+
+a. lower alpha after a blank line: nested all the same

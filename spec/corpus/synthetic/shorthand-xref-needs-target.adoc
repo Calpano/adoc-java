@@ -1,0 +1,2 @@
+[[target]]
+A cross reference: <<target>>, and text that only looks like one: << who :leads :someone >>.

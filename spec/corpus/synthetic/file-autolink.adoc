@@ -1,0 +1,3 @@
+Open file:///tmp/example.txt to see it.
+
+The same as a macro: link:file:///tmp/example.txt[the file].

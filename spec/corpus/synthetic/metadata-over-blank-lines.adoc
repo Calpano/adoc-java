@@ -1,0 +1,11 @@
+[NOTE]
+
+The style above reaches over the blank line.
+
+.A title
+
+[cols="1,2"]
+
+|===
+|a |b
+|===

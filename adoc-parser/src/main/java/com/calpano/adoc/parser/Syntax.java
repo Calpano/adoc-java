@@ -27,10 +27,11 @@ final class Syntax {
     static final Pattern ATTR_LINE = Pattern.compile("^\\[(.*)\\][ \\t]*$");
     /**
      * An attribute line as it ends a paragraph, Asciidoctor's {@code BlockAttributeLineRx}:
-     * stricter than {@link #ATTR_LINE}, so that {@code [[id]]} or {@code [ ]} text goes on.
+     * {@code [style]}, {@code [#id]}, {@code []} or an anchor {@code [[id]]}, but not {@code [ ]}.
      */
-    static final Pattern BLOCK_ATTRIBUTE_LINE =
-            Pattern.compile("^\\[(?:|[\\p{L}\\p{N}_.#%{,\"'].*)\\]$", Pattern.UNICODE_CHARACTER_CLASS);
+    static final Pattern BLOCK_ATTRIBUTE_LINE = Pattern.compile(
+            "^\\[(?:|[\\p{L}\\p{N}_.#%{,\"'].*|\\[(?:|[\\p{L}_:][\\p{L}\\p{N}_\\-:.]*(?:, *.+)?)\\])\\]$",
+            Pattern.UNICODE_CHARACTER_CLASS);
     static final Pattern TITLE_LINE = Pattern.compile("^\\.([^.\\s].*)$");
     static final Pattern DELIMITER = Pattern.compile("^([-.=*_+/])\\1+[ \\t]*$");
     static final Pattern TABLE_DELIMITER = Pattern.compile("^[|!,:]={3,}[ \\t]*$");
@@ -56,8 +57,7 @@ final class Syntax {
     }
 
     static boolean isLineComment(Line line) {
-        String text = line.text();
-        return text.startsWith("//") && !text.startsWith("////");
+        return com.calpano.adoc.model.Block.LineComment.isComment(line.text());
     }
 
     static boolean isContinuation(Line line) {
@@ -94,22 +94,21 @@ final class Syntax {
      * Groups markers that continue the same list. Numeric markers are folded together so that
      * {@code 1.} and {@code 2.} are one list rather than two.
      */
+    /**
+     * The style of a list marker: items of one list share it. Numbered markers have the style of
+     * their numbering -- arabic, lower or upper alpha, lower or upper roman -- as in Asciidoctor,
+     * where {@code a.} after {@code 1.} starts a nested list.
+     */
     static String markerKey(String marker) {
         return marker.matches("[0-9]+\\.")
                 ? "#."
-                : marker.matches("[a-zA-Z]\\.")
+                : marker.matches("[a-z]\\.")
                         ? "a."
-                        : marker.matches("[ivx]+\\)")
-                                ? "i)"
-                                : marker.matches("[IVX]+\\)") ? "I)" : marker.startsWith("<") ? "<#>" : marker;
-    }
-
-    /** Nesting depth implied by a marker: {@code **} is deeper than {@code *}. */
-    static int markerDepth(String marker) {
-        if (marker.matches("[0-9]+\\.|[a-zA-Z]\\.|[IVXivx]+\\)|<(?:\\d+|\\.)>|-")) {
-            return 1;
-        }
-        return marker.length();
+                        : marker.matches("[A-Z]\\.")
+                                ? "A."
+                                : marker.matches("[ivx]+\\)")
+                                        ? "i)"
+                                        : marker.matches("[IVX]+\\)") ? "I)" : marker.startsWith("<") ? "<#>" : marker;
     }
 
     record ListMarker(ListKind kind, String indent, String marker, String spaceAfter) {}

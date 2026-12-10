@@ -1,0 +1,9 @@
+// OPEN: the model keeps a directive as a block of its own, so this paragraph is
+// split in two, where Asciidoctor, which runs directives first, has one paragraph.
+:shown:
+
+First line
+ifdef::shown[]
+second line
+endif::[]
+third line

@@ -43,7 +43,7 @@ final class InlinePass {
         return switch (block) {
             case Block.Paragraph paragraph ->
                     paragraph
-                            .withInlines(InlineParser.parse(paragraph.text(), paragraph.textStart()))
+                            .withInlines(InlineParser.parseText(paragraph.rawText(), paragraph.textStart()))
                             .withMeta(meta(paragraph.meta()));
             case Block.Heading heading ->
                     heading
@@ -63,7 +63,7 @@ final class InlinePass {
 
     private static ListItem listItem(ListItem item) {
         return item.withPrincipalInlines(
-                        InlineParser.parse(item.principal(), item.principalStart()))
+                        InlineParser.parseText(item.principal(), item.principalStart()))
                 .withAttachments(attachments(item.attachments()));
     }
 
@@ -76,7 +76,7 @@ final class InlinePass {
             parsed.add(InlineParser.parse(terms.get(i), start));
         }
         return item.withInlines(
-                        parsed, InlineParser.parse(item.principal(), item.principalStart()))
+                        parsed, InlineParser.parseText(item.principal(), item.principalStart()))
                 .withAttachments(attachments(item.attachments()));
     }
 
