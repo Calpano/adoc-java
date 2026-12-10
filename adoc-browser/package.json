@@ -1,6 +1,7 @@
 {
   "name": "adoc-browser",
   "version": "0.1.2",
+  "license": "EPL-2.0",
   "private": true,
   "type": "module",
   "description": "A Chrome extension that shows AsciiDoc as HTML, with adoc.js",

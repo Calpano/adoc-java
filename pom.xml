@@ -11,6 +11,15 @@
 
   <name>adoc</name>
   <description>A pure-Java AsciiDoc implementation: lossless document model, parser, generator and ASG projection.</description>
+  <url>https://github.com/Calpano/adoc-java</url>
+
+  <licenses>
+    <license>
+      <name>Eclipse Public License 2.0</name>
+      <url>https://www.eclipse.org/legal/epl-2.0/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
 
   <modules>
     <module>adoc-model</module>

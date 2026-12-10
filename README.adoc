@@ -348,3 +348,19 @@ The plan's milestones are done. What is worth doing next, in order: `adoc-cli`
 so the thing is usable from a shell; `location[].file`, so included content
 carries a position again; `tag=` and `lines=` on includes; and the normalising
 formatter that `adoc-generator` was built to host.
+
+== License
+
+adoc-java is licensed under the link:LICENSE[Eclipse Public License 2.0] (`EPL-2.0`),
+the licence of the AsciiDoc Language specification and its TCK.
+
+Some parts come from elsewhere and keep their own licence:
+
+* `adoc-asciidoctor` is a port of Asciidoctor, which is MIT-licensed; its notice is in
+  `adoc-asciidoctor/src/main/resources/META-INF/LICENSE-asciidoctor`.
+* `portable-text-java` keeps the notice in `src/main/resources/META-INF/LICENSE-portabletext`.
+* The grammars of `adoc-highlight` are listed in its `NOTICE`.
+* What `adoc-browser` bundles (fonts, MathJax, the TextMate engine) is listed in
+  `adoc-browser/dist/vendor/licenses/`.
+* `upstream/` holds copies of other projects, each under its own licence; see
+  xref:upstream/README.adoc[upstream/README.adoc].
