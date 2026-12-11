@@ -50,9 +50,8 @@ JSON request object to its stdin, and reads the ASG JSON from its stdout.
 
 === Configuration
 
-*[secondary]* The adapter path is currently passed to the harness via an
-*environment variable*; there is an open issue to move to command-line
-arguments. Expect this to change.
+The adapter is passed to the harness in the environment variable `ASCIIDOC_TCK_ADAPTER`, or with the option `--adapter-command`.
+`run-tck.sh` passes both.
 
 == Fixture format
 

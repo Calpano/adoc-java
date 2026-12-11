@@ -1,0 +1,57 @@
+= Roadmap
+:toc:
+
+What comes next for adoc-java, in order.
+The milestones of the first plan, M0 to M7, are done; xref:plan.adoc#milestones[the plan] records them.
+Nothing here has a date.
+
+[[principles]]
+== What does not change
+
+.The rules every item below keeps
+* `render(parse(s)) == s`, byte for byte, for every document.
+* Where Asciidoctor and the Eclipse TCK agree, or the TCK says nothing, adoc-java reads and writes AsciiDoc as Asciidoctor does.
+* The official TCK passes on every commit; a failure is never accepted to land something else.
+
+[[first-release]]
+== First public release
+
+.Before the repository goes public
+* The README, this roadmap, xref:CONTRIBUTING.adoc[CONTRIBUTING.adoc] and xref:SECURITY.adoc[SECURITY.adoc] are written for people who do not know the project.
+* The names and the wording follow the AsciiDoc(R) trademark policy of the Eclipse Foundation: no "AsciiDoc" in a product name, no claim of compatibility, and the attribution where the mark is used.
+* `adoc-browser` is released as a zip file on GitHub, built by CI from a tag; see xref:adoc-browser/README.adoc#install[its README].
+
+[[maven-central]]
+== Maven Central
+
+The modules are published as `com.calpano.adoc:adoc-*`, with sources and javadoc jars, signed.
+
+[[java-baseline]]
+== A lower Java baseline for the core
+
+The core modules (`adoc-model`, `adoc-parser`, `adoc-generator`, `adoc-html`) have no dependencies, and their main code targets Java 21.
+`BlockMacros` keeps the block macros of a running parse in a `ThreadLocal` instead of a `ScopedValue`, which is final only in Java 25.
+The tests, the other modules, the TCK modules and `adoc-asciidoctor` stay on 25.
+
+.What is left
+Java 17:: Not planned unless a consumer needs it.
+20 `switch` statements with type patterns, 111 cases in 9 files, would become `instanceof` chains, and the compiler would no longer check that they are exhaustive.
+Six calls of `getFirst`, `getLast` and `removeLast` would change too.
+
+[[processing]]
+== Processing phase
+
+.What the processing phase does not do yet
+* Includes whose target is a URL, behind `allow-uri-read`.
+* Every directive of Asciidoctor's preprocessor where it differs; new differences become synthetic test documents in xref:spec/corpus/synthetic/README.adoc[`spec/corpus/synthetic`] first.
+
+[[formatter]]
+== A normalising formatter
+
+`adoc-generator` was built to host it: it writes a document in one chosen spelling of every construct that AsciiDoc can write more than one way, and keeps its meaning.
+
+[[corpus]]
+== A public test corpus
+
+An anonymized corpus of real documents: the text replaced, the structure kept.
+Each of its documents exercises a feature, or a combination of features, that the synthetic tests do not.

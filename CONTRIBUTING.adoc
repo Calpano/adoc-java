@@ -1,0 +1,59 @@
+= Contributing to adoc-java
+:toc:
+
+Thank you for wanting to help.
+This is a project of one person, in spare time, so a small, well-shown change is the one most likely to land.
+
+[[reports]]
+== Reporting a bug
+
+.What a useful report has
+* The smallest document that shows the problem, in the issue itself.
+* What adoc-java does, and what you expected.
+* For "differs from Asciidoctor": the Asciidoctor version, and both outputs. Check xref:README.adoc#differences[the list of known differences] first.
+* The command, or the few lines of Java, that you ran.
+
+Security problems are not reported in an issue; see xref:SECURITY.adoc[SECURITY.adoc].
+
+[[changes]]
+== Making a change
+
+.Build and test
+[source,console]
+----
+$ mvn verify                 # every module, every test
+$ ./scripts/sync-tck.sh      # stage the official TCK, from upstream/
+$ ./run-tck.sh               # the official harness; needs Node.js 20 or later
+----
+
+The build needs JDK 25.
+Neither the build nor the TCK needs the network: the specification and the TCK are committed under xref:upstream/README.adoc[`upstream/`].
+
+.What a pull request should have
+* One change, with a test that fails without it.
+* For a change in how AsciiDoc is read: a synthetic document in xref:spec/corpus/synthetic/README.adoc[`spec/corpus/synthetic`] and a row in its table, checked against Asciidoctor.
+* `mvn verify` and `./run-tck.sh` green.
+* No change to the round-trip: `render(parse(s)) == s` holds for every document.
+* Golden files changed only by `mvn test -Dgolden.update=true`, with the diff reviewed.
+* `upstream/` untouched; it is refreshed by the scripts in `scripts/` only.
+
+`adoc-browser` is built with Node.js; its README says how.
+Raise its version in `package.json` with every change to it.
+
+[[style]]
+== Style
+
+* Java: the style of the code around the change; four spaces, no tabs.
+* AsciiDoc: one sentence per line, and a TOC in every document.
+* Commit messages: the module, a colon, and what it does now, such as `Processor: includes inside a paragraph, as Asciidoctor reads them`.
+
+[[licence]]
+== Licence of contributions
+
+adoc-java is licensed under the link:LICENSE[Eclipse Public License 2.0].
+What you contribute is licensed under the same licence: inbound equals outbound.
+
+Sign off every commit with `git commit -s`.
+The sign-off says that you may contribute the change under that licence, as the link:https://developercertificate.org/[Developer Certificate of Origin] states.
+
+adoc-java is not an Eclipse Foundation project, so no Eclipse Contributor Agreement is needed.

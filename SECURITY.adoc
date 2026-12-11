@@ -1,0 +1,30 @@
+= Security policy
+:toc:
+:url-advisory: https://github.com/Calpano/adoc-java/security/advisories/new
+
+[[report]]
+== Reporting a vulnerability
+
+Report it privately, through link:{url-advisory}[GitHub's private vulnerability reporting], not in a public issue.
+Give a document or a page that shows the problem, and the module and version.
+
+You get an answer within two weeks.
+This is a project of one person, in spare time; a fix takes as long as it takes, and you hear how it goes.
+
+[[scope]]
+== What counts
+
+.Problems in scope
+* A document that makes the sanitized output (`--sanitize`, `HtmlConverter` for untrusted input, `adoc-browser`) run a script, or load something the document should not be able to.
+* A document that reads a file outside what its safe mode allows, through an include or any other macro.
+* A document that makes `adoc-browser` reach a site, a file or the extension's own data that its security section rules out; see xref:adoc-browser/README.adoc#security[its README].
+* A small document that takes time or memory far out of proportion to its size.
+
+.Not a vulnerability
+* Output of the `unsafe` safe mode, or of an HTML converter that was not asked to sanitize: such output is as trusted as its document.
+* A script of one's own in `adoc-browser`: it runs because the user installed it.
+
+[[versions]]
+== Supported versions
+
+Only the latest release, and `main`, get fixes.

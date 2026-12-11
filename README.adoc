@@ -1,16 +1,26 @@
-= AsciiDoc Java Implementation — Working Area
+= adoc-java
 :toc: macro
 :toclevels: 2
+:url-repo: https://github.com/Calpano/adoc-java
 
-Working area for a modern, Maven-built, pure-Java implementation of the
-AsciiDoc Language, targeting the Eclipse Foundation specification and its TCK.
+A pure-Java implementation of the AsciiDoc(R) language: a parser, a lossless document model, and converters to HTML, DocBook, man pages, the Eclipse ASG and Portable Text.
+It needs no Ruby and no JRuby.
+
+.Who it is for
+* Java programs that read, write or edit `.adoc` files and must not lose a byte of what they do not change: `render(parse(s)) == s`.
+* Programs that want Asciidoctor's HTML without running Asciidoctor: `adoc-asciidoctor` writes the same bytes for the same document, see <<differences>>.
+* Implementers of the Eclipse AsciiDoc specification, who can use the TCK adapter and the corpus tests here.
+* Readers of AsciiDoc in Chrome, with the extension in xref:adoc-browser/README.adoc[`adoc-browser`].
+
+It is maintained by one person, in spare time.
+Read <<support>> before you depend on it.
 
 toc::[]
 
 == Status
 
-All eight milestones, *M0–M7, are done*; see xref:plan.adoc[the plan].
-`mvn verify` is green: 1,892 tests, none skipped. The official Eclipse TCK harness passes
+All eight milestones, *M0–M7, are done*; see xref:plan.adoc#milestones[the plan], and the xref:ROADMAP.adoc[roadmap] for what comes next.
+`mvn verify` is green: 2,064 tests, one skipped. The official Eclipse TCK harness passes
 *13 of 13*, with source locations compared rather than stripped. The spec and the TCK are
 committed under xref:upstream/README.adoc[`upstream/`], so neither the build nor the
 conformance run needs the network.
@@ -46,8 +56,7 @@ name the ASG schema cannot express; refusing it is right, because there is nothi
 Where the specification is silent — a table has no shape in the draft schema at all — 
 xref:spec/README.adoc[`spec/`] writes down what Asciidoctor does, and we follow it.
 
-Not yet: `optional` on an include and an include whose target is a URL, and a normalising
-formatter.
+Not yet: an include whose target is a URL, in the processing phase, and a normalising formatter; see the xref:ROADMAP.adoc[roadmap].
 
 How all of that is tested -- and what each layer can and cannot prove -- is in
 xref:docs/testing.adoc[docs/testing.adoc]. Briefly: the official TCK is thirteen tests, so most
@@ -197,8 +206,9 @@ $ ./scripts/sync-tck.sh      # stage the official TCK (from upstream/, no networ
 $ ./run-tck.sh               # run the official harness; the source of truth (needs node >= 20)
 ----
 
-Published modules target Java 25. The build lowers the release level
-automatically on an older JDK so tests still run, but a release build must use 25.
+The core modules `adoc-model`, `adoc-parser`, `adoc-generator` and `adoc-html` target Java 21, so a consumer on Java 21 or later can use them.
+The other published modules target Java 25.
+The build needs JDK 25; on an older JDK it lowers the release level automatically so the tests still run, but a release build must use 25.
 
 [[portable-text]]
 == Portable Text
@@ -333,21 +343,22 @@ xref:adoc-js/README.adoc#compare[The module's README] has more numbers, how they
 |xref:docs/prior-art.adoc[Prior art]
 |Existing JVM and non-JVM implementations, and where the gap is
 
-|xref:docs/open-questions.adoc[Open questions]
-|What we could not verify, and what we need network access for
 |===
 
-== The plan
+[[roadmap]]
+== Roadmap and design
 
-xref:plan.adoc[plan.adoc] — architecture, module layout, technology choices,
-milestones and risks.
+xref:ROADMAP.adoc[ROADMAP.adoc] says what comes next.
+xref:plan.adoc[plan.adoc] is the architecture: the decisions it rests on, the module layout, the parser, the milestones that are done, and the risks.
 
-== Next step
+[[support]]
+== Support and contributing
 
-The plan's milestones are done. What is worth doing next, in order: `adoc-cli`
-so the thing is usable from a shell; `location[].file`, so included content
-carries a position again; `tag=` and `lines=` on includes; and the normalising
-formatter that `adoc-generator` was built to host.
+This is a project of one person, in spare time, without a support contract.
+Issues are read, and bugs with a small document that shows them are fixed first.
+"Differs from Asciidoctor" is a bug unless <<differences>> lists it; give the Asciidoctor version and both outputs.
+Pull requests are welcome; xref:CONTRIBUTING.adoc[CONTRIBUTING.adoc] says how.
+Security problems go privately, as xref:SECURITY.adoc[SECURITY.adoc] says, not into an issue.
 
 == Related work
 
@@ -356,6 +367,9 @@ is another pure-Java AsciiDoc implementation, a module of Yupiik's Maven plugin,
 Other implementations, on the JVM and elsewhere, are compared in xref:docs/prior-art.adoc[Prior art].
 
 == License
+
+AsciiDoc(R) is a registered trademark of the Eclipse Foundation AISBL.
+adoc-java is not a project of the Eclipse Foundation, nor of Asciidoctor, and is not endorsed by either.
 
 adoc-java is licensed under the link:LICENSE[Eclipse Public License 2.0] (`EPL-2.0`),
 the licence of the AsciiDoc Language specification and its TCK.
@@ -367,6 +381,7 @@ Some parts come from elsewhere and keep their own licence:
 * `portable-text-java` keeps the notice in `src/main/resources/META-INF/LICENSE-portabletext`.
 * The grammars of `adoc-highlight` are listed in its `NOTICE`.
 * What `adoc-browser` bundles (fonts, MathJax, the TextMate engine) is listed in
-  `adoc-browser/dist/vendor/licenses/`.
+  xref:adoc-browser/README.adoc#build[its README]; the licence texts are in `vendor/licenses/`
+  of each release zip.
 * `upstream/` holds copies of other projects, each under its own licence; see
   xref:upstream/README.adoc[upstream/README.adoc].

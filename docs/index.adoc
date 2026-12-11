@@ -1,7 +1,9 @@
-= AsciiDoc Specification — Research Notes
+= Research Notes on the AsciiDoc(R) Specification
 :toc: macro
 
 Notes collected 2026-09-21 in preparation for a pure-Java AsciiDoc implementation.
+They are not a document of the Eclipse Foundation or of its AsciiDoc Working Group.
+AsciiDoc(R) is a registered trademark of the Eclipse Foundation AISBL.
 
 toc::[]
 
@@ -17,8 +19,7 @@ Every claim is tagged with its confidence:
 These notes were written while `gitlab.eclipse.org` — the main primary source — was
 unreachable, which is what the *[secondary]* tags are about. The spec and the TCK are
 now committed under xref:../upstream/README.adoc[`upstream/`] and can be read directly;
-claims tagged *[secondary]* have not all been re-checked against them. See
-xref:open-questions.adoc[Open questions].
+the claims tagged *[secondary]* that are left are about the Eclipse organisation, not the spec, and are checked on `projects.eclipse.org`.
 
 == Pages
 
@@ -31,7 +32,6 @@ xref:open-questions.adoc[Open questions].
 * xref:grammar.adoc[The PEG grammar]
 * xref:document-model.adoc[Internal document model — lossless round-trip]
 * xref:prior-art.adoc[Prior art]
-* xref:open-questions.adoc[Open questions and decisions]
 * xref:../plan.adoc[Architecture and implementation plan]
 
 == One-paragraph summary

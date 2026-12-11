@@ -169,7 +169,7 @@ class AsgSchemaTest {
      *
      * <p>We follow the schema, because the schema is what the TCK is written against: an unset
      * attribute is left out of the map entirely. Revisit when the two agree; see
-     * {@code docs/open-questions.adoc}.
+     * {@code docs/asg.adoc#unset-attributes}.
      */
     @org.junit.jupiter.api.Test
     void theSchemaAndTheOutlineDisagreeAboutUnsetAttributes() throws IOException {

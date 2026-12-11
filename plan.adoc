@@ -4,6 +4,7 @@
 
 toc::[]
 
+[[decisions]]
 == Decisions
 
 Settled 2026-09-21. These are inputs to everything below, not proposals.
@@ -12,7 +13,7 @@ Settled 2026-09-21. These are inputs to everything below, not proposals.
 |===
 |Topic |Decision |Consequence
 
-|Java baseline |*Java 25 (LTS)* |Records, sealed interfaces, pattern matching for `switch`, module import declarations. Consumers must be on 25.
+|Java baseline |*Java 25 (LTS); Java 21 for the core* |Records, sealed interfaces, pattern matching for `switch`, module import declarations. The core modules (`adoc-model`, `adoc-parser`, `adoc-generator`, `adoc-html`) compile for Java 21, so their consumers need only 21. The other modules, and all tests, need 25.
 |Coordinates |*`com.calpano.adoc` : `adoc-*`* |Sidesteps the Eclipse "AsciiDoc(R)" trademark while staying searchable.
 |Dependencies |*Jackson where useful* |Jackson in `adoc-asg` and the adapter. Core model and parser stay dependency-free.
 |v1 scope |*ASG conformance + round-trip + HTML converter* |An `adoc-html` module ships in v1.
@@ -132,7 +133,7 @@ dependency-free; Jackson enters only where JSON genuinely is the domain.
 |Area |Choice |Why
 
 |Language
-|Java 25, `--release 25`
+|Java 25, `--release 25`; the main code of `adoc-model`, `adoc-parser`, `adoc-generator` and `adoc-html` at `--release 21`
 |Sealed interfaces plus pattern matching for `switch` give exhaustive,
 compiler-checked traversal of the node hierarchy — the single biggest
 ergonomics win available to a tree-walking codebase.
@@ -270,7 +271,11 @@ writes fixtures for.
 of the deviation table.
 |===
 
+[[milestones]]
 == Milestones
+
+The milestones of the first plan, all done.
+What comes next is in xref:ROADMAP.adoc[the roadmap].
 
 [cols="1,2,3"]
 |===
@@ -333,8 +338,9 @@ them, and the diff is the review.
 
 Nothing needs network access: the spec and the TCK are committed under
 xref:upstream/README.adoc[`upstream/`], and the official harness runs straight out of that copy
-with `node` — see xref:docs/open-questions.adoc#blocker[the network note].
+with `node`.
 
+[[risks]]
 == Risks
 
 [cols="1,3"]
@@ -365,5 +371,6 @@ points into the wrong file. Everything not included keeps its own.
 force a model change without that being an explicit, visible decision.
 
 |Java 25 baseline narrows adoption
-|Accepted deliberately. Revisit only if a real consumer is blocked.
+|Mitigated: the core modules target Java 21.
+The other modules stay on 25; Java 17 for the core is not planned unless a real consumer is blocked.
 |===

@@ -40,27 +40,12 @@ source text -> ASG, not about HTML*. HTML output is ours to design.
 Goal 5 is notable because Asciidoctor's inline handling is a fixed pipeline of
 regex substitutions; the spec direction is a real parser.
 
+[[milestones]]
 == Milestones
 
-*[secondary — from a search summary of the {url-release-plan}[release plan]; unverified]*
-
-[cols="1,3"]
-|===
-|Milestone |Content
-
-|0.1.0
-|Finalised specification outline.
-
-|0.2.0
-|Specification Decision Records (SDRs) covering variable-length delimiters,
-parsing rules, block styles, the choice of grammar formalism, and formalisation
-of inline syntax.
-|===
-
-CAUTION: We could not reach the release plan or `spec/outline.adoc` directly, so
-the milestone list above is second-hand and possibly stale. There is no
-confirmed 1.0. Treat "which milestone is current" as an
-xref:open-questions.adoc[open question].
+The {url-release-plan}[release plan], read in the copy under xref:../upstream/README.adoc[`upstream/`] (pinned 2026-09-21), names no numbered milestones.
+Its only schedule is the initial contribution, marked done: submitted for IP review on 16 November 2020, cleared on 6 January 2021, merged on 16 February 2021.
+There is no 1.0 of the specification yet.
 
 == Grammar formalism: PEG
 

@@ -59,7 +59,7 @@ Mailing list:: `asciidoc-lang-dev`, archived at {url-kickoff}[eclipse.org/lists/
 == Licensing and trademarks
 
 [horizontal]
-Spec and code:: Eclipse Public License v2.0 (EPL-2.0). *[secondary]*
+Spec and code:: Eclipse Public License v2.0 (EPL-2.0): the `LICENSE` of `asciidoc-lang` and the `package.json` of `asciidoc-tck` say so.
 Trademarks:: "AsciiDoc(R)" and "AsciiDoc Language(TM)" are trademarks of the
 Eclipse Foundation, Inc. *[verified — the trademark notice appears verbatim in the
 EPL-2.0-licensed `asciidoc-parsing-lab` README]*
