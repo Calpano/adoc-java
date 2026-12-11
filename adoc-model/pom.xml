@@ -11,5 +11,10 @@
   <artifactId>adoc-model</artifactId>
   <name>adoc-model</name>
   <description>The lossless AsciiDoc document model: nodes, source spans and concrete syntax.</description>
+  <properties>
+    <!-- Main code targets Java 21 so consumers below 25 can use it; tests stay at the build baseline. -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.testRelease>${adoc.test.release}</maven.compiler.testRelease>
+  </properties>
 
 </project>

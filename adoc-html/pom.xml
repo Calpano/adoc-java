@@ -11,6 +11,11 @@
   <artifactId>adoc-html</artifactId>
   <name>adoc-html</name>
   <description>Renders the document model to HTML.</description>
+  <properties>
+    <!-- Main code targets Java 21 so consumers below 25 can use it; tests stay at the build baseline. -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <maven.compiler.testRelease>${adoc.test.release}</maven.compiler.testRelease>
+  </properties>
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-model</artifactId></dependency>  </dependencies>
 </project>

@@ -10,7 +10,7 @@
   <packaging>pom</packaging>
 
   <name>adoc</name>
-  <description>A pure-Java AsciiDoc implementation: lossless document model, parser, generator and ASG projection.</description>
+  <description>A pure-Java AsciiDoc® implementation: lossless document model, parser, generator and ASG projection.</description>
   <url>https://github.com/Calpano/adoc-java</url>
 
   <licenses>
@@ -42,8 +42,11 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <!-- Decision: Java 25 is the published baseline. The jdk-below-25 profile
          below lowers this so a developer on an older JDK can still run the
-         tests; release builds must run on 25. -->
+         tests; release builds must run on 25.
+         The core library modules (adoc-model, adoc-parser, adoc-generator, adoc-html)
+         compile their main code for Java 21 and their tests for adoc.test.release. -->
     <maven.compiler.release>25</maven.compiler.release>
+    <adoc.test.release>25</adoc.test.release>
 
     <junit.version>5.11.4</junit.version>
     <assertj.version>3.26.3</assertj.version>
@@ -76,6 +79,7 @@
       </activation>
       <properties>
         <maven.compiler.release>21</maven.compiler.release>
+        <adoc.test.release>21</adoc.test.release>
       </properties>
     </profile>
   </profiles>

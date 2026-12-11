@@ -36,7 +36,8 @@ public final class BlockMacros {
     /** Asciidoctor without extensions. */
     public static final BlockMacros ASCIIDOCTOR = new BlockMacros(BUILT_IN);
 
-    static final ScopedValue<BlockMacros> CURRENT = ScopedValue.newInstance();
+    /** The block macros of the parse running on this thread, set by {@link #in} for its duration. */
+    private static final ThreadLocal<BlockMacros> CURRENT = new ThreadLocal<>();
 
     private final Set<String> names;
 
@@ -61,13 +62,28 @@ public final class BlockMacros {
         return names;
     }
 
-    /** Runs {@code parse} with these block macros known, includes and table cells parsed in it too. */
+    /**
+     * Runs {@code parse} with these block macros known, includes and table cells parsed in it too.
+     * The block macros hold on the calling thread until {@code parse} returns; calls nest, and the
+     * outer block macros hold again afterwards.
+     */
     public <T> T in(Supplier<T> parse) {
-        return ScopedValue.where(CURRENT, this).call(parse::get);
+        BlockMacros previous = CURRENT.get();
+        CURRENT.set(this);
+        try {
+            return parse.get();
+        } finally {
+            if (previous == null) {
+                CURRENT.remove();
+            } else {
+                CURRENT.set(previous);
+            }
+        }
     }
 
     /** The block macros of the parse that is running. */
     static BlockMacros current() {
-        return CURRENT.orElse(ASCIIDOCTOR);
+        BlockMacros current = CURRENT.get();
+        return current != null ? current : ASCIIDOCTOR;
     }
 }
