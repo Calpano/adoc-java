@@ -11,6 +11,11 @@
   <artifactId>adoc-tck-adapter</artifactId>
   <name>adoc-tck-adapter</name>
   <description>CLI adapter driven by the official Eclipse AsciiDoc TCK harness.</description>
+  <properties>
+    <!-- Not published: a tool of this repository, not a library. -->
+    <maven.deploy.skip>true</maven.deploy.skip>
+  </properties>
+
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-parser</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asg</artifactId></dependency>

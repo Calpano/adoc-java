@@ -11,6 +11,11 @@
   <artifactId>adoc-tck-tests</artifactId>
   <name>adoc-tck-tests</name>
   <description>TCK fixture replay, round-trip properties and conformance reporting.</description>
+  <properties>
+    <!-- Not published: a tool of this repository, not a library. -->
+    <maven.deploy.skip>true</maven.deploy.skip>
+  </properties>
+
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-parser</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-generator</artifactId></dependency>

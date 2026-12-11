@@ -21,6 +21,21 @@
     </license>
   </licenses>
 
+  <scm>
+    <url>https://github.com/Calpano/adoc-java</url>
+    <connection>scm:git:https://github.com/Calpano/adoc-java.git</connection>
+  </scm>
+
+  <!-- Releases go to GitHub Packages, from .github/workflows/release.yml on a tag vX.Y.Z.
+       The server id matches what actions/setup-java writes into settings.xml. -->
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <name>GitHub Packages</name>
+      <url>https://maven.pkg.github.com/Calpano/adoc-java</url>
+    </repository>
+  </distributionManagement>
+
   <modules>
     <module>adoc-model</module>
     <module>adoc-parser</module>
@@ -229,7 +244,26 @@
           <artifactId>maven-shade-plugin</artifactId>
           <version>3.6.0</version>
         </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>3.1.3</version>
+        </plugin>
       </plugins>
     </pluginManagement>
+    <plugins>
+      <!-- A sources jar next to every published jar. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals><goal>jar-no-fork</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
   </build>
 </project>

@@ -11,6 +11,11 @@
   <artifactId>adoc-features</artifactId>
   <name>adoc-features</name>
   <description>A tool that measures which features of docs/adoc-features.adoc AsciiDoc files use. Not part of the engine.</description>
+  <properties>
+    <!-- Not published: a tool of this repository, not a library. -->
+    <maven.deploy.skip>true</maven.deploy.skip>
+  </properties>
+
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
     <!-- The anonymizer works on the parsed, lossless model. -->

@@ -210,6 +210,31 @@ The core modules `adoc-model`, `adoc-parser`, `adoc-generator` and `adoc-html` t
 The other published modules target Java 25.
 The build needs JDK 25; on an older JDK it lowers the release level automatically so the tests still run, but a release build must use 25.
 
+[[releases]]
+=== Releases
+
+A tag `vX.Y.Z` makes `.github/workflows/release.yml` build and test everything, run the official TCK, publish the library modules as `com.calpano.adoc:adoc-*:X.Y.Z` to link:https://github.com/Calpano/adoc-java/packages[GitHub Packages], and attach the command line, `adoc-X.Y.Z.jar`, to a GitHub release.
+`adoc-tck-tests`, `adoc-tck-adapter` and `adoc-features` are not published.
+
+.Use a release in Maven
+GitHub Packages asks for a login even to read public packages: a personal access token with the scope `read:packages`, in `~/.m2/settings.xml` as the server `github`.
+
+[source,xml]
+----
+<repositories>
+  <repository>
+    <id>github</id>
+    <url>https://maven.pkg.github.com/Calpano/adoc-java</url>
+  </repository>
+</repositories>
+
+<dependency>
+  <groupId>com.calpano.adoc</groupId>
+  <artifactId>adoc-parser</artifactId>
+  <version>0.1.0</version>
+</dependency>
+----
+
 [[portable-text]]
 == Portable Text
 
