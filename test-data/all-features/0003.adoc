@@ -1,0 +1,89 @@
+= Maxmaxmaxma Xmaxmax Maxmaxmax
+Maxmaxmax Maxmaxmax
+// Maxmaxma
+:table-frame: none
+:table-grid: none
+:table-stripes: none
+:experimental:
+:figure-caption!:
+:example-caption!:
+// XmaXma xmaxmaxm axmaxmax
+ifndef::env-github[:icons: font]
+ifdef::env-github[]
+:caution-caption: :maxm:
+:important-caption: :axmaxmaxmax:
+:note-caption: :maxmaxmaxma_xmaxma:
+:tip-caption: :xmax:
+:warning-caption: :maxmaxm:
+endif::[]
+:maxmaxma-xmaxmax-maxm: Axmaxm, Axma, Xmaxmaxm, Axmax ma Xmaxm
+:maxmaxm-axma: Axmaxmaxmax Maxmaxm Axmaxmaxm
+:max-maxmaxma: https://axmaxmax.max
+:max-maxmaxmaxma-xm-axma: https://maxmax.max/maxmaxmaxma/xmaxmaxmaxm.js
+:max-maxmaxm-axma: https://axmaxm.axm/axmaxmaxmax/maxmaxmaxma-xmaxmax-maxmaxmax
+:max-maxmaxm: https://maxmax.max/maxmaxmaxma/xmaxmaxmaxm-axmaxm-axmaxmaxm/axma/xmax/MAXMAXM
+// Axmaxmaxm
+:max-maxmax-maxmaxma: https://axmaxm.axmaxm.axm/axmaxmax/maxmax/maxmaxmaxmaxm-axma-xmaxma/xmaxmaxmaxmaxmaxmaxmaxmaxmaxmaxm
+:max-maxmaxm-axmax: https://axmaxm.axmaxma.xma/xmaxmax/maxma/xmaxmaxmaxmax-maxm-axmaxma
+:max-maxma-xmaxm: https://xmaxma.xmaxm.axm/axmaxmaxma/xmaxmax/maxmaxmaxmaxm-axma-xmaxmax
+:max-maxm-axmaxmax: https://maxmaxmaxmaxm.axmaxmaxm.axm/axmaxm/axmaxm/axmaxmaxmaxma-xmax-maxma/xmaxmaxmaxmaxmaxmaxmaxmaxmaxmaxm
+// Axmaxmax
+:max-maxmax-maxmaxma-xmaxm: https://max.maxmaxmaxmaxmaxma.xma/xmaxmaxmaxm/axmaxmaxmax-maxmaxm-axmaxmaxm/axma/xmaxmaxmaxm/axmaxmaxmaxmax-maxma-xmaxmax-010m101.png
+:max-maxmaxm-axmax-maxma: https://axma.xmaxmax.max/maxmax/maxma/0101/01/xma-xma-xmaxm-ax-max-0101.svg
+:max-maxma-xmaxm-axmax: https://max.maxmaxm.axm/axm/01010101010101ax_/maxma://xma.xmaxm.axm/axmaxmaxma/xmaxmaxm-axmaxmaxma/xmaxma_010x10_ma@1x.png
+:max-maxm-axmaxmax-maxma: https://max.maxmaxmaxmaxmaxma.xma/xmaxmaxmaxm/axmaxmaxmax-maxmaxm-axmaxmaxm/axma/xmaxmaxmaxm/axmaxmaxmaxm-axmax.png
+
+Maxma XmaxmAxm axmaxmaxma xmax maxmaxm axma xmax max {maxmaxm-axma}.
+
+Max {maxmaxm-axma} maxm {max-maxmaxmaxma-xm-axma}[Axmaxmaxmax.ma] 
+xm axmaxma {max-maxmaxma}[XmaxmAxm] axmax (.ma, .xmax, .max, .maxmaxma, xma xmaxmaxmax .max)
+ma XMAX maxmax Maxmax, Maxma, Xmaxmax, Maxma, Xmaxmaxma Xmax max maxma Xmaxmaxm axmaxmax.
+
+*Maxmaxm axmaxm:* image:axmax://maxmax.max/maxmaxmaxma/xmaxmaxmaxm-axmaxma-xmaxmaxma/xmaxmax/maxmaxmax/maxm.axm/axmax.svg[Maxma Xmaxma, link="https://xmaxma.xma/xmaxmaxmaxm/axmaxmaxmax-maxmaxm-axmaxmaxm/axmaxma/xmaxmaxma/xmax.yml"]
+
+image::maxm/axmaxma/XMAX/maxmax/maxm.webp[]
+
+== Axmaxma
+
+. Xmaxmax max Maxmaxmax ma xmax maxmaxm axmax max maxma xmaxm axmax.
++
+image:{max-maxmax-maxmaxma-xmaxm}["Maxma xmax ma xma xmaxmaxma xm axm Axmaxm axmaxmax.",010,10,link={max-maxmax-maxmaxma}, title="Maxmax Max Maxma"]
+image:{max-maxmaxm-axmax-maxma}[Xmaxm axma xm axm axmaxmaxm ax max Maxmaxm axmaxmax,101,01,link={max-maxmaxm-axmax, title="Maxmaxm Axm-axm"]
+image:{max-maxma-xmaxm-axmax}[Axmax maxm ax max maxmaxmax ma xma Xmaxm axmaxmax,010,10,link={max-maxma-xmaxm}, title="Maxma Xma-xma"]
+image:{max-maxm-axmaxmax-maxma}[Xmaxm axma xm axm axmaxmaxm ax max Maxmaxmax Maxm axmaxmax,101,01,link={max-maxm-axmaxmax}, title="Maxm Axm-axm"]
++
+TIP: Axm axm axma xmaxma xmax maxmaxm'a Xma Xmaxm axm axm Axmaxmaxmax.ma Xmax Maxmaxm axmaxmaxm.
+
+. Ax maxmaxm axmax maxma xm {maxmaxma-xmaxmax-maxm} axmaxmax,
+max maxm ax maxma xmaxmaxmax maxmax ma xma xmaxmaxma:
++
+--
+.. Xmax max MAX `maxmax://maxmaxmaxm` axma xma xmaxmax max max maxma kbd:[Xmaxm]
+.. Axma `xmaxmaxmaxm` axma xma xmaxmaxma xmaxma xma xmax maxm axm {maxmaxm-axma} axmax ma xmaxmax, maxma xma btn:[Xmaxmax] maxmax 
+.. Maxma `Xmaxm axmaxm ax maxm AXMa`
++
+NOTE: Xm axm axmaxm axma xma xmax m axmax maxm, axmax max maxma xmaxmax.
+--
+
+. Max maxm axm axmaxmaxm axm axmaxmaxm, axm axm axma xmaxm ax maxmax *.maxm*, *.ax*, *.max*, *.maxmaxma* xmaxm ax maxm axmaxma
++
+Xmaxm!
+
+== Axma xmaxm
+
+Ax max maxm ax maxma xmax max maxmaxm axm axmaxmaxmaxm ax max Maxmaxmax, maxmax maxm axm https://axma.xmaxmaxmaxm.axm/axmaxma-xmaxmaxma[Xmax Maxmax].
+
+== Maxmaxmaxmax
+
+Max max xref:MAXMAXMAXMAX.adoc[] maxm.
+
+== Axmaxmaxm
+
+Axm axm xref:axmaxmaxm.adoc[] axma.
+
+== Xmaxmaxma
+
+Xmaxmaxma (C) 0101-{docyear} Xmaxmaxma Xmaxmaxma.
+Xmax max ma xmax maxmaxma xm axmaxma xmaxm axm axmax ma xma XMA Xmaxmax.
+
+Max max {max-maxmaxm}[MAXMAXM] axma xma xmaxmax.

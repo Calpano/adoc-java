@@ -26,6 +26,7 @@ class OwnDocumentsTest {
                     .filter(file -> !ROOT.relativize(file).toString().matches("(.*/)?(upstream|target|repository|\\..*?)/.*"))
                     // Test corpora are written to provoke a parser, warnings and all.
                     .filter(file -> !ROOT.relativize(file).toString().startsWith("spec/corpus/"))
+                    .filter(file -> !ROOT.relativize(file).toString().startsWith("test-data/"))
                     .sorted()
                     .toList();
         }

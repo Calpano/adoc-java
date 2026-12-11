@@ -238,8 +238,21 @@ class InlineParserTest {
     @MethodSource("com.calpano.adoc.tck.RoundTripTest#corpus")
     @DisplayName("every paragraph in the corpus is covered exactly by its inlines")
     void corpusParagraphsAreCovered(java.nio.file.Path file) throws java.io.IOException {
-        String source = java.nio.file.Files.readString(file, java.nio.charset.StandardCharsets.UTF_8);
-        for (com.calpano.adoc.model.Block block : Asciidoc.parse(source).blocks()) {
+        paragraphsAreCovered(java.nio.file.Files.readString(file, java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("com.calpano.adoc.tck.RoundTripTest#anonymized")
+    @DisplayName("every paragraph in the anonymized real-world documents is covered exactly by its inlines")
+    void anonymizedParagraphsAreCovered(AnonymizedCorpus.Entry document) {
+        paragraphsAreCovered(document.source());
+    }
+
+    private static void paragraphsAreCovered(String text) {
+        com.calpano.adoc.model.Document document = Asciidoc.parse(text);
+        // Spans index the text as read, with CRLF normalised to LF.
+        String source = document.source().text();
+        for (com.calpano.adoc.model.Block block : document.blocks()) {
             if (!(block instanceof com.calpano.adoc.model.Block.Paragraph paragraph)
                     || paragraph.inlines().isEmpty()) {
                 continue;

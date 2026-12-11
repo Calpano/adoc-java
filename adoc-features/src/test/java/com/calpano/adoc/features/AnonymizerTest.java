@@ -17,6 +17,30 @@ class AnonymizerTest {
     }
 
     @Test
+    void nothingOutsideAsciiStays() {
+        assertThat(Anonymizer.anonymize("Café 💳 → 🇩🇪 👨‍👩‍👦 ½ € § ©\u00A0x\n"))
+                .isEqualTo("Maxm \u2B21 \u2B21 \u2B21\u2B21 \u2B21\u2B21\u2B21\u2B21\u2B21 0 \u2B21 \u2B21 \u2B21\u2B21a\n");
+    }
+
+    @Test
+    void lettersOfOtherScriptsAreLetters() {
+        assertThat(Anonymizer.anonymize("Привет\n")).isEqualTo("Maxmax\n");
+    }
+
+    @Test
+    void bulletsThatMarkAListItemStay() {
+        assertThat(Anonymizer.anonymize("• One •\n•• Two\n")).isEqualTo("• Max \u2B21\n•• Max\n");
+    }
+
+    @Test
+    void aTagNamedLikeABuiltInAttributeIsReplaced() {
+        String out = Anonymizer.anonymize("include::a.adoc[tag=plus]\n\n// tag::plus[]\nText.\n// end::plus[]\n");
+        assertThat(out).doesNotContain("plus");
+        String tag = out.substring(out.indexOf("tag=") + 4, out.indexOf(']'));
+        assertThat(out).contains("// tag::" + tag + "[]").contains("// end::" + tag + "[]");
+    }
+
+    @Test
     void syntaxStays() {
         String source = """
                 = Title

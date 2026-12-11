@@ -1,0 +1,18 @@
+// tag::maxm[]
+[verse,Maxm Axmaxmax, max maxma xmax max maxm Axm]
+Axm axm axmax
+ma xmaxma xma xmax.
+// end::maxm[]
+
+// tag::ma[]
+[verse,Maxm Axmaxmax,Max]
+____
+Max max maxma
+xm axmaxm axm axma.
+
+Xm axma xmaxmax
+maxm axmaxm axm axma
+xm axmaxm axmaxmax
+max maxm axmax ma.
+____
+// end::ma[]

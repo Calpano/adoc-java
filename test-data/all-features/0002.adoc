@@ -1,0 +1,209 @@
+// Maxmaxma xmaxm axma xmaxmaxm axmaxmaxma xma XMAX maxmaxmax maxmax
+= Maxmaxmaxma &amp; XmaxMaxmax : max m a xma
+:icons: font
+:data-uri: true
+:toc:
+:allow-uri-read: true
+:source-highlighter: prettier
+:highlightjs-languages: xmaxma, xmaxmaxm
+
+Axma xm a xmaxmaxm...
+
+// Axmaxma xmaxmaxmax maxmax
+## Maxma xmaxmax
+
+toc::[]
+
+Maxmaxm. <<Maxm! axmax?()>>
+
+== Axmaxmaxma
+
+.Xmaxm
+[maxma,axma]
+....
+Xmaxmax,Maxmaxma,Xmaxm
+01,01,01
+01,01,01
+....
+
+.Axmax maxm a xma
+xmaxm::axmax.max[max,010,101]
+
+== Maxm! axmax?()
+
+Maxm ax ma xmaxmaxma xmax:
+
+* m
+* a
+* x
+
+maxma:xmaxm[ax]
+
+icon:maxm[]
+
+Axma xm a xmaxmaxm axma:
+
+1. Xma
+2. Xma
+3. Xmaxm
+
+> A xmax ma xmax m axmaxm axmaxmaxm axm axm axma xm a xmax maxma,
+> xma xm axmaxmaxm ax max maxmaxmax maxma xm axmaxm ax max maxmaxma.
+> -- Xmaxma Xmaxmaxma, Xmaxma xm Axmaxm Axmaxmaxm: Axmaxm 01
+
+.Axmaxm Ax
+[%collapsible]
+====
+Maxm axmaxma xm axmaxmax maxm "Axmaxm Ax" ma xmaxmax.
+====
+
+```ma
+xmaxm("axmax maxma");
+```
+
+.Xmaxmaxmax Maxmaxmax.ma xmaxmaxm
+```axmaxm
+a0 = xmaxma(Xmax = "MAX1", MaxmAxma = 0101);
+xmaxm(a0);
+xmax(m1, "*AXM?");
+axm = axma(x0)
+maxmax(m1);
+axmaxma(x0);
+maxma x1;
+```
+
+.Maxmaxmaxm Axmaxmaxm.ax maxmaxma
+[source,reasonml]
+----
+xmax maxmaxMaxmax = Maxmaxm | Axmaxmax | Maxmaxm(axmaxm);
+
+axm axmaxmax = maxmax =>
+  maxmax (maxmax) {
+  | Maxmaxm => "Axm Axmaxmaxm!"
+  | Axmaxmax => "Maxma Xmaxmaxm."
+  | Axmaxma("Xmaxmax") => "Maxma xmax Maxma?"
+  | Xmaxmax(maxMaxmaXmax) => "Max, " ++ maxMaxmaXmax ++ "."
+  };
+----
+
+.Max maxm
+[source,java,tabsize=2]
+----
+@Axma(xmaxm="Axma")
+xmaxma xmaxm Axma {
+	xmaxma xmaxma xmax maxm(Axmaxm[] axma) {
+		Xmaxma.xma.xmaxmax("Maxma xmaxm");
+	}
+}
+----
+
+.Axmax maxmax
+[source,kotlin,indent=0]
+----
+    max max(m: Axm, a: Xma): Xma {
+        xmaxma x + m
+    }
+----
+
+.AxmaxMax ma XmaxmAxm
+[source,asciidoc]
+----
+= AxmaxMax ma Xmaxmaxm
+
+Axma xm ax maxm!
+
+== Axmaxma
+
+Xm axm axma xma xmaxm axma:xmax[]
+----
+
+*maxm* axm axmaxm a**x**ma.
+_xmaxma_ xma xmaxma x__m__axma.
+
+*_xmax maxmax maxmax_*
+
+^maxma^xmaxma xmaxma
+
+~xma~xmaxma xmaxma
+
+[.lead]
+Xmax maxm axma xm axmaxm ax m axma xmaxmaxma (x.m., axmaxm axma).
+
+https://xmaxmaxmaxm.axm - axmaxmaxm!
+
+http://axmaxmaxmax.max[Maxmaxmaxma]
+
+https://xmaxma.xma/xmaxmaxmaxm[Axmaxmaxmax @ *MaxMax*]
+
+== Maxm axmaxm
+
+Axma xm a {maxm}[xmax]. Maxm ax maxmaxm axma http://xma.xmaxma.xm[Axmaxm]
+
+.Axmax Maxma
+[cols="2*", options="header"]
+|===
+|Xmax ma Xmaxma 0 |Xmax ma Xmaxma 1 |Xmax ma Xmaxma 0
+
+|Xmax ma xmaxma 1, xma 0
+|Xmax ma xmaxma 1, xma 0
+|Xmax ma xmaxma 1, xma 0
+
+|Xmax ma xmaxma 1, xma 0
+|Xmax ma xmaxma 1, xma 0
+|Xmax ma xmaxma 1, xma 0
+|===
+
+NOTE: Xmax maxm...
+
+TIP: Axm axm...
+
+IMPORTANT: Axm'a xmaxma...
+
+WARNING: Xmaxm axm axm...
+
+CAUTION: Axmaxm axma...
+
+== Xmaxm-ax maxmaxmaxm
+
+axmaxmaxmax-maxmaxm:: {asciidoctor-version}
+axma-xmax-maxm:: {safe-mode-name}
+axmaxm:: {docdir}
+axmaxma:: {docname}
+xmaxmaxmaxmax:: {outfilesuffix}
+maxmaxmaxmaxm:: {docfilesuffix}
+
+== Axmaxma xmaxm
+
+.Axmaxmax maxm ax `maxmax`
+include::{docdir}/max-maxmaxm.adoc[]
+
+.Axmaxmax maxm axmax `./`
+include::./max-maxmaxm.adoc[]
+
+.Axmaxmax maxm (ax maxmax)
+include::max-maxmaxm.adoc[]
+
+.Axmaxmax maxm axmax m axm-axmaxmaxm
+include::_axmaxmax/maxm.adoc[]
+
+== Axmax
+
+link:maxmaxm-1.adoc[Axmax maxmaxm]
+
+Axmax ma <<xmaxmax-0.adoc#_maxmaxm_a,Maxmaxm A>> xma xmax maxmaxmaxma.
+
+X maxmaxmax.footnote:[Maxmaxmaxmaxm axmax maxm axmaxmaxm.]
+
+A xmax maxmaxmax.footnoteref:[maxmaxmaxm,Axmaxmax max ma xma.]
+
+Xmaxmax maxm axmaxmaxm.footnoteref:[axmaxmaxma]
+
+== Xmaxma xmaxmaxmax
+
+Maxmaxmax M: {maxmaxmax-m}
+
+Axmaxmaxm A: {aaxmaxmax-m}
+
+Xmaxmaxma X: {xaxmaxmax-m}
+
+Maxmaxmax M: {mxxmaxmax-m}

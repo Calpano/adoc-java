@@ -1,0 +1,27 @@
+= Test data
+:toc:
+
+Two corpora of real AsciiDoc documents, anonymized: the structure and the syntax of each document stay, its text does not.
+The synthetic documents, each written to show one behaviour, are in xref:../spec/corpus/synthetic/README.adoc[`spec/corpus/synthetic`].
+
+[[contents]]
+== Contents
+
+`all-features/`:: 13 documents that together use every feature that `adoc-features` measures in the documents they come from.
+`real-world-anon.zip`:: 2,226 documents, each using a combination of features that no other document in the set uses.
+
+[[anonymization]]
+== How they are anonymized
+
+`Anonymizer` in xref:../adoc-features/README.adoc[`adoc-features`] parses each document and replaces what it says, not how it says it.
+
+.What is replaced
+* Every letter of the text, the titles, the attribute values and the code becomes `m`, `a` or `x`, in their case; every digit `0` or `1`.
+* Ids, attribute names of their own, roles, tags, file names and URLs become made-up names, the same name for the same original everywhere in a document.
+* Every other character outside ASCII, such as emojis, symbols, box drawing and no-break spaces, becomes `⬡`.
+
+.What stays
+* The syntax: delimiters, list markers, the bullets `•` that mark a list item, attribute and option names that Asciidoctor knows, macro names, source languages, admonition labels, file extensions and URL schemes.
+* The shape: the lines, the lengths of words, and ASCII punctuation and spaces.
+
+`AnonymizeCorpus` checks every document: its anonymized form must use the same features as its original.

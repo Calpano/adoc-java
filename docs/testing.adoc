@@ -111,6 +111,12 @@ toc::[]
 The default root is this repository, which includes the specification's own 347 pages. That run
 is part of `mvn verify` and takes about three seconds.
 
+[[anonymized-corpus]]
+.The anonymized real-world corpus
+`CorpusTest` also reads the 2,225 documents of xref:../test-data/README.adoc[`test-data/real-world-anon.zip`] straight out of the zip, without unpacking it, and asserts the same of each, apart from the schema.
+`RoundTripTest` and `InlineParserTest` read them too.
+Validating them against the schema takes minutes, so it is left out unless `-Dcorpus.anon.schema=true` is given, best with `-Dcorpus.schema.maxAbandoned=60`.
+
 .Point it at a bigger corpus
 [source,bash]
 ----

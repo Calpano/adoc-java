@@ -26,6 +26,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Replaces what the author chose in an AsciiDoc file, and keeps what AsciiDoc prescribes.
@@ -210,7 +212,7 @@ public final class Anonymizer {
     // --- the edits -----------------------------------------------------------------------------------------------
 
     /** How the characters of a span are replaced. */
-    private enum Kind { TEXT, NAME, ID, ROLE, OPTION, PATH, URL }
+    private enum Kind { TEXT, NAME, TAG, ID, ROLE, OPTION, PATH, URL }
 
     private record Edit(int start, int end, Kind kind) {}
 
@@ -276,6 +278,7 @@ public final class Anonymizer {
             out.append(switch (edit.kind()) {
                 case TEXT -> noMarkers(edit.start(), plain(text));
                 case NAME -> name(text);
+                case TAG -> tag(text);
                 case ID -> id(text);
                 case ROLE -> ROLES.contains(text) ? text : name(text);
                 case OPTION -> OPTIONS.contains(text) ? text : name(text);
@@ -284,7 +287,7 @@ public final class Anonymizer {
             });
             at = edit.end();
         }
-        return out.append(source.substring(at)).toString();
+        return ascii(out.append(source.substring(at)).toString());
     }
 
     /**
@@ -478,7 +481,7 @@ public final class Anonymizer {
         if (marker == null) {
             return null;
         }
-        mark(offset + marker.nameStart(), offset + marker.nameEnd(), Kind.NAME);
+        mark(offset + marker.nameStart(), offset + marker.nameEnd(), Kind.TAG);
         return new int[] {offset + marker.nameStart() - "tag::".length(), offset + marker.nameEnd() + "[]".length()};
     }
 
@@ -711,7 +714,7 @@ public final class Anonymizer {
             case "id" -> mark(start, end, Kind.ID);
             case "role", "roles" -> split(start, end, " \t", Kind.ROLE);
             case "opts", "options" -> split(start, end, ", \t", Kind.OPTION);
-            case "tag", "tags" -> split(start, end, ";,!* \t", Kind.NAME);
+            case "tag", "tags" -> split(start, end, ";,!* \t", Kind.TAG);
             default -> content(start, end);
         }
     }
@@ -857,6 +860,44 @@ public final class Anonymizer {
         return out.toString();
     }
 
+    /** What every character outside ASCII becomes that is neither a letter nor a digit: emojis, symbols, box drawing. */
+    static final String OTHER = "\u2B21";
+
+    /** A list item marked with bullets, which Asciidoctor takes for {@code *}: the bullets are syntax and stay. */
+    private static final Pattern BULLET_MARKER = Pattern.compile("^[ \t]*\u2022{1,5}(?=[ \t])", Pattern.MULTILINE);
+
+    /**
+     * Leaves nothing outside ASCII of the source, wherever it is: a letter becomes {@code m}, {@code a} or {@code x},
+     * a digit {@code 0} or {@code 1}, and anything else {@link #OTHER}. Bullets that mark a list item stay, and so
+     * does a byte order mark at the very start.
+     */
+    static String ascii(String text) {
+        Set<Integer> kept = new HashSet<>();
+        Matcher bullets = BULLET_MARKER.matcher(text);
+        while (bullets.find()) {
+            for (int k = bullets.start(); k < bullets.end(); k++) {
+                kept.add(k);
+            }
+        }
+        StringBuilder out = new StringBuilder(text.length());
+        int letters = 0, digits = 0;
+        for (int i = 0; i < text.length(); ) {
+            int cp = text.codePointAt(i);
+            if (cp < 0x80 || kept.contains(i) || (cp == 0xFEFF && i == 0)) {
+                out.appendCodePoint(cp);
+            } else if (Character.isLetter(cp)) {
+                char x = LETTERS[letters++ % 3];
+                out.append(Character.isUpperCase(cp) || Character.isTitleCase(cp) ? Character.toUpperCase(x) : x);
+            } else if (Character.isDigit(cp)) {
+                out.append(digits++ % 2 == 0 ? '0' : '1');
+            } else {
+                out.append(OTHER);
+            }
+            i += Character.charCount(cp);
+        }
+        return out.toString();
+    }
+
     private int replace(int cp) {
         if (Character.isLetter(cp)) {
             char x = LETTERS[letter++ % 3];
@@ -928,6 +969,11 @@ public final class Anonymizer {
             return name;
         }
         return replacement(name, name);
+    }
+
+    /** A tag of an included region: like a name, but no tag stays, not even one spelled like a built-in attribute. */
+    String tag(String tag) {
+        return tag.isEmpty() ? tag : replacement("tag::" + tag, tag);
     }
 
     /** An id: like a name, but no id stays, not even one spelled like a built-in attribute. */

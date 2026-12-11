@@ -1,0 +1,12 @@
+// tag::maxm[]
+.Maxma{counter2:maxma:0}
+|===
+|Xmax Ma |Xmaxmaxmaxm
+
+|AX-{counter:maxma}
+|Maxmaxmaxma xm AX-{maxma}
+
+|MA-{counter:maxma}
+|Xmaxmaxmaxm ax MA-{maxma}
+|===
+// end::maxm[]

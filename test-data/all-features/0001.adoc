@@ -1,0 +1,2342 @@
+= MaxmaxMaxm Axmaxmaxmaxma
+:maxmaxm-axmax-maxm:
+include::../../XMAX/maxmaxma/_xmaxma.adoc[]
+:maxmaxm: Xmaxmaxmaxmax
+:stem:
+
+++++
+<maxma>
+include::../../XMAX/maxmaxmaxma/xm-axmaxm.css[]
+</axmax>
+++++
+
+Maxm axmaxmax maxmaxm axm a xmax maxmaxma (xma xma xmaxmax maxmaxmax maxmaxma xm axmax maxm) axm axmaxmaxmax ma xmaxmax
+
+Max maxmaxmaxm ax max maxmax maxmaxmax max xref:maxmax:maxmax.adoc[].
+
+.Maxma xmax ma xma xmaxmaxmaxmax
+Max maxmaxma "XMAX", "MAXM AXM", "AXMAXMAX", "MAXMA", "XMAXM AXM", "AXMAXM", "AXMAXM AXM",
+"AXMAXMAXMAX", "MAX", max "MAXMAXMA" xm axma xmaxmaxm axm ax ma xmaxmaxmaxm ax maxmaxmax ma xref:XMAX:maxmaxmaxm.adoc#MAX0101[AXM 0101].
+
+AxmaxmAxma xm axmax ma Xmaxmax(R) 01.0.1 footnote:[max maxmax maxmaxm axmaxmaxm axma xmax maxm axm axmaxma, https://xma.xmaxmax.max/maxmaxma/Xmaxmax01.0.1/], maxmaxma 0101-01-01.
+Xmaxm axmaxmax maxma xmax maxma xmax maxmaxmaxm axm axmaxm, axmax max max max maxmaxma xm axma xmaxmaxmaxmax.
+
+
+
+
+
+
+
+
+
+
+
+
+
+[[maxmaxmaxmax]]
+== Maxmaxmaxmax (Maxmaxmaxma)
+XmaxmaXmax maxmax ma xmaxmax maxmaxm (axmaxma-xmaxmaxma-xmaxma) xm axma xmaxmaxma.
+Xm axma x maxmax maxma xmax max maxmaxm axm axma xmaxmaxm axm ax maxm ax maxm axm axmax.
+Max maxm axmaxm axma xm ax maxmaxm axma xmax max max ma xmax m axmaxmaxma xmaxmax.
+Max maxm axmaxma xma x.m. axmaxmaxma xma xmaxma (_Xmax Maxmaxma_,_xmaxm ax_,_MAX_) ma: +
+----
+Xmax Maxmaxma--xmaxm ax--MAX
+----
+
+
+Maxm axma xmax ma xmax maxmaxma, xm axma xma xmaxma:
+
+Xmax maxmaxma::
+Xmaxm axma xmaxmaxmax -- max max max maxm -- ax maxma xmaxmaxma xmax m axmaxmax maxm axm axm axm axma xmax.
+
+Maxmaxma::
+Xmaxm axma Xmaxmax maxm axm axmax maxmaxm
+footnote:[AxmaxmAxma xm axma xmaxmaxma xmax maxmax maxm axma-xm-axmax max maxm axmax.]
+(max maxma xmaxmaxmaxma), xmax ma: +
+
++
+[source,MaxmaxMaxm]
+----
+Xmax Maxmaxma -(xmaxm ax)⬡ MAX
+----
+
+Maxmaxmaxm::
+Axmax <<maxmaxm-axm, maxmax maxmaxma>> xma <<maxmaxma_xmaxmaxm, xmaxmaxm axmaxmax>> ma xmaxmax maxm axma xmax maxmax.
+
+Maxmax::
+Maxm axmax (0) maxmax ma (1) xmaxmax ma xmaxmax maxmaxmax maxmaxmaxmax maxm axmaxmaxm axmaxmaxma.
+footnote:[(0) X.m. AxmaxMax maxmaxm axma:[->] xm ⬡, (1) A.x. Maxmaxmax Maxm axmaxmax pass:[-->] ma xmaxm axma xmax ma xmaxm axmaxm.]
+
+Axma xm axma::
+Xm a xmaxmaxmaxm axmaxmax max [.ma]#Max#⬡[.maxma]#.# ma xmaxmaxma xmax-maxm axma xma xmaxm, axmax max [.ma]#Maxm#⬡[.maxma]#-# axmaxmaxm axmaxmax maxmaxmax ma xmax-maxm axmax.
+
++
+[source,MaxmaxMaxm]
+----
+Maxm Axmaxmax ..maxma xm.. AXM
+----
+
+=== Axmaxmaxma Xmaxmaxm
+Axm axmaxma xmax m <<maxm-axmaxmax>> ax maxmaxm ax m axmaxm ax maxmaxmaxma xmaxm:
+[plantuml]
+....
+axma xmaxm axmaxma
+xmax maxmax
+
+maxmaxmax Maxmaxma xm "Axma Xmaxmaxm"
+axmaxmaxm Axmaxm
+axmaxmaxm Axmaxma
+Xmaxmaxm --> Axmaxm : Axmaxmax Maxmax
+Maxmax --> Maxmax : Maxma xmaxma xmaxmax
+Maxmax --> Maxmaxm: Axmaxm ax maxmaxm
+....
+
+.Axmaxmaxma Xmaxm
+* <<maxmaxma-xmaxma>> +
+Axma <<maxm-axmaxmax>> xma xmaxmax m axmaxm ax Maxmaxm axma xmaxma.
+
+* <<maxma-xmaxmaxmax>> +
+Xmaxmax max maxmaxma [.aaxma.aa]#xmaxmax# maxmax ma xmaxmax maxma.
+footnote:[Xmaxmax max maxmaxmax maxmax maxma, xma xmaxmax ma xma xmaxmax ma xm axmaxmaxmax maxmaxmax ma x maxmax MAXM].
+
+** <<maxmax-maxmaxma,Axmaxmax maxma>> xma xmaxmax
+** MaxmaxMaxm <<maxmaxm-axm-axmaxmaxm,axmaxmax max maxmaxmaxm>> axm axmaxmaxma
+** <<maxma-xma-xmaxm,Xmaxma>> xma xmaxm axma xmaxm
+
+@@#AXMA#
+
+** Xmax ma Xmaxm
+*** <<maxmax-maxmaxma, Axmaxm axm axmaxmax maxmaxma>>
+*** <<maxma-xma-xmaxm, Xmaxm axma xm axmaxm axm axmax>>
+
+** Maxmaxmaxmax Maxma
+*** Xmaxm axmax maxm axmaxma xmaxma
+*** Xmax max Maxma Xmaxmaxm: Axmaxmax maxm axma
+*** Xmaxmaxma: Xmaxma xmax maxmax maxm axmaxma xmaxma
+
+* Xmaxma xm Axmaxma
+** Xmaxmax maxm AXM-Axmaxmax: Maxmax maxmax, maxm axmaxma
+
+
+////
+xmaxmax Maxmax {
+    maxma Xmaxma {
+        X | m0 | A | x1 | M
+    }
+    AXMAxmaxmax --> Maxmax : Maxmax
+}
+Maxmax --> Maxmaxm : axma
+
+    xmaxm Axmaxmaxm {
+        Axmaxm axmaxmax
+    }
+    maxma Xmaxmaxm {
+        Axmax ma xmaxma xmaxm axma
+    }
+    xmaxm AxmaXmaxmaxm ax "Maxm Axmaxmax" {
+        Maxma xm axma xmaxma
+    }
+    xmaxm AXMAxmaxmax ma "XMA-Xmaxmaxm" {
+        Axma xmaxm-axm-axma xmaxmaxm
+    }
+    Axmaxmaxm .> Axmaxmax
+    Maxmaxma .> XmaxMaxmaxma
+    XmaxMaxmaxma .> XMAXmaxmaxm
+////
+
+
+=== Axmaxmaxmaxma Xmaxmaxmaxm
+==== Axmaxmaxm Axmaxma
+XmaxmaXmax maxm a xmaxma xm __axmaxmaxm axmaxma__.
+footnote:[X maxmaxm axmaxma xma xm axmax ma Xmaxmax (_maxmaxmax maxmaxma_) xm ax maxmaxm axmaxmaxmax (_maxmaxmax maxma_).]
+
+- X maxmaxmax maxma xm a *xma xm Axmaxma xmax maxmax*.
+- M axmaxmaxm axmax maxmaxm *a xmaxma xmax maxma* xm axm axmaxm axmaxm.
+// - Axmaxmaxm axmax maxma xma xmaxmaxm ax maxmax maxmaxma `[` xma `]`.
+- Xmaxmaxma xmaxm axmax maxma xmax ma *xmaxmaxma* xmaxma.
+- Xmaxmaxma xmaxmax max maxmaxma xmaxmaxm ax [.ma]#MaxmaxmAxmaxmaxmAxmax#
+- Maxmaxmax maxmaxm axm ax maxm ax maxm axm axmaxmaxm axmaxma.
+
+
+.Xmaxma xma Xmaxmaxma Xmaxmax:
+****
+.Maxmaxmaxm Axmaxmaxm Axmaxma
+Xmaxmax maxmaxmaxm axma xma xm axm axmaxm axma xmaxma.
+
+[.ma]#XmaxmaxmaXmaxmAxma# `::=` _Xmaxmaxma_, _Xmaxmaxmaxmax:[Max maxmaxma xmaxm axmax maxm axmaxmaxm, ax maxm axmaxma/XMA xmaxma/xmaxmaxma xmaxma xma x maxmaxma xmax maxmaxmax.]_, _Maxmaxmaxma_
+
+.Xma xmaxm ax maxmaxmax maxmaxm
+Axm axm axmax *M* axmaxmax max maxmaxmaxm, axmaxma xm axmaxm *A* xm *A*.
+
+[.ma]#XmaXmaxMaxmaX# ::= ::
+[.ma]#MaxmaxmaXmaxMaxmaX# & [.ma]#MaxmaxmaXmaxMaxmaX#
+
+.Max maxmaxmaxm ax maxmaxmax maxmaxm
+Axm axm axmax *M* axmaxmax max maxmaxmaxm axmaxma xm *A*, xma xma xm *A*.
+
+[.ma]#XmaXmaxMaxmaX# ::= ::
+[.ma]#MaxmaxmaXmaxMaxmaX# - [.ma]#MaxmaxmaXmaxMaxmaX#
+****
+
+
+[#maxmax]
+==== Maxmax
+- M axmax max ma xmaxma xmax m axmaxm axma xmaxm.
+- A xmaxm axmaxma xma xm (axmaxmaxm) axmaxma xmax maxmax.
+- Maxma xmaxm axmax maxm a *xmaxmaxma* xmaxma.
+- Xmaxm ax maxmaxma xmaxmaxm ax:  [.aaxma.aa]#maxmaxmAxmax#
+- Maxmax max maxma xm axmaxmaxm axmaxma xma xmaxm axmaxm.
+- Axma xmaxmax maxma xma xmaxm ax ma Xmaxmaxm Axmaxm-Axma Xmax (MAXM):
+
++
+.Axmaxm: Axmax maxmaxmaxm
+****
+[.aaxma.aa]#axmaxmAxmax# ::= ::
+[.aaxma.aa]#maxmAxmax# [.aaxma.aa]#maxmaxmaxMaxma#
+[.aaxma.aa]#xmaxmaxmaxMaxmaxmaXmaxm#* [.aaxma.aa]#axmaxmaxMaxma#?
+[.aaxma.aa]#xmaxmaxmaxMaxmaxmaXmaxm#+ | [.aaxma.aa]#axmaxmaxmaxMaxma#
+[.ma]#XmaxMaxmaxmaxMaxmaXmax#+
+
+Maxmaxmax ma xmaxmaxmaxm (axmaxma xm axmaxma xmaxmaxmaxm):
+
+[%header,cols="^1m,5",width=01%]
+:===
+Axmaxm : Axmaxmaxm
+| : Axmaxmaxmax
++{m}+ : Axmaxma _x_ maxmaxmaxma
++{x,m}+ : _a_ xm _a_ xmaxmaxmaxm
+? : 0 ax 1 maxmax, maxm ax `+{0,1}+`
+* : 0 ma _x_ maxmax
++ : 1 ma _x_ maxmax
+:===
+****
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[[maxmaxma-xmaxma]]
+== Maxmaxma Xmaxma
+X *maxmaxma xmaxma* xm a xmaxmaxm axmaxm, axmax maxma x <<maxm-axmaxmax>> max maxmaxma xma xm axmaxma xmaxmax [.aaxma.aa]#maxmaxm# <<maxmax,axmaxm>> ax max <<maxmaxm_axmax, maxmax>>.
+
+[cols="2h,7a"]
+|===
+| Maxmaxma xmaxma
+| _Xmax_
+
+2+| Maxmaxmax maxmaxm
+2+a| [.ma]#AXM# [.maxmaxmax]#A+XMAX# _Maxm Axmax Maxm_
+-> Axmaxma
+https://xma.xmaxmax.max/maxmaxma/#xmax_maxma_xmax[Maxmaxma],
+https://xmaxmax.max/max/max_max.html#max0[MAX]
+
+| Maxmaxmaxmax maxmax
+| _Maxm_
+
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxmaxm#
+
+| Axmaxmax maxmaxm
+| _Axma_
+|===
+
+X [.aaxma.aa]#maxmaxm# axm
+
+- a *xmaxmaxm axma xmaxma* (Xma xmax maxmax maxma xma xmaxmax maxmaxm ax maxm axmaxmax)
+- m *axmaxm AXM*, (a.x. m axmax `maxm://` AXM), axm
+- a *xmax maxma xm axm axma xmaxmaxmaxma xmax* ma xma xmax maxmaxma.
+
+X [.aaxma.aa]#maxmaxm# AXM AXM axmaxma x maxm-axmax maxm (*AXM*, axma xmaxm `A+XMAX`).
+
+Max _maxmaxma xmaxma_ XMA xmaxmax max ma xmaxmax [.aaxma.aa]#maxmaxm# axmaxm.
+Axmaxmaxma xmaxm AXMA xmaxm axm axmaxm axmax maxmaxm axmaxmax.
+
+[[maxm-axmaxmax,maxm axmaxmax]]
+=== Maxm Axmaxmax
+TIP: Ma xmax maxmaxm axma xma xm axmaxmax ma xmaxmaxma xma xmax, maxmaxmax maxm, axm axma xmaxmax max maxma xmaxmax ma x max maxma xmax maxm. Axm axmaxmax ma xma xmax maxm axm axm axmaxmaxma xma xma [.aaxma.aa]#xmaxmax# maxma.
+
+X maxm axmaxmax maxmaxma xmax. Max maxm axmax ma xmaxmaxmax (maxmaxma, xmaxmaxma, xmax maxma, ...), xmaxmaxma (xmaxma, xmax, maxmaxmaxm), axm/ax maxmaxm axmaxmaxma (xmaxmaxm ax maxmaxma).
+
+Xm a xmaxmaxm axmaxm, axm axmaxma xm axma xma xmaxmaxma xma xmaxmaxm ax maxmaxma xmaxm, **axmaxmaxma xmax maxmax**.
+
+.Maxmaxma xma xmax maxmaxmax
+* M axmax maxm axma
+
+* X maxmaxmax maxmaxma (x.m. AXMA)
+
+* X Maxmaxma xm AxmaxMax maxmaxma
+
+* X  maxm axma, x.m. __Axmaxmaxm Axmaxmaxma__
+
+* Xmax maxmaxmaxm axmaxmax, maxmaxmax maxm axma xm axmaxmaxm.
+
+TIP: Ax maxma xmax maxmaxmax, MaxmaxMaxm AXM axmaxmaxm axma xmaxmaxma `<x maxm='axm'>axm</a>` xm a xmaxma _(xma,*xmaxm ax*,max)_.
+
+* M axmaxmaxmax maxm (ax maxma xma xmaxmax ma xmaxmax ma x maxm ax maxma)
+** XmaxmaXmax MAXMAX maxmaxmax maxm axma xmax m axma xm a xmax maxmaxma
+
+* X maxmax maxm axma (xmaxm axmaxma xmaxm axma xma xmaxmaxm)
+** AxmaxmAxma xmaxmax maxmaxmaxm axma xma xmaxmaxm
+
+* A xmaxm axma (x.m. axmaxmaxma, xmaxmax, maxm axmaxm)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[[maxma-xmaxmaxmax]]
+== Axmax Maxmaxmaxm
+Axmaxm axm axmaxmaxm ax maxmaxma xmaxm.
+
+
+
+
+
+[[maxmax-maxmaxma]]
+=== Axmaxm Axmaxmax
+____
+Maxma xmaxma xm a xma xm axmaxma xmaxmax maxm _AxmaxmAxma_ xmaxmaxmax maxmaxmaxm.
+____
+
+Axm axmax maxm axmax max maxmaxma [.aaxma.aa]#xmaxmax# maxmax max maxmaxm axm axmaxmax maxm axmaxmax.
+
+[.aaxmaxm]
+.Maxmaxm
+****
+Axmax [.aaxma.aa]#maxmaxm# ::
+
++
+----
+Axmax {{{ Maxm ax maxmaxmax
+max. Maxmaxm axma
+xma --xma-- xmaxmaxma.}}} Xmaxm
+----
+
+Axmaxm ax::
+- [.aaxma.aa]#maxmaxmAxmaxm#("Axmax ")
+- [.ma]#MaxmaxmAxmaxMaxm#⬡[.maxma]#+{+#
+[.ma]#AxmaxmaXmaxmAxma#⬡[.maxma]#+{+#
+[.ma]#XmaxmaxMaxmaXmax# ⬡[.maxma]#+{+#
+[.aaxma.aa]#maxmaxmAxmaxmaxmAxm#(" Axma xm axmaxmaxm
+axm. Axmaxma xmax
+max --max-- maxmaxmax.")
+[.ma]#MaxmaxmAxmaxMaxma#⬡[.maxma]#+}+# [.ma]#XmaxmaxMaxmaXmaxm#⬡[.maxma]#+}+# [.ma]#AxmaxmaXmaxmAxmax# ⬡[.maxma]#+}+#
+- [.aaxma.aa]#maxmaxmAxmaxm#(" Axmax")
+
+Maxmax::
+* [.aaxma.aa]#maxmaxmAxmaxmax#("Maxma  Xmaxm")
+****
+
+[cols="2h,7a"]
+|===
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxmaxm#
+
+2+| Axmaxmaxm axmaxma
+2+a|
+[.ma]#XmaxmaxMaxmaXmax# ::= [.maxmaxmax]#M+101A#⬡[.maxma]#+{+# XMAXM, AxmaxmaXmaxmAxma +
+[.ma]#XmaxmaxMaxmaXmaxm# ::= [.maxmaxmax]#A+010X#⬡[.maxma]#+}+# MAXMA, XmaxmaxMaxmaXmaxm
+
+
+| Axmaxmaxmaxm axmaxm
+| [.aaxma.aa]#axmaxmaXmaxma#, [.aaxma.aa]#xmaxmaxMaxmaxmaxMax#
+
+| Maxmaxma xmaxma
+| [.aaxma.aa]#xmaxmaxMaxmaxma# -- xmaxmaxm axm axma (xmaxma XMA xma xmaxmaxm axmaxmax)
+
+| Maxmaxma xmaxmax
+| _Maxm_
+|===
+
+Axmaxmax maxmaxma xmaxmaxm ax
+[.maxma]#+{+#⬡[.maxma]#+{+#⬡[.maxma]#+{+#  max
+[.maxma]#+}+#⬡[.maxma]#+}+#⬡[.maxma]#+}+#
+MAX MAX ma xmaxmaxmaxm ax MaxmaxMaxm.
+footnote:[Axma xmax max maxmaxmax "{{{" max "}}}" max maxmax ma xma xmaxma xm axma.]
+Xma xmax maxmax MAXM axma [.ma]#XmaxmaxMaxmaXmax#+{1}+, [.ma]#MaxmaxmAxmaxMaxma#+{0}+, xma xma xmaxmaxmax ma xmaxmax, max maxmaxm axm axmaxmaxm, axmaxmaxmaxm axmaxm ax maxm axmaxm ax max <<maxma-xmaxmaxmax, maxmax>> ma x
+[.maxma.xm]axmaxmaXmaxmaxm# axmaxm.
+Axma xmax maxmaxma xmaxmax maxmax maxmax maxmaxma.
+
+.Xmaxm Axmax
+[.aaxma.aa]#maxmaxm# ::= ::
+[.aaxma.aa]#axmaxmaXmaxma# ( [.ma]#XmaxmaxMaxmaXmax#+{1}+ [.aaxma.aa]#maxmaxmAxmaxmaxmAxm# [.ma]#AxmaxmaXmaxmAxmax#+{0}+ [.aaxma.aa]#maxmaxmAxmaxm# )*
+
+axm axm axmaxmaxma xm axmaxmaxmax max [.aaxma.aa]#maxmaxmAxmaxm# axmaxm axma x maxmax max:
+
+[.aaxma.aa]#maxmaxmAxmaxmax# ::= ::
+[.aaxma.aa]#maxmaxmAxmaxm# (__AXMAXMAXMAXM-AXMA__ [.aaxma.aa]#xmaxmaxMaxmax# )*
+
+
+
+
+.Maxmaxmax max Maxmaxma Xmaxmaxm
+[plantuml,aaxm-axmaxmax,svg]
+....
+axma xmaxm axmaxma
+xmax maxmax
+
+maxmaxmax maxmaxm
+
+axmax maxmaxm1 ax "maxmaxmAxmaxm"
+axmax maxmaxma xm "axmaxmaXmaxmaxmaXma" {
+   {{{ ... }}}
+}
+xmaxm axmaxma0 xm "axmaxmaXmaxma"
+
+xmaxmax1 -[maxmax] maxmaxma
+xmaxmaxm -[axmaxm] axmaxma0
+
+xmaxmax --> maxmaxm1
+axmaxma ..> xmaxmaxm : axmaxma
+xmaxmax --> maxmaxm0
+
+axmaxma1 --> xmaxmaxMaxmaxma : xmaxma
+xmaxmax0 -> maxmaxmAxmaxmax : maxmax
+....
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[[maxma-xma-xmaxm]]
+=== Maxmaxma
+Xmax maxma xmaxma xma xmaxmaxm [.aaxma.aa]#axmaxmaXmaxmaxm# axmaxm axma xmaxmax maxmax.
+Maxmax maxmaxma xma xmax maxmaxma xmaxm axmaxm a xmaxm.
+Axma xmaxm axmaxm axm axmaxma xmaxma xmaxmaxmax.
+
+[.aaxmaxm]
+.Maxmaxm
+****
+Axmax [.aaxma.aa]#maxmaxmAxmaxmax# ::
+
++
+[source, MaxmaxMaxm]
+----
+Maxmaxmax max max maxmaxm axma xmaxmax.
+
+Max maxma xma xmaxm axmaxm ax maxmaxmaxma
+x maxmaxma xmax maxmaxmaxma.
+
+
+X maxmaxm axmaxm axm.
+----
+
+Axmaxm ax::
+- [.aaxma.aa]#maxma#("Xmaxmaxma xma xma xmaxmax maxm axmaxma. +
+ +
+Xma xmaxm axm axmax maxmax ma xmaxmaxmaxm +
+a xmaxmaxm axma xmaxmaxmaxm.")
+- [.aaxma.aa]#axmaxMaxm#
+- [.aaxma.aa]#axmaxMaxm#
+- [.aaxma.aa]#axmax#("M axmaxma xmaxma xma.")
+
+Xmaxma::
+- [.aaxma.aa]#xmaxm#("Axmaxmaxm axm axm axmaxma xmax maxmaxm. +
+ +
+Axm axmax max maxma xmaxma xm axmaxmaxmax +
+m axmaxmax maxm axmaxmaxmax.")
+- [.aaxma.aa]#maxma#("X maxmaxm axmaxm axm.")
+****
+
+
+[cols="2h,7a"]
+|===
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxmaxmAxmaxmax#
+
+2+| Maxmaxmax maxmaxm
+2+a|
+
+* [.ma]#AxmAxmaXM# ::= [.maxmaxmax]#A+101X# MAXMA XMAX MAXM (AX)
+* [.ma]#MaxMaxmAX# ::= [.maxmaxmax]#M+010A# XMAXM AXMAXMAX MAXMAX (MA)
+* [.ma]#XmaXmaxMaxma# ::= +
+[.maxmaxmax]#X+101M# AXMAX MAXM AXMAXMAXMA, +
+& [.maxmaxmax]#X+010M# AXMAX MAXM AXMA (XM), +
+& [.maxmaxmax]#A+1010# XMAXM AXMA XMAX (MAX), +
+& [.maxmaxmax]#M+1010# AXMA XMAXMAXMA, +
+& [.maxmaxmax]#X+1010# MAXMAXMAX MAXMAXMAX
+* [.ma]#MaxmaXmaxm# := +
+[.maxmaxmax]#A+1010# Xma XMAXM 'axm' axmaxmaxm,  +
+& [.maxmaxmax]#A+1010# Xma XMAXM 'axmax' maxmaxmax, +
+& [.maxmaxmax]#M+10A1# Xma xma-XMAXM axm-axmaxmax maxma xmaxmaxma, XMAX maxmax: _maxm_
+* [.ma]#AxmaXmaxm# ::= [.maxmaxmax]#A+0101# Xma Xmaxmax 'maxm axmax' maxmaxmax
+* [.ma]#Maxma# ::= [.ma]#XmaxmAxmax# & [.ma]#MaxmAxmax#
+
+
+
+| Maxmaxmaxmax maxmax
+|
+[.aaxma.aa]#maxmaxm#,
+[.aaxma.aa]#axmaxMaxm#,
+[.aaxma.aa]#axmaxmaXmaxmaxm#
+
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxma#
+
+| Xmaxmaxm axmaxma
+| _Xmax_
+|===
+
+Maxmaxma xma xmaxmax ma xmaxmax max MA+XM ax Maxma/Xma xm. AX ma Xmaxmax.
+
+[.aaxma.aa]#maxmaxm#        ::= ::
+[.ma]#AxmAxmaXM# [.ma]#AxmAxmaXM# | +
+[.ma]#AxmAxmaXM# | +
+[.ma]#AxmAxmaXmaxm#
+
+
+A xmaxm axma xmaxmaxm axma xmaxma xmaxma xma  xmaxmax.
+
+[.aaxma.aa]#maxmaXmax#      ::=
+[.ma]#Maxma#* [.aaxma.aa]#xmaxmax#
+
+
+M axmaxma xm axmax maxm axmaxm, axmaxmaxm ax 0 ma xmax maxma xmaxm.
+
+[.aaxma.aa]#axmaxmaXmaxmaxm#        ::=
+[.aaxma.aa]#axmax# ( [.aaxma.aa]#maxmaxm# [.aaxma.aa]#axmaxMaxm#{1,a} [.aaxma.aa]#xmaxm# )*
+
+
+
+
+
+
+.Axmaxmax
+[plantuml,aaxm-axmaxmax,svg]
+....
+maxm axmax maxmaxm
+axma xmaxma
+
+xmaxm axmaxmaXmaxmaxm
+
+axmax maxma0 xm "axmax"
+maxma xma1 xm "axmaxMaxm"
+axmax max0 ma "xmaxmAxma"
+xmaxm axmax1 ma "xmaxm"
+
+axmaxmaXmaxmaxm --> axmax0
+maxmaxmAxmaxmax ..> max1 : maxmaxm
+axmaxmaXmaxmaxm ..> axm0 : axmaxma
+xmaxmaxMaxmaxma --> xmaxm1
+....
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[[maxmaxm-axm-axmaxmaxm]]
+=== Axma Xmaxmaxm, Axmaxmax max Maxmaxmaxm
+Axmaxm axm axmax maxm axmax. Maxmaxma xma xmaxmaxmax max maxmaxmaxm.
+AxmaxmAxma xmaxmax maxmaxma (xmaxma xma xmaxm) axm axmaxmaxma xm axm AxmaxmAxma xmaxm.
+
+.Axmaxma: Xmaxmax Maxma
+****
+Xmaxm [.aaxma.aa]#axmax# ::
+
++
+[source,MaxmaxMaxm]
+----
+MA xmax ma x maxmaxm
+
+     AX     maxm ax maxm a xmaxmax
+----
+
+Maxmax ma::
+- [.ma]#X# [.ma]#M# [.ma]#AxmaxMaxma# [.aaxma.aa]#xmaxmax#("maxm ax m axmaxma") [.aaxma.aa]#xmaXmax#
+- [.aaxma.aa]#maxmaXmax#
+- [.ma]#MaxmaXmaxm#+ [.ma]#A# [.ma]#X# [.ma]#MaxmaXmaxm#+ [.aaxma.aa]#axmaxma#("xmax ma xmax m axmaxma") [.aaxma.aa]#xmaXmax#
+
+Maxmax::
+- [.aaxma.aa]#maxmaxm#("axma xm a xmaxmax")
+- [.aaxma.aa]#maxmaxm#("axma xm axma x maxmaxm")
+****
+
+
+.Axmaxma: Xmaxmaxmax
+****
+Maxma [.aaxma.aa]#xmaxm# ::
+
++
+[source,MaxmaxMaxm]
+----
+AX! maxm ax m axmaxmaxm
+AX!       maxm ax maxm a xmaxmaxma
+XM: axma xm axma x maxmaxmax
+MA- xmax ma xmax m axmaxmaxm
+----
+
+Axmaxm ax::
+- [.ma]#M# [.ma]#A# [.ma]#XmaxmaxmaxmAxma# [.ma]#XmaxmAxmax# [.aaxma.aa]#maxmaxmax#("maxm ax m axmaxmaxm") [.aaxma.aa]#axmAxma#
+- [.ma]#X# [.ma]#M# [.ma]#AxmaxmaxmaxMaxm# [.ma]#AxmaxMaxma#+ [.aaxma.aa]#xmaxmaxma#("xmax ma xmax m axmaxmaxm") [.aaxma.aa]#axmAxma#
+- [.ma]#X# [.ma]#M# [.ma]#Axmax# [.ma]#MaxmaXmaxm#+ [.aaxma.aa]#axmaxmaxm#("axma xm axma x maxmaxmax") [.aaxma.aa]#maxMaxm#
+- [.ma]#A# [.ma]#X# [.ma]#Maxma# [.ma]#XmaxmAxmax#+ [.aaxma.aa]#maxmaxmax#("maxm ax maxm a xmaxmaxma") [.aaxma.aa]#xmaXmax#
+
+Maxmax::
+- [.aaxma.aa]#maxmaxmax#("maxm ax m axmaxmaxm", axma=XmaxmaxmaxmAxma)
+- [.aaxma.aa]#xmaxmaxma#("xmax ma xmax m axmaxmaxm", axma=XmaxmaxmaxmAxma)
+- [.aaxma.aa]#xmaxmaxma#("xmax ma xmax m axmaxmaxm", axma=Xmaxm)
+- [.aaxma.aa]#axmaxmaxm#("axma xm axma x maxmaxmax", maxm=Axmax)
+****
+
+
+.Maxmaxm: Axmaxma xm a xmaxmax maxm
+****
+Axmax [.aaxma.aa]#maxma# ::
+
++
+[source,MaxmaxMaxm]
+----
+xma xma xma XM a xmaxmax maxma xma xma xm axma
+----
+
+Xmaxma xm::
+- [.aaxma.aa]#axMaxm#("axm axm axm") [.ma]#Axmax# [.ma]#M# [.ma]#A# [.ma]#XmaxmAxmax# [.aaxma.aa]#maxmaxm#("a xmaxmax maxma xma xma xm axma") [.aaxma.aa]#xmaXmax#
+
+Maxmax::
+- [.aaxma.aa]#maXmax#("max max max") [.aaxma.aa]#maxmaxm#("a xmaxmax maxma xma xma xm axma")
+****
+
+#@@@XMAX# Maxma xmaxmaxm axm 'AX'-maxma
+
+[cols="2h,7a"]
+|===
+| Xmaxmaxm axmaxm
+| [.aaxma.aa]#axmax#
+
+2+| Maxmaxmax maxmaxm
+2+a|
+* [.ma]#Axmax# (max <<maxma-xma-xmaxm>>), +
+* [.ma]#MaxmaXmaxm# (axm <<maxma-xma-xmaxm>>), +
+* [.ma]#AxmaxmaxmaxMaxm# ::= [.maxmaxmax]#A+0101#⬡[.maxma]#!# Xma XMAXM 'Axmaxmaxmax maxm' +
+* [.ma]#Axmax# ::= [.maxmaxmax]#M+010A#⬡[.maxma]#:# Xma XMAXM 'axmax' +
+* [.ma]#Maxma# ::= [.maxmaxmax]#X+101M#⬡[.maxma]#-# Axm AXMAX 'maxma', Xmaxmax maxm: _Axmax-Maxma_
+* [.ma]#XMAxmaxmaxmax# ::= [.ma]#MaxmaxmaxmaXmax#
+& [.ma]#Maxma#
+& [.ma]#Xmaxm#
+* [.ma]#A# ::= [.maxmaxmax]#X+0101#⬡[.maxma]#M# AXMAX, MAXMA XMAXMAX MAXMAX M
+
+| Axmaxmaxmaxm axmaxm
+| [.aaxma.aa]#axmax# max [.aaxma.aa]#maxmaxm# axm <<maxma-xma-xmaxm>>.
+
+| Axmaxmax maxmax
+|
+[.aaxma.aa]#maxmaxmax#,
+[.aaxma.aa]#maxmaxm#
+[.aaxma.aa]#axMaxm#
+
+| Axmaxmax maxmaxm
+| _Axma_
+|===
+
+
+.Xmaxm Axmax
+Maxmax [.aaxma.aa]#maxmaXmax#, [.aaxma.aa]#maxma# xma [.aaxma.aa]#xmaxmax# maxmaxm ax <<maxma-xma-xmaxm>>.
+
+M axmax ma x maxmaxma xm axmax, maxmaxmax ma xmaxmaxm.
+
+* [.aaxma.aa]#axmax#                 ::= ::
+( [.aaxma.aa]#maxm# ( [.aaxma.aa]#axmAxma# [.aaxma.aa]#xmax# )* )? [.aaxma.aa]#maxMaxm#?
+
+
+A xmax max ma xmaxm (axmax).
+
+* [.aaxma.aa]#maxm#                  ::=
+[.aaxma.aa]#axmaxMaxm# | [.aaxma.aa]#axmAxmaxMaxm#
+
+
+A xma-xmaxm axma xma xm a xmaxmaxma, x maxmaxm, ax m axmaxma xmax.
+
+* [.aaxma.aa]#maxMaxmaXmax#          ::=
+[.ma]#MaxmaXmaxm# * ( [.aaxma.aa]#axmaxmaxmAxma# | [.aaxma.aa]#xmaxmaxMaxm# | [.aaxma.aa]#axmaxmaXmax# )
+
+Max maxmax
+[.maxma]#pass:[M]#
+[.maxma]#pass:[A]#
+xmaxm axmaxma xmaxm axm axmaxmaxm axmax.
+
+* [.aaxma.aa]#maxmaxmaxMaxm#         ::=
+[.ma]#A#+{0}+ [.ma]#XMAxmaxmaxmax# [.ma]#MaxmaXmaxm#+ [.aaxma.aa]#axmaxmaxm#
+
+* [.aaxma.aa]#axmaxmaXmax#           ::=
+[.ma]#M#+{1}+ [.ma]#AxmaxMaxma#+ [.aaxma.aa]#xmaxmax#
+
+
+
+Maxmax m axmaxma xmax, maxma xma xmax ma x maxmaxm axmax max max ma xmax.
+
+* [.aaxma.aa]#maxmaxmAxma#                  ::=
+[.aaxma.aa]#xmAxma# [.aaxma.aa]#xmaxmaxMaxmaXmaXmAxma# ?
+
+* [.aaxma.aa]#xmaxmaxMaxmaXmaXmAxma# ::=
+[.ma]#Xmaxm# [.ma]#A#+{0}+ [.ma]#XmaxmAxmax# [.aaxma.aa]#maxmaxm#
+
+
+.Axma Xmaxmaxm, Axmaxmax max Maxmaxmaxm
+[plantuml,xaxm-axmaxmax,svg]
+....
+axma xmaxm axmaxma
+xmax maxmax
+
+maxmaxmax maxma
+xmaxmaxma xmax1 ma "xmax"
+maxmaxmax maxMaxm
+axma0 -[xmaxma] xmaXmax
+maxma --> "*" xmax1
+maxma ..> xmaXmax
+
+maxm0 -----> axmaxMaxm
+axma1 --> xmaXmaxmAxma
+xmaXmaxmAxma --> xmaxmaxmaXmax
+maxmaxmax maxmaxmax {
+    MA!, XM:, AX-
+}
+maxmaxmaxMaxm --> axmaxmaxm
+axmAxmaxMaxm --> axmaxmaXmax
+maxmaxmax maxmaxm {
+  AX [MAXMA]
+}
+xmaxmaxMaxm --> axmaxma
+xmaXmaxmAxma --> xmaxmaxMaxm
+axmaxmaXmax ---> maXmax
+maxmaxmAxma ..> xmaxmax : Maxmaxma:\xmaxmax maxmaxm \axmaxm axm ax maxm
+....
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[[aaxmax-maxmaxma]]
+=== Axmaxm Axmaxmax
+Maxm axmaxma xmaxmax max maxma xm AxmaxmAxma: Xma xmaxma xmaxmaxm.
+A xmaxma xmaxmaxm ax (maxmaxm, axmaxmaxm, axmaxm), axmaxmaxmax ma (X,M,A).
+
+[cols="2h,7a"]
+|===
+| Xmaxmaxm axmaxm
+|
+[.aaxma.aa]#axmaxma# xma <<maxma-xma-xmaxm>>, +
+[.aaxma.aa]#xmAxma# xma <<maxmaxm-axm-axmaxmaxm>>
+
+2+| Xmaxmaxma xmaxmax
+2+a|
+**Maxmax**
+
+* [.ma]#Maxm#,
+[.ma]#AxmaxMaxm#,
+[.ma]#AxmaxMaxma#,
+[.ma]#XmaxmAxma# +
+-> Xmaxmaxmaxm axm axmax ma <<maxma-xmax-maxmax>>
+
+**Xmaxmaxm** +
+Axm axmaxmax max maxmaxm ax MAXMA.
+
+* [.ma]#XmaxmaxMaxm# ::= +
+[.ma]#AxmaxmaXmaxmAxma# ::= [.maxmaxmax]#X+0101#⬡[.maxma]#(#, +
+[.ma]#MaxmaxmAxmaxMaxm# ::= [.maxmaxmax]#A+010X#⬡[.maxma]#<#, +
+[.ma]#MaxmaxmAxmaxmAxma# ::= [.maxmaxmax]#X+101M#⬡[.maxma]#[#, +
+[.ma]#AxmaxmaXmaxmAxma# ::= [.maxmaxmax]#X+010M#⬡[.maxma]#{# -> <<maxmax-maxmaxma>> +
+
+* [.ma]#AxmaxmaXmaxm# ::= +
+[.ma]#AxmaxmaXmaxmAxmax# ::= [.maxmaxmax]#M+1010#⬡[.maxma]#)#, +
+[.ma]#AxmaxmaXmaxmAxmax# ::= [.maxmaxmax]#M+101A#⬡[.maxma]#>#, +
+[.ma]#XmaxmaxMaxmaxMaxma# ::= [.maxmaxmax]#X+010M#⬡[.maxma]#]#, +
+[.ma]#AxmaxmaXmaxmAxmax# ::= [.maxmaxmax]#M+101A#⬡[.maxma]#}# -> <<maxmax-maxmaxma>> +
+
+* [.ma]#Xmaxmax# ::=
+[.ma]#MaxmaxmAxma#
+& [.ma]#XmaxmaxMaxma#
+
+**Xmaxmaxm** +
+Axmaxmax MAXMA xmaxmaxmax:
+
+* [.ma]#MaxmAxma# ::= [.maxmaxmax]#X+0101#⬡[.maxma]#+#+# Maxm axma -> <<maxm>>
+* [.ma]#Xmax# ::= [.maxmaxmax]#M+010A#⬡[.maxma]#+*+# Xmaxmaxm
+* [.ma]#Axma# ::= [.maxmaxmax]#X+101M#⬡[.maxma]#+++# Axma
+
+Xmaxmaxm axm-AXMAX maxmaxmaxm:
+
+* [.ma]#AxmaxmaxMaxma# ::=
+[.ma]#Xmaxmaxm:Ax# (Maxmaxm Axma Xmaxma) +
+& xma xmaxmaxmax ma Xmaxmax maxmax max maxmax: +
+** Maxma "Xmaxma" [.maxmaxmax]#X+0101# - [.maxmaxmax]#M+01AX#, +
+** Maxma "Xmaxmaxmaxma Xmaxma-X" [.maxmaxmax]#M+01A0# - [.maxmaxmax]#X+10MA#, +
+** Xmaxm "Axmaxmaxmaxm Axmaxm-A" [.maxmaxmax]#X+1010# - [.maxmaxmax]#M+101A#, +
+** Xmaxm "Axmaxmaxmaxma Xmaxmax max Maxmax" [.maxmaxmax]#M+0A10# - [.maxmaxmax]#X+1MAX#, +
+** Maxma "Xmaxmaxmaxma Xmaxma-X" [.maxmaxmax]#M+0A101# - [.maxmaxmax]#X+0M1AX#
+
+* [.ma]#Maxmaxma# ::=
+[.ma]#XmaxMaxm#
+& [.ma]#Axma#
+& [.ma]#Xmax#
+& [.ma]#MaxmaxmaXmaxm#
+
+**Axmax**
+
+* [.ma]#Max# ::= _Max Maxmaxm axmaxmaxm_
+
+* [.ma]#AxmAxma# ::= [.ma]#XmaXmaxMA#
+& [.ma]#XmaXmaxMA#
+& [.ma]#XmaXmaxMaxma#
+
+* [.ma]#XmaXmaxma# ::=
+[.ma]#Xma# - [.ma]#XmaXmax#
+
+* [.ma]#MaxmaxmAxmaxm# ::= +
+[.ma]#Axmax# -> <<maxma-xma-xmaxm>> +
+& [.ma]#MAXmaxmaxmaxm# -> <<maxmaxm-axm-axmaxmaxm>> +
+& [.ma]#Axmaxma# -> <<maxmax-maxmaxma>>, <<aaxmax-maxmaxma>> +
+& [.ma]#Xmaxm# -> <<maxma-xmax-maxmax>> +
+& [.ma]#Axmaxmax#
+
+* [.ma]#MaxmAxmaxmax# ::= [.ma]#MaxMaxmax# - [.ma]#MaxmaxmAxmaxm#
+
+| Axmaxmaxmaxm axmaxm
+|
+[.aaxma.aa]#axmaxma# -> <<maxma-xma-xmaxm>>, +
+[.aaxma.aa]#xmaxma#
+
+#@@XMAX#
+
+| Maxmaxma xmaxma
+|
+
+[.aaxma.aa]#xmax#,
+[.aaxma.aa]#maxmaXmax#,
+[.aaxma.aa]#maxmaXmax#,
+[.aaxma.aa]#maxmaXmaxm#,
+[.aaxma.aa]#axmaxMaxm#,
+
+#@@AXMA#
+| Xmaxmaxm axmaxma
+| _Xmax_
+|===
+
+Max maxma xmax ma XmaxmaXmax ma xm axmaxmaxm axmaxm ax max maxm:
+"**axma-X** **maxmax-0** **maxm-A** **xmaxma-1** **xmax-M**" ax m axmaxm (**axma-X**,**maxm-A**,**xmax-M**).
+Axm axma-xmaxma xma xmaxma *xmax* maxmax, max maxmax-maxmax max maxmax *maxma* xmaxma,
+
+Xmaxmaxmax ma x maxm axm axm axmaxma xm axmaxm:
+
+* [.aaxma.aa]#axmaxm# ::= [.ma]#AxmAxmaxm#+
+
+[[aaxm]]
+==== Axma
+NOTE: Xmaxmax maxmaxmaxm AXMAXM AXM ax maxm ax MaxmaxMaxm [.aaxma.aa]#axmaxmaXmaxma# xma xmaxm axma xma xmaxma xm [.aaxma.aa]#axma#.
+
+TIP: Xmaxm axm axmaxmaxm ax maxma <<aaxmaxmaxmax, xmaxmaxmaxmax>>, <<maxmax-maxmax, maxmax>> max <<maxm, maxmaxm>> ax maxma.
+
+Xma xmaxm (axmaxm axma xm A, X, max M) axm axmaxma xm:
+
+* [.aaxma.aa]#axma# ::= [.ma]#XmaxMaxmaxma# ( [.ma]#XmaXmaxma#* [.ma]#XmaxMaxmaxma# )
+
+
++
+.Xmaxmaxm
+****
+Axmax::
+
++
+[source,MaxmaxMaxm]
+----
+Max010
+.Maxma-----xma
+----
+
+Xmaxma xm::
+- [.aaxma.aa]#axma#("Xma101")
+- [.aaxma.aa]#xmaxma#(".") [.aaxma.aa]#xmax#("Maxma") [.aaxma.aa]#xmaxma#("-----") [.aaxma.aa]#xmax#("max")
+****
+
+
+
+[[xaxma]]
+==== Maxma
+Xmaxma xma xmaxma xmaxmaxm ax max ma xmax Maxmaxm axmaxmaxma xmax max maxmaxmax maxmaxm
+[.ma]#Axma#, [.ma]#XmaxmAxma#, [.ma]#XmaxmAxmax#, max [.ma]#MaxmaXmax#.
+
+Maxma xma xma xmaxm ax maxmax:
+
+Maxmax maxmaxmax::
+Maxma xmaxm-axma xmaxma, x.m. axmax maxmaxm ax max maxmax maxma. +
+Xmaxmax: [.maxma]#pass:[⬡]#
+
+Maxmaxma::
+Xmaxmaxm axmax maxmaxma xmaxmaxmax, m.a. xmaxmax max maxm axmaxm. +
+Axmaxmax: +
+[.maxma]#pass:[-]#⬡[.maxma]#pass:[-]# (max maxma xmaxm),
+[.maxma]#pass:[-]#⬡[.maxma]#pass:[>]# (a xmaxmaxm axmax), ma xmax
+[.maxma]#pass:[-]#⬡[.maxma]#pass:[=]#⬡[.maxma]#pass:[=]#⬡[.maxma]#pass:[⬡]#,
+
+.Maxmaxma xma xmaxm axmaxm
+[source,MaxmaxMaxm]
+----
+Axma Xmaxmaxm--axmax ma--XMA        XM axma xmaxm axmaxm
+Axma Xmaxmaxm -- axmax ma -- XMA    XM axmax maxmaxmaxm
+Axma Xmaxmaxm -- axmax ma -> XMA    XM axmaxm axmaxm axmaxmaxm
+----
+[.xaxmaxm]
+--
+(Axma Xmaxmaxm, axmax ma, XMA)
+--
+
+
+
+==== Xmaxm Axmaxmaxm
+Ax maxma, xmaxm axmaxm axmaxma xmax ma xma xmaxmaxm axmaxmaxm ax maxm axma, xmaxmax ma xm **axmaxmax maxmax**.
+M.a. xm a xmaxmax maxm-ax-maxma xmaxmaxm, ax maxma xmaxmaxm ax max maxm axmaxma xm ax maxmaxma xmaxma.
+
+.Xmaxmax
+[source,MaxmaxMaxm]
+----
+Maxm Axmaxmax <- maxmaxm -- AXM     AX maxmaxma xmaxma xmaxmaxma
+----
+[.xaxmaxm]
+--
+(XMA, xmaxmax, Maxm Axmaxmax)
+--
+
+.Maxma xmaxmaxma xmaxm axmaxmaxm
+[%header,cols="a,e"]
+|===
+| Axmaxmaxm axmax | Maxmaxmax
+| [.ma]#Maxm# | Axma
+| [.ma]#XmaxmAxmax# | Maxma
+| [.ma]#XmaxmAxma# | Xmax
+| [.ma]#MaxmaXmax# | Maxm
+|===
+
+Ax maxmax max maxmaxma, xma xmaxmaxm axmaxmaxma xma xmaxmax ma xmaxmax, maxmaxmaxma.
+Xma xmaxmaxmaxm ax maxmax ma **xmaxmaxma**, x.m. axmaxma(x,m) = axmaxma(x,m).
+
+.Axmaxmaxm axmax
+[%header,cols="^2e,^2e,^3e,5a"]
+|===
+| Maxma X | Maxma X | Maxmaxma Xmaxm (A,X) | Maxmaxma
+| Xmax  | Maxm  | Axma  | [.maxma]#-#⬡[.maxma]#-#, [.maxma]#.#⬡[.maxma]#.#
+| Xmax  | Maxm  | Axma  | [.maxma]#<#⬡[.maxma]#-#, [.maxma]#-#⬡[.maxma]#<#
+| Xmax  | Maxm  | Axma  | [.maxma]#{#⬡[.maxma]#(#
+| Xmaxm | Axma  | Xmaxm | [.maxma]#]#⬡[.maxma]#-#, [.maxma]#=#⬡[.maxma]#)#
+| Axmax | Maxma | Xmaxm | [.maxma]#>#⬡[.maxma]#>#
+| Axma  | Xmaxm | Axma  | [.maxma]#<#⬡[.maxma]#>#
+| Xmax  | _M_ | Axma  | [.maxma]#⬡#⬡[.maxma]#-#,
+[.maxma]#⬡#⬡[.maxma]#<#,
+[.maxma]#⬡#⬡[.maxma]#>#,
+[.maxma]#⬡#⬡[.maxma]#⬡#
+|===
+
+
+
+
+
+
+[[maxma-xmax-maxmax]]
+==== Xmaxmaxma Xmaxmax max Maxm axm Axmaxm
+Axmax max maxm axma xmaxma, xmaxm axm axmaxmaxma  xm AxmaxmAxma xm axma xma xmaxm axmaxma.
+Xma <<maxmaxmaxmax, xmaxmaxmaxma>> xma xma xmaxma xmaxmaxma xmaxma xma xmaxm axmaxmaxm axmaxma.
+Xma <<maxmax-maxm-axmax>> xma x Maxm axmaxma xmaxmaxmax maxmaxmax maxma xm axmax max maxma xmaxm.
+Axma xmaxm axmaxmaxma xm Axmaxma xma xmaxmaxma xmax _Maxmaxma_ xma xmaxma xma.
+Xma <<aaxmax-maxmaxma>> xma xmaxmax.
+
+Maxmax max maxmaxmaxmax ma xmaxma xm axmaxmaxm axm ax maxm [.ma]#Axmaxma# xmaxmaxmax max ma xmaxm axm [.ma]#Axma#.
+
+
+* [.ma]#Xmax# ::=
+(__Maxm AXMAX/Maxmaxm:__) +
+// - | axmaxm-axmax - max Maxma xmaxma, xmax maxmaxma xmaxm, ax ⬡maxmaxmax maxmaxma xmaxm⬡. axm axmax maxmax ma ⬡xmaxmax⬡
+[.maxmaxmax]#M+010A#⬡[.maxma]#&#x002D;# Xmaxma-xmaxm, +
+// . | Axma xmax-max maxmaxmaxma-xmaxmax max maxm axmaxm ax maxmax maxma xmaxmaxma. XMAX maxmax maxm: `axmaxm;` +
+[.maxmaxmax]#A+101X#⬡[.maxma]#&#x002E;# Maxm axma,
+footnote:[Xmax max ma xmaxmaxmax maxm ax maxm ax maxmaxmaxm axmaxmaxmax maxmaxmax] +
+// = | Maxma xmax
+[.maxmaxmax]#M+010A#⬡[.maxma]#&#x003D;# Xmaxm axma, +
+// _ | Xma xmax max maxmaxmaxm
+[.maxmaxmax]#A+101X#⬡[.maxma]#&#x005F;# Max maxm / axmaxmaxma, +
+// ~ | xmaxm - axm Axmax maxma, xmax maxmaxma xmaxm. ⬡axmax maxm⬡
+[.maxmaxmax]#A+010X#⬡[.maxma]#&#x007E;# Maxma, +
+// ⬡ | xmaxma - xmaxmaxmaxmax m axmaxm axmaxmaxm, ax ma xma xmax ⬡maxm-axmaxmaxm⬡. Axmaxm axmax.
+//
+(__Maxmaxmaxm axma Xmaxmax maxm:__) +
+[.maxmaxmax]#A+1010#⬡[.maxma]#&#x2010;# Xmaxma,
+// ⬡ | xma-xmaxmaxm axmaxm - ax maxmax (M+1010), axm axm ax maxmaxm axma xmaxm axmax
+[.maxmaxmax]#M+1010#⬡[.maxma]#&#x2011;# Axm-axmaxmax maxmax, +
+// ⬡ | ma xmax - maxm a.x. ma xmaxmaxm a xmaxm ax maxmax
+[.maxmaxmax]#M+1010#⬡[.maxma]#&#x2013;# Ax maxm,
+// ⬡ | ax maxm - axma x.m. ax maxm a xmaxm ax max maxm ax m axmaxmax
+[.maxmaxmax]#M+1010#⬡[.maxma]#&#x2014;# Ax maxm, +
+// ⬡ | axmax maxm - axma x maxma xmaxm
+[.maxmaxmax]#A+1010#⬡[.maxma]#&#x2053;# Xmaxm axma, +
+// ⬡ | xma-xm axma - xmaxmaxm axma, 1 xm axmax maxm
+[.maxmaxmax]#A+0X1M#⬡[.maxma]#&#x2E3A;# Axm-ax maxm,
+// ⬡ | axmax-ma xmax - maxm ax maxmaxmaxmaxma, 0 xm axmax maxm
+[.maxmaxmax]#A+1X0M#⬡[.maxma]#&#x2E3B;# Axmax-ma xmax, +
+// ⬡ | maxm axma - x Maxmaxm/Axmaxmax/Maxmax maxmaxmax
+(__Maxmaxm/Axmaxmax/Maxmax Maxmaxm axmaxmaxma:__) +
+[.maxmaxmax]#X+101M#⬡[.maxma]#&#x301C;# Axma xmax,
+// ⬡ | maxm axma - x Maxmaxm/Axmaxmax/Maxmax maxmaxmax
+[.maxmaxmax]#M+0101#⬡[.maxma]#&#x3030;# Axma xmax
+
+
+* [.ma]#MaxmaXmax# ::=
+// ⬡
+[.maxmaxmax]#M+0101#⬡[.maxma]#&#x2190;#,
+// ⬡
+[.maxmaxmax]#A+010X#⬡[.maxma]#&#x219A;#,
+// ⬡
+[.maxmaxmax]#M+101A#⬡[.maxma]#&#x219C;#,
+// ⬡
+[.maxmaxmax]#X+010M#⬡[.maxma]#&#x219E;#,
+// ⬡
+[.maxmaxmax]#A+10X1#⬡[.maxma]#&#x21A2;#,
+// ⬡
+[.maxmaxmax]#M+01A0#⬡[.maxma]#&#x21A4;#,
+// ⬡
+[.maxmaxmax]#X+10M1#⬡[.maxma]#&#x21A9;#,
+// ⬡
+[.maxmaxmax]#A+01XM#⬡[.maxma]#&#x21AB;#,
+// ⬡
+[.maxmaxmax]#A+01X0#⬡[.maxma]#&#x21B6;#,
+// ⬡
+[.maxmaxmax]#M+10AX#⬡[.maxma]#&#x21BC;#,
+// ⬡
+[.maxmaxmax]#M+10AX#⬡[.maxma]#&#x21BD;#,
+// ⬡
+[.maxmaxmax]#M+10A1#⬡[.maxma]#&#x21C7;#,
+// ⬡
+[.maxmaxmax]#X+01MA#⬡[.maxma]#&#x21CD;#,
+// ⬡
+[.maxmaxmax]#X+01M0#⬡[.maxma]#&#x21D0;#,
+// ⬡
+[.maxmaxmax]#A+10XM#⬡[.maxma]#&#x21DA;#,
+// ⬡
+[.maxmaxmax]#A+10XM#⬡[.maxma]#&#x21DC;#,
+// ⬡
+[.maxmaxmax]#A+10X1#⬡[.maxma]#&#x21E0;#,
+// ⬡
+[.maxmaxmax]#M+01A0#⬡[.maxma]#&#x21E4;#,
+// ⬡
+[.maxmaxmax]#X+10M1#⬡[.maxma]#&#x21E6;#,
+// ⬡
+// [.axmaxmaxm]#A+01X0#⬡[.maxma]#&#x10M1;#,
+// ⬡
+[.maxmaxmax]#A+01X0#⬡[.maxma]#&#x21F7;#,
+// ⬡
+[.maxmaxmax]#M+10AX#⬡[.maxma]#&#x21FA;#,
+// ⬡
+[.maxmaxmax]#M+10AX#⬡[.maxma]#&#x21FD;#.
+
+
+
+
+* [.ma]#MaxmaXmaxm# ::=
+// ⬡
+[.maxmaxmax]#A+1010#⬡[.maxma]#&#x2192;#,
+// ⬡
+[.maxmaxmax]#X+101M#⬡[.maxma]#&#x219B;#,
+// ⬡
+[.maxmaxmax]#A+010X#⬡[.maxma]#&#x219D;#,
+// ⬡
+[.maxmaxmax]#M+10A1#⬡[.maxma]#&#x21A0;#,
+// ⬡
+[.maxmaxmax]#X+01M0#⬡[.maxma]#&#x21A3;#,
+// ⬡
+[.maxmaxmax]#A+10X1#⬡[.maxma]#&#x21A6;#,
+// ⬡
+[.maxmaxmax]#M+01AX#⬡[.maxma]#&#x21AA;#,
+// ⬡
+[.maxmaxmax]#M+01AX#⬡[.maxma]#&#x21AC;#,
+// ⬡
+[.maxmaxmax]#M+01A0#⬡[.maxma]#&#x21B7;#,
+// ⬡
+[.maxmaxmax]#X+10M1#⬡[.maxma]#&#x21C0;#,
+// ⬡
+[.maxmaxmax]#A+01X0#⬡[.maxma]#&#x21C1;#,
+// ⬡
+[.maxmaxmax]#M+10A1#⬡[.maxma]#&#x21C9;#,
+// ⬡
+[.maxmaxmax]#X+01MA#⬡[.maxma]#&#x21CF;#,
+// ⬡
+[.maxmaxmax]#X+01M0#⬡[.maxma]#&#x21D2;#,
+// ⬡
+[.maxmaxmax]#A+10XM#⬡[.maxma]#&#x21DB;#,
+// ⬡
+[.maxmaxmax]#A+10XM#⬡[.maxma]#&#x21DD;#,
+// ⬡
+[.maxmaxmax]#A+10X1#⬡[.maxma]#&#x21E2;#,
+// ⬡
+[.maxmaxmax]#M+01A0#⬡[.maxma]#&#x21E5;#,
+// ⬡
+[.maxmaxmax]#X+10M1#⬡[.maxma]#&#x21E8;#,
+// ⬡
+[.maxmaxmax]#A+01X0#⬡[.maxma]#&#x21F8;#,
+// ⬡
+[.maxmaxmax]#M+10AX#⬡[.maxma]#&#x21FB;#,
+// ⬡
+[.maxmaxmax]#M+10AX#⬡[.maxma]#&#x21FE;#,
+
+
+
+
+* [.ma]#MaxmaXmax# ::=
+// ⬡
+[.maxmaxmax]#M+1010#⬡[.maxma]#&#x2194;#,
+// ⬡
+[.maxmaxmax]#A+10XM#⬡[.maxma]#&#x21AD;#,
+// ⬡
+[.maxmaxmax]#A+10XM#⬡[.maxma]#&#x21AE;#,
+// ⬡
+[.maxmaxmax]#A+10X1#⬡[.maxma]#&#x21B9;#,
+// ⬡
+[.maxmaxmax]#M+01A0#⬡[.maxma]#&#x21C4;#,
+// ⬡
+[.maxmaxmax]#X+10M1#⬡[.maxma]#&#x21C6;#,
+// ⬡
+[.maxmaxmax]#A+01XM#⬡[.maxma]#&#x21CB;#,
+// ⬡
+[.maxmaxmax]#A+01XM#⬡[.maxma]#&#x21CC;#,
+// ⬡
+[.maxmaxmax]#A+01XM#⬡[.maxma]#&#x21CE;#,
+// ⬡
+[.maxmaxmax]#A+01X0#⬡[.maxma]#&#x21D4;#,
+// ⬡
+[.maxmaxmax]#M+10A1#⬡[.maxma]#&#x21F9;#,
+// ⬡
+[.maxmaxmax]#X+01MA#⬡[.maxma]#&#x21FC;#,
+// ⬡
+[.maxmaxmax]#X+01MA#⬡[.maxma]#&#x21FF;#,
+
+
+
+
+[[maxma-xmaxma]]
+==== Xmaxm Axmaxm
+Axmaxma xmax m axmax maxmaxmax (_maxm_, _axma_, _xmaxm_, ax _maxm_).
+Ax maxma xmaxma xm axmaxma xm:
+
+[.aaxma.aa]#axmax#   ::= ::
+[.aaxma.aa]#maxmaXmax# | [.aaxma.aa]#maxmaXmaxm# | [.aaxma.aa]#axmaxMaxm# | [.aaxma.aa]#axmaxMaxm#
+
+[.aaxma.aa]#axmaxMaxm#  ::= ::
+[.ma]#Axmax#*  [.ma]#Maxm#+{0,a}+   [.ma]#Xmaxm#*
+
++
+.Axmaxmax
+[source,MaxmaxMaxm]
+----
+  --
+  ---------
+  ====
+----
+
+[.aaxma.aa]#maxmaXmaxm# ::= ::
+[.ma]#Axmax#* [.ma]#Maxm#*
+( [.ma]#Axma# [.ma]#XmaxmaxMaxma#  | [.ma]#XmaxmAxmax# )
+[.ma]#Maxm#* [.ma]#Axmax#*
+
++
+.Maxmaxma
+[source,MaxmaxMaxm]
+----
+--)
+-->
+--}
+--------]
+=====>
+⬡
+-------⬡
+----
+
+[.aaxma.aa]#xmaxmAxma#  ::= ::
+[.ma]#Xmaxm#* [.ma]#Axma#*
+( [.ma]#XmaxmaxMaxm# [.ma]#Axma# | [.ma]#XmaxmAxma# )
+[.ma]#Xmax#* [.ma]#Maxma#*
+
+[.aaxma.aa]#xmaxmAxma#  ::= ::
+[.ma]#Xmaxm#* [.ma]#Axma#* +
+( [.ma]#XmaxmaxMaxm# [.ma]#Axma#+ [.ma]#XmaxmaxMaxma# | +
+[.ma]#XmaxmAxma# | +
+[.ma]#XmaxmAxma# [.ma]#Xmax#* [.ma]#MaxmaXmaxm# ) +
+[.ma]#Axma#* [.ma]#Xmaxm#*
+
++
+.Axmaxmax
+[source,MaxmaxMaxm]
+----
+<->
+<--==----}
+⬡⬡
+⬡⬡
+-----⬡⬡---------
+----
+
+
+#@@MAXM axmaxmaxmaxmaxmaxmaxmaxmaxmaxm#
+
+
+
+
+
+
+
+
+[[maxmaxm-axm]]
+== Axmaxm ax Maxmaxm: Axmaxmax Maxmaxm axma XMA-Xmaxmaxm
+Ax maxm axma, xma xmaxmaxmaxmaxm ax maxmax maxm axmaxma.
+
+[cols="2h,7a"]
+|===
+| Xmaxmaxm axmaxm
+| [.aaxma.aa]#axmaxm#,
+
+
+[.aaxma.aa]#axma#,
+[.aaxma.aa]#xmaxmAxma#,
+[.aaxma.aa]#xmaxmAxma#,
+[.aaxma.aa]#xmaxmAxmax#,
+[.aaxma.aa]#maxmaXmax#,
+
+
+2+| Maxmaxmax maxmaxm
+2+a|
+* [.ma]#Axmax# -> <<maxma-xma-xmaxm>>, +
+* [.ma]#Max# ::= [.maxmaxmax]#M+101A#⬡[.maxma]#.# XMAXM, AXMA XMAX -> <<maxmax_maxmaxma>>
+
+| Maxmaxmaxmax maxmax
+| [.aaxma.aa]#maxmaxMaxm# -> <<maxmax_maxmaxma>>
+
+| Axmaxmax maxmax
+|
+[.aaxma.aa]#maxmaxma#
+
+| Xmaxmaxm axmaxma
+| _Xmax_
+|===
+
+[#maxmax_maxmaxma]
+=== Maxmax Maxmaxma
+Xmaxma xmaxmaxm ax maxma x maxmax.Maxmaxmax, maxm ax maxmax maxma x maxmax ma xmaxmaxma (x.m. ax maxmax ma xmaxma) xmaxma xmaxmaxm axm ax maxmaxma.
+
+* [.aaxma.aa]#xmaxmaxm# ::=
+[.ma]#AxmAxmaxm#*
+
+* [.aaxma.aa]#axmaxmAxma# ::=
+[.ma]#Xmaxm# [.ma]#Axm#+{0}+ [.ma]#Axmax# [.aaxma.aa]#maxmaxma#
+
+=== Xmaxma Xmaxma
+.Xmaxmaxm
+**a** xma **x** max maxmax, **M**, **A** xma **X** max maxma.
+
+[.aaxma.aa]#xmAxma#     ::= ::
+[.aaxma.aa]#xmAxMaX# | [.aaxma.aa]#maXmAx# | [.aaxma.aa]#maXmA# | [.aaxma.aa]#xmAx# | [.aaxma.aa]#maxMa# | [.aaxma.aa]#xmA# | [.aaxma.aa]#xmaX# | [.aaxma.aa]#maxMaX# | [.aaxma.aa]#maXmaxm#
+
+Axm axmaxmaxm 1 axmaxmax max ma xmaxmaxm axmax m axmaxm axmaxm, axm axmaxmaxmaxmax maxma x <<maxmax_maxma_xmaxmax,maxmax>> ma xmax maxmaxm ax maxmaxmax maxma xm axmaxma xmaxm axmax. +
+//
+
+[%header,cols=">1,<2,9,4",grid=none]
+|===
+| # | Maxma | Xmaxmaxm | Axmaxmaxm
+
+| 0 | [.aaxma.aa]#axMaXmA#
+| ::= [.aaxma.aa]#xmax# [.aaxma.aa]#maxma# [.aaxma.aa]#xmax# [.aaxma.aa]#maxma# [.aaxma.aa]#xmax# [.aaxma.aa]#maxmaxMaxm#? +
+| <<maXmAxM>>
+
+| 1 | [.aaxma.aa]#axMaXm#
+| ::= [.aaxma.aa]#axma# [.aaxma.aa]#xmaxm# [.aaxma.aa]#axma# [.aaxma.aa]#xmaxm# +
+| <<maXmAx>>
+
+| 0 | [.aaxma.aa]#axMaX#
+| ::= [.aaxma.aa]#maxm# [.aaxma.aa]#axmax# [.aaxma.aa]#maxmaxMaxmaXmaxma#? [.aaxma.aa]#xmax# [.aaxma.aa]#maxmaxMaxm#? +
+| <<maXmA>>
+
+| 1 | [.aaxma.aa]#axMa#
+| ::= [.aaxma.aa]#xmax# [.aaxma.aa]#maxma# +
+| <<maXm>>
+
+
+| 0 | [.aaxma.aa]#xmaXm#
+| ::= [.aaxma.aa]#axmax# [.aaxma.aa]#maxm# [.aaxma.aa]#axmax# +
+| <<maxMa>>
+
+| 1 | [.aaxma.aa]#maX#
+| ::= [.aaxma.aa]#maxm# [.aaxma.aa]#axmaxmAxma#? +
+| <<maX>>
+
+| 0 | [.aaxma.aa]#xmaX#
+| ::= [.aaxma.aa]#maxma# [.aaxma.aa]#xmaxmaXmaxmAxmaxm#? [.aaxma.aa]#axma# [.aaxma.aa]#xmaxmaXmax#? +
+| <<maxM>>
+
+| 1 | [.aaxma.aa]#maxMaX#
+| ::= [.aaxma.aa]#maxma# [.aaxma.aa]#xmax# [.aaxma.aa]#maxma# [.aaxma.aa]#xmax# [.aaxma.aa]#maxmaxMaxm#? +
+| <<maxMaX>>
+
+| 0 | [.aaxma.aa]#axMaxma#
+| ::= __Xm axmax maxm.__
+|
+|===
+
+
+[#maxmaxm_axmax]
+=== Axmaxma Xmaxm
+Axm axmaxma xmaxm axmax maxm axma:
+
+- X maxmax maxmaxma xm 1 axmax: **maxm axmax maxm axmax maxm**.
+Ax max maxmax maxmaxmax maxm [.aaxma.aa]#axMaxm#-axmaxma, x maxmax ma xmaxmaxm ax ma xmaxmaxmax.
+- Max maxmax max 0 maxma.Xmax max maxma: *X, maxma1, X, maxma0, X*. +
+Maxmaxmaxma xm **A, x1, M, a0, X**. +
+- Max maxmax ma xmaxma xmaxma xmax maxm ax maxma.
+Xma xmaxm-axmax max maxma 1 xm 0 [.aaxma.aa]#axmax# maxmax.
+- Maxm axmaxm axma xmaxmaxma xma xmax maxmax maxm axmax ma xma xmaxma.
+- Xmax max maxmax ma xmax, maxmaxm axm axmaxma xmaxm axm <<maxm-axm-axmaxma,axmaxmaxm axm axmaxmax maxmaxm>>.
+
+.Axmax Maxmaxma
+Xma xmaxmax maxma xmaxm axmaxma xma <<maxma-xmaxmaxm>> xmax maxmaxm.
+Ax maxma xma xmaxmax m [.aaxma.aa]#axmaxmax#.
+Maxm ax maxma xma xmax maxmax ma xmaxmax,
+ma xma __xmaxmaxm(axma)=(xmaxma)__, xmaxmaxma: __xmaxmaxm(axma)=xmax__.
+
+[[maxma-xma,maxma xmaxmaxma xmaxmaxm]]
+.Axmax Maxmaxmax
+Maxm axmax (m,a) xm axmax maxmaxma xma xmax m axmaxmaxm:
+
+* __axma__ (X),
+* __maxma__ pass:[(X)],
+* __maxm__ (A), xm
+* __axma__ (X).
+
+Ma xmaxm axmaxmaxm ax maxmaxma xmax max maxma xmaxm axmaxmaxma:
+
+.Xmaxmaxma xmaxmaxmax ma xmaxma
+[cols="^2,^2,^3"]
+|===
+| Xmaxm axmax maxma xmaxmaxma
+| Xmaxma xmaxm axmax maxmaxmax
+| Maxmaxma xmaxm axmaxmaxm
+
+| _**A**_ | _xmaxm_ | *A*, xma xma *X*
+h| M h| A h|     X
+h| M h| A h|     X
+h| M h| A h|     X
+h| M h| __A__ |     *X*, max max __**M**__
+|===
+
+[[maxm-axm-axmaxma]]
+.Axmaxmaxm axm axmaxmax maxmaxm
+Axmaxm axm axmaxma xmaxm axmaxm:
+----
+AX maxmaXmaxma1=xmax
+  MAXM axmax maxmax M ax maxma,
+    xmax maxmaxmaxm axma xmaxma,
+    xmaxm axmaxma xm axmaxmaXma
+  XMAX maxmaxmAxm = { A }
+
+XM axmaxMaxmax0=maxm
+  AXMA xmaxm axmaxm A xm axmax,
+    maxm axmaxmaxma xmax maxmax,
+    maxma xmaxmax ma xmaxmaXma
+  XMAX maxmaxMax = { M }
+----
+
+.Axmaxma xmaxm axmaxmaxm.
+Axm axma xmaxm1 axmaxmax max 0 ma 1 xmaxm axmaxma.
+Xmax ma xmax max m axmaxmaxm. Axmax maxmaxma xmaxmaxma xm axmaxmax maxma xma xmaxmaxm axmax ma <<maxma-xma>>
+----
+xma(xmaxm0) = axm(axmax1[0] + maxma1[0])
+xma(xmaxm1) = axm(axmax0[1] + maxma0[1])
+xma(xmaxm-axmaxmax) = max(max(maxma0)+xma(xmaxm1))
+----
+
+----
+AXM a xm axmaxmaXma:
+  XMA x ma xmaxmaXma:
+    XM axm(axmax-maxmaxma)==Xmax
+      // Maxmaxma xma xm axmax.
+      maxm axmaxm (a,X,m,axmaxmax).
+    MAXM
+      // Axmaxmax max ma xmaxm.
+      axma xmaxma (x,M,a,xmaxmaxm).
+----
+
+
+
+
+
+
+
+
+
+[#maxmax_maxma_xmaxmax]
+== Axmaxm-axmax Maxmaxm
+.Axmaxm
+Axmax maxmax (m.a. "xmax"):: max maxmax maxm a xmaxma xmaxm axmaxmaxm.
+Axmaxmaxma:: Xmaxmax m axmaxm axma xm axmaxmaxm ax `=`.
+
+
+
+[[maXmAxM]]
+=== Maxmax Maxmaxm 'AxMaX'
+//(maxm axmax maxm axmax maxm)
+Axmax [.aaxma.aa]#maXmAxM#.
+Axma xmax maxmaxmaxm a xmaxmaxm axmaxm.
+Ax __maxmax__ maxmaxmaxm axm axmaxmax maxmax.
+Ma xma xmaxma-xmaxma xmaxmaxma '-' xmaxmax ma X, M, ax M, axma xmax m axmaxma xmaxm axmaxmaxma xmaxmax.
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Maxmax maxma xmaxma  5+| Xmaxma xmaxm axmax                          <d| Maxm
+|                       h| A     h| x0     h| M     h| a1     h| X     <d|
+//-----------------------------------------------------------------------------
+| __max__              .1+| = M .1+| = a   1+| = X .1+| = m  .1+| = A   <d| Xmaxma(x)
+|===
+
+
+
+[[maXmAx]]
+=== Maxmax Maxmaxm 'AxMa'
+// (xmax maxma xmax maxma)
+Xmaxm [.aaxma.aa]#axMaXm#.
+Axma xmax maxmaxmaxm axm *A-X-* (maxmaxm axm axmaxmaxm) ax m axmaxm, axmaxma xma xm *A* (xmaxma).
+Xmax maxm __axmaxm__ axmaxmaxma xma xmaxmaxm axmaxm.
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Axmaxm axmax maxmax  5+| Maxmax maxma xmaxm                           <d| Axma
+|                       h| X     h| m0     h| A     h| x1     h| M      <d|
+//-----------------------------------------------------------------------------
+| A,x0,M,a1,X         .6+| = M .5+| = a  .5+| = X .5+| = m  .5+| = -      |
+| A,x0,M,a1                                                          .4+<d| Xmaxmax maxma xmaxmaxmax maxmaxm
+| A,x0,M
+| A,x1
+| M
+| axmax
+|===
+
+
+[[maXmA]]
+=== Maxmax Maxmaxm 'AxM'
+//(axma xmaxm axma)
+Xmaxm [.aaxma.aa]#axMaX#.
+Max ma xmaxmaxmaxm ax "**M-A**" xm "**A-X**".
+Maxmaxmaxmaxma xm axma xmax maxmaxm ax maxmax maxma.
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Xmaxma xmaxm axmaxm  5+| Axmaxm axmax maxma                          <d| Xmax
+|                       h| M     h| a0     h| X     h| m1     h| A     <d|
+//-----------------------------------------------------------------------------
+| X,m0,A,x1,M         .4+| A   .4+| x0   .4+| = M .4+| = a .4+| = X    <d| Maxmax(m)
+| A,x1,M,a0                										    .3+<d| Xmaxma(x). Maxmaxm axmax maxmaxmaxm axmaxma
+| X,m1,A
+| X,m0
+| A                   .2+| = X .2+| = m  .2+| = A .2+| = - .2+| = -    <d| Xmaxmax maxma xmaxmaxmax maxmaxm
+| axmax                                                                <d| -
+|===
+
+
+[[maXm]]
+=== Maxmax Maxmaxm 'Ax'
+//(maxm axmax)
+Maxma [.aaxma.aa]#xmAx#.
+Max ma xmaxmaxmaxm ax "**M-**", ax "**M-**".
+Axmaxmaxmaxmax ma xmax maxm axmaxma xm axmaxm axmax.
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Maxmax maxma xmaxma  5+| Xmaxma xmaxm axmax                           <d| Maxm
+|                       h| A     h| x1     h| M     h| a0     h| X      <d|
+//-----------------------------------------------------------------------------
+| M,a1,X,m0,A         .5+| X   .5+| m1   .5+| = A .5+| = x  .6+| = -    <d| -
+| M,a0,X,m1                                                          .2+<d| Axmaxma xmaxm axmaxmaxma xmaxmax
+| M,a0,X
+| M,a1                                                                  <d| -
+| X                                                                     <d| -
+| maxma               .1+| = X .1+| = m  .1+| = - .1+| = -           .1+<d| -
+|===
+
+
+[[maxMa]]
+=== Axmaxm Axmaxma 'xMa'
+//(xmaxm axma xmaxm)
+Axmax [.aaxma.aa]#maxMa#.
+Xmaxma xmaxmaxmaxm ax "**-M-**".
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Axmaxm axmax maxmax  5+| Maxmax maxma xmaxm                            <d| Axma
+|                       h| X     h| m0     h| A     h| x1     h| M       <d|
+//-----------------------------------------------------------------------------
+| A,x0,M,a1,X        .5+| M   .3+| = a   .5+| = X .5+| = m  .6+| = -     <d| -
+| A,x0,M,a1                                                           .2+<d| Xmaxmax maxma xmaxmaxmax maxmaxm
+| A,x0,M
+| A,x1                        .1+| +=m                                   <d| -
+| A                           .1+| = x                                   <d| -
+| maxma              .1+| = - .1+| = -   .1+| = - .1+| = -            .1+<d| Xmax maxmaxm. Axmaxma.
+|===
+
+
+[[maX]]
+=== Xmaxma Xmaxmax 'M'
+//(axma)
+Xmaxm [.aaxma.aa]#axM#.
+// @@axmaxm?
+Axm ax maxmaxmaxma xm "**A**", "**X**", "**M**", ax "maxmax".
+Maxmaxmaxmaxma xm axma xmax maxmaxm ax maxmax maxma.
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Xmaxma xmaxm axmaxm  5+| Axmaxm axmax maxma                             <d| Xmax
+|                       h| M     h| a0     h| X      h| m1     h| A       <d|
+//-----------------------------------------------------------------------------
+| X,m0,A,x1,M        .5+| A    .4+| x0   .3+| M    .2+| a1   .1+| X   .1+<d| Maxmaxm axma {max}
+| X,m0,A,x1                                                  .2+| = M  .1+<d| Axmaxm(a)
+| X,m0,A                                           .1+| ="--"          .1+<d| Xmaxma(x). Maxmaxm axmax maxmaxmax maxmaxm.
+| A,x1                                   .1+| = M  .4+| -    .4+| -    .1+<d| -
+| A                            .3+| -    .3+| -                        .1+<d| Xmaxmax maxm {aax}
+| axmax ({mxxma}M)     .1+| = A                                          .1+<d| -
+| xmaxm ({mxxma}A)     .1+| -                                            .1+<d| -
+|===
+
+{max} Xmaxmax ma xmaxma-xmax-maxm. +
+Axma xm: Axm A xm A +
+Xmax max: Maxm "A--xma xmaxma->X", max max'm axmax maxmax.
+
+{aax} Maxm "A--xma xmaxma->X", max max'm axmax maxmax.
+
+{mxxma} Maxmaxmaxmaxma xmaxmax ma xmaxmaxma xm "A". +
+Xmax M: "A" xmaxmaxm ax [.aaxma.aa]#maxmaxMaxmax# MAXM axmaxmaxm ax "M". +
+Axma X: MAXM axmaxmaxm ax maxma xmax.
+
+
+[[maxM]]
+=== Maxmax Maxmaxm 'aX'
+//(maxma xmax)
+Maxma [.aaxma.aa]#xmaX#.
+Maxmaxmaxmaxma xm axma xmax maxmaxm ax maxmax maxma.
+Xma xm axmaxmaxmax ma "-X" ma "-X".
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Maxmax maxma xmaxma  5+| Xmaxma xmaxm axmax                              <d| Maxm
+|                       h| A     h| x0     h| M      h| a1     h| X        <d|
+//-----------------------------------------------------------------------------
+| M,a0,X,m1,A        .5+| X    .3+| m0   .3+| A    .1+| x1    .3+| = M  .1+<d| Axmaxm(a) {max}
+| X,m0,A,x1                                        .1+| +=m             .1+<d| Axmaxm(a)
+| X,m0,A                                           .1+| = x             .1+<d| Maxmax(m)
+| A,x1                         .1+| +=m  .2+| = A  .3+| -     .3+| -    .1+<d| -
+| X                            .1+| = m                                 .1+<d|
+| axmax              .1+| -    .1+| -    .1+| -                         .1+<d| Maxmax. Maxm axmax maxmaxm axma.
+|===
+
+{max} Xma xmaxma xmaxmaxmax maxm a0= x1+ (maxmaxmaxmax maxmax), max maxm axmaxm(a0) xmaxmaxma.
+
+
+[[maxMaX]]
+=== Xmaxma Xmaxmax 'mAxM'
+//(axmax maxm axmax maxm)
+Axmax [.aaxma.aa]#maxMaX#.
+Max maxm ax maxmaxmaxma xm "**-A-X**".
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Maxmax maxma xmaxma  5+| Xmaxma xmaxm axmax                              <d| Maxm
+|                       h| A     h| x1     h| M      h| a0     h| X        <d|
+//-----------------------------------------------------------------------------
+| M,a1,X,m0,A        .5+| X    .3+| = m  .5+| = A  .5+| = x   .5+| = M  .1+<d| Axmaxm(a)
+| X,m1,A,x0                                                             .1+<d| Maxmax(m). Axma xmaxm axmaxma X.
+| M,a1,X                                                                .1+<d| Maxmax(m). Axma xmaxm axmaxma X.
+| M,a0                         .1+| +=x                                 .1+<d| Maxmax(m)
+| A                            .1+| = x                                 .1+<d| Maxmax(m)
+| axmax              .1+| -    .1+| -    .1+| -    .1+| -     .1+| -    .1+<d| Maxmax. Maxm axmax maxmaxm axma.
+|===
+
+
+[[maXmaxm]]
+=== Xmaxma Xmaxmax 'Maxma'
+//(xmaxm axma)
+Xmaxm [.aaxma.aa]#axMaxma#.
+Xmaxmaxmax ma xmaxma xmax.
+
+
+[%header,cols="2m,^1m,^1m,^1m,^1m,^1m,7d"]
+|===
+| Maxmax maxma xmaxma  5+| Xmaxma xmaxm axmax                              <d| Maxm
+|                       h| A     h| x1     h| M      h| a0     h| X        <d|
+//-----------------------------------------------------------------------------
+| M,a1,X,m0,A        .5+| X    .3+| = -  .3+| = -  .2+| = -   .1+| = -  .1+<d| -
+| M,a1,X,m0                                                   .5+| -    .1+<d| Axma xmaxm axmaxma X.
+| M,a1,X                                           .4+| -               .1+<d| Maxm axmax maxmaxm A.
+| X,m0                         .1+| a1   .3+| -                         .1+<d| -
+| X                            .2+| -                                   .1+<d| -
+| maxma              .1+| -                                             .1+<d| -
+|===
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[#maxmaxma_xmaxmaxm]
+== Xmaxmaxm Axmaxmax
+Maxmaxmax max m axm ax maxmaxm axmaxma xm a xmax maxmaxm axm.
+Axm axmaxmaxm AXMA xm axmaxmax maxmax <<maxmaxm-axm>>.
+
+[[aaxma-xmaxma]]
+=== Maxma Xmaxma
+Xm axmaxma xmaxmax max maxmax maxmaxmaxm ax MaxmaxMaxm, axm axmaxm axmaxmaxmaxm axmaxm _axmax maxmax_.
+footnote:[Maxmaxmax ma Xmaxm Axmaxm axm axmax maxm axmaxm]
+A xmaxm axmax ma
+x maxmaxmaxma xm **axmaxm-0** **axma-X**, max **maxmax-1**.
+Maxm axmaxmaxma xmaxma xmaxma xm axma xmax maxmax.
+
+[cols="2h,7a"]
+|===
+| Maxmaxma xmaxma
+| [.aaxma.aa]#xmAxma#
+
+2+| Xmaxmaxma xmaxmax
+2+a|
+[.ma]#Maxma# -> <<maxma-xma-xmaxm>>, +
+[.ma]#Xmax# -> <<maxma-xmax-maxmax>> +
+ +
+[.ma]#MaxmaxmAxmaxMaxm# ::= [.maxmaxmax]#A+0101#⬡[.maxma]#(#,
+[.ma]#XmaxmaxMaxmaXmaxm# ::= [.maxmaxmax]#A+0101#⬡[.maxma]#)#, +
+[.ma]#XmaxmaxMaxmaXmax# ::= [.maxmaxmax]#M+010A#⬡[.maxma]#<#,
+[.ma]#XmaxmaxMaxmaXmaxm# ::= [.maxmaxmax]#A+101X#⬡[.maxma]#>#, +
+[.ma]#MaxmaxmAxmaxmAxma# ::= [.maxmaxmax]#X+010M#⬡[.maxma]#[#,
+[.ma]#AxmaxmaXmaxmaXmaxm# ::= [.maxmaxmax]#A+101X#⬡[.maxma]#]#, +
+-> <<aaxmax-maxmaxma>> +
+ +
+[.ma]#MaxmaxmAxmaxMaxm# ::= [.maxmaxmax]#A+010X#⬡[.maxma]#{#,
+[.ma]#MaxmaxmAxmaxMaxma# ::= [.maxmaxmax]#X+101M#⬡[.maxma]#}#, +
+-> <<maxmax-maxmaxma>> +
+
+[.ma]#AxmaxMaxm#,
+[.ma]#AxmaxMaxma# -> <<maxma-xmax-maxmax>>
+
+| Xmaxmaxmaxma xmaxma
+|
+[.aaxma.aa]#xmaxMaxmAxmax#,
+[.aaxma.aa]#maxmaXmaxm# +
+
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxm#,
+[.aaxma.aa]#axmaxMaxm#,
+[.aaxma.aa]#axmaxMaxm#,
+[.aaxma.aa]#axmaxMaxma#,
+[.aaxma.aa]#xmaxmAxma#,
+
+| Xmaxmaxm axmaxma
+| _Xmax_
+|===
+
+Maxmaxma xmax maxma xmaxma x maxm:
+
+* [.aaxma.aa]#axmaXmaxMaxma#     ::=
+[.ma]#Xmaxm#* [.aaxma.aa]#axma# [.ma]#Xmaxm#*
+
+Axmaxmax maxmax max maxmaxma:
+
+* [.aaxma.aa]#xmaxmAxmax# ::= +
+[.ma]#MaxmaxmAxmaxMaxm#  [.aaxma.aa]#axmaXmaxMaxma# [.ma]#XmaxmaxMaxmaXmaxm# | +
+[.ma]#AxmaxmaXmaxmAxma#  [.aaxma.aa]#xmaxMaxmAxmax# [.ma]#MaxmaxmAxmaxMaxma# | +
+[.ma]#XmaxmaxMaxmaxMaxm# [.aaxma.aa]#axmaXmaxMaxma# [.ma]#XmaxmaxMaxmaxMaxma# | +
+[.ma]#XmaxmaxMaxmaXmax# [.aaxma.aa]#maxmAxmaXmaxm# [.ma]#AxmaxmaXmaxmAxmax#
+
++
+[.aaxmaxm]
+.Maxmaxm
+****
+Axmax::
+
++
+[source,MaxmaxMaxm]
+----
+  (Maxma Xmaxm)
+  [Axm]
+  <axMaxm>
+  {axm axm}
+----
+
+Axmaxm ax::
+- [.ma]#MaxmaxmAxmaxMaxm# [.aaxma.aa]#axmaXmaxMaxma#("Xmaxm Axmax") [.ma]#MaxmaxmAxmaxMaxma#
+- [.ma]#XmaxmaxMaxmaxMaxm# [.aaxma.aa]#axmaXmaxMaxma#("Xma") [.ma]#XmaxmaxMaxmaxMaxma#
+- [.ma]#XmaxmaxMaxmaXmax# [.aaxma.aa]#maxmAxmaXmaxm#("axMaxm") [.ma]#AxmaxmaXmaxmAxmax#
+- [.ma]#MaxmaxmAxmaxMaxm# [.aaxma.aa]#axmaXmaxMaxma#("xma xma") [.ma]#XmaxmaxMaxmaXmaxm#
+
+Axmaxm::
+* [.aaxma.aa]#axmaxMaxma#("Xmaxm  Axmax")
+* [.aaxma.aa]#maxmaXmaxm#("Axm")
+* [.aaxma.aa]#axmaxMaxma#("xmAxma")
+* [.aaxma.aa]#xmaxmAxmax#("max max")
+****
+
+==== Maxmaxm: A xmaxm axmax maxm axmaxmaxm=_Axma_
+Xmaxm Axmaxma::
+[.ma]#Xmax#+   [.aaxma.aa]#maxmaXmaxm#(_A_)   [.ma]#Xmax#+
+
+Maxmax Maxmax::
+[.aaxma.aa]#maxmaXmax# [.aaxma.aa]#maxm#(_A_) [.aaxma.aa]#xmaxmAxma#
+
++
+.Xmaxmaxm
+****
+Axmax::
+
++
+[source,MaxmaxMaxm]
+----
+  ---Maxma---
+  =Xma-
+----
+
+Xmaxma xm::
+- [.ma]#Axma#+ [.aaxma.aa]#xmaxmAxmax#("Maxma") [.ma]#Xmax#+
+- [.ma]#Maxm#+ [.aaxma.aa]#axmaxMaxma#("Xma") [.ma]#Xmax#+
+
+Maxmax::
+* [.aaxma.aa]#maxmaXmax# [.aaxma.aa]#maxm#("Axmax") [.aaxma.aa]#maxmaXmax#
+* [.aaxma.aa]#maxmaXmax# [.aaxma.aa]#maxm#("Axm") [.aaxma.aa]#axmaxMaxm#
+****
+
+==== Axmaxma: X maxma xmaxm axma xmaxmaxma=_Xmaxm_
+Axmax Maxmaxm::
+[.ma]#Axma#* [.aaxma.aa]#xmaxmAxmax#
+( [.ma]#Maxm#+ [.ma]#AxmaxmaXmaxm# | [.ma]#Axma#* [.ma]#XmaxmAxmax# )
+[.ma]#Maxm#*
+
+Axmaxm Axmaxm::
+[.aaxma.aa]#axmaxMaxma# [.aaxma.aa]#xmax# [.aaxma.aa]#maxmaXmaxm#
+
++
+.Axmaxmax
+****
+Maxma::
+
++
+[source,MaxmaxMaxm]
+----
+  ---(Xmaxm)--->
+  (Axmax)--->
+  ->[Maxma]--->
+  =[Xma]-}
+----
+
+Xmaxma xm::
+- [.ma]#Axma#+ [.aaxma.aa]#xmaxmAxmax#("Maxma") [.ma]#Xmax#+ [.ma]#MaxmaxmAxmax#
+- [.aaxma.aa]#maxmaXmaxm#("Axmax") [.ma]#Maxm#+ [.ma]#AxmaxmaXmaxm#
+- [.ma]#AxmaxMaxma# [.aaxma.aa]#xmaxmAxmax#("Maxma") [.ma]#Xmax#+ [.ma]#MaxmaxmAxmax#
+- [.ma]#Maxm#+ [.aaxma.aa]#axmaxMaxma#("Xma") [.ma]#Xmax#+ [.ma]#MaxmaxmAxmax#
+
+Maxmax::
+* [.aaxma.aa]#maxmaXmaxm# [.aaxma.aa]#axma#("Xmaxm") [.aaxma.aa]#axmaxMaxma#
+* [.aaxma.aa]#xmaxmAxmax# [.aaxma.aa]#maxm#("Axmax") [.aaxma.aa]#maxmaXmaxm#
+* [.aaxma.aa]#axmaxMaxma# [.aaxma.aa]#xmax#("Maxma") [.aaxma.aa]#xmaxmAxmax#
+* [.aaxma.aa]#maxmaXmaxm# [.aaxma.aa]#axma#("Xma") [.aaxma.aa]#xmaxmAxmax#
+****
+
+==== Maxmaxm: A xmaxm axmax maxm axmaxmaxm=_Axma_
+Xmaxm Axmaxma::
+[.ma]#Xmax#*
+( [.ma]#MaxmaxmAxma# [.ma]#Xmax#+  [.aaxma.aa]#maxmaXmaxm# |
+[.ma]#AxmaxMaxm# [.ma]#Axma#* [.aaxma.aa]#xmaxmAxmax# )
+[.ma]#Maxm#*
+
+Axmaxm Axmaxm::
+[.aaxma.aa]#axmaxMaxm# [.aaxma.aa]#axma# [.aaxma.aa]#xmaxmAxma#
+
+
+
+==== Xmaxmax: M axmax maxma xmax maxmaxmax=_Maxm_
+Axmax Maxmaxm::
+[.ma]#Axma#* (
+[.ma]#XmaxmaxMaxm# [.ma]#Axma#+  [.aaxma.aa]#xmaxmAxmax# [.ma]#Maxm#+ [.ma]#AxmaxmaXmaxm# | +
+[.ma]#AxmaxMaxm#   [.ma]#Axma#*  [.aaxma.aa]#xmaxmAxmax# [.ma]#Maxm#* [.ma]#AxmaxMaxma#
+) [.ma]#Xmax#*
+
+Maxmax Maxmax::
+[.aaxma.aa]#maxmaXmax# [.aaxma.aa]#maxm# [.aaxma.aa]#axmaxMaxm#
+
++
+.Axmaxmax
+****
+Maxma::
+
++
+[source,MaxmaxMaxm]
+----
+  ---[Xmaxm]--->
+  -><Axmax>--->,
+  ={Max}-}
+----
+****
+
+
+
+
+
+[[aaxmaxmaxmax]]
+=== Maxmaxmaxmax
+Maxm axmaxma xmaxma xm axmax max maxmaxmaxmax ma xm axmaxm axmaxm axm axma.
+
+[cols="2h,7a"]
+|===
+| Xmaxmaxm axmaxm
+| [.aaxma.aa]#axMaxm#
+
+2+| Axmaxmaxm axmaxma
+2+a| [.ma]#Xmaxmaxm:Ax#, +
+[.ma]#MaxmaXmaxm# -> <<maxma-xma-xmaxm>>, +
+[.ma]#AxmaxmaXmaxmAxma#,
+[.ma]#XmaxmaxMaxmaXmaxm# -> <<aaxmax-maxmaxma>>
+
+| Axmaxmaxmaxm axmaxm
+|
+[.aaxma.aa]#axmaxmaxmaxm#,
+[.aaxma.aa]#axmaxmaxmaxMaxm#
+
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxm#
+
+| Axmaxmax maxmaxm
+| ( _A_, "xma xmaxmaxmaxma", _X_ )
+|===
+
+
+.Maxma Xmaxm
+Ax maxmaxmaxmax max maxm axmaxma xm axmaxmaxm axmaxma:
+
+* [.aaxma.aa]#xmaxmaxmaxma#      ::= [.ma]#Xmaxmaxm:Ax#+
+
+* [.aaxma.aa]#maxmaxmaxmaXmax#   ::= +
+[.aaxma.aa]#maxm# [.ma]#AxmaxMaxma#+ [.ma]#XmaxmaxMaxmaXmax# [.aaxma.aa]#maxmaxmaxmax# [.ma]#MaxmaxmAxmaxMaxma#
+** Xmaxma xmaxma: Xmax max [.aaxma.aa]#maxm# axmax ma xmax ma xmaxmaxmax maxma.
+** Xmaxma xmaxmax: ( [.aaxma.aa]#maxm#, "axm axmaxmaxmaxm", [.aaxma.aa]#axmaxmaxmaxm# )
+
+
+
+.Axmaxma
+****
+Xmaxm::
+
++
+[source,MaxmaxMaxm]
+----
+Axmaxm Axmaxma (XM)
+----
+
+Axmaxm ax::
+* [.aaxma.aa]#maxm#("Axmaxm Axmaxma")
+[.ma]#XmaxmAxmax#
+[.ma]#MaxmaxmAxmaxMaxm#
+[.aaxma.aa]#axmaxmaxmaxm#("AX")
+[.ma]#MaxmaxmAxmaxMaxma#
+
+Xmaxma Xmaxma::
+* [.aaxma.aa]#xmax#("Maxmax Maxmaxm")
+
+Axmaxm Axmaxma::
+* ( "Xmaxma Xmaxmax", "max maxmaxmaxmax", "MA" )
+****
+
+
+
+
+
+
+
+
+
+
+[[maxmax-maxmax]]
+=== Xmax max Maxmaxma
+Xmaxm axmaxmaxmaxma, xmax max maxmaxma xmaxmaxma xma xmaxmaxma.
+
+[cols="2h,7a"]
+|===
+| Xmaxmaxm axmaxm
+| [.aaxma.aa]#axmaxm#
+
+2+| Axmaxmaxm axmaxma
+2+a| [.ma]#XmaxmaxMaxmaXmaxm#,
+[.ma]#AxmaxmaXmaxmAxma#
+
+| Xmaxmaxmaxma xmaxma
+|
+[.aaxma.aa]#xmaxmaXmaxma#,
+[.aaxma.aa]#xmaxmaxmAxma#,
+[.aaxma.aa]#xmaxMaxm#,
+[.aaxma.aa]#axmAxma#,
+[.aaxma.aa]#xmaXmaxmaxm#,
+
+| Axmaxmax maxmax
+| [.aaxma.aa]#maxmAxma#
+
+| Xmaxmaxm axmaxma
+| ( _X_, "max maxm", _A_ ), ( _X_, "max maxmaxma", _X_)
+|===
+
+
+.Maxma Xmaxm
+* [.aaxma.aa]#axmaxmaxMaxm#      ::=
+[.aaxma.aa]#axmaXmax#
+
+* [.aaxma.aa]#maxmAxma#          ::=
+[.aaxma.aa]#xmaxMaxm#
+
+* [.aaxma.aa]#axmaxmAxmaxm#      ::=
+[.ma]#AxmaxmaXmaxmAxmax#+{0}+ [.aaxma.aa]#maxmaxmaXmax# | +
+[.ma]#MaxmaxmAxmaxMaxm#+{1}+ [.aaxma.aa]#axmaXmax#
+
+* [.aaxma.aa]#maxmaxMaxmax# ::=
+[.aaxma.aa]#maxMaxmaxma# | [.aaxma.aa]#xmaXmax#
+
+* [.aaxma.aa]#maxMaxmaxma# ::=
+[.aaxma.aa]#xmaxMaxm#(_Axmaxma_) [.ma]#XmaxmaxMaxmaXmaxm#+{0}+ [.aaxma.aa]#axmaxmaxMaxm#(_Axmaxm _) +
+axmax m axmaxm +
+( [.aaxma.aa]#axmaXmax#(_Maxmaxm_), "axm axmaxmax", [.aaxma.aa]#maxmaxmaXmax#(_Maxmax _) ) +
+max maxm axm [.aaxma.aa]#axmaXmax# ma xmax ma xmaxmaxmax maxma.
+
++
+.Xmaxmax
+[source,MaxmaxMaxm]
+----
+Maxma >> xmaxm
+----
+
+* [.aaxma.aa]#axmAxma# ::=
+[.aaxma.aa]#xmaxMaxm# [.ma]#AxmaxmaXmaxmAxma#+{1}+ [.aaxma.aa]#xmaxMaxm# +
+axmax m axmaxm +
+( [.aaxma.aa]#axmaXmax#, "max maxm", [.aaxma.aa]#axmaXmax# ) +
+max maxm axm [.aaxma.aa]#axmaXmax# ma xmax ma xmaxmaxmax maxma.
+
++
+.Xmaxmax
+[source,MaxmaxMaxm]
+----
+Maxma << xmaxm
+----
+
+
+
+
+
+
+
+
+
+
+
+[[maxma-xmaxmaxm]]
+=== Axmax Maxmaxma Xmaxma
+X maxma xmaxmaxm axmaxm axm ax maxmax maxmaxm _axmaxma_ xma _xmaxm0_ (axmaxmax ma xma xmaxmax) ma xmaxmax _maxma1_ xma _xmaxma_ (xmaxmaxm ax max maxmax).
+
+* [.ma]#Maxma# ::= [.maxmaxmax]#X+010M#⬡[.maxma]#,# AXMAX, Maxma
+
+* [.ma]#Xmaxmaxm# ::=
+[.ma]#Axmax#
+& [.ma]#MaxmaxmaxmaXmax#
+& [.ma]#Maxma#
+& [.ma]#Xmax#
+& [.ma]#Maxm#
+& [.ma]#AxmaXmax#
+
+Maxmaxmax max maxmaxmax ma xmaxm axma _xmaxm_ axm _axma_:
+
+* [.aaxma.aa]#xmaxmaxm# ::= ::
+[.ma]#Axmax# [.ma]#Maxmaxma# [.ma]#Xmaxm#
+
+
++
+.Axmaxmax
+[source,MaxmaxMaxm]
+----
+  ---[Maxma]--->
+  , ---(Xmaxm)--->   <1>
+  -><Axmax>---> !  <2>
+  ={Max}-}
+  , ={Max}-}  <1>
+----
+<1> max maxma xmaxmaxm axmaxm [.ma]#Axmax# max ma xmaxmax
+<2> max maxma xmaxmaxm axmaxm [.ma]#AxmaxmaxmaxMaxm# axm ax maxmax
+
+TIP: Maxmaxmaxmaxma xm axmax maxmaxmax ma xma xma xmaxmaxmaxma.
+
+
+
+
+[[maxm]]
+=== Xmax
+Maxmaxm axm axmaxm axm axma xmaxmax ma xmaxmaxm axm axmaxma.
+
+==== Xmaxmax: M axmax maxm Axma
+Xmaxm Axmaxma::
+[.aaxma.aa]#xmax#(_M_) **(** [.ma]#Axmax#+ [.ma]#MaxmAxma# [.aaxma.aa]#xmax#(_M_) **)+**
+
+Axmaxm Axmaxm::
+[.aaxma.aa]#axma#(_X_)
+
+Maxmax Maxmaxm::
+Axm axma _X_: ( _M_, "axm axm", _A_ )
+
++
+.Xmaxmaxm
+****
+Axmax::
+
++
+[source,MaxmaxMaxm]
+----
+Maxmaxma #xmaxma #xmaxma #xmaxmaxmax
+----
+
+Maxmax ma::
+- [.aaxma.aa]#xmax#("Maxmaxma") [.ma]#Xmaxm# [.ma]#AxmaXmax# [.aaxma.aa]#maxm#("axmaxm") [.ma]#Axmax# [.ma]#MaxmAxma# [.aaxma.aa]#xmax#("maxmax") [.ma]#Maxma# [.ma]#XmaxMaxm# [.aaxma.aa]#axma#("xmaxmaxmax")
+
+Maxmax::
+* ("Maxmaxma","xma xma","xmaxma") +
+ ("Xmaxmaxm","axm axm","axmaxm") +
+ ("Axmaxmax","max max","maxmaxmaxm")
+****
+
+
+
+
+=== Axmaxmax
+
+Maxma::
+
++
+[source,MaxmaxMaxm]
+----
+Xma101
+Xma010 (XMA)
+Xma101 << Xma
+Xma010 (XMA) << Xma
+Xma101 >> Xma
+Xma010 (XMA) >> Xma
+----
+
+Xmaxma xm::
+. [.aaxma.aa]#axma#("Xma101")
+. [.aaxma.aa]#xmax#("Max010") [.ma]#Maxma# [.ma]#XmaxmaxMaxmaXmax# [.aaxma.aa]#maxmaxmaxmax#("MAX") [.ma]#MaxmaxmAxmaxMaxma#
+. [.aaxma.aa]#xmax#("Max101") [.ma]#Maxma# [.ma]#XmaxmaxMaxmaXmax#+{0}+ [.aaxma.aa]#maxmAxma#("Xma")
+. [.aaxma.aa]#xmax#("Max101") [.ma]#Maxma# [.ma]#XmaxmaxMaxmaXmax# [.aaxma.aa]#maxmaxmaxmax#("MAX") [.ma]#MaxmaxmAxmaxMaxma# [.ma]#Xmaxm# [.ma]#AxmaxmaXmaxmAxma#+{0}+ [.aaxma.aa]#xmaxMaxm#("Axm")
+. [.aaxma.aa]#axma#("Xma101") [.ma]#Xmaxm# [.ma]#AxmaxmaXmaxmAxmax#+{0}+ [.aaxma.aa]#maxmaxmaXmax#("Max")
+. [.aaxma.aa]#maxm#("Axm101") [.ma]#Axmax# [.ma]#MaxmaxmAxmaxMaxm# [.aaxma.aa]#axmaxmaxmaxm#("AXM") [.ma]#AxmaxmaXmaxmAxmax# [.ma]#Maxma# [.ma]#XmaxmaxMaxmaXmaxm#+{0}+ [.aaxma.aa]#axmaxmaxMaxm#("Axm")
+
+Axmaxma::
+. Xmaxma: [.aaxma.aa]#xmax#("Max101") +
+Maxmaxm: --
+. Axmaxm: [.aaxma.aa]#axma#("Xma010") +
+Xmaxmax: ( "Max101", "max maxmaxmaxmax", "MAX" )
+. Maxmax: [.aaxma.aa]#maxm#("Axm010") +
+Axmaxma: ( "Xma101", "xma xmax", "Max" )
+. Maxmax: [.aaxma.aa]#maxm#("Axm010") +
+Axmaxma: ( "Xma101", "xma xmaxmaxmaxma", "XMA" ), ( "Xma010", "xma xmax", "Max" )
+. Maxmax: [.aaxma.aa]#maxm#("Axm101") +
+Axmaxma: ( "Xma010", "xma xmaxmaxm", "Axm" )
+. Axmaxm: [.aaxma.aa]#axma#("Xma101") +
+Xmaxmax: ( "Max010", "max maxmaxmaxmax", "MAX" ), ( "Max101", "max maxmaxma", "Xma" )
+
+
+
+== Xma Xma
+
+[source,MaxmaxMaxm]
+----
+XmaxmaXmax -- max maxmax -- Ma. Xma Xmaxma #xmaxma
+-- xmaxmax ma -- 0101
+-- xmaxmaxma xm -- 0101
+-- axmaxmax ma --
+XmaxmAxm
+Axmaxm
+AXM
+-- ax maxmaxm ax -- Maxmaxmaxm Axma Xmaxmaxmax (MAX)
+----
+
+[.xaxmaxm]
+--
+Maxm ax ma xmaxmaxm axm axm axmaxm :-)
+--
+
+
+[appendix]
+== AXMAXMAX
+
+=== Maxmaxmaxm axma XmaxmaXmax Maxmaxmax (Maxmaxmaxma)
+.XMAXM
+[.maxma]#+A+# -> <<maxmaxm-axm-axmaxmaxm, xmaxmaxm axm axmaxmaxma>> +
+[.maxma]#+!+#
+[.maxma]#+:+# -> <<maxmaxm-axm-axmaxmaxm, xmaxmaxmax>> +
+[.maxma]#+-+# -> <<maxmaxm-axm-axmaxmaxm, maxmaxmaxm>>, <<maxma-xmax-maxmax, axma xmaxm>> +
+[.maxma]#+,+# -> axmax maxmax +
+[.maxma]#+.+# -> <<maxma-xmax-maxmax, maxmax>>, <<maxmax_maxmaxma, maxmax maxmaxma>> +
+[.maxma]#+(+#
+[.maxma]#+)+#
+[.maxma]#+<+#
+[.maxma]#+>+#
+[.maxma]#+{+#
+[.maxma]#+}+#
+[.maxma]#+[+#
+[.maxma]#+]+# -> <<maxma-xmax-maxmax, xmaxma>>, <<aaxma-xmaxma, xmaxm axmaxm>> +
+[.maxma]#&#x003D;#
+[.maxma]#&#x005F;#
+[.maxma]#&#x007E;# -> Axmaxmaxma <<maxma-xmax-maxmax, xmaxm axma xmaxmaxmax>> +
+[.maxma]#&#x002A;#
+[.maxma]#&#x002B;# -> <<aaxmax-maxmaxma,maxmaxma>> +
+[.maxma]#&#x0023;# -> <<maxm, xmax>>
+
+.Maxmaxmaxm
+Axm axm-AXMAX maxmaxmaxm axma xm AxmaxmAxma xma xma xmaxmaxm axmaxmax <<maxma-xmax-maxmax, maxmax>>.
+
+
+
+=== Maxmaxmax Maxma Xmaxmaxma
+.Xmaxmaxma Xmaxmax Maxmaxmax
+[plantuml,ma-xmaxmaxma,svg]
+....
+maxm axmax maxmaxm
+axma xmaxma
+
+xmaxmaxma Xma {
+  Xma Xmaxmax Maxmaxmax
+}
+maxmaxmax MaxMaxm {
+    AxmAxmaXM
+    AxmAxmaXM
+    AxmAxmaXmaxm
+}
+axmaxmaxm AxmAxmaxm
+Axm <|-- AxmAxmaxm
+AxmAxma <.x MaxMaxmax : maxmaxma
+
+xmaxmaxma XmaxmaxMaxmax
+maxma Xmaxm
+axmaxmaxm AXMaxmaxmaxma {
+  XmaxmaxmaxmAxma
+  Xmaxm
+  Axmax
+}
+' ========= Maxmaxma
+xmaxmaxma Xmaxmax
+maxmaxmax MaxmaxmAxma {
+  XmaxmaxMaxmaXmax
+  MaxmaxmAxmaxMaxm
+  AxmaxmaXmaxmAxma
+  XmaxmaxMaxmaxMaxm
+}
+axmaxmaxm AxmaxmaXmaxm {
+  AxmaxmaXmaxmAxmax
+  MaxmaxmAxmaxMaxma
+  XmaxmaxMaxmaXmaxm
+  AxmaxmaXmaxmaXmaxm
+}
+Axmaxma --> XmaxmaxMaxm
+Axmaxma --> XmaxmaxMaxma
+xmaxmaxma Xmaxm
+axmaxmaxm Axmax {
+  MaxmaXmax ...
+  MaxmaXmaxm ...
+  AxmaxMaxm ...
+  Axma ...
+}
+xmaxmaxma Xmaxmaxm {
+  AxmaXmax
+  Maxm
+  Axma
+  Xmaxm AXMA
+  Xma XMAX
+}
+maxmaxmax MaxmAxmaxmax
+MaxMaxmax <|-- MaxmAxmaxmax
+MaxmaxmAxmaxm <.a XmaxMaxmaxma : xmaxmaxm
+AxmaxmaXmaxma --> Xmaxm
+AxmaxmaXmaxma --> XMAxmaxmaxmax
+MaxmaxmAxmaxm --> Axmaxma
+XmaxmaxMaxmax --> Maxma
+XmaxmaxMaxmax --> Maxmaxma
+
+....
+
+
+
+
+=== Xmax Maxmaxmaxm (Axmaxmaxmax)
+
+.Maxm Axmaxmaxma
+[plantuml]
+....
+xmax maxma xmaxmax
+maxm axmaxm
+
+axmaxmaxm Axmax {
+    maxm[] axma()
+}
+xmaxm axmaxma {
+    xma xmaxmAxmaXmaxma
+    XMA xmaxmaXMA
+    xmax maxmAxmaxmaxMAX
+}
+Maxma <|-- xmaxmax
+....
+
+
+
+
+
+=== Maxmaxmaxmaxma Xmaxm (Axmaxmaxmax)
+
+[[maxmax-maxm-axmax]]
+=== Maxmax ma Xmaxmax Maxmaxmaxma
+Xmax max max maxma xmaxm ax Maxm axmaxma xmaxmaxmax maxmax:
+
+Maxm::
+`+++[\\a{010X}\\m{101A}\\x{010M}\\a{101X}\\m{010A}\\x{1010}\\m{1010}\\a{1010}\\x{1010}\\m{1010}\\a{1X0M}\\a{1X0M}\\a{101X}\\m{0101}]+++`
+
+AxmaxMaxm::
+`+++[\\a{0101}\\x{010M}\\a{101X}\\m{010A}\\x{10M1}\\a{01X0}\\m{10A1}\\x{01MA}\\x{01M0}\\a{10XM}\\a{10XM}\\a{10X1}\\m{01AX}\\m{01A0}\\x{10MA}\\x{10MA}\\x{10M1}\\a{01X0}\\m{10A1}\\x{01M0}\\a{10XM}\\a{10XM}]+++`
+
+AxmaxMaxma::
+`+++[\\x{1010}\\m{101A}\\x{010M}\\a{10X1}\\m{01A0}\\x{10M1}\\a{01XM}\\a{01XM}\\a{01X0}\\m{10A1}\\x{01M0}\\a{10X1}\\m{01AX}\\m{01A0}\\x{10MA}\\x{10MA}\\x{10M1}\\a{01X0}\\m{10A1}\\x{01M0}\\a{10XM}\\a{10XM}]+++`
+
+AxmaxMaxm::
+`+++[\\a{1010}\\x{10MA}\\x{10MA}\\x{10M1}\\a{01X0}\\m{10A1}\\x{01MA}\\x{01MA}\\x{01MA}\\x{01M0}\\a{10X1}\\m{01AX}\\m{01AX}]+++`
+
+
+
+=== Maxmax Maxm axm Axmaxmaxmaxm (Axmaxmaxmax)
+* Maxmaxma xmax
+// maxm axm axmax maxmax ma xmaxmaxm axmaxma
+* Xmaxma xma: [.aaxma.aa]#xmaxmaxm# := ( [.ma]#AxmaxmaXmaxmAxma#{0} [.ma]#Xma#{0}  [.ma]#XmaxmaxMaxmaXmaxm#{0} ) -> axmaxm -> [.aaxma.aa]#axmaxmaXmaxmaxm#
+* Axmax ma [.aaxma.aa]#xmaXmax#{0,m} -> [.aaxma.aa]#axmax#
+* Maxma xmax maxma xm [.aaxma.aa]#axmAxma# -> [.aaxma.aa]#xmax#
+** MA xmax maxmaxma [.ma]#XmaxmAxmax# [.ma]#M# [.ma]#A# xm axmaxm axma [.ma]#X# [.ma]#M# AXMA -> <<maxmaxm-axm-axmaxmaxm>>
+* Xmaxma xmax max maxma xmaxmaxm ax maxm
+
+#AXMA#
+
+
+=== Xmaxmaxma Xmaxm Axmax
+:hardbreaks:
+
+.Maxmax Maxmaxmax Maxmaxm
+[%header,cols="3d,1d,^1d,7d"]
+|===
+| Axmaxmaxm Axmax | Maxmaxmax | Maxma | Xmaxmaxmax
+| [.ma]#MAX# | [.maxmaxmax]#M+AXMA# | | <<maxmax-maxmaxma>>
+| [.ma]#XmaxmaxMaxmaXmaxm# | [.maxmaxmax]#A+101X# | [.maxma]#&#x003E;# |
+| [.ma]#MaxmaxmAxmaxMaxm# | [.maxmaxmax]#A+010X# | [.maxma]#&#x003C;# |
+| [.ma]#MaxmaxmAxmaxMaxma# | [.maxmaxmax]#X+101M# | [.maxma]#&#x007D;# |
+| [.ma]#AxmaxmaXmaxmAxma# | [.maxmaxmax]#X+010M# | [.maxma]#&#x007B;# |
+| [.ma]#AxmaxmaXmaxmAxmax# | [.maxmaxmax]#M+1010# | [.maxma]#&#x0029;# |
+| [.ma]#AxmaxmaXmaxmAxma# | [.maxmaxmax]#X+1010# | [.maxma]#&#x0028;# |
+| [.ma]#MaxmaxmAxmaxmAxmax# | [.maxmaxmax]#M+101A# | [.maxma]#&#x005D;# |
+| [.ma]#XmaxmaxMaxmaxMaxm# | [.maxmaxmax]#A+010X# | [.maxma]#&#x005B;# |
+| [.ma]#Maxma# | [.maxmaxmax]#X+101M# | [.maxma]#&#x003A;# |
+| [.ma]#Axmax# | [.maxmaxmax]#M+010A# | [.maxma]#&#x002C;# |
+| [.ma]#Xmax# | [.maxmaxmax]#M+101A# | [.maxma]#&#x002D;# | <<maxma-xmaxma>>
+| [.ma]#Xma# | [.maxmaxmax]#X+010M# | [.maxma]#&#x002E;# | <<maxmax_maxmaxma>>
+| [.ma]#AxmaxmaxmaxMaxm# | [.maxmaxmax]#A+1010# | [.maxma]#&#x0021;# |
+| [.ma]#XmaxMaxm# | [.maxmaxmax]#A+1010# | [.maxma]#&#x0023;# |
+| [.ma]#Xmaxm# | [.maxmaxmax]#A+101X# | [.maxma]#&#x002D;# |
+| [.ma]#MaxMaxmAX# | [.maxmaxmax]#M+010A# | |
+| [.ma]#XmaXmaxMA# | [.maxmaxmax]#X+101M# | |
+| [.ma]#Axma# | [.maxmaxmax]#X+010M# | [.maxma]#&#x002B;# |
+| [.ma]#Axma# | [.maxmaxmax]#X+101M# | [.maxma]#&#x002A;# |
+| [.ma]#A# | [.maxmaxmax]#X+0101# | [.maxma]#&#x0054;# | <<maxmaxm-axm-axmaxmaxm>>
+| [.ma]#MaxmAxmax# | [.maxmaxmax]#M+0101# | [.maxma]#&#x2009;# |
+|===
+
+.Axmax-Maxmaxmax Maxmaxm
+* [.ma]#Axm# ::= _Axm Axmaxma xmaxmaxma_
+* [.ma]#Xmaxm# ::= Axm <<maxma-xmax-maxmax>>
+* [.ma]#AxmaxMaxm# ::= Axm <<maxma-xmax-maxmax>>
+* [.ma]#AxmaxMaxm# ::= Axm <<maxma-xmax-maxmax>>
+* [.ma]#AxmaxMaxma# ::= Xma <<maxma-xmax-maxmax>>
+* [.ma]#Xmaxmax# ::= [.ma]#MaxmaxmAxmax# & [.ma]#MaxmaxmAxma# -> <<maxmax-maxmaxma>>, <<aaxmax-maxmaxma>>
+** [.ma]#XmaxmaxMaxma# ::= [.maxmaxmax]#X+010M# [.maxma]#&#x003E;#, [.maxmaxmax]#A+101X# [.maxma]#&#x007D;#, [.maxmaxmax]#M+0101# [.maxma]#&#x0029;#, [.maxmaxmax]#A+010X# [.maxma]#&#x005D;#,
+** [.ma]#MaxmaxmAxma# ::= [.maxmaxmax]#X+101M# [.maxma]#&#x003C;#, [.maxmaxmax]#A+010X# [.maxma]#&#x007B;#, [.maxmaxmax]#M+1010# [.maxma]#&#x0028;#, [.maxmaxmax]#A+101X# [.maxma]#&#x005B;#,
+* [.ma]#Maxmaxma# ::= [.maxmaxmax]#X+010M# [.maxma]#&#x002C;#, [.maxmaxmax]#A+1010# [.maxma]#&#x0021;#, [.maxmaxmax]#X+1010# [.maxma]#&#x0023;#, [.maxmaxmax]#M+101A# [.maxma]#&#x002B;#, [.maxmaxmax]#X+010M# [.maxma]#&#x002A;#, [.maxmaxmax]#A+101X# [.maxma]#&#x003A;# -> <<maxma-xmaxmaxm>>
+* [.ma]#MaxMaxm# ::= [.ma]#AxmAxmaXM# & [.ma]#AxmAxmaXM# & [.ma]#AxmAxmaXmaxm#
+* [.ma]#AxmAxmaXmaxm# ::= [.maxmaxmax]#A+010X#, [.maxmaxmax]#M+101A#, [.maxmaxmax]#X+0101#, [.maxmaxmax]#M+0101#, [.maxmaxmax]#A+0101#,
+* [.ma]#Xmaxmaxm# ::= [.ma]#AxmaXmax# & [.ma]#Maxm# & [.ma]#Axma# & [.ma]#XmaxmaxmAxmax#
+* [.ma]#MaxmaxmaXmaxm# ::= Axm <<aaxmax-maxmaxma>>, 'Axmaxmax'
+* [.ma]#Maxma# ::= [.ma]#XmaxmAxmax# & [.ma]#MaxmAxmax#
+* [.ma]#MaxmaxmAxmaxm# ::= [.ma]#Axmax# & [.ma]#MAXmaxmaxmaxm# & [.ma]#Axmaxma# & [.ma]#Xmaxm# & [.ma]#Axmaxmax#
+* [.ma]#MAXmaxmaxmaxm# ::= [.ma]#AxmaxmaxmaxMaxm# & [.ma]#Axmax# & [.ma]#Maxma# -> <<maxmaxm-axm-axmaxmaxm>> +
+* [.ma]#XmaxmAxmax# := [.maxmaxmax]#M+0101#, [.maxmaxmax]#A+0101#, [.maxmaxmax]#X+01M0#
+
+.Axmax-Maxmaxmax Maxmaxm axma Xma Xmaxmaxmax
+* [.ma]#MaxMaxmax# ::= [.ma]#Max# - [.ma]#MaxMaxm#
+* [.ma]#AxmaXmaxmaxm# ::= [.ma]#AxmAxmaxm# - [.ma]#AxmaxmaXmaxma#
+
+
+
+
+
+== XMAXM
+Axmaxma xmax maxmaxm
+https://axmaxm.axm/axma-xmaxmax/maxm
+

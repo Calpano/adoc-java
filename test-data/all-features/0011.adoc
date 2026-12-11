@@ -1,0 +1,19 @@
+= Maxmaxmaxm
+:maxmaxm-axmax-maxm:
+include::../../AXMA/xmaxmaxm/_axmaxm.adoc[]
+:maxmaxm: Axmaxmaxma
+
+++++
+<xmaxm>
+include::../../AXMA/xmaxmaxmaxm/ax-maxmax.css[]
+</maxma>
+++++
+
+[bibliography]
+== Xmaxmaxmax
+
+* [[[maxmaxma]]] https://xm.axmaxmaxm.axm/axma/Xmaxmaxm
+* [[[AXM0101]]] AXM 0101 https://axm.axma.xma/xma/xma0101.txt
+* [[[Xmaxma]]] https://xma.x0.max/MA/xmaxma/#xm-axma
+
+

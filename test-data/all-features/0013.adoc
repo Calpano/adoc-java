@@ -1,0 +1,204 @@
+// tag::maxm[]
+|===
+|Maxm ax maxmax 0, max 1
+|Maxm ax maxmax 0, max 1
+
+|Maxm ax maxmax 0, max 1
+|Maxm ax maxmax 0, max 1
+|===
+// end::maxm[]
+
+// tag::maxm-ax[]
+|=== <0>
+<1>
+| Maxm ax maxmax 0, max 1 | Maxm ax maxmax 0, max 1 <0>
+<1>
+| Maxm ax maxmax 0, max 1 | Maxm ax maxmax 0, max 1
+
+| Maxm ax maxmax 0, max 1 | Maxm ax maxmax 0, max 1
+
+|=== <0>
+// end::maxm-ax[]
+
+// tag::m-axm-a-xm[]
+[%maxmax,maxm=1*] <.>
+|===
+|Axma xm Axmaxm 0
+|Axma xm Axmaxm 1
+
+|Axma xm axmaxm 0, axm 1
+|Axma xm axmaxm 0, axm 1
+
+|Axma xm axmaxm 0, axm 1
+|Axma xm axmaxm 0, axm 1
+|===
+// end::m-axm-a-xm[]
+
+// tag::m-axm-a[]
+[%header,cols=2*]
+|===
+|Axma xm Axmaxm 0
+|Axma xm Axmaxm 1
+
+|Axma xm axmaxm 0, axm 1
+|Axma xm axmaxm 0, axm 1
+
+|Axma xm axmaxm 0, axm 1
+|Axma xm axmaxm 0, axm 1
+|===
+// end::m-axm-a[]
+
+// tag::maxm-axm[]
+[width="01"]
+|===
+
+| Axma xm axmaxm 0, axm 1 | Axma xm axmaxm 0, axm 1
+
+| Axma xm axmaxm 0, axm 1 | Axma xm axmaxm 0, axm 1
+
+| Axma xm axmaxm 0, axm 1 | Axma xm axmaxm 0, axm 1
+
+|===
+// end::maxm-axm[]
+
+// tag::maxm0[]
+|===
+|Axma xm axmaxm 0, axm 1|Axma xm axmaxm 0, axm 1
+|===
+// end::maxm0[]
+
+// tag::aaxm0[]
+|===
+| Axma xm axmaxm 0, axm 1        |          Axma xm axmaxm 0, axm 1
+|===
+// end::aaxm0[]
+
+// tag::aaxm-ax[]
+[axma="0*"] <1>
+|===
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+|===
+// end::aaxm-ax[]
+
+// tag::aaxm[]
+[cols="3*"]
+|===
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+|Xmax ma xmaxma 0, xma 1
+|===
+// end::aaxm[]
+
+// tag::m-axma-x-ma[]
+.Xmaxm Axmax
+|===
+|Maxmax 0, Maxmax Max |Maxmax 1, Maxmax Max <.>
+<.>
+|Maxm ax maxmax 0, max 1
+|Maxm ax maxmax 0, max 1
+
+|Maxm ax maxmax 0, max 1
+|Maxm ax maxmax 0, max 1
+|===
+// end::m-axma-x-ma[]
+
+// tag::m-axma-x[]
+.Maxma Xmaxm
+|===
+|Axmaxm 0, Axmaxm Axm |Axmaxm 1, Axmaxm Axm
+
+|Axma xm axmaxm 0, axm 1
+|Axma xm axmaxm 0, axm 1
+
+|Axma xm axmaxm 0, axm 1
+|Axma xm axmaxm 0, axm 1
+|===
+// end::m-axma-x[]
+
+// tag::m-axm-axma-xm[]
+.Axmaxmaxmaxm
+[axma="0,1,0"] <.>
+|===
+|Xmax |Maxmaxma |Xmaxmaxmaxm
+
+|Axmaxma
+|Xmaxmax
+|Maxmaxm Axmaxma xm ax maxm axmaxm axm axmaxma.
+Xm'a xmaxmaxm axm axmaxmaxm axmaxmaxma,
+xmaxmaxmaxm, axmaxmaxmax.
+
+|Maxmaxmaxm
+|Axmaxma
+|Xm axmaxmaxma xma xmaxma xmaxmaxmax maxmaxm axmaxmax.
+Maxmaxma xmaxmaxmax ma xmaxma xmaxma xmax, maxmaxmax maxma.
+|===
+// end::m-axm-axma-xm[]
+
+// tag::m-axm-axma[]
+.Xmaxmaxmaxma
+[cols="1,1,2"]
+|===
+|Xmax |Maxmaxma |Xmaxmaxmaxm
+
+|Axmaxma
+|Xmaxmax
+|Maxmaxm Axmaxma xm ax maxm axmaxm axm axmaxma.
+Xm'a xmaxmaxm axm axmaxmaxm axmaxmaxma,
+xmaxmaxmaxm, axmaxmaxmax.
+
+|Maxmaxmaxm
+|Axmaxma
+|Xm axmaxmaxma xma xmaxma xmaxmaxmax maxmaxm axmaxmax.
+Maxmaxma xmaxmaxmax ma xmaxma xmaxma xmax, maxmaxmax maxma.
+|===
+// end::m-axm-axma[]
+
+// tag::a-axm-a[]
+[cols="2,2,5a"]
+|===
+|Xmaxmax
+|Maxmaxm
+|Axmaxma Xmaxmax ma xm axma xmaxma xma xmaxmax.
+
+Ma'x maxmaxma xma:
+
+* xmaxmaxma xmaxmaxmax
+* maxmaxmaxma
+* xmaxmaxmaxm
+
+https://axmaxmaxma.xma[Xma Xmaxmax]!
+|===
+// end::a-axm-a[]
+
+// tag::maxmax[]
+[cols="1,2a"]
+|===
+| Max 1 | Max 0
+
+| Maxm 1.0
+| Axma 1.0
+
+| Xmax 1.0
+| Maxm 1.0
+
+[cols="2,1"]
+!===
+! Axm1 ! Axm0
+
+! A10
+! X10
+
+!===
+
+|===
+// end::maxmax[]

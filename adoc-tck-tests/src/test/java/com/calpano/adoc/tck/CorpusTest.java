@@ -71,6 +71,12 @@ class CorpusTest {
     /** How many documents may be abandoned before the check counts as broken rather than slow. */
     private static final int MAX_ABANDONED = Integer.getInteger("corpus.schema.maxAbandoned", 25);
 
+    /**
+     * Whether the anonymized documents are validated against the schema too. Off by default: the validator takes
+     * minutes over the 2,200 of them, and the documents of this repository already cover every node shape.
+     */
+    private static final boolean ANONYMIZED_SCHEMA = Boolean.getBoolean("corpus.anon.schema");
+
     private static final java.util.concurrent.atomic.AtomicInteger ABANDONED =
             new java.util.concurrent.atomic.AtomicInteger();
 
@@ -84,17 +90,28 @@ class CorpusTest {
                             false, "no .adoc files under " + root())));
         }
         return files.stream()
-                .map(f -> DynamicTest.dynamicTest(root().relativize(f).toString(), () -> check(f)));
+                .map(f -> DynamicTest.dynamicTest(root().relativize(f).toString(),
+                        () -> check(f.toString(), Files.readString(f, StandardCharsets.UTF_8), true)));
     }
 
-    private void check(Path file) throws IOException {
-        String source = Files.readString(file, StandardCharsets.UTF_8);
+    /**
+     * The same invariants over the anonymized real-world documents, streamed out of their zip; the schema only with
+     * {@code -Dcorpus.anon.schema=true}.
+     */
+    @TestFactory
+    Stream<DynamicTest> everyAnonymizedDocumentHoldsTheInvariants() {
+        return AnonymizedCorpus.documents()
+                .filter(entry -> entry.source().length() <= MAX_BYTES)
+                .map(entry -> DynamicTest.dynamicTest(entry.toString(), () -> check(entry.toString(), entry.source(), ANONYMIZED_SCHEMA)));
+    }
 
-        Document parsed = Asciidoc.parse(source, file.toString());
+    private void check(String file, String source, boolean schema) throws IOException {
+
+        Document parsed = Asciidoc.parse(source, file);
         String rendered = AdocWriter.render(parsed);
         assertThat(rendered).as("render(parse(s)) == s").isEqualTo(source);
 
-        Document reparsed = Asciidoc.parse(rendered, file.toString());
+        Document reparsed = Asciidoc.parse(rendered, file);
         assertThat(AdocWriter.render(reparsed)).as("parse and render are idempotent").isEqualTo(rendered);
 
         assertLocationsAreHonest(parsed, source);
@@ -105,7 +122,9 @@ class CorpusTest {
         if (asg == null) {
             return; // deliberately refused; nothing further to say about a graph we did not build
         }
-        validateWithinBudget(asg, file);
+        if (schema) {
+            validateWithinBudget(asg, file);
+        }
 
         JsonNode afterRender = projectOrRefuse(reparsed, file);
         assertThat(afterRender).as("the graph survives a re-render unchanged").isEqualTo(asg);
@@ -123,10 +142,10 @@ class CorpusTest {
      * <p>A handful of abandoned files is a fact about the validator. Many of them would mean this
      * check has quietly stopped checking anything, so past a threshold the run fails instead.
      */
-    private void validateWithinBudget(JsonNode asg, Path file) throws IOException {
+    private void validateWithinBudget(JsonNode asg, String file) throws IOException {
         java.util.concurrent.FutureTask<IOException> task = new java.util.concurrent.FutureTask<>(() -> {
             try {
-                AsgExtSchemaTest.assertValidMerged(asg, file.toString());
+                AsgExtSchemaTest.assertValidMerged(asg, file);
                 return null;
             } catch (IOException e) {
                 return e;
@@ -158,7 +177,7 @@ class CorpusTest {
     }
 
     /** The graph, or {@code null} when the projection deliberately refused to build one. */
-    private JsonNode projectOrRefuse(Document document, Path file) {
+    private JsonNode projectOrRefuse(Document document, String file) {
         try {
             return AsgProjection.document(
                     Processor.run(document, Processor.Options.defaults()).document(), true);

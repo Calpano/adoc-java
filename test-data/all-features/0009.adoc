@@ -1,0 +1,12 @@
+// tag::maxma[]
+audio::maxma-xmaxm.wav[]
+// end::maxma[]
+
+// tag::aaxma[]
+audio::axmax-maxma.wav[start=60,opts=autoplay]
+// end::aaxma[]
+
+// tag::maxmaxm[]
+.Xmax m axm axmaxm
+audio::axmax-maxma.wav[]
+// end::maxmaxm[]

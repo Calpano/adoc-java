@@ -112,10 +112,24 @@ class RoundTripTest {
         roundTrips(Files.readString(file, StandardCharsets.UTF_8));
     }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("anonymized")
+    @DisplayName("every anonymized real-world document round-trips")
+    void roundTripsAnonymizedCorpus(AnonymizedCorpus.Entry document) {
+        roundTrips(document.source());
+    }
+
     @Test
     @DisplayName("the corpus is not silently empty")
     void corpusIsNotEmpty() throws IOException {
         assertThat(corpus().toList()).isNotEmpty();
+        try (Stream<AnonymizedCorpus.Entry> documents = AnonymizedCorpus.documents()) {
+            assertThat(documents.count()).as("documents in real-world-anon.zip").isGreaterThan(2000);
+        }
+    }
+
+    static Stream<AnonymizedCorpus.Entry> anonymized() {
+        return AnonymizedCorpus.documents();
     }
 
     static Stream<Path> corpus() throws IOException {

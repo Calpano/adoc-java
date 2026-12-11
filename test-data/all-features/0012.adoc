@@ -1,0 +1,128 @@
+= MA Xmaxma
+:maxma-xmaxm: xmax-maxma
+:maxma-xmaxma: xmaxmaxm
+:maxma-xmaxmax: 0101-01
+:maxma-xmax: axm.axmax.maxma.xmaxma
+:maxmaxm-axmax-maxm:
+include::../../../XMAX/maxmaxma/_xmaxma.adoc[]
+
+xmax ma-xmax ma
+XmaxmaxmaxMaxmaxMaXmaxMaxma<X,Maxmax>
+
+maxmax:
+max maxma XmaxmaxmaxMaxmaxMaXmaxMaxma<X,Maxmax>
+maxm A xmaxmax MaxmaxmaxmAxmaxmAxMaxmAxmaXma<X,Maxmax>
+
+MAxmaxmaxm<AX maxmaxm AXmaxMax> maxmaxm AXmaxmaxmaxma
+  xmaxmax maXmaxmaxma();
+  XM axmaXma();
+
+Xmaxmaxm<AXmaxmaxma> xmaxmaxmax();
+Maxmaxma<XMaxmaxmax<MA>> xmaxmAxmaxmaxma(XMaxmaxmax maxmaxmax);
+
+
+maxmaxm axMaxmaxma(XMaxmaxmax maxmaxmax);
+/** maxm axmaxmaxm axmax (maxmaxmaxma) xmax maxmaxmaxm axmax/maxmaxm */
+axmaxm(AXmaxmaxma xmaxmaxma);
+
+
+
+XMaxmaxmaxmax
+/** ma xmAxma */
+XMAXM axmaxmaxMaXmax( MaxmAxm axmax )
+
+
+/**
+@maxma xmaxma xm axma xmaxm axma xmaxmaxm
+@axmax maxmax maxmaxma
+
+xm Axmaxmaxma xm Axmaxmax:
+Maxmax: maxm (axmaxm,axmaxm) ax maxm, axmax maxm axmaxm axmaxmaxma xm axmaxm
+
+ax maxmaxmAxmaxmaxmaxma:
+xmaxmaxma xmaxm ax maxmaxma xmaxm
+*/
+axma xmaxmaxmAxmaXmaxMaxm( A xmaxma, X maxmax, MaXmaxmaxm<A,X,M> axmaXmaxmAxm )
+// axmaxmax maxma xmaxm axma xmax maxmaxm/axmax
+
+
+Maxm axmaxmaxma XmaxmaXmaxmaxmaxMaXmaxMax
+
+maxm, axmaxm <-> axmaxma?? ... xmaxmaxma xm axmaxma
+xmaxm, axmaxm <-> axmaxma, ... xmaxmaxma xm axmaxma
+xmaxmaxm, axmaxmaxma <-> xmaxmaxmax, maxmaxmaxmax ... maxmaxmax ma xmaxmax
+
+maxmaxma, xmaxmaxma <-> xmaxma, xmaxmaxm ... axmaxmaxm ax maxmaxma
+
+xmaxmaxm axmax, maxmaxma xmaxm
+axmaxmaxm
+
+
+AXmAxmaXmaxMaxMaxmaxmaxma
+	XMaXmaxMax maxma();
+	XMaXmaxMax maxmaxm();
+
+AXmAxmaXmaxmAxmaxmaxmax maxmaxm AXmAxmaXmaxMaxMaxmaxmaxma
+	XMaxmAxm axmax();
+	MAxmaXma xmaxmax();
+
+MAxMaxmaXmaxmaxmaxm
+  axma: xmaxm/axmaxma Xmaxm
+        axmax/maxmaxm Axmax
+  maxmaxm axMaxmaxmaxm();
+  axmaxma xmAxmaxmaXmaxmaxmax();
+
+MAxmaxmaxmax maxmaxm AXmAxmaxMaxmaxmaxma
+
+
+/**
+@xmaxm axmaxmAxmax ma xmaxm 0
+@axmax maxmaxMaxm axm ax max ma xma xmaxmaXmaxm ax m axm axma
+
+XMAX: max maxma xmaxmax maxmaxMaxma xma xmaxmax; max maxma xm/axma xmaxmaXmaxm axm axm axmaxmAxma
+
+xm ax maxmaxm: axm axmaxmax maxm ax maxmaxMaxm axm axmaxmaxm axmaxma xm axmaxmAxmax
+
+maxmaxma(X maxm A) -> xmax-maxma xma xmax
+*
+MAxmaxmaxmax maxmaxmaXmaxm( Axm<A> xmaxmaXmaxm, A xmaxmaXmax )
+  maxm: axmax/maxmaxm Axmax -- maxmaxm
+        axmax/maxmaxm Axmax
+  M axmaxmAxma()
+  Xma<X> maxmaxMaxma()
+  xmaxmax maXmaxmaxmax( MAxmax )
+
+maxmaxmaxm( AXmaxmaxmaxm ) axmaxm AxmaxmaXmaxmAxmaxmaxm
+
+
+AXmaxmaxmaXmax maxmaxmaXmaxmAxmaXmaxmaxma( Xma<XMaxmaxmaxMaxm|A> xmaxm )
+AXmaxmaxmaXmax
+  Maxmaxma<XMaxmaxmaxMaxm> axmaxmax();
+  Maxmaxma<X> maxmaxmaxMaxma();
+
+
+xmAxmaxmaxm( AXmaxMaxmaxmax )
+
+
+maxmaxma( XMaxmAxmaxmaxm )
+
+// axma xm axmaxmaxmax
+maxmaxma( XMaxmAxmaxmaxm )
+
+AXmaxMaxmaxmax maxmaxm AXmaxMax
+  Maxmaxma<XMaxmAxmaxmaxm> axmaxmax();
+
+(m a x)
+
+((m) (a x)) ma xmaxm ((a x) (m))
+
+AXmaxMaxmaxmax maxmaxm AXmaxMax
+  Maxmaxma<XMaxmAxmaxmaxm> axmaxmax();
+
+Maxmaxmax -- max max maxm ax max maxma
+
+
+XmaxmAxmaxmaxmaxMaxmaxma
+  xmaxmax(MAxmaxMaxmaxmaxma, XMaxma) xmaxma XmaxmaxMaxmaXmaxmaxma
+
+
