@@ -16,7 +16,7 @@ export function manifest(version) {
     manifest_version: 3,
     name: 'adoc Browser Preview',
     version,
-    description: 'Shows AsciiDoc files (.adoc, .asciidoc, .ad, .asc, .txt) as HTML, rendered as Asciidoctor does.',
+    description: 'Shows AsciiDoc® files (.adoc, .asciidoc, .ad, .asc, .txt) as HTML, rendered as Asciidoctor does.',
     minimum_chrome_version: '130',
     icons: Object.fromEntries([16, 32, 48, 128].map(it => [it, `icons/${it}.png`])),
     action: { default_title: 'adoc Browser Preview: on', default_icon: { 16: 'icons/16.png', 32: 'icons/32.png' } },

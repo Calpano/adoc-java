@@ -1,0 +1,64 @@
+name: adoc-browser release
+
+# Builds the Chrome extension and attaches it as a zip to a GitHub release. Runs on a tag such as
+# adoc-browser-v0.1.2, whose version must be the one in adoc-browser/package.json.
+on:
+  push:
+    tags: ['adoc-browser-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag against package.json
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#adoc-browser-v}"
+          declared="$(node -p "require('./adoc-browser/package.json').version")"
+          if [ "$version" != "$declared" ]; then
+            echo "::error::tag $GITHUB_REF_NAME, but adoc-browser/package.json says $declared"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The engine: adoc-js/target/js/adoc.js.
+      - name: Build adoc.js
+        run: mvn -B -Pjs -pl adoc-js -am package -DskipTests
+
+      # The packages are only copied into the extension, never run: hence --ignore-scripts.
+      - name: Build and test the extension
+        working-directory: adoc-browser
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm test
+
+      - name: Zip dist/
+        working-directory: adoc-browser/dist
+        run: zip -r -X "../adoc-browser-${{ steps.version.outputs.version }}.zip" .
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "adoc-browser/adoc-browser-$VERSION.zip" \
+            --title "adoc Browser Preview $VERSION" \
+            --notes "The Chrome extension adoc Browser Preview, version $VERSION. Unzip it and load the folder with \"Load unpacked\" at chrome://extensions; see adoc-browser/README.adoc. The licences of what it bundles are in vendor/licenses/. AsciiDoc® is a registered trademark of the Eclipse Foundation AISBL; this extension is not a project of the Eclipse Foundation."

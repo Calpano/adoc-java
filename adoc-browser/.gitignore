@@ -1,3 +1,6 @@
 # What build.mjs writes.
 dist/
 node_modules/
+
+# Release zips, written by the release workflow.
+*.zip
