@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * A block of text, such as a paragraph, a heading or an item of a list.
@@ -163,9 +164,9 @@ public record Block(
         if (level != null) {
             json.put("level", (long) level);
         }
-        json.put("children", children.stream().map(Node::toJson).toList());
+        json.put("children", children.stream().map(Node::toJson).collect(Collectors.toUnmodifiableList()));
         if (markDefs != null) {
-            json.put("markDefs", markDefs.stream().map(Node::toJson).toList());
+            json.put("markDefs", markDefs.stream().map(Node::toJson).collect(Collectors.toUnmodifiableList()));
         }
         json.putAll(more);
         return json;

@@ -35,6 +35,6 @@ public sealed interface Node permits Block, Span, ObjectNode {
 
     private static boolean strings(Object value) {
         return value == null
-                || value instanceof java.util.List<?> list && list.stream().allMatch(String.class::isInstance);
+                || value instanceof java.util.List<?> list && list.stream().allMatch(it -> it instanceof String);
     }
 }

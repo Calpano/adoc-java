@@ -3,6 +3,7 @@ package com.calpano.portabletext;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 
 /**
  * Which styles, lists, marks and objects there are.
@@ -141,8 +142,8 @@ public record Schema(
     /** The same without some names, wherever they are. */
     public Schema without(String... names) {
         List<String> gone = List.of(names);
-        UnaryOperator<List<String>> keep = it -> it.stream().filter(name -> !gone.contains(name)).toList();
-        UnaryOperator<List<Type>> keepTypes = it -> it.stream().filter(type -> !gone.contains(type.name())).toList();
+        UnaryOperator<List<String>> keep = it -> it.stream().filter(name -> !gone.contains(name)).collect(Collectors.toUnmodifiableList());
+        UnaryOperator<List<Type>> keepTypes = it -> it.stream().filter(type -> !gone.contains(type.name())).collect(Collectors.toUnmodifiableList());
         List<Field> fields = new ArrayList<>(blockFields);
         fields.removeIf(field -> gone.contains(field.name()));
         return new Schema(fields, keep.apply(styles), keep.apply(lists), keep.apply(decorators),

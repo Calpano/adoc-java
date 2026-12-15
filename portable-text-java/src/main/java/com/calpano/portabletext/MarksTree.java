@@ -51,7 +51,7 @@ public sealed interface MarksTree {
                 depth++;
             }
             open.subList(depth, open.size()).clear();
-            List<MarksTree> current = open.isEmpty() ? root : open.getLast().children();
+            List<MarksTree> current = open.isEmpty() ? root : open.get(open.size() - 1).children();
             for (String mark : needed) {
                 Marked marked = new Marked(mark, block.markDef(mark), new ArrayList<>());
                 current.add(marked);

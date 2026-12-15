@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * An object that is neither a block of text nor a span: an image, code, a table, the definition of a
@@ -49,7 +50,8 @@ public record ObjectNode(String type, String key, Map<String, Object> fields) im
     /** The marks on this, where it is among spans: an extension, since the specification has them on spans only. */
     public List<String> marks() {
         return get("marks") instanceof List<?> list
-                ? list.stream().filter(String.class::isInstance).map(String.class::cast).toList() : List.of();
+                ? list.stream().filter(it -> it instanceof String).map(it -> (String) it)
+                        .collect(Collectors.toUnmodifiableList()) : List.of();
     }
 
     public int integer(String name, int fallback) {

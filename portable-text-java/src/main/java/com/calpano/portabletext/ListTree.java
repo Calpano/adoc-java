@@ -30,17 +30,17 @@ public sealed interface ListTree {
             }
             int level = Math.max(1, block.levelOrFirst());
             while (open.size() > level) {
-                open.removeLast();
+                open.remove(open.size() - 1);
             }
-            if (open.size() == level && !open.getLast().kind().equals(block.listItem())) {
-                open.removeLast();
+            if (open.size() == level && !open.get(open.size() - 1).kind().equals(block.listItem())) {
+                open.remove(open.size() - 1);
             }
             while (open.size() < level) {
                 Items list = new Items(block.listItem(), open.size() + 1, new ArrayList<>());
                 if (open.isEmpty()) {
                     tree.add(list);
                 } else {
-                    Items parent = open.getLast();
+                    Items parent = open.get(open.size() - 1);
                     if (parent.items().isEmpty()) {
                         parent.items().add(new Item(null, new ArrayList<>()));
                     }
@@ -48,7 +48,7 @@ public sealed interface ListTree {
                 }
                 open.add(list);
             }
-            open.getLast().items().add(new Item(block, new ArrayList<>()));
+            open.get(open.size() - 1).items().add(new Item(block, new ArrayList<>()));
         }
         return tree;
     }

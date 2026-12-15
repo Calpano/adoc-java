@@ -36,3 +36,10 @@ Asked to, it nests marks as they are listed, and takes marks on inline objects i
 `Json`:: Reads and writes JSON.
 
 `MarksTree` and `ListTree` are the trees of `@portabletext/toolkit`, which is under the MIT license; see `META-INF/LICENSE-portabletext`.
+
+[[j2cl]]
+== In JavaScript
+
+The sources transpile with https://github.com/google/j2cl[J2CL] as they are.
+`j2cl-maven-plugin` of `org.treblereel` takes them from the sources jar, so a J2CL project in another build depends on this module twice: once as usual, and once with `<classifier>sources</classifier>`.
+J2CL's library lacks what `java.util` got late, such as `Stream.toList()` and `List.getLast()`; `J2clSubsetTest` keeps that out.

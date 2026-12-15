@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /** JSON without its keys. */
 final class Neutral {
@@ -26,7 +27,7 @@ final class Neutral {
                 Json.object(map).forEach((name, it) -> {
                     if (name.equals("marks") && it instanceof List<?> marks) {
                         result.put(name, marks.stream().map(mark -> inner.getOrDefault(mark, String.valueOf(mark)))
-                                .sorted().toList());
+                                .sorted().collect(Collectors.toUnmodifiableList()));
                     } else if (!name.equals("_key")) {
                         result.put(name, of(it, inner));
                     }
