@@ -158,7 +158,9 @@ function build() {
     }
     copy(join(modules, 'vscode-oniguruma/release/onig.wasm'), 'vendor/onig.wasm');
     write('vendor/highlight.js', text(join(engineDir, 'highlight.mjs'))
-      .replace("from 'vscode-textmate'", "from './vscode-textmate.js'").replace("from 'vscode-oniguruma'", "from './vscode-oniguruma.js'"));
+      .replace("from 'vscode-textmate'", "from './vscode-textmate.js'").replace("from 'vscode-oniguruma'", "from './vscode-oniguruma.js'")
+      .replace("from './scopes.mjs'", "from './scopes.js'"));
+    copy(join(engineDir, 'scopes.mjs'), 'vendor/scopes.js');
     ['grammars', 'styles', 'languages.tsv', 'styles.txt'].forEach(it => copy(join(engineDir, it), `vendor/${it}`));
     copy(join(engineDir, 'NOTICE'), 'vendor/licenses/grammars.txt');
     copy(join(modules, 'vscode-textmate/LICENSE.md'), 'vendor/licenses/vscode-textmate.txt');

@@ -83,6 +83,7 @@ adoc.convert(source, {
 });
 ----
 
+`highlight.mjs` is `textblocks-highlight-js`, from the repository `text-blocks`.
 It has the grammars, styles and HTML of `adoc-highlight`, and the packages `vscode-textmate` and `vscode-oniguruma`, of which Eclipse TM4E is a version in Java.
 Of 2,591 pieces of code, from documents and the demos of Rouge, 2,589 have the same tokens as on the JVM.
 `languages` and `styles` say which to be ready for.

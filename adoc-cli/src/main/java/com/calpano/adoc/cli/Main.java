@@ -6,7 +6,7 @@ import com.calpano.adoc.asciidoctor.Extensions;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.asg.UnsupportedAsgNodeException;
 import com.calpano.adoc.generator.AdocWriter;
-import com.calpano.adoc.highlight.TextMate;
+import com.calpano.adoc.highlight.TextMateExtension;
 import com.calpano.adoc.html.HtmlConverter;
 import com.calpano.adoc.html.HtmlSanitizer;
 import com.calpano.adoc.html.PassthroughHtml;
@@ -245,7 +245,7 @@ public final class Main {
     /** What Asciidoctor would print. */
     private static String asciidoctor(String source, Options options, PrintStream err) throws IOException {
         Extensions extensions = new Extensions();
-        new TextMate().register(extensions);
+        new TextMateExtension().register(extensions);
         String html = Asciidoctor.convert(source, asciidoctorOptions(options, extensions, err));
         if (options.sanitize) {
             html = options.standalone ? sanitizedPage(html) : HtmlSanitizer.sanitize(html);

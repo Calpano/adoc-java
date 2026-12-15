@@ -1,13 +1,13 @@
 = adoc-highlight
 :toc:
 
-Highlights source code with TextMate grammars, which the core of https://github.com/eclipse-tm4e/tm4e[Eclipse TM4E] reads.
+Highlights the source code of a document with TextMate grammars.
 It stands in for Rouge, whose styles and HTML it keeps.
 
 [source,java]
 ----
 Extensions extensions = new Extensions();
-new TextMate().register(extensions);
+new TextMateExtension().register(extensions);
 String html = Asciidoctor.convert(":source-highlighter: rouge\n\n" + source,
         Asciidoctor.Options.defaults()
                 .withSafe(Asciidoctor.SafeMode.SAFE) // <1>
@@ -17,20 +17,5 @@ String html = Asciidoctor.convert(":source-highlighter: rouge\n\n" + source,
 
 The command line registers it by itself.
 
-.Parts
-`TextMate`:: Finds the tokens of a piece of code.
-`Scopes`:: Says which class of Rouge a TextMate scope is.
-`languages.tsv`:: The grammars, their scopes, and what documents call them.
-`grammars/`, `styles/`:: Made by `scripts/sync-grammars.sh`, not by hand.
-Where the grammars are from, and their licences, is in `NOTICE`, next to them.
-
-TM4E is under the EPL 2.0.
-It is not on Maven Central, apart from a build by NetBeans, which is the one used.
-
-[[unsupported]]
-== Languages that are missing
-
-The grammars come from TM4E's language pack, which is tested with its regex engine.
-Twelve more come from the npm package tm-grammars.
-Its nginx grammar is under the GPL, and its grammars for TOML, Turtle and SPARQL name no licence, so they are not here.
-The one for Svelte has patterns that the engine does not take.
+The highlighter, its grammars and its styles are in `textblocks-highlight-jvm`, from the repository `text-blocks`.
+Its README lists which languages are missing.

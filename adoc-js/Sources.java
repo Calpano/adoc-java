@@ -27,13 +27,11 @@ public class Sources {
         List<Path> own = Stream.of(args[2].split(",")).map(Path::of).toList();
         Path out = Path.of(args[3]);
         Path engine = Path.of("com/calpano/adoc/asciidoctor");
-        Path highlight = Path.of("com/calpano/adoc/highlight");
         for (Path module : modules) {
             Path java = module.resolve("java");
             for (Path file : files(java)) {
                 Path name = java.relativize(file);
-                // Of the highlighter, only what does not depend on TM4E.
-                if (overlays.stream().noneMatch(it -> Files.exists(it.resolve(name))) && (!name.startsWith(highlight) || name.endsWith("Scopes.java"))) {
+                if (overlays.stream().noneMatch(it -> Files.exists(it.resolve(name)))) {
                     write(out.resolve(name), translated(Files.readString(file)));
                 }
             }

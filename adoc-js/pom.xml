@@ -13,6 +13,14 @@
   <description>adoc-asciidoctor as JavaScript, by J2CL. Built only with -Pjs, see README.adoc.</description>
   <dependencies>
     <dependency>
+      <groupId>com.calpano.textblocks</groupId>
+      <artifactId>portable-text-java</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.calpano.textblocks</groupId>
+      <artifactId>textblocks-highlight</artifactId>
+    </dependency>
+    <dependency>
       <groupId>com.google.jsinterop</groupId>
       <artifactId>jsinterop-annotations</artifactId>
       <version>2.1.0</version>
@@ -35,7 +43,7 @@
               <executable>java</executable>
               <arguments>
                 <argument>${project.basedir}/Sources.java</argument>
-                <argument>${project.basedir}/../adoc-asciidoctor/src/main,${project.basedir}/../adoc-diagram/src/main,${project.basedir}/../adoc-highlight/src/main</argument>
+                <argument>${project.basedir}/../adoc-asciidoctor/src/main,${project.basedir}/../adoc-diagram/src/main</argument>
                 <argument>${project.basedir}/overlay</argument>
                 <argument>${project.basedir}/src/main/java</argument>
                 <argument>${project.build.directory}/sources</argument>
@@ -58,19 +66,24 @@
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-resources-plugin</artifactId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.1</version>
         <executions>
-          <!-- What the highlighter reads, next to adoc.js. -->
+          <!-- The highlighter and what it reads, next to adoc.js. -->
           <execution>
             <id>highlight</id>
             <phase>process-classes</phase>
-            <goals><goal>copy-resources</goal></goals>
+            <goals><goal>unpack</goal></goals>
             <configuration>
               <outputDirectory>${project.build.directory}/js</outputDirectory>
-              <resources>
-                <resource><directory>src/main/js</directory></resource>
-                <resource><directory>../adoc-highlight/src/main/resources/com/calpano/adoc/highlight</directory></resource>
-              </resources>
+              <excludes>META-INF/**</excludes>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>com.calpano.textblocks</groupId>
+                  <artifactId>textblocks-highlight-js</artifactId>
+                  <version>${text-blocks.version}</version>
+                </artifactItem>
+              </artifactItems>
             </configuration>
           </execution>
         </executions>

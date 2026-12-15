@@ -51,7 +51,6 @@ function arguments_(o) {
 globalThis['adoc'] = {
   'convert': convert,
   'Extensions': {'create': () => new Extensions()},
-  'scopeKind': scopes => Registry.scopeKind(scopes),
 };
 
 exports = {arguments_};

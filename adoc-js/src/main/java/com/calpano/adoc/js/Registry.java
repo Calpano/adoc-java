@@ -3,12 +3,11 @@ package com.calpano.adoc.js;
 import com.calpano.adoc.asciidoctor.Attrs;
 import com.calpano.adoc.asciidoctor.Block;
 import com.calpano.adoc.asciidoctor.Extensions;
-import com.calpano.adoc.asciidoctor.Highlighter;
 import com.calpano.adoc.asciidoctor.Inline;
 import com.calpano.adoc.diagram.CustomDrawer;
 import com.calpano.adoc.diagram.Diagrams;
-import com.calpano.adoc.highlight.Scopes;
 import com.calpano.adoc.js.jre.Pattern;
+import com.calpano.textblocks.highlight.Highlighter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -138,10 +137,5 @@ public final class Registry {
                 return stylesheet.stylesheet(style);
             }
         });
-    }
-
-    /** The class of Rouge for TextMate's scopes, or {@code null}. */
-    public static String scopeKind(String[] scopes) {
-        return Scopes.kind(List.of(scopes));
     }
 }
