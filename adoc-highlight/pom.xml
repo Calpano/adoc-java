@@ -13,6 +13,6 @@
   <description>Colours for source code, from TextMate grammars, as an extension of adoc-asciidoctor.</description>
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
-    <dependency><groupId>com.calpano.textblocks</groupId><artifactId>textblocks-highlight-jvm</artifactId></dependency>
+    <dependency><groupId>com.calpano.portabletext</groupId><artifactId>portable-text-highlight-jvm</artifactId></dependency>
   </dependencies>
 </project>

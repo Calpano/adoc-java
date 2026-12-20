@@ -62,9 +62,9 @@
     <maven.compiler.release>25</maven.compiler.release>
     <adoc.test.release>25</adoc.test.release>
 
-    <!-- The model of Portable Text, and the highlighters: a snapshot of the sibling checkout ../text-blocks, installed there with
+    <!-- The model of Portable Text, and the highlighters: a snapshot of the sibling checkout ../portable-text-java, installed there with
          `mvn install -DskipTests`. -->
-    <text-blocks.version>0.1.0-SNAPSHOT</text-blocks.version>
+    <portable-text.version>0.1.0-SNAPSHOT</portable-text.version>
     <junit.version>5.11.4</junit.version>
     <assertj.version>3.26.3</assertj.version>
     <jqwik.version>1.9.2</jqwik.version>
@@ -168,19 +168,19 @@
         <version>${plantuml.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.calpano.textblocks</groupId>
+        <groupId>com.calpano.portabletext</groupId>
         <artifactId>portable-text-java</artifactId>
-        <version>${text-blocks.version}</version>
+        <version>${portable-text.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.calpano.textblocks</groupId>
-        <artifactId>textblocks-highlight</artifactId>
-        <version>${text-blocks.version}</version>
+        <groupId>com.calpano.portabletext</groupId>
+        <artifactId>portable-text-highlight</artifactId>
+        <version>${portable-text.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.calpano.textblocks</groupId>
-        <artifactId>textblocks-highlight-jvm</artifactId>
-        <version>${text-blocks.version}</version>
+        <groupId>com.calpano.portabletext</groupId>
+        <artifactId>portable-text-highlight-jvm</artifactId>
+        <version>${portable-text.version}</version>
       </dependency>
       <dependency>
         <groupId>com.calpano.adoc</groupId>

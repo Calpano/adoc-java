@@ -1,7 +1,7 @@
 package com.calpano.adoc.highlight;
 
 import com.calpano.adoc.asciidoctor.Extensions;
-import com.calpano.textblocks.highlight.jvm.TextMate;
+import com.calpano.portabletext.highlight.jvm.TextMate;
 
 /** Highlights the source code of a document with {@link TextMate}, also where the document asks for Rouge. */
 public final class TextMateExtension implements Extensions.Provider {

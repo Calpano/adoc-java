@@ -21,7 +21,7 @@ Security problems are not reported in an issue; see xref:SECURITY.adoc[SECURITY.
 .Build and test
 [source,console]
 ----
-$ (cd ../text-blocks && mvn install -DskipTests)   # once: the model of Portable Text and the highlighters, from the sibling checkout
+$ (cd ../portable-text-java && mvn install -DskipTests)   # once: the model of Portable Text and the highlighters, from the sibling checkout
 $ mvn verify                 # every module, every test
 $ ./scripts/sync-tck.sh      # stage the official TCK, from upstream/
 $ ./run-tck.sh               # the official harness; needs Node.js 20 or later

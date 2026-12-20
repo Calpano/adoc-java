@@ -7,7 +7,7 @@ import com.calpano.adoc.asciidoctor.Inline;
 import com.calpano.adoc.diagram.CustomDrawer;
 import com.calpano.adoc.diagram.Diagrams;
 import com.calpano.adoc.js.jre.Pattern;
-import com.calpano.textblocks.highlight.Highlighter;
+import com.calpano.portabletext.highlight.Highlighter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;

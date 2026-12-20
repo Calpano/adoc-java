@@ -13,6 +13,6 @@
   <description>AsciiDoc to Portable Text and back.</description>
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-asciidoctor</artifactId></dependency>
-    <dependency><groupId>com.calpano.textblocks</groupId><artifactId>portable-text-java</artifactId></dependency>
+    <dependency><groupId>com.calpano.portabletext</groupId><artifactId>portable-text-java</artifactId></dependency>
   </dependencies>
 </project>

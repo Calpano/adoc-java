@@ -141,7 +141,7 @@ adoc-java logs that the file is not readable, marks the directive as unresolved,
 .Source code in colours
 `:source-highlighter: rouge` highlights with TextMate grammars, through the core of Eclipse TM4E, instead of with Rouge.
 The HTML, the line numbers, the marked lines, the callouts and the styles are those of Asciidoctor with Rouge 4.7; only which piece of the code is which kind of token differs.
-Languages are those in `languages.tsv` of `textblocks-highlight-jvm`, from the repository `text-blocks`, and any other stays plain.
+Languages are those in `languages.tsv` of `portable-text-highlight-jvm`, from the repository `portable-text-java`, and any other stays plain.
 `:source-highlighter: textmate` is the same, with attributes such as `textmate-style`.
 With `linkcss`, the page links to `rouge-STYLE.css`, but that file is not written.
 
@@ -199,7 +199,7 @@ The research notes live in xref:docs/index.adoc[`docs/`] and are written in Asci
 
 == Build
 
-The model of Portable Text comes from https://github.com/Calpano/text-blocks[text-blocks], which has to be installed first, from a checkout next to this one: `(cd ../text-blocks && mvn install -DskipTests)`.
+The model of Portable Text and the highlighters come from https://github.com/Calpano/portable-text-java[portable-text-java], which has to be installed first, from a checkout next to this one: `(cd ../portable-text-java && mvn install -DskipTests)`.
 
 [source,console]
 ----
@@ -242,7 +242,7 @@ GitHub Packages asks for a login even to read public packages: a personal access
 
 https://github.com/portabletext/portabletext[Portable Text] is rich text as JSON, which editors and content platforms such as Sanity keep.
 xref:adoc-portable-text/README.adoc[`adoc-portable-text`] converts AsciiDoc to it and back, as `@portabletext/markdown` does for Markdown and with the same names.
-xref:adoc-portable-text-js/README.adoc[`adoc-portable-text-js`] does that in JavaScript, and https://github.com/Calpano/text-blocks[text-blocks] has the model alone, `portable-text-java`.
+xref:adoc-portable-text-js/README.adoc[`adoc-portable-text-js`] does that in JavaScript, and https://github.com/Calpano/portable-text-java[portable-text-java] has the model alone, in its module of the same name.
 
 Nothing is lost, either way, with the default schema:
 
@@ -404,7 +404,7 @@ Some parts come from elsewhere and keep their own licence:
 
 * `adoc-asciidoctor` is a port of Asciidoctor, which is MIT-licensed; its notice is in
   `adoc-asciidoctor/src/main/resources/META-INF/LICENSE-asciidoctor`.
-* The grammars that `adoc-highlight` uses are listed in the `NOTICE` of `textblocks-highlight-jvm`.
+* The grammars that `adoc-highlight` uses are listed in the `NOTICE` of `portable-text-highlight-jvm`.
 * What `adoc-browser` bundles (fonts, MathJax, the TextMate engine) is listed in
   xref:adoc-browser/README.adoc#build[its README]; the licence texts are in `vendor/licenses/`
   of each release zip.

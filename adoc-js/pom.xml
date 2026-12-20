@@ -13,12 +13,12 @@
   <description>adoc-asciidoctor as JavaScript, by J2CL. Built only with -Pjs, see README.adoc.</description>
   <dependencies>
     <dependency>
-      <groupId>com.calpano.textblocks</groupId>
+      <groupId>com.calpano.portabletext</groupId>
       <artifactId>portable-text-java</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.calpano.textblocks</groupId>
-      <artifactId>textblocks-highlight</artifactId>
+      <groupId>com.calpano.portabletext</groupId>
+      <artifactId>portable-text-highlight</artifactId>
     </dependency>
     <dependency>
       <groupId>com.google.jsinterop</groupId>
@@ -79,9 +79,9 @@
               <excludes>META-INF/**</excludes>
               <artifactItems>
                 <artifactItem>
-                  <groupId>com.calpano.textblocks</groupId>
-                  <artifactId>textblocks-highlight-js</artifactId>
-                  <version>${text-blocks.version}</version>
+                  <groupId>com.calpano.portabletext</groupId>
+                  <artifactId>portable-text-highlight-js</artifactId>
+                  <version>${portable-text.version}</version>
                 </artifactItem>
               </artifactItems>
             </configuration>

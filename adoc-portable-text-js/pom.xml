@@ -13,12 +13,12 @@
   <description>adoc-js with Portable Text. Built only with -Pjs, see README.adoc.</description>
   <dependencies>
     <dependency>
-      <groupId>com.calpano.textblocks</groupId>
+      <groupId>com.calpano.portabletext</groupId>
       <artifactId>portable-text-java</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.calpano.textblocks</groupId>
-      <artifactId>textblocks-highlight</artifactId>
+      <groupId>com.calpano.portabletext</groupId>
+      <artifactId>portable-text-highlight</artifactId>
     </dependency>
     <dependency>
       <groupId>com.google.jsinterop</groupId>

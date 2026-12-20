@@ -17,5 +17,5 @@ String html = Asciidoctor.convert(":source-highlighter: rouge\n\n" + source,
 
 The command line registers it by itself.
 
-The highlighter, its grammars and its styles are in `textblocks-highlight-jvm`, from the repository `text-blocks`.
+The highlighter, its grammars and its styles are in `portable-text-highlight-jvm`, from the repository `portable-text-java`.
 Its README lists which languages are missing.

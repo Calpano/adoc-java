@@ -1,6 +1,6 @@
 package com.calpano.adoc.asciidoctor;
 
-import com.calpano.textblocks.highlight.Highlighter;
+import com.calpano.portabletext.highlight.Highlighter;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;

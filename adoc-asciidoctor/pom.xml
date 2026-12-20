@@ -12,6 +12,6 @@
   <name>adoc-asciidoctor</name>
   <description>AsciiDoc to HTML exactly as Asciidoctor does it.</description>
   <dependencies>
-    <dependency><groupId>com.calpano.textblocks</groupId><artifactId>textblocks-highlight</artifactId></dependency>
+    <dependency><groupId>com.calpano.portabletext</groupId><artifactId>portable-text-highlight</artifactId></dependency>
   </dependencies>
 </project>
