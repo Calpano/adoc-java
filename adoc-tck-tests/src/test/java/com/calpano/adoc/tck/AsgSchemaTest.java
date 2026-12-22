@@ -8,17 +8,16 @@ import com.calpano.adoc.parser.IncludeResolver;
 import com.calpano.adoc.parser.Processor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.networknt.schema.JsonSchema;
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
-import com.networknt.schema.ValidationMessage;
+import com.networknt.schema.Error;
+import com.networknt.schema.Schema;
+import com.networknt.schema.SchemaRegistry;
+import com.networknt.schema.SpecificationVersion;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DynamicTest;
@@ -80,7 +79,7 @@ class AsgSchemaTest {
 
     @TestFactory
     Stream<DynamicTest> everyNodeWeEmitValidatesAgainstTheSchema() throws IOException {
-        JsonSchema schema = schema();
+        Schema schema = schema();
         Stream<DynamicTest> corpus =
                 CORPUS.stream()
                         .map(
@@ -123,7 +122,7 @@ class AsgSchemaTest {
 
     @TestFactory
     Stream<DynamicTest> resolvedDocumentsValidateToo() throws IOException {
-        JsonSchema schema = schema();
+        Schema schema = schema();
         return RESOLVED_CORPUS.stream()
                 .map(
                         source ->
@@ -193,7 +192,7 @@ class AsgSchemaTest {
      * is parsed once and shared, because a corpus run does this thousands of times.
      */
     static void assertValid(JsonNode asg, String what) throws IOException {
-        Set<ValidationMessage> errors = sharedSchema().validate(asg);
+        List<Error> errors = sharedSchema().validate(asg);
         assertThat(errors)
                 .withFailMessage(
                         () ->
@@ -203,17 +202,17 @@ class AsgSchemaTest {
                 .isEmpty();
     }
 
-    private static JsonSchema shared;
+    private static Schema shared;
 
-    private static synchronized JsonSchema sharedSchema() throws IOException {
+    private static synchronized Schema sharedSchema() throws IOException {
         if (shared == null) {
             shared = schema();
         }
         return shared;
     }
 
-    private static void validate(JsonSchema schema, JsonNode asg) {
-        Set<ValidationMessage> errors = schema.validate(asg);
+    private static void validate(Schema schema, JsonNode asg) {
+        List<Error> errors = schema.validate(asg);
         assertThat(errors)
                 .withFailMessage(
                         () ->
@@ -224,10 +223,10 @@ class AsgSchemaTest {
                 .isEmpty();
     }
 
-    private static JsonSchema schema() throws IOException {
+    private static Schema schema() throws IOException {
         Assumptions.assumeTrue(
                 Files.isRegularFile(SCHEMA), "the ASG schema is not vendored under upstream/");
-        return JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
+        return SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12)
                 .getSchema(MAPPER.readTree(Files.readString(SCHEMA, StandardCharsets.UTF_8)));
     }
 

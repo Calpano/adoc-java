@@ -6,17 +6,16 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.networknt.schema.JsonSchema;
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
-import com.networknt.schema.ValidationMessage;
+import com.networknt.schema.Error;
+import com.networknt.schema.Schema;
+import com.networknt.schema.SchemaRegistry;
+import com.networknt.schema.SpecificationVersion;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DisplayName;
@@ -97,7 +96,7 @@ class AsgExtSchemaTest {
                     "spec/ is not present",
                     () -> Assumptions.assumeTrue(false, "no " + FIXTURES.toAbsolutePath())));
         }
-        JsonSchema merged = merged();
+        Schema merged = merged();
         List<Path> expected;
         try (Stream<Path> walk = Files.walk(FIXTURES)) {
             expected = walk.filter(p -> p.getFileName().toString().endsWith("-output.json"))
@@ -109,7 +108,7 @@ class AsgExtSchemaTest {
         return expected.stream()
                 .map(f -> DynamicTest.dynamicTest(FIXTURES.relativize(f).toString(), () -> {
                     JsonNode graph = MAPPER.readTree(Files.readString(f, StandardCharsets.UTF_8));
-                    Set<ValidationMessage> errors = merged.validate(graph);
+                    List<Error> errors = merged.validate(graph);
                     assertThat(errors)
                             .withFailMessage(() -> f + " does not validate:\n" + errors)
                             .isEmpty();
@@ -173,7 +172,7 @@ class AsgExtSchemaTest {
                     + "\"type\":\"block\",\"halign\":\"left\",\"valign\":\"top\","
                     + "\"style\":\"verse\",\"inlines\":[]}]}]}",
         };
-        JsonSchema merged = merged();
+        Schema merged = merged();
         for (String table : broken) {
             JsonNode graph = MAPPER.readTree(
                     "{\"name\":\"document\",\"type\":\"block\",\"blocks\":[" + table + "]}");
@@ -209,16 +208,16 @@ class AsgExtSchemaTest {
      * class. The merged schema is built once: a corpus run does this thousands of times.
      */
     static void assertValidMerged(JsonNode graph, String what) throws IOException {
-        Set<ValidationMessage> errors = sharedMerged().validate(graph);
+        List<Error> errors = sharedMerged().validate(graph);
         assertThat(errors)
                 .withFailMessage(() -> what + " does not validate against the ASG schema (normative"
                         + " plus spec/asg-ext.schema.json):\n" + errors)
                 .isEmpty();
     }
 
-    private static JsonSchema sharedMerged;
+    private static Schema sharedMerged;
 
-    private static synchronized JsonSchema sharedMerged() throws IOException {
+    private static synchronized Schema sharedMerged() throws IOException {
         if (sharedMerged == null) {
             sharedMerged = merged();
         }
@@ -229,7 +228,7 @@ class AsgExtSchemaTest {
      * The normative schema with our branches added: {@code $defs} copied in beside the normative
      * ones, and each name in {@code x-block-branches} appended to {@code $defs.block.oneOf}.
      */
-    static JsonSchema merged() throws IOException {
+    static Schema merged() throws IOException {
         ObjectNode normative =
                 (ObjectNode) MAPPER.readTree(Files.readString(NORMATIVE, StandardCharsets.UTF_8));
         JsonNode extension = MAPPER.readTree(Files.readString(EXTENSION, StandardCharsets.UTF_8));
@@ -271,11 +270,11 @@ class AsgExtSchemaTest {
                 });
             });
         }
-        return JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012).getSchema(normative);
+        return SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12).getSchema(normative);
     }
 
-    private static JsonSchema normativeSchema() throws IOException {
-        return JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012)
+    private static Schema normativeSchema() throws IOException {
+        return SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12)
                 .getSchema(MAPPER.readTree(Files.readString(NORMATIVE, StandardCharsets.UTF_8)));
     }
 

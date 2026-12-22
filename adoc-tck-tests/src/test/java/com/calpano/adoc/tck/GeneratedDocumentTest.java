@@ -9,14 +9,11 @@ import com.calpano.adoc.html.HtmlConverter;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.Processor;
+import dev.hegel.Generator;
+import dev.hegel.Generators;
+import dev.hegel.HegelTest;
+import dev.hegel.TestCase;
 import java.util.List;
-import net.jqwik.api.Arbitraries;
-import net.jqwik.api.Arbitrary;
-import net.jqwik.api.Combinators;
-import net.jqwik.api.ForAll;
-import net.jqwik.api.Property;
-import net.jqwik.api.Provide;
-import net.jqwik.api.constraints.Size;
 
 /**
  * The same invariants as {@link CorpusTest}, over documents nobody wrote.
@@ -32,8 +29,8 @@ import net.jqwik.api.constraints.Size;
  * only way to test it. Nothing here asserts what a document <em>means</em>; only that we do not
  * lose it, do not crash on it, and stay consistent about it.
  *
- * <p>A failing case is shrunk by jqwik to a minimal one and printed with its seed, so a rare
- * combination can be replayed exactly.
+ * <p>A failing case is shrunk by Hegel to a minimal one and printed, so a rare combination can be
+ * replayed exactly.
  */
 class GeneratedDocumentTest {
 
@@ -75,27 +72,29 @@ class GeneratedDocumentTest {
             "'''",
             "");
 
-    @Provide
-    Arbitrary<String> documents() {
-        Arbitrary<List<String>> lines =
-                Arbitraries.of(LINES).list().ofMinSize(1).ofMaxSize(14);
-        return Combinators.combine(lines, Arbitraries.of("\n", "\n"))
-                .as((ls, ending) -> String.join(ending, ls) + ending);
-    }
+    private static final Generator<String> DOCUMENTS =
+            Generators.lists(Generators.sampledFrom(LINES)).minSize(1).maxSize(14)
+                    .map(lines -> String.join("\n", lines) + "\n");
 
-    @Property(tries = 400)
-    void roundTripsWhateverItIs(@ForAll("documents") String source) {
+    private static final Generator<List<String>> WORDS =
+            Generators.lists(Generators.text().categories("Lu", "Ll").codepoints('A', 'z')).maxSize(300);
+
+    @HegelTest(testCases = 400)
+    void roundTripsWhateverItIs(TestCase tc) {
+        String source = tc.draw(DOCUMENTS, "source");
         assertThat(AdocWriter.render(Asciidoc.parse(source))).isEqualTo(source);
     }
 
-    @Property(tries = 400)
-    void parsingAndRenderingIsIdempotent(@ForAll("documents") String source) {
+    @HegelTest(testCases = 400)
+    void parsingAndRenderingIsIdempotent(TestCase tc) {
+        String source = tc.draw(DOCUMENTS, "source");
         String once = AdocWriter.render(Asciidoc.parse(source));
         assertThat(AdocWriter.render(Asciidoc.parse(once))).isEqualTo(once);
     }
 
-    @Property(tries = 400)
-    void neverCrashes(@ForAll("documents") String source) {
+    @HegelTest(testCases = 400)
+    void neverCrashes(TestCase tc) {
+        String source = tc.draw(DOCUMENTS, "source");
         Document document = Asciidoc.parse(source);
         HtmlConverter.page(document); // no licence to refuse anything
 
@@ -112,9 +111,9 @@ class GeneratedDocumentTest {
      * Arbitrary text, not AsciiDoc at all: the graceful-degradation clause says an unmatched rule
      * falls back to uninterpreted text, so even this has to round-trip.
      */
-    @Property(tries = 200)
-    void roundTripsArbitraryText(@ForAll @Size(max = 300) List<@net.jqwik.api.constraints.AlphaChars String> words) {
-        String source = String.join(" ", words) + "\n";
+    @HegelTest(testCases = 200)
+    void roundTripsArbitraryText(TestCase tc) {
+        String source = String.join(" ", tc.draw(WORDS, "words")) + "\n";
         assertThat(AdocWriter.render(Asciidoc.parse(source))).isEqualTo(source);
     }
 }

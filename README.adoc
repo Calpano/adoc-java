@@ -216,7 +216,7 @@ Maven needs a login to download them, once: a personal access token (classic) wi
 ----
 $ mvn verify                 # build and test everything
 $ ./scripts/sync-tck.sh      # stage the official TCK (from upstream/, no network)
-$ ./run-tck.sh               # run the official harness; the source of truth (needs node >= 20)
+$ ./run-tck.sh               # run the official harness; the source of truth (needs node >= 26)
 ----
 
 The core modules `adoc-model`, `adoc-parser`, `adoc-generator` and `adoc-html` target Java 21, so a consumer on Java 21 or later can use them.

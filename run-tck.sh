@@ -20,12 +20,12 @@ TCK_DIR="$ROOT_DIR/adoc-tck-tests/official-tck/repository"
 ADAPTER_JAR="$ROOT_DIR/adoc-tck-adapter/target/adoc-tck-adapter-all.jar"
 
 if ! command -v node >/dev/null 2>&1; then
-  echo "ERROR: Node.js >= 20 is required by the official TCK harness." >&2
+  echo "ERROR: Node.js >= 26 is required by the official TCK harness." >&2
   exit 1
 fi
 NODE_MAJOR="$(node --version | sed 's/^v\([0-9]*\).*/\1/')"
-if [ "$NODE_MAJOR" -lt 20 ]; then
-  echo "ERROR: Node.js >= 20 required, found $(node --version)." >&2
+if [ "$NODE_MAJOR" -lt 26 ]; then
+  echo "ERROR: Node.js >= 26 required, found $(node --version)." >&2
   exit 1
 fi
 

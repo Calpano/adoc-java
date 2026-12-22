@@ -155,7 +155,7 @@ work. We need exact control of spans and error recovery for the splice.
 See xref:docs/grammar.adoc[Grammar].
 
 |Testing
-|JUnit 5, AssertJ, jqwik (property-based), Jackson (structural JSON compare)
+|JUnit 6, AssertJ, Hegel (property-based), Jackson (structural JSON compare)
 |The round-trip and idempotence guarantees are property-shaped; TCK comparison
 is structural-JSON-shaped.
 
@@ -262,7 +262,7 @@ corpus, and *this repository's own `.adoc` files*. Cheap, brutal, catches everyt
 |Semantic invariance
 |A pure syntax change (shorthand -> named attributes) leaves `AsgView` byte-identical.
 
-|Generative (jqwik)
+|Generative (Hegel)
 |Build random models, generate, re-parse, compare models. Finds the cases nobody
 writes fixtures for.
 

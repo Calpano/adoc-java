@@ -15,10 +15,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -26,10 +26,10 @@ jobs:
 
       # The official harness is a Node program; pin the runtime rather than inherit the
       # runner image's.
-      - name: Set up Node 20
-        uses: actions/setup-node@v4
+      - name: Set up Node 26
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '26'
 
       # The TCK is committed under upstream/, so staging it needs no network.
       - name: Sync official TCK

@@ -23,7 +23,7 @@ Security problems are not reported in an issue; see xref:SECURITY.adoc[SECURITY.
 ----
 $ mvn verify                 # every module, every test
 $ ./scripts/sync-tck.sh      # stage the official TCK, from upstream/
-$ ./run-tck.sh               # the official harness; needs Node.js 20 or later
+$ ./run-tck.sh               # the official harness; needs Node.js 26 or later
 ----
 
 The build needs JDK 25, and a login for GitHub Packages, from where Maven downloads portable-text-java: see xref:README.adoc#_build[Build].
