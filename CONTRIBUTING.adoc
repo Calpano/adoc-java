@@ -21,14 +21,13 @@ Security problems are not reported in an issue; see xref:SECURITY.adoc[SECURITY.
 .Build and test
 [source,console]
 ----
-$ (cd ../portable-text-java && mvn install -DskipTests)   # once: the model of Portable Text and the highlighters, from the sibling checkout
 $ mvn verify                 # every module, every test
 $ ./scripts/sync-tck.sh      # stage the official TCK, from upstream/
 $ ./run-tck.sh               # the official harness; needs Node.js 20 or later
 ----
 
-The build needs JDK 25.
-Neither the build nor the TCK needs the network: the specification and the TCK are committed under xref:upstream/README.adoc[`upstream/`].
+The build needs JDK 25, and a login for GitHub Packages, from where Maven downloads portable-text-java: see xref:README.adoc#_build[Build].
+Once Maven has downloaded what it needs, neither the build nor the TCK needs the network: the specification and the TCK are committed under xref:upstream/README.adoc[`upstream/`].
 
 .What a pull request should have
 * One change, with a test that fails without it.

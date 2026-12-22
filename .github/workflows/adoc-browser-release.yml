@@ -6,8 +6,10 @@ on:
   push:
     tags: ['adoc-browser-v*']
 
+# GITHUB_TOKEN: Maven reads portable-text-java from GitHub Packages, with the server "github" of setup-java's settings.xml.
 permissions:
   contents: write
+  packages: read
 
 jobs:
   release:
@@ -38,19 +40,10 @@ jobs:
         with:
           node-version: '22'
 
-      # The model of Portable Text and the highlighters, which are not in a Maven repository yet. The checkout has to be
-      # inside the workspace; it goes once it is installed, so that no test and no release sees it.
-      - uses: actions/checkout@v4
-        with:
-          repository: Calpano/portable-text-java
-          path: portable-text-java
-      - name: Install portable-text-java
-        run: |
-          mvn -B -q -f portable-text-java/pom.xml install -DskipTests
-          rm -rf portable-text-java
-
       # The engine: adoc-js/target/js/adoc.js.
       - name: Build adoc.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: mvn -B -Pjs -pl adoc-js -am package -DskipTests
 
       # The packages are only copied into the extension, never run: hence --ignore-scripts.

@@ -199,7 +199,18 @@ The research notes live in xref:docs/index.adoc[`docs/`] and are written in Asci
 
 == Build
 
-The model of Portable Text and the highlighters come from https://github.com/Calpano/portable-text-java[portable-text-java], which has to be installed first, from a checkout next to this one: `(cd ../portable-text-java && mvn install -DskipTests)`.
+The model of Portable Text and the highlighters come from https://github.com/Calpano/portable-text-java[portable-text-java], whose releases are in GitHub Packages.
+Maven needs a login to download them, once: a personal access token (classic) with the scope `read:packages`, in `~/.m2/settings.xml` as the server `github`:
+
+[source,xml]
+----
+<server>
+  <id>github</id>
+  <username>YOUR-GITHUB-NAME</username>
+  <password>YOUR-TOKEN</password>
+</server>
+----
+
 
 [source,console]
 ----

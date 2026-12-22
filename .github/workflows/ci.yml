@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
 
+# GITHUB_TOKEN: Maven reads portable-text-java from GitHub Packages, with the server "github" of setup-java's settings.xml.
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,26 +31,19 @@ jobs:
         with:
           node-version: '20'
 
-      # The model of Portable Text and the highlighters, which are not in a Maven repository yet. The checkout has to be
-      # inside the workspace; it goes once it is installed, so that no test and no release sees it.
-      - uses: actions/checkout@v4
-        with:
-          repository: Calpano/portable-text-java
-          path: portable-text-java
-      - name: Install portable-text-java
-        run: |
-          mvn -B -q -f portable-text-java/pom.xml install -DskipTests
-          rm -rf portable-text-java
-
       # The TCK is committed under upstream/, so staging it needs no network.
       - name: Sync official TCK
         run: ./scripts/sync-tck.sh
 
       - name: Build and test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: mvn -B verify
 
       # The source of truth for conformance, and a hard gate: run-tck.sh fails unless the
       # harness reports tests and no failures. It needs no network -- the harness is a plain
       # Node program run out of the copy committed under upstream/.
       - name: Official TCK harness
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./run-tck.sh

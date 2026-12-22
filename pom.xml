@@ -36,6 +36,23 @@
     </repository>
   </distributionManagement>
 
+  <!-- portable-text-java is in GitHub Packages, which asks for a login even to read: see "Build" in README.adoc.
+       Any repository of Calpano in the URL gives the packages of all of them. Maven Central is named first, so that
+       only what is not there is looked for in GitHub Packages. -->
+  <repositories>
+    <repository>
+      <id>central</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+    <repository>
+      <id>github</id>
+      <name>GitHub Packages</name>
+      <url>https://maven.pkg.github.com/Calpano/adoc-java</url>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
   <modules>
     <module>adoc-model</module>
     <module>adoc-parser</module>
@@ -62,9 +79,8 @@
     <maven.compiler.release>25</maven.compiler.release>
     <adoc.test.release>25</adoc.test.release>
 
-    <!-- The model of Portable Text, and the highlighters: a snapshot of the sibling checkout ../portable-text-java, installed there with
-         `mvn install -DskipTests`. -->
-    <portable-text.version>0.1.0-SNAPSHOT</portable-text.version>
+    <!-- The model of Portable Text, and the highlighters: a release of https://github.com/Calpano/portable-text-java -->
+    <portable-text.version>0.1.0</portable-text.version>
     <junit.version>5.11.4</junit.version>
     <assertj.version>3.26.3</assertj.version>
     <jqwik.version>1.9.2</jqwik.version>
