@@ -1,13 +1,13 @@
 import com.calpano.adoc.asciidoctor.Asciidoctor;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /** Our side of fuzz.sh: {@code Convert DOCUMENTS OUT BASE_DIR}. */
 public class Convert {
@@ -22,17 +22,17 @@ public class Convert {
             for (JsonNode doc : mapper.readTree(Path.of(args[0]).toFile())) {
                 ObjectNode result = results.addObject();
                 ArrayNode log = result.putArray("log");
-                String doctype = doc.get("doctype").isNull() ? null : doc.get("doctype").asText();
+                String doctype = doc.get("doctype").isNull() ? null : doc.get("doctype").asString();
                 try {
                     result.put("html", Asciidoctor.convert(
-                            doc.get("source").asText(),
+                            doc.get("source").asString(),
                             Asciidoctor.Options.defaults()
                                     .withAttributes(Map.of("linkcss", ""))
                                     .withSafeLevel(doc.get("safe").asInt())
                                     .withStandalone(doc.get("standalone").asBoolean())
                                     .withBaseDir(base)
                                     .withDoctype(doctype)
-                                    .withBackend(doc.get("backend").asText())
+                                    .withBackend(doc.get("backend").asString())
                                     .withNow(Instant.EPOCH)
                                     .withVersion(version)
                                     .withLog(m -> log.add(m.toString()))));

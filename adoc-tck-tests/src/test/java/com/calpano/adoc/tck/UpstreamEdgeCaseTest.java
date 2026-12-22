@@ -89,12 +89,12 @@ class UpstreamEdgeCaseTest {
         assertThat(Asciidoc.parse("  indented\n\nnot indented\n").blocks()).hasSize(2);
 
         // And it is verbatim: an asterisk in there is an asterisk.
-        com.fasterxml.jackson.databind.JsonNode block =
+        tools.jackson.databind.JsonNode block =
                 com.calpano.adoc.asg.AsgProjection.document(Asciidoc.parse("  a *b* c\n"), false)
                         .at("/blocks/0");
-        assertThat(block.get("name").asText()).isEqualTo("literal");
-        assertThat(block.get("form").asText()).isEqualTo("indented");
-        assertThat(block.at("/inlines/0/value").asText()).isEqualTo("a *b* c");
+        assertThat(block.get("name").asString()).isEqualTo("literal");
+        assertThat(block.get("form").asString()).isEqualTo("indented");
+        assertThat(block.at("/inlines/0/value").asString()).isEqualTo("a *b* c");
     }
 
     /**
@@ -146,7 +146,7 @@ class UpstreamEdgeCaseTest {
 
     /** Every string value in the graph, in order: what a consumer of the ASG actually reads. */
     private static java.util.List<String> resolvedText(String source) {
-        com.fasterxml.jackson.databind.JsonNode graph =
+        tools.jackson.databind.JsonNode graph =
                 com.calpano.adoc.asg.AsgProjection.document(
                         com.calpano.adoc.parser.Processor.run(
                                         Asciidoc.parse(source),
@@ -159,11 +159,11 @@ class UpstreamEdgeCaseTest {
     }
 
     private static void collectText(
-            com.fasterxml.jackson.databind.JsonNode node, java.util.List<String> out) {
-        if (node.isObject() && "string".equals(node.path("type").asText())) {
-            out.add(node.path("value").asText());
+            tools.jackson.databind.JsonNode node, java.util.List<String> out) {
+        if (node.isObject() && "string".equals(node.path("type").asString())) {
+            out.add(node.path("value").asString());
         }
-        for (com.fasterxml.jackson.databind.JsonNode child : node) {
+        for (tools.jackson.databind.JsonNode child : node) {
             collectText(child, out);
         }
     }
@@ -177,11 +177,11 @@ class UpstreamEdgeCaseTest {
         for (String line : new String[] {
             "plantuml::diagram.puml[]", "chart::data.csv[line]", "stem::[x_0]", "foo::bar[a=1,b]"
         }) {
-            com.fasterxml.jackson.databind.JsonNode block =
+            tools.jackson.databind.JsonNode block =
                     com.calpano.adoc.asg.AsgProjection.document(Asciidoc.parse(line + "\n"), false)
                             .at("/blocks/0");
-            assertThat(block.path("name").asText()).as("%s", line).isEqualTo("paragraph");
-            assertThat(block.at("/inlines/0/value").asText())
+            assertThat(block.path("name").asString()).as("%s", line).isEqualTo("paragraph");
+            assertThat(block.at("/inlines/0/value").asString())
                     .as("the text is the line as written")
                     .isEqualTo(line);
         }

@@ -437,11 +437,11 @@ class ProcessorTest {
     private static java.util.List<String> blockNames(String source, String code) {
         java.util.List<String> names = new java.util.ArrayList<>();
         collect(graph(source, Map.of("code.adoc", code)), null,
-                node -> names.add(node.path("name").asText()));
+                node -> names.add(node.path("name").asString()));
         return names;
     }
 
-    private static com.fasterxml.jackson.databind.JsonNode graph(
+    private static tools.jackson.databind.JsonNode graph(
             String source, Map<String, String> files) {
         return AsgProjection.document(
                 Processor.run(
@@ -452,14 +452,14 @@ class ProcessorTest {
     }
 
     private static void collect(
-            com.fasterxml.jackson.databind.JsonNode node,
+            tools.jackson.databind.JsonNode node,
             String name,
-            java.util.function.Consumer<com.fasterxml.jackson.databind.JsonNode> found) {
+            java.util.function.Consumer<tools.jackson.databind.JsonNode> found) {
         if (node.isObject() && node.has("name")
-                && (name == null || name.equals(node.get("name").asText()))) {
+                && (name == null || name.equals(node.get("name").asString()))) {
             found.accept(node);
         }
-        for (com.fasterxml.jackson.databind.JsonNode child : node) {
+        for (tools.jackson.databind.JsonNode child : node) {
             collect(child, name, found);
         }
     }

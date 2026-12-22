@@ -6,11 +6,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.asg.UnsupportedAsgNodeException;
 import com.calpano.adoc.parser.Asciidoc;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 /** The ASG projection, checked against the node shapes the TCK documents. */
 class AsgProjectionTest {
@@ -59,7 +59,7 @@ class AsgProjectionTest {
         ObjectNode asg = asg("first line\nsecond line\n", false);
         JsonNode inlines = asg.get("blocks").get(0).get("inlines");
         assertThat(inlines).hasSize(1);
-        assertThat(inlines.get(0).get("value").asText()).isEqualTo("first line\nsecond line");
+        assertThat(inlines.get(0).get("value").asString()).isEqualTo("first line\nsecond line");
     }
 
     @Test
@@ -75,11 +75,11 @@ class AsgProjectionTest {
         ObjectNode asg = asg("== One\n\ntext\n\n=== Deeper\n\nmore\n\n== Two\n\nlast\n", false);
         JsonNode blocks = asg.get("blocks");
         assertThat(blocks).hasSize(2);
-        assertThat(blocks.get(0).get("name").asText()).isEqualTo("section");
+        assertThat(blocks.get(0).get("name").asString()).isEqualTo("section");
         assertThat(blocks.get(0).get("level").asInt()).isEqualTo(1);
         JsonNode children = blocks.get(0).get("blocks");
-        assertThat(children.get(0).get("name").asText()).isEqualTo("paragraph");
-        assertThat(children.get(1).get("name").asText()).isEqualTo("section");
+        assertThat(children.get(0).get("name").asString()).isEqualTo("paragraph");
+        assertThat(children.get(1).get("name").asString()).isEqualTo("section");
         assertThat(children.get(1).get("level").asInt()).isEqualTo(2);
         assertThat(blocks.get(1).get("level").asInt()).isEqualTo(1);
     }
@@ -88,8 +88,8 @@ class AsgProjectionTest {
     @DisplayName("the document header carries title and attributes")
     void documentHeader() {
         ObjectNode asg = asg("= The Title\n:toc: macro\n\nBody.\n", false);
-        assertThat(asg.get("header").get("title").get(0).get("value").asText()).isEqualTo("The Title");
-        assertThat(asg.get("attributes").get("toc").asText()).isEqualTo("macro");
+        assertThat(asg.get("header").get("title").get(0).get("value").asString()).isEqualTo("The Title");
+        assertThat(asg.get("attributes").get("toc").asString()).isEqualTo("macro");
         assertThat(asg.get("blocks")).hasSize(1);
     }
 
@@ -98,23 +98,23 @@ class AsgProjectionTest {
     void lists() {
         ObjectNode asg = asg("* one\n* two\n", false);
         JsonNode list = asg.get("blocks").get(0);
-        assertThat(list.get("name").asText()).isEqualTo("list");
-        assertThat(list.get("variant").asText()).isEqualTo("unordered");
-        assertThat(list.get("marker").asText()).isEqualTo("*");
+        assertThat(list.get("name").asString()).isEqualTo("list");
+        assertThat(list.get("variant").asString()).isEqualTo("unordered");
+        assertThat(list.get("marker").asString()).isEqualTo("*");
         assertThat(list.get("items")).hasSize(2);
         JsonNode first = list.get("items").get(0);
-        assertThat(first.get("name").asText()).isEqualTo("listItem");
-        assertThat(first.get("principal").get(0).get("value").asText()).isEqualTo("one");
+        assertThat(first.get("name").asString()).isEqualTo("listItem");
+        assertThat(first.get("principal").get(0).get("value").asString()).isEqualTo("one");
     }
 
     @Test
     @DisplayName("a delimited listing keeps its delimiter and content")
     void listing() {
         JsonNode block = asg("----\nint x = 1;\n----\n", false).get("blocks").get(0);
-        assertThat(block.get("name").asText()).isEqualTo("listing");
-        assertThat(block.get("form").asText()).isEqualTo("delimited");
-        assertThat(block.get("delimiter").asText()).isEqualTo("----");
-        assertThat(block.get("inlines").get(0).get("value").asText()).isEqualTo("int x = 1;");
+        assertThat(block.get("name").asString()).isEqualTo("listing");
+        assertThat(block.get("form").asString()).isEqualTo("delimited");
+        assertThat(block.get("delimiter").asString()).isEqualTo("----");
+        assertThat(block.get("inlines").get(0).get("value").asString()).isEqualTo("int x = 1;");
     }
 
     @Test
@@ -122,10 +122,10 @@ class AsgProjectionTest {
     void metadata() {
         JsonNode block = asg("[quote#id.role%option]\n____\ntext\n____\n", false).get("blocks").get(0);
         JsonNode metadata = block.get("metadata");
-        assertThat(metadata.get("attributes").get("style").asText()).isEqualTo("quote");
-        assertThat(metadata.get("attributes").get("id").asText()).isEqualTo("id");
-        assertThat(metadata.get("roles").get(0).asText()).isEqualTo("role");
-        assertThat(metadata.get("options").get(0).asText()).isEqualTo("option");
+        assertThat(metadata.get("attributes").get("style").asString()).isEqualTo("quote");
+        assertThat(metadata.get("attributes").get("id").asString()).isEqualTo("id");
+        assertThat(metadata.get("roles").get(0).asString()).isEqualTo("role");
+        assertThat(metadata.get("options").get(0).asString()).isEqualTo("option");
     }
 
     @Test
@@ -163,11 +163,11 @@ class AsgProjectionTest {
             JsonNode item = AsgProjection.document(
                             Asciidoc.parse("term" + marker + " definition\n"), true)
                     .at("/blocks/0/items/0");
-            assertThat(item.get("name").asText()).isEqualTo("dlistItem");
+            assertThat(item.get("name").asString()).isEqualTo("dlistItem");
             assertThat(item.get("terms"))
                     .as("the term of a %s item", marker)
                     .isNotEmpty();
-            assertThat(item.at("/terms/0/0/value").asText()).isEqualTo("term");
+            assertThat(item.at("/terms/0/0/value").asString()).isEqualTo("term");
         }
     }
 
@@ -184,8 +184,8 @@ class AsgProjectionTest {
         JsonNode inside =
                 AsgProjection.document(Asciidoc.parse("====\n== Title\n\nbody\n====\n"), true)
                         .at("/blocks/0/blocks/0");
-        assertThat(inside.get("name").asText()).isEqualTo("paragraph");
-        assertThat(inside.at("/inlines/0/value").asText())
+        assertThat(inside.get("name").asString()).isEqualTo("paragraph");
+        assertThat(inside.at("/inlines/0/value").asString())
                 .as("the line is paragraph text as written, marker included")
                 .isEqualTo("== Title");
 
@@ -193,13 +193,13 @@ class AsgProjectionTest {
                 AsgProjection.document(
                                 Asciidoc.parse("====\n[discrete]\n== Title\n====\n"), true)
                         .at("/blocks/0/blocks/0");
-        assertThat(discrete.get("name").asText())
+        assertThat(discrete.get("name").asString())
                 .as("a discrete heading stays a heading; that is what marking it discrete is for")
                 .isEqualTo("heading");
 
         JsonNode top = AsgProjection.document(Asciidoc.parse("== Title\n\nbody\n"), true)
                 .at("/blocks/0");
-        assertThat(top.get("name").asText())
+        assertThat(top.get("name").asString())
                 .as("at document level it is still a section")
                 .isEqualTo("section");
     }

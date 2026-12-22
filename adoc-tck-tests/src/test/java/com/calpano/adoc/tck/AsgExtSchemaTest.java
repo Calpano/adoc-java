@@ -2,10 +2,6 @@ package com.calpano.adoc.tck;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.networknt.schema.Error;
 import com.networknt.schema.Schema;
 import com.networknt.schema.SchemaRegistry;
@@ -22,6 +18,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Checks that our own specification is internally consistent.
@@ -62,7 +62,7 @@ class AsgExtSchemaTest {
         JsonNode extension = MAPPER.readTree(Files.readString(EXTENSION, StandardCharsets.UTF_8));
 
         List<String> clashes = new ArrayList<>();
-        extension.get("$defs").fieldNames().forEachRemaining(name -> {
+        extension.get("$defs").propertyNames().forEach(name -> {
             if (normative.get("$defs").has(name)) {
                 clashes.add(name);
             }
@@ -71,9 +71,9 @@ class AsgExtSchemaTest {
                 .as("these $defs would shadow the normative ones; rename them instead")
                 .isEmpty();
 
-        assertThat(extension.get("x-normative").asText())
+        assertThat(extension.get("x-normative").asString())
                 .as("the extension must name the schema version it extends")
-                .isEqualTo(normative.get("$id").asText());
+                .isEqualTo(normative.get("$id").asString());
     }
 
     @Test
@@ -82,8 +82,8 @@ class AsgExtSchemaTest {
         assumeSpecPresent();
         JsonNode extension = MAPPER.readTree(Files.readString(EXTENSION, StandardCharsets.UTF_8));
         for (JsonNode branch : extension.get("x-block-branches")) {
-            assertThat(extension.get("$defs").has(branch.asText()))
-                    .as("x-block-branches names %s, which no $defs entry defines", branch.asText())
+            assertThat(extension.get("$defs").has(branch.asString()))
+                    .as("x-block-branches names %s, which no $defs entry defines", branch.asString())
                     .isTrue();
         }
     }
@@ -232,24 +232,19 @@ class AsgExtSchemaTest {
         ObjectNode normative =
                 (ObjectNode) MAPPER.readTree(Files.readString(NORMATIVE, StandardCharsets.UTF_8));
         JsonNode extension = MAPPER.readTree(Files.readString(EXTENSION, StandardCharsets.UTF_8));
-        String normativeId = normative.get("$id").asText();
+        String normativeId = normative.get("$id").asString();
 
         ObjectNode defs = (ObjectNode) normative.get("$defs");
-        extension.get("$defs").fields().forEachRemaining(entry -> {
+        extension.get("$defs").properties().forEach(entry -> {
             // Our shapes refer to the normative schema by its $id; inside the merged document
             // those are ordinary local pointers.
-            JsonNode localised = MAPPER.valueToTree(
-                    entry.getValue().toString().replace(normativeId + "#/$defs/", "#/$defs/"));
-            try {
-                defs.set(entry.getKey(), MAPPER.readTree(localised.asText()));
-            } catch (IOException e) {
-                throw new IllegalStateException("cannot merge $defs." + entry.getKey(), e);
-            }
+            defs.set(entry.getKey(), MAPPER.readTree(
+                    entry.getValue().toString().replace(normativeId + "#/$defs/", "#/$defs/")));
         });
 
         ArrayNode branches = (ArrayNode) defs.get("block").get("oneOf");
         for (JsonNode branch : extension.get("x-block-branches")) {
-            branches.add(MAPPER.createObjectNode().put("$ref", "#/$defs/" + branch.asText()));
+            branches.add(MAPPER.createObjectNode().put("$ref", "#/$defs/" + branch.asString()));
         }
 
         // Widen the enums upstream has but left short: its span variants name strong, emphasis,
@@ -257,13 +252,13 @@ class AsgExtSchemaTest {
         // and documents. Adding a value is not redefining the shape.
         JsonNode enums = extension.get("x-enum-extensions");
         if (enums != null) {
-            enums.fields().forEachRemaining(def -> {
+            enums.properties().forEach(def -> {
                 ObjectNode target = (ObjectNode) defs.get(def.getKey());
                 if (target == null) {
                     throw new IllegalStateException(
                             "x-enum-extensions names $defs." + def.getKey() + ", which is not there");
                 }
-                def.getValue().fields().forEachRemaining(property -> {
+                def.getValue().properties().forEach(property -> {
                     ArrayNode values = (ArrayNode)
                             target.get("properties").get(property.getKey()).get("enum");
                     property.getValue().forEach(values::add);

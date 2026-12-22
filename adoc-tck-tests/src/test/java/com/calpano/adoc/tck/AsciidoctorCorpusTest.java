@@ -3,8 +3,6 @@ package com.calpano.adoc.tck;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.calpano.adoc.asciidoctor.Asciidoctor;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -22,6 +20,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * How far our HTML is Asciidoctor's, over the documents of Asciidoctor's own test suite.
@@ -147,10 +147,10 @@ class AsciidoctorCorpusTest {
                 JsonNode html = node.has(version) ? node.get(version) : node.path(format);
                 if (html.isArray()) {
                     cases.add(new Case(
-                            group + "/" + node.get("name").asText(),
+                            group + "/" + node.get("name").asString(),
                             lines(node.get("source")),
                             node.path("options"),
-                            node.path("dir").asText("."),
+                            node.path("dir").asString("."),
                             lines(html),
                             log(node, version)));
                 }
@@ -165,7 +165,7 @@ class AsciidoctorCorpusTest {
             log = node.has(name + "-log") ? node.get(name + "-log") : log;
         }
         List<String> messages = new ArrayList<>();
-        log.forEach(message -> messages.add(message.asText()));
+        log.forEach(message -> messages.add(message.asString()));
         return messages;
     }
 
@@ -209,8 +209,8 @@ class AsciidoctorCorpusTest {
     private static String convert(Case c, String version, Consumer<Asciidoctor.Message> log) {
         Map<String, Object> attributes = new LinkedHashMap<>();
         // What the corpus was rendered with: a fixed home, and no stylesheet inside the page.
-        boolean page = c.options().path("standalone").asBoolean()
-                || c.options().path("header_footer").asBoolean();
+        boolean page = c.options().path("standalone").asBoolean(false)
+                || c.options().path("header_footer").asBoolean(false);
         boolean linkcss = false;
         for (Map.Entry<String, JsonNode> entry : c.options().path("attributes").properties()) {
             linkcss |= entry.getKey().startsWith("linkcss");
@@ -219,7 +219,7 @@ class AsciidoctorCorpusTest {
                     entry.getKey(),
                     value.isNull() ? null
                             : value.isBoolean() ? (Object) value.asBoolean()
-                                    : value.isInt() ? (Object) value.asInt() : value.asText());
+                                    : value.isInt() ? (Object) value.asInt() : value.asString());
         }
         if (page && !linkcss) {
             attributes.put("linkcss", "");
@@ -233,9 +233,9 @@ class AsciidoctorCorpusTest {
                         .withSafeLevel(c.options().path("safe").asInt(Asciidoctor.SafeMode.SECURE.level()))
                         .withStandalone(page)
                         .withBaseDir(UPSTREAM.resolve(c.dir()))
-                        .withDoctype(doctype.isMissingNode() ? null : doctype.asText())
+                        .withDoctype(doctype.isMissingNode() ? null : doctype.asString())
                         .withBackend(version.startsWith("docbook")
-                                ? "docbook5" : version.startsWith("manpage") ? "manpage" : backend.isMissingNode() ? null : backend.asText())
+                                ? "docbook5" : version.startsWith("manpage") ? "manpage" : backend.isMissingNode() ? null : backend.asString())
                         .withNow(Instant.EPOCH)
                         .withVersion(VERSIONS.get(version))
                         .withLog(log));
@@ -250,7 +250,7 @@ class AsciidoctorCorpusTest {
 
     private static String lines(JsonNode array) {
         List<String> lines = new ArrayList<>();
-        array.forEach(line -> lines.add(line.asText()));
+        array.forEach(line -> lines.add(line.asString()));
         return String.join("\n", lines);
     }
 

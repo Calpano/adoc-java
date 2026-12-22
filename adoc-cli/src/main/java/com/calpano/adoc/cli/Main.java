@@ -19,10 +19,8 @@ import com.calpano.adoc.portabletext.AdocToPortableText;
 import com.calpano.adoc.portabletext.PortableTextToAdoc;
 import com.calpano.portabletext.Node;
 import com.calpano.portabletext.PortableText;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.PrintStream;
-import java.io.UncheckedIOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
@@ -35,6 +33,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.ServiceLoader;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * The command line.
@@ -177,13 +176,9 @@ public final class Main {
 
     private static String json(Document document, Options options) {
         var graph = AsgProjection.document(document, options.locations);
-        try {
-            return options.compact
-                    ? JSON.writeValueAsString(graph)
-                    : JSON.writerWithDefaultPrettyPrinter().writeValueAsString(graph);
-        } catch (IOException impossible) {
-            throw new UncheckedIOException(impossible);
-        }
+        return options.compact
+                ? JSON.writeValueAsString(graph)
+                : JSON.writerWithDefaultPrettyPrinter().writeValueAsString(graph);
     }
 
     private static Processor.Options processorOptions(Options options) {

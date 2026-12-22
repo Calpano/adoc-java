@@ -144,7 +144,7 @@ ergonomics win available to a tree-walking codebase.
 dependency budget honest (banned transitives on the core modules).
 
 |JSON
-|Jackson (`jackson-databind`)
+|Jackson 3 (`tools.jackson.core:jackson-databind`)
 |In `adoc-asg` and the adapter only. Its `JsonNode` equality is exactly the
 structural comparison the TCK needs, which also makes it the right tool in tests.
 

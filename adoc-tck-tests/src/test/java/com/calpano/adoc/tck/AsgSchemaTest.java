@@ -6,8 +6,6 @@ import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.IncludeResolver;
 import com.calpano.adoc.parser.Processor;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.networknt.schema.Error;
 import com.networknt.schema.Schema;
 import com.networknt.schema.SchemaRegistry;
@@ -22,6 +20,8 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Validates what we emit against the <em>normative</em> ASG schema.

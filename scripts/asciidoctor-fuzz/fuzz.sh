@@ -21,9 +21,13 @@ git -C "$WORK/main" worktree add --quiet --detach "$WORK/release" "$(pin release
 git -C "$WORK/main" checkout --quiet --detach "$(pin main)"
 CLASSES="$ROOT_DIR/adoc-asciidoctor/target/classes"
 JACKSON="$(sed -n 's:.*<jackson.version>\(.*\)</jackson.version>.*:\1:p' "$ROOT_DIR/pom.xml")"
-for jar in databind core annotations; do
-  CLASSES="$CLASSES:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-$jar/$JACKSON/jackson-$jar-$JACKSON.jar"
+M2="$HOME/.m2/repository"
+for jar in databind core; do
+  CLASSES="$CLASSES:$M2/tools/jackson/core/jackson-$jar/$JACKSON/jackson-$jar-$JACKSON.jar"
 done
+# The annotations have a version of their own, which the BOM names.
+ANNOTATIONS="$(sed -n 's:.*<jackson.version.annotations>\(.*\)</jackson.version.annotations>.*:\1:p' "$M2/tools/jackson/jackson-bom/$JACKSON/jackson-bom-$JACKSON.pom")"
+CLASSES="$CLASSES:$M2/com/fasterxml/jackson/core/jackson-annotations/$ANNOTATIONS/jackson-annotations-$ANNOTATIONS.jar"
 python3 "$TOOLS/generate.py" "$CORPUS/corpus" "$SEED" "$COUNT" > "$WORK/documents.json"
 javac -cp "$CLASSES" -d "$WORK/classes" "$TOOLS/Convert.java"
 java -Xss8m -cp "$CLASSES:$WORK/classes" Convert "$WORK/documents.json" "$WORK/ours.json" "$CORPUS"

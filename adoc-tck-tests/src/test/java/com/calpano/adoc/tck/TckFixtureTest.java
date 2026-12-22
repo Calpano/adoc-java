@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.Processor;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -20,6 +18,8 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Replays the official TCK fixtures in-process.

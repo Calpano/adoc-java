@@ -4,10 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /** The ASG projection of inline nodes: milestone M4 as the TCK sees it. */
 class InlineAsgTest {
@@ -157,8 +157,8 @@ class InlineAsgTest {
                         .get("blocks")
                         .get(0)
                         .get("title");
-        assertThat(title.get(1).get("name").asText()).isEqualTo("span");
-        assertThat(title.get(1).get("variant").asText()).isEqualTo("emphasis");
+        assertThat(title.get(1).get("name").asString()).isEqualTo("span");
+        assertThat(title.get(1).get("variant").asString()).isEqualTo("emphasis");
     }
 
     @Test
@@ -171,6 +171,6 @@ class InlineAsgTest {
                         .get("items")
                         .get(0)
                         .get("principal");
-        assertThat(principal.get(1).get("variant").asText()).isEqualTo("strong");
+        assertThat(principal.get(1).get("variant").asString()).isEqualTo("strong");
     }
 }

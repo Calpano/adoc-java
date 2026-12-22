@@ -4,11 +4,11 @@ import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.Processor;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * The CLI the official Eclipse AsciiDoc TCK harness spawns, once per test.
@@ -53,9 +53,9 @@ public final class Main {
     /** Handles one adapter request. Exposed for testing; the CLI path goes through {@link #main}. */
     public static String handle(InputStream in, boolean emitLocations) throws Exception {
         JsonNode request = MAPPER.readTree(in.readAllBytes());
-        String contents = request.path("contents").asText("");
-        String path = request.hasNonNull("path") ? request.get("path").asText() : "<stdin>";
-        String type = request.path("type").asText("block");
+        String contents = request.path("contents").asString("");
+        String path = request.hasNonNull("path") ? request.get("path").asString() : "<stdin>";
+        String type = request.path("type").asString("block");
 
         JsonNode asg;
         if ("inline".equals(type)) {

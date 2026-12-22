@@ -10,7 +10,6 @@ import com.calpano.adoc.html.HtmlConverter;
 import com.calpano.adoc.model.Document;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.Processor;
-import com.fasterxml.jackson.databind.JsonNode;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -20,6 +19,7 @@ import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import tools.jackson.databind.JsonNode;
 
 /**
  * Every invariant we can state about a document, checked against every {@code .adoc} file we can

@@ -3,12 +3,12 @@ package com.calpano.adoc.tck;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.calpano.adoc.tck.adapter.Main;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /** The TCK adapter's wire contract: one JSON request in, one ASG JSON document out. */
 class AdapterTest {
@@ -26,8 +26,8 @@ class AdapterTest {
     void blockRequest() throws Exception {
         JsonNode asg =
                 request("{\"contents\":\"A paragraph.\\n\",\"path\":\"t.adoc\",\"type\":\"block\"}", false);
-        assertThat(asg.get("name").asText()).isEqualTo("document");
-        assertThat(asg.get("blocks").get(0).get("name").asText()).isEqualTo("paragraph");
+        assertThat(asg.get("name").asString()).isEqualTo("document");
+        assertThat(asg.get("blocks").get(0).get("name").asString()).isEqualTo("paragraph");
     }
 
     @Test
@@ -35,24 +35,24 @@ class AdapterTest {
     void inlineRequest() throws Exception {
         JsonNode asg = request("{\"contents\":\"plain text\",\"type\":\"inline\"}", false);
         assertThat(asg.isArray()).isTrue();
-        assertThat(asg.get(0).get("name").asText()).isEqualTo("text");
-        assertThat(asg.get(0).get("value").asText()).isEqualTo("plain text");
+        assertThat(asg.get(0).get("name").asString()).isEqualTo("text");
+        assertThat(asg.get(0).get("value").asString()).isEqualTo("plain text");
     }
 
     @Test
     @DisplayName("an inline request parses markup, not just text")
     void inlineMarkupRequest() throws Exception {
         JsonNode asg = request("{\"contents\":\"*s*\\n\",\"type\":\"inline\"}", false);
-        assertThat(asg.get(0).get("name").asText()).isEqualTo("span");
-        assertThat(asg.get(0).get("variant").asText()).isEqualTo("strong");
-        assertThat(asg.get(0).get("form").asText()).isEqualTo("constrained");
-        assertThat(asg.get(0).get("inlines").get(0).get("value").asText()).isEqualTo("s");
+        assertThat(asg.get(0).get("name").asString()).isEqualTo("span");
+        assertThat(asg.get(0).get("variant").asString()).isEqualTo("strong");
+        assertThat(asg.get(0).get("form").asString()).isEqualTo("constrained");
+        assertThat(asg.get(0).get("inlines").get(0).get("value").asString()).isEqualTo("s");
     }
 
     @Test
     @DisplayName("a missing type defaults to a document parse")
     void defaultsToBlock() throws Exception {
-        assertThat(request("{\"contents\":\"text\\n\"}", false).get("name").asText())
+        assertThat(request("{\"contents\":\"text\\n\"}", false).get("name").asString())
                 .isEqualTo("document");
     }
 

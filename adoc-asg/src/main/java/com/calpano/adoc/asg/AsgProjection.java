@@ -14,13 +14,13 @@ import com.calpano.adoc.model.ListItem;
 import com.calpano.adoc.model.Source;
 import com.calpano.adoc.model.SourceSpan;
 import com.calpano.adoc.model.TableStructure;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * Projects the document model onto the official AsciiDoc Abstract Semantic Graph.

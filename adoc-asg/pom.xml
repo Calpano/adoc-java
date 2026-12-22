@@ -13,5 +13,5 @@
   <description>Projects the document model onto the official AsciiDoc Abstract Semantic Graph.</description>
   <dependencies>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-model</artifactId></dependency>
-    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>  </dependencies>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId></dependency>  </dependencies>
 </project>

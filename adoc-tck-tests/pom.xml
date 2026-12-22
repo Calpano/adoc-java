@@ -26,7 +26,7 @@
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-highlight</artifactId></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-tck-adapter</artifactId><version>${project.version}</version></dependency>
     <dependency><groupId>com.calpano.adoc</groupId><artifactId>adoc-cli</artifactId><version>${project.version}</version></dependency>
-    <dependency><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.networknt</groupId><artifactId>json-schema-validator</artifactId><scope>test</scope></dependency>
     <dependency><groupId>dev.hegel</groupId><artifactId>hegel-jna</artifactId><scope>test</scope></dependency>
   </dependencies>

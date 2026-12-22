@@ -8,8 +8,6 @@ import com.calpano.adoc.model.TableStructure;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.IncludeResolver;
 import com.calpano.adoc.parser.Processor;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -21,6 +19,8 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Compares what we make of a document with what Asciidoctor makes of it: headers, cross
@@ -98,12 +98,12 @@ class AsciidoctorDiffTest {
                     .as("column %d width", i)
                     .isEqualTo(their.get("colpcwidth").asDouble());
             assertThat(column.halign().asgName()).as("column %d halign", i)
-                    .isEqualTo(their.get("halign").asText());
+                    .isEqualTo(their.get("halign").asString());
             assertThat(column.valign().asgName()).as("column %d valign", i)
-                    .isEqualTo(their.get("valign").asText());
+                    .isEqualTo(their.get("valign").asString());
             assertThat(column.style() == null ? null : column.style().asgName())
                     .as("column %d style", i)
-                    .isEqualTo(their.has("style") ? their.get("style").asText() : null);
+                    .isEqualTo(their.has("style") ? their.get("style").asString() : null);
         }
 
         for (TableStructure.RowVariant variant : TableStructure.RowVariant.values()) {
@@ -122,14 +122,14 @@ class AsciidoctorDiffTest {
                     JsonNode t = theirCells.get(c);
                     String where = "%s row %d cell %d".formatted(variant, r, c);
                     assertThat(cell.text()).as("%s text", where)
-                            .isEqualTo(t.has("source") ? t.get("source").asText() : "");
+                            .isEqualTo(t.has("source") ? t.get("source").asString() : "");
                     assertThat(cell.colspan()).as("%s colspan", where)
                             .isEqualTo(t.has("colspan") ? t.get("colspan").asInt() : 1);
                     assertThat(cell.rowspan()).as("%s rowspan", where)
                             .isEqualTo(t.has("rowspan") ? t.get("rowspan").asInt() : 1);
                     assertThat(cell.style() == null ? null : cell.style().asgName())
                             .as("%s style", where)
-                            .isEqualTo(t.has("style") ? t.get("style").asText() : null);
+                            .isEqualTo(t.has("style") ? t.get("style").asString() : null);
                 }
             }
         }
@@ -163,10 +163,10 @@ class AsciidoctorDiffTest {
                     "lastname_2", "revnumber", "revdate", "revremark")) {
                 JsonNode value = theirs.get("attributes").get(name);
                 assertThat(ours.attributes().get(name)).as(name)
-                        .isEqualTo(value == null ? null : value.asText());
+                        .isEqualTo(value == null ? null : value.asString());
             }
             List<String> paragraphs = new ArrayList<>();
-            theirs.get("blocks").forEach(block -> paragraphs.add(block.get("text").asText()));
+            theirs.get("blocks").forEach(block -> paragraphs.add(block.get("text").asString()));
             assertThat(ours.document().blocks().stream()
                             .filter(Block.Paragraph.class::isInstance)
                             .map(block -> ((Block.Paragraph) block).text()))
@@ -188,7 +188,7 @@ class AsciidoctorDiffTest {
     Stream<DynamicTest> referencesGoWhereAsciidoctorSendsThem() {
         return cases(REFERENCES, source ->
                 assertThat(HtmlConverter.convert(process(source + "\n").document()))
-                        .isEqualTo("<p>" + dump(source).get("blocks").get(0).get("text").asText()
+                        .isEqualTo("<p>" + dump(source).get("blocks").get(0).get("text").asString()
                                 + "</p>\n"));
     }
 
@@ -203,7 +203,7 @@ class AsciidoctorDiffTest {
                 assertThat(HtmlConverter.convert(process(source + "\n").document())
                                 .contains("admonitionblock"))
                         .isEqualTo("admonition".equals(
-                                dump(source).get("blocks").get(0).get("context").asText())));
+                                dump(source).get("blocks").get(0).get("context").asString())));
     }
 
     private interface Check {

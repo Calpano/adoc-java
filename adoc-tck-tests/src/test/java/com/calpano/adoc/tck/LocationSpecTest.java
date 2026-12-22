@@ -5,9 +5,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.calpano.adoc.asg.AsgProjection;
 import com.calpano.adoc.parser.Asciidoc;
 import com.calpano.adoc.parser.Processor;
-import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
 
 /**
  * The location rules, as the specification states them rather than as the fixtures imply them.
@@ -97,7 +97,7 @@ class LocationSpecTest {
     private void assertNodeHasLocation(JsonNode node) {
         if (node.isObject() && node.has("type")) {
             assertThat(node.has("location"))
-                    .as("node %s has no location: %s", node.path("name").asText(), node)
+                    .as("node %s has no location: %s", node.path("name").asString(), node)
                     .isTrue();
         }
         for (JsonNode child : node) {
@@ -129,7 +129,7 @@ class LocationSpecTest {
         // starting from the first include in the stack." Until now included nodes carried no
         // location at all, because their offsets index another buffer -- true, and a poor excuse
         // once the schema says how to report exactly that.
-        com.fasterxml.jackson.databind.JsonNode graph = resolved(
+        tools.jackson.databind.JsonNode graph = resolved(
                 "= Doc\n\nlocal para\n\ninclude::one.adoc[]\n",
                 java.util.Map.of(
                         "one.adoc", "included para\n\ninclude::two.adoc[]\n",
@@ -146,7 +146,7 @@ class LocationSpecTest {
                 .isEqualTo(1);
     }
 
-    private static com.fasterxml.jackson.databind.JsonNode resolved(
+    private static tools.jackson.databind.JsonNode resolved(
             String source, java.util.Map<String, String> files) {
         return AsgProjection.document(
                 Processor.run(
@@ -159,28 +159,28 @@ class LocationSpecTest {
     }
 
     private static java.util.List<String> fileOf(
-            com.fasterxml.jackson.databind.JsonNode graph, String value) {
-        com.fasterxml.jackson.databind.JsonNode start = boundaryOf(graph, value);
+            tools.jackson.databind.JsonNode graph, String value) {
+        tools.jackson.databind.JsonNode start = boundaryOf(graph, value);
         if (start == null || !start.has("file")) {
             return null;
         }
         java.util.List<String> out = new java.util.ArrayList<>();
-        start.get("file").forEach(f -> out.add(f.asText()));
+        start.get("file").forEach(f -> out.add(f.asString()));
         return out;
     }
 
-    private static int lineOf(com.fasterxml.jackson.databind.JsonNode graph, String value) {
+    private static int lineOf(tools.jackson.databind.JsonNode graph, String value) {
         return boundaryOf(graph, value).get("line").asInt();
     }
 
     /** The start boundary of the text node with this value. */
-    private static com.fasterxml.jackson.databind.JsonNode boundaryOf(
-            com.fasterxml.jackson.databind.JsonNode node, String value) {
-        if (node.isObject() && value.equals(node.path("value").asText()) && node.has("location")) {
+    private static tools.jackson.databind.JsonNode boundaryOf(
+            tools.jackson.databind.JsonNode node, String value) {
+        if (node.isObject() && value.equals(node.path("value").asString()) && node.has("location")) {
             return node.get("location").get(0);
         }
-        for (com.fasterxml.jackson.databind.JsonNode child : node) {
-            com.fasterxml.jackson.databind.JsonNode found = boundaryOf(child, value);
+        for (tools.jackson.databind.JsonNode child : node) {
+            tools.jackson.databind.JsonNode found = boundaryOf(child, value);
             if (found != null) {
                 return found;
             }

@@ -6,8 +6,6 @@ import com.calpano.adoc.asciidoctor.Asciidoctor;
 import com.calpano.adoc.asciidoctor.Extensions;
 import com.calpano.adoc.cli.Main;
 import com.calpano.adoc.highlight.TextMateExtension;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -23,6 +21,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /** Source code with colours: Asciidoctor's HTML for Rouge, with tokens from TextMate grammars. */
 class HighlightTest {
@@ -73,8 +73,8 @@ class HighlightTest {
                 .readTree(Path.of("..", "upstream", "asciidoctor", "highlight.json").toFile());
         assertThat(cases).hasSize(200);
         for (JsonNode it : cases) {
-            String source = it.get("input").asText();
-            String expected = it.get(version == Asciidoctor.Version.MAIN ? "main" : "release").asText();
+            String source = it.get("input").asString();
+            String expected = it.get(version == Asciidoctor.Version.MAIN ? "main" : "release").asString();
             String actual = convert(source, Asciidoctor.Options.defaults()
                     .withSafe(Asciidoctor.SafeMode.SAFE).withVersion(version));
             assertThat(withoutTokens(actual)).as(source).isEqualTo(withoutTokens(expected));
