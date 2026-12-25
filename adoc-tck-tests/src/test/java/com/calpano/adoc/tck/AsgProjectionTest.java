@@ -129,6 +129,15 @@ class AsgProjectionTest {
     }
 
     @Test
+    @DisplayName("named attributes keep the order they are written in")
+    void attributeOrder() {
+        JsonNode block = asg("[zeta=1,alpha=2,width=3,cols=4,grid=5,frame=6,beta=7]\ntext\n", false)
+                .get("blocks").get(0);
+        assertThat(block.get("metadata").get("attributes").propertyNames())
+                .containsExactly("zeta", "alpha", "width", "cols", "grid", "frame", "beta");
+    }
+
+    @Test
     @DisplayName("shorthand and named attribute lists project identically")
     void shorthandAndNamedAgree() {
         JsonNode shorthand = asg("[quote#id.role]\n____\nt\n____\n", false).get("blocks").get(0);

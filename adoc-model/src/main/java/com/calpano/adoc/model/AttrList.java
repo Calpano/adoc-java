@@ -1,6 +1,7 @@
 package com.calpano.adoc.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,8 @@ public record AttrList(
 
     public AttrList {
         positional = List.copyOf(positional);
-        named = Map.copyOf(named);
+        // Not Map.copyOf: its order differs from one run of the JVM to the next.
+        named = Collections.unmodifiableMap(new LinkedHashMap<>(named));
         roles = List.copyOf(roles);
         options = List.copyOf(options);
     }
