@@ -139,8 +139,10 @@ class DiagramTest {
     @Test
     @DisplayName("Graphviz draws with its own command")
     void graphviz() throws IOException {
-        assumeThat(Stream.of(System.getenv("PATH").split(File.pathSeparator)))
+        boolean installed = Stream.of(System.getenv("PATH").split(File.pathSeparator))
                 .anyMatch(entry -> Files.isExecutable(Path.of(entry, "dot")));
+        assertThat(installed || System.getenv("CI") == null).as("CI has no Graphviz").isTrue();
+        assumeThat(installed).isTrue();
         assertThat(convert("[graphviz,g,svg]\n----\ndigraph g { a -> b }\n----\n")).contains("img/g.svg");
         assertThat(new String(image("g.svg"))).contains("<svg");
     }

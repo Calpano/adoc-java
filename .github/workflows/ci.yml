@@ -35,6 +35,14 @@ jobs:
       - name: Sync official TCK
         run: ./scripts/sync-tck.sh
 
+      # Some tests compare us with the real Asciidoctor, and one draws with Graphviz. They are skipped
+      # on a machine without them, but fail here.
+      - name: Install Asciidoctor and Graphviz
+        run: |
+          sudo gem install asciidoctor -v 2.0.26 --no-document
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+
       - name: Build and test
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

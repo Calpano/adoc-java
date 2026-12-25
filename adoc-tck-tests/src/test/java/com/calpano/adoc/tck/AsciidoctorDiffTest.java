@@ -35,7 +35,8 @@ import tools.jackson.databind.ObjectMapper;
  *
  * <p>It needs Ruby and the {@code asciidoctor} gem, which not every machine has, so it is skipped
  * rather than failed when they are missing. That is a deliberate asymmetry: the gold standard is
- * worth checking wherever it can be, and no build should break for want of a Ruby.
+ * worth checking wherever it can be, and no build should break for want of a Ruby -- except on CI,
+ * which installs both and fails without them.
  *
  * <p>The comparison is of <em>structure</em>. Asciidoctor's cell text has had substitutions applied
  * and ours has not, so the raw source of each cell is compared, not the rendered text.
@@ -75,9 +76,7 @@ class AsciidoctorDiffTest {
     @TestFactory
     Stream<DynamicTest> tablesReadTheSameWayAsciidoctorReadsThem() {
         if (!available()) {
-            return Stream.of(DynamicTest.dynamicTest(
-                    "asciidoctor is not installed",
-                    () -> Assumptions.assumeTrue(false, "no ruby or no asciidoctor gem; skipping")));
+            return notInstalled();
         }
         return CASES.stream()
                 .map(source -> DynamicTest.dynamicTest(oneLine(source), () -> compare(source)));
@@ -206,15 +205,21 @@ class AsciidoctorDiffTest {
                                 dump(source).get("blocks").get(0).get("context").asString())));
     }
 
+    /** One test that is skipped, except on CI, where a missing Asciidoctor would go unnoticed. */
+    private static Stream<DynamicTest> notInstalled() {
+        return Stream.of(DynamicTest.dynamicTest("asciidoctor is not installed", () -> {
+            assertThat(System.getenv("CI")).as("CI has no ruby or no asciidoctor gem").isNull();
+            Assumptions.assumeTrue(false, "no ruby or no asciidoctor gem; skipping");
+        }));
+    }
+
     private interface Check {
         void on(String source) throws Exception;
     }
 
     private static Stream<DynamicTest> cases(List<String> sources, Check check) {
         if (!available()) {
-            return Stream.of(DynamicTest.dynamicTest(
-                    "asciidoctor is not installed",
-                    () -> Assumptions.assumeTrue(false, "no ruby or no asciidoctor gem; skipping")));
+            return notInstalled();
         }
         return sources.stream().map(
                 source -> DynamicTest.dynamicTest(oneLine(source), () -> check.on(source)));
